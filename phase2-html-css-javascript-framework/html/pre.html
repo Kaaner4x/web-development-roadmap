@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;pre&gt; (Preformatted Text / Önceden Biçimlendirilmiş Metin) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        kbd {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            color: #334155;
+            display: inline-block;
+            font-size: 0.85em;
+            font-weight: 600;
+            line-height: 1;
+            padding: 2px 5px;
+            white-space: nowrap;
+        }
+
+        /* Demo Blokları */
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .ascii-art {
+            font-family: monospace;
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.2;
+            font-size: 0.85em;
+        }
+
+        .tab-demo-2 {
+            tab-size: 2;
+        }
+
+        .tab-demo-8 {
+            tab-size: 8;
+        }
+
+        .wrap-demo {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;pre&gt; (Preformatted Text) Etiketi ve Kod Mimarisi Kapsamlı Rehberi</h1>
+            <p>Whitespace Collapsing İstisnası, Monospace Tipografi, &lt;pre&gt; + &lt;code&gt; Entegrasyonu, Taşma (Overflow) ve CSS white-space</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-beyaz-bosluk">
+            <h2>1. `&lt;pre&gt;` Etiketinin Tanımı ve Beyaz Boşluk (White-Space) Mantığı</h2>
+            <p>
+                <code>&lt;pre&gt;</code> etiketi, İngilizce <strong>Preformatted Text (Önceden Biçimlendirilmiş Metin)</strong> 
+                ifadesinin kısaltmasıdır.
+            </p>
+            <p>
+                Normal şartlarda HTML ayrıştırıcısı (parser) metinlerdeki ardışık birden fazla boşluğu, sekme (tab) tuşunu 
+                ve alt satıra geçişleri (Enter tuşu) <strong>tek bir boşluğa indirger (Whitespace Collapsing)</strong>.
+            </p>
+            <p>
+                <code>&lt;pre&gt;</code> etiketinin en büyük özelliği bu kuralı tamamen devre dışı bırakmasıdır: 
+                <strong>HTML kod editöründe yazdığınız her boşluk, her tab ve her yeni satır tarayıcıda birebir olduğu gibi korunur.</strong>
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: `&lt;p&gt;` vs `&lt;pre&gt;`</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Normal Paragraf (&lt;p&gt;):</strong>
+                        <p>
+                            Ad:      Ahmet
+                            Soyad:   Yılmaz
+                            Şehir:   Ankara
+                        </p>
+                        <small><em>*Tüm boşluklar ve satır sonları tek boşluğa çöktü.</em></small>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>Preformatted (&lt;pre&gt;):</strong>
+                        <pre style="margin: 0; background: #f1f5f9; color: #1e293b; padding: 10px;">Ad:      Ahmet
+Soyad:   Yılmaz
+Şehir:   Ankara</pre>
+                        <small><em>*Tüm boşluklar ve satır başları orijinal haliyle korundu.</em></small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tarayici-davranisi">
+            <h2>2. Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h2>
+            <p>
+                Tarayıcılar <code>&lt;pre&gt;</code> etiketine varsayılan olarak şu özellikleri atar:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;pre&gt; Stili */
+pre {
+    display: block;
+    font-family: monospace;      /* Eşit aralıklı (monospace) yazı tipi */
+    white-space: pre;            /* Boşlukları ve satır sonlarını koru, otomatik kaydırma yapma */
+    margin-block-start: 1em;     /* Üstten 1em margin */
+    margin-block-end: 1em;       /* Alttan 1em margin */
+}</code></pre>
+
+            <ul>
+                <li><strong><code>font-family: monospace;</code>:</strong> Her harfin ve karakterin genişliği birbirine eşittir (Courier, Consolas vb.). Bu sayede metin tabanlı tablolar veya sütunlar kusursuz hizalanır.</li>
+                <li><strong><code>white-space: pre;</code>:</strong> Tarayıcı penceresi daralsa bile satır otomatik olarak aşağıya kaydırılmaz; satır ancak kaynak kodda Enter basıldığında aşağı iner.</li>
+            </ul>
+        </section>
+
+        <section id="pre-ve-code-birlikteligi">
+            <h2>3. `&lt;pre&gt;` ve `&lt;code&gt;` Birlikteliği (Kod Blokları Standardı)</h2>
+            <p>
+                Web geliştiricilerin en sık karıştırdığı konulardan biri <code>&lt;pre&gt;</code> ile <code>&lt;code&gt;</code> 
+                arasındaki anlamsal farktır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etiket</th>
+                        <th>Semantik Rolü</th>
+                        <th>Görsel Rolü</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;code&gt;</code></td>
+                        <td>İçeriğin bir bilgisayar programlama kodu olduğunu belirtir.</td>
+                        <td>Varsayılan olarak satır içi (inline) bir elemandır. Tek başına çok satırlı düzeni ve boşlukları korumaz.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;pre&gt;</code></td>
+                        <td>Biçimlendirmenin korunacağını belirtir.</td>
+                        <td>Blok elemandır, satırları ve boşlukları korur. Ancak içeriğin kod olduğunu anlamsal olarak garanti etmez (şiir veya ASCII sanatı da olabilir).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Altın Standart: İç İçe Kullanım</strong></p>
+                <p>
+                    Çok satırlı bir kod bloğu sunarken en doğru W3C standardı <strong><code>&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;</code></strong> 
+                    şeklinde iç içe kullanmaktır. Böylece hem semantik olarak bir programlama kodu tanımlanmış olur hem de blok düzeni korunur.
+                </p>
+            </div>
+
+            <pre><code>&lt;!-- Çok satırlı kod bloğu için doğru semantik yapı: --&gt;
+&lt;pre&gt;&lt;code class="language-javascript"&gt;function topla(a, b) {
+    return a + b;
+}
+console.log(topla(5, 10));&lt;/code&gt;&lt;/pre&gt;</code></pre>
+        </section>
+
+        <section id="tasma-ve-responsive">
+            <h2>4. Taşma (Overflow) Sorunu ve Modern Responsive Çözümü</h2>
+            <p>
+                Varsayılan <code>white-space: pre;</code> kuralı nedeniyle uzun satırlar mobilde veya dar kutularda sayfadan dışarı taşar ve yatay kaydırma çubuğu patlamasına neden olur.
+            </p>
+
+            <div class="danger-box">
+                <p><strong>Kritik CSS İyileştirmesi:</strong></p>
+                <p>
+                    Kod bloklarının tasarımınızı bozmaması için her projede mutlaka şu iki yaklaşımdan biri uygulanmalıdır:
+                </p>
+            </div>
+
+            <h3>Yaklaşım 1: Yatay Scroll Çubuğu Eklemek (Önerilen)</h3>
+            <p>Kodların okunabilirliği için satırları zorla kırmaz; bloğun kendi içinde kaydırılmasını sağlar:</p>
+            <pre><code>pre {
+    overflow-x: auto; /* Uzun satır olduğunda sadece kod kutusuna yatay kaydırma çubuğu koyar */
+    max-width: 100%;
+}</code></pre>
+
+            <h3>Yaklaşım 2: Satırları Otomatik Aşağı Kaydırmak (`white-space: pre-wrap`)</h3>
+            <p>Boşlukları korur fakat satır kutu sonuna geldiğinde metni alt satıra büker:</p>
+            <pre><code>pre.wrap {
+    white-space: pre-wrap;       /* CSS3 ile gelen satır kaydırma */
+    word-break: break-word;     /* Uzun tek parça kelimeleri güvenle böler */
+}</code></pre>
+        </section>
+
+        <section id="tab-size">
+            <h2>5. CSS `tab-size` Özelliği ile Sekme Boşluğu Yönetimi</h2>
+            <p>
+                HTML kaynak kodunda basılan <kbd>Tab</kbd> karakterleri tarayıcılarda varsayılan olarak tam <strong>8 karakterlik devasa bir boşluk</strong> kaplar.
+                Bu da kod bloklarının gereksiz yere sağa kaymasına yol açar.
+            </p>
+            <p>CSS <code>tab-size</code> özelliği ile bu boşluğu modern standart olan 2 veya 4 karaktere sabitleyebilirsiniz:</p>
+
+            <div class="demo-container">
+                <p><strong>tab-size: 8 (Varsayılan - Fazla Geniş):</strong></p>
+                <pre class="tab-demo-8"><code>if (true) {
+	const x = 10;
+}</code></pre>
+
+                <p><strong>tab-size: 2 (Modern ve Kompakt):</strong></p>
+                <pre class="tab-demo-2"><code>if (true) {
+	const x = 10;
+}</code></pre>
+            </div>
+            <pre><code>pre {
+    tab-size: 4; /* veya 2 */
+}</code></pre>
+        </section>
+
+        <section id="ascii-art-ve-a11y">
+            <h2>6. ASCII Sanatı, Diyagramlar ve Erişilebilirlik (a11y)</h2>
+            <p>
+                <code>&lt;pre&gt;</code> etiketi konsol çıktıları, sistem logları, ASCII tabloları ve ASCII grafikleri sunmak için mükemmeldir:
+            </p>
+
+            <div class="demo-container">
+                <figure>
+                    <pre class="ascii-art" role="img" aria-label="ASCII sanatı ile çizilmiş roket ikonu">
+      /\
+     /  \
+    |    |
+    | AG |
+    |    |
+   /|    |\
+  /_|_||_|_
+    /__\
+    WWWW
+                    </pre>
+                    <figcaption style="font-size: 0.9em; color: #64748b; text-align: center; margin-top: 5px;">
+                        ASCII Sanatı Örneği: Antigravity Roketi
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Ekran Okuyucu Uyarısı (ASCII Art ve Erişilebilirlik):</strong></p>
+                <p>
+                    Ekran okuyucular ASCII karakterlerini tek tek <em>"bölü çizgisi, ters bölü, alt çizgi, dikey çizgi..."</em> 
+                    şeklinde anons eder. Bu, görme engelli bir kullanıcı için işkenceye dönüşebilir!
+                </p>
+                <p>
+                    <strong>Çözüm:</strong> ASCII çizimlerine mutlaka <code>role="img"</code> ve açıklayıcı bir <code>aria-label</code> 
+                    eklenmelidir. Böylece ekran okuyucu sembolleri okumak yerine etiketteki anlamlı özeti seslendirir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <ol>
+                <li>
+                    <strong>HTML Özel Karakterlerini Kaçırmamak (Escape Etmemek):</strong>
+                    <code>&lt;pre&gt;</code> içindeki metin doğrudan ekrana basılır ancak <code>&lt;</code>, <code>&gt;</code> ve <code>&amp;</code> 
+                    karakterleri HTML etiketi sanılabilir! Kod bloklarında mutlaka <code>&amp;lt;</code> ve <code>&amp;gt;</code> kullanılmalıdır.
+                </li>
+                <li>
+                    <strong>`&lt;pre&gt;` Etiketinin Hemen Arkasından Satır Başı Bırakmak:</strong>
+                    <code>&lt;pre&gt;</code> etiketinin hemen yanından başlamak yerine bir alt satıra geçerseniz, kod bloğunuzun başında ekstra boş bir satır oluşur.
+                </li>
+                <li>
+                    <strong>Ekran Genişliği Sınırlarını Yönetmemek:</strong>
+                    CSS <code>overflow-x: auto;</code> tanımlamadan çıplak <code>&lt;pre&gt;</code> kullanmak mobil kullanıcıların sayfasında yatay kayma patlamasına neden olur.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

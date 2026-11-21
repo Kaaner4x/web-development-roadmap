@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;hr&gt; (Horizontal Rule / Tematik Bölücü) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        kbd {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            color: #334155;
+            display: inline-block;
+            font-size: 0.85em;
+            font-weight: 600;
+            line-height: 1;
+            padding: 2px 5px;
+            white-space: nowrap;
+        }
+
+        /* Demo Stillendirmeleri */
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        /* Farklı Modern HR Stilleri */
+        hr.hr-classic {
+            /* Tarayıcı varsayılanı */
+            margin: 20px 0;
+        }
+
+        hr.hr-gradient {
+            border: 0;
+            height: 2px;
+            background-image: linear-gradient(to right, rgba(52, 152, 219, 0), rgba(52, 152, 219, 0.85), rgba(52, 152, 219, 0));
+            margin: 25px 0;
+        }
+
+        hr.hr-dashed {
+            border: 0;
+            border-top: 2px dashed #94a3b8;
+            margin: 25px 0;
+        }
+
+        hr.hr-dots {
+            border: 0;
+            border-top: 4px dotted #3b82f6;
+            width: 80px;
+            margin: 30px auto;
+        }
+
+        hr.hr-badge {
+            border: 0;
+            height: 1px;
+            background: #cbd5e1;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        hr.hr-badge::after {
+            content: "§ ✦ §";
+            display: inline-block;
+            position: relative;
+            top: -12px;
+            padding: 0 16px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        hr.hr-glow {
+            border: 0;
+            height: 3px;
+            background: #8b5cf6;
+            box-shadow: 0 0 10px #8b5cf6, 0 0 20px #8b5cf6;
+            border-radius: 3px;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;hr&gt; (Horizontal Rule / Tematik Bölücü) Etiketi Kapsamlı Rehberi</h1>
+            <p>Semantik Anlam Evrimi, Tematik Geçişler (Thematic Break), ARIA Erişilebilirliği ve Modern CSS Tasarımları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-evrim">
+            <h2>1. `&lt;hr&gt;` Etiketinin Tanımı ve Tarihsel Evrimi</h2>
+            <p>
+                <code>&lt;hr&gt;</code> etiketi web'in en eski bileşenlerinden biridir. Adını İngilizce 
+                <strong>Horizontal Rule (Yatay Çizgi / Cetvel)</strong> teriminden alır. Ancak HTML5 spesifikasyonu ile birlikte 
+                etiketin felsefesi ve tanımı kökten değişmiştir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Standart</th>
+                        <th>Tanım ve Anlam</th>
+                        <th>Kullanım Amacı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HTML 4.01 ve Öncesi</strong></td>
+                        <td>Görsel Yatay Çizgi (Presentational Horizontal Rule)</td>
+                        <td>Sadece sayfayı görsel olarak ikiye bölen dekoratif bir çizgi çizmek için kullanılırdı.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTML5 ve Günümüz</strong></td>
+                        <td><strong>Tematik Bölücü (Thematic Break)</strong></td>
+                        <td>
+                            Paragraf düzeyinde fikir veya konu değişimini temsil eden <strong>semantik bir geçiş</strong> elemanıdır. 
+                            Örneğin bir hikayedeki sahne değişimi, bir makaledeki konu kırılımı veya konu başlığı değişmeyen ara bölümlerdir.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>HTML5 Kuralı (Void Element):</strong></p>
+                <p>
+                    <code>&lt;hr&gt;</code> bir "boş eleman"dır (Void / Self-closing). Kapanış etiketi (<code>&lt;/hr&gt;</code>) 
+                    yoktur ve çocuk eleman barındıramaz. HTML5'te <code>&lt;hr&gt;</code> şeklinde yazılması yeterlidir; 
+                    XHTML uyumluluğu için <code>&lt;hr /&gt;</code> yazımı da geçerlidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-kullanim">
+            <h2>2. Semantik Kullanım: Ne Zaman Kullanılmalı, Ne Zaman Kullanılmamalı?</h2>
+            <p>
+                HTML5'te her görsel çizgi için <code>&lt;hr&gt;</code> kullanılmaz. Semantik amaç gözetilmelidir:
+            </p>
+
+            <h3>✅ Doğru Kullanım Senaryoları</h3>
+            <ul>
+                <li><strong>Sahne veya Zaman Değişimi:</strong> Bir roman ya da öykü metninde karakterlerin bir mekandan başka bir mekana geçişi.</li>
+                <li><strong>Konu Değişimi (Aynı Başlık Altında):</strong> Yeni bir <code>&lt;h2&gt;</code> veya <code>&lt;h3&gt;</code> açmayı gerektirmeyen ancak mantıksal bir ara nokta içeren durumlar.</li>
+                <li><strong>Soru-Cevap veya SSS Listeleri:</strong> İki soru-cevap bloğu arasındaki tematik ayrım.</li>
+            </ul>
+
+            <h3>❌ Hatalı Kullanım Senaryoları (Anti-Patterns)</h3>
+            <ul>
+                <li><strong>Sadece Görsel Kenarlık İhtiyacı:</strong> Bir kartın, navigasyon menüsünün veya butonun altına çizgi çekmek istiyorsanız <code>&lt;hr&gt;</code> DEĞİL, CSS <code>border-bottom</code> kullanılmalıdır.</li>
+                <li><strong>Bölüm Başlıkları Arasında:</strong> Her <code>&lt;h2&gt;</code> etiketinden sonra otomatik <code>&lt;hr&gt;</code> koymak anlamsal fazlalıktır; başlıklar zaten hiyerarşik olarak yeni bölümleri başlatır.</li>
+                <li><strong>Boşluk Bırakmak İçin:</strong> Sayfada dikey boşluk açmak için <code>&lt;hr style="visibility:hidden"&gt;</code> kullanılmamalıdır; boşluklar CSS <code>margin</code> ile yönetilir.</li>
+            </ul>
+        </section>
+
+        <section id="tarayici-davranisi">
+            <h2>3. Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h2>
+            <p>
+                Tarayıcılar <code>&lt;hr&gt;</code> etiketine varsayılan olarak şu kuralları uygular:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;hr&gt; Stili */
+hr {
+    display: block;
+    unicode-bidi: isolate;
+    margin-block-start: 0.5em;
+    margin-block-end: 0.5em;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    overflow: hidden;
+    border-style: inset;
+    border-width: 1px;
+}</code></pre>
+            <p>
+                Varsayılan <code>border-style: inset;</code> eski 90'lar web sitelerinden kalma çökük/gölgeli 3D bir çizgi görünümü üretir. 
+                Modern web geliştirmede bu kural mutlaka CSS ile sıfırlanarak yeniden biçimlendirilir.
+            </p>
+        </section>
+
+        <section id="erisilebilirlik-a11y">
+            <h2>4. Erişilebilirlik (Accessibility - a11y) ve Ekran Okuyucular</h2>
+            <p>
+                Ekran okuyucu yazılımlar (NVDA, JAWS, VoiceOver) <code>&lt;hr&gt;</code> elemanını dahili <strong>ARIA rolü <code>role="separator"</code></strong> 
+                olarak algılar ve kullanıcıya genellikle <em>"Bölücü" (Divider / Separator)</em> şeklinde anons eder.
+            </p>
+
+            <div class="warning-box">
+                <p><strong>Önemli Erişilebilirlik Kuralı:</strong></p>
+                <ul>
+                    <li>Eğer <code>&lt;hr&gt;</code> gerçek bir anlamsal tematik ayrım belirtiyorsa ek bir ARIA niteliğine gerek yoktur; etiket zaten doğası gereği <code>role="separator"</code> rolüne sahiptir.</li>
+                    <li>Eğer tasarımda bir <code>&lt;hr&gt;</code> sırf görsel süsleme amacıyla kullanılmışsa ve ekran okuyucunun kullanıcıyı bölmesini istemiyorsanız <code>&lt;hr aria-hidden="true"&gt;</code> tanımlanmalıdır. Ancak en doğrusu bunu CSS border ile yapmaktır.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="modern-css-tasarimlari">
+            <h2>5. Modern CSS ile &lt;hr&gt; Özelleştirme Teknikleri</h2>
+            <p>
+                Varsayılan çirkin 3D çizgiyi modern, zarif bileşenlere dönüştürmenin yolları:
+            </p>
+
+            <div class="demo-container">
+                <h3>1. Tarayıcı Varsayılan Çizgisi:</h3>
+                <hr class="hr-classic">
+
+                <h3>2. Hafif Degrade (Fade Gradient) Çizgi:</h3>
+                <hr class="hr-gradient">
+
+                <h3>3. Kesikli (Dashed) Minimalist Çizgi:</h3>
+                <hr class="hr-dashed">
+
+                <h3>4. Ortalanmış Noktalı (Dotted Accent) Çizgi:</h3>
+                <hr class="hr-dots">
+
+                <h3>5. Ortasında Rozet / Glif / İkon Olan Çizgi (Badge / Icon Divider):</h3>
+                <hr class="hr-badge">
+
+                <h3>6. Neon Parıltılı (Glow Effect) Çizgi:</h3>
+                <hr class="hr-glow">
+            </div>
+
+            <h3>Bu Stillerin CSS Kodları:</h3>
+            <pre><code>/* 1. Sıfırlama Kuralı (Her modern HR için önerilir) */
+hr {
+    border: 0;
+    margin: 25px 0;
+}
+
+/* 2. Kenarlara Doğru Şeffaflaşan Degrade Çizgi */
+hr.gradient {
+    height: 2px;
+    background-image: linear-gradient(to right, transparent, #3498db, transparent);
+}
+
+/* 3. Kesikli Çizgi */
+hr.dashed {
+    border-top: 2px dashed #94a3b8;
+}
+
+/* 4. Rozetli / Simgeli Çizgi */
+hr.badge {
+    height: 1px;
+    background: #cbd5e1;
+    text-align: center;
+    position: relative;
+}
+hr.badge::after {
+    content: "✦";
+    position: relative;
+    top: -12px;
+    padding: 0 12px;
+    background: #ffffff;
+    color: #64748b;
+}</code></pre>
+        </section>
+
+        <section id="karsilastirma-ve-ozet">
+            <h2>6. &lt;hr&gt; vs CSS Kenarlık Karşılaştırması</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th><code>&lt;hr&gt;</code> Etiketi</th>
+                        <th>CSS <code>border-bottom</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Semantik Anlam</strong></td>
+                        <td>Evet, tematik geçiş ve konu ayrımı belirtir.</td>
+                        <td>Hayır, tamamen saf görsel biçimlendirmedir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ekran Okuyucu Tepkisi</strong></td>
+                        <td>"Bölücü" (Separator) olarak anons edilir.</td>
+                        <td>Tamamen yoksayılır (sessizdir).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DOM Ağacında Yer</strong></td>
+                        <td>Ayrı bir HTML düğümüdür (node).</td>
+                        <td>Mevcut elemanın stil parçasıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tavsiye Edilen Yer</strong></td>
+                        <td>Metin blokları arası tematik geçişler, sahne ayrımları.</td>
+                        <td>Kart altları, menü öğeleri, buton kenarları, başlık çizgileri.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <ol>
+                <li>
+                    <strong>Eski HTML3 Niteliklerini Kullanmak:</strong>
+                    Geçmişte kullanılan <code>&lt;hr width="50%" size="3" color="red" align="center" noshade&gt;</code> nitelikleri HTML5 ile tamamen yürürlükten kalkmıştır (deprecated/obsolete). Tüm stil CSS ile verilmelidir.
+                </li>
+                <li>
+                    <strong>Sayfa İçi Dikey Boşluk İçin Kullanmak:</strong>
+                    İki paragrafı birbirinden uzaklaştırmak için <code>&lt;hr&gt;</code> eklemek anlamsal bir hatadır. Boşluklar CSS <code>margin-bottom</code> ile verilmelidir.
+                </li>
+                <li>
+                    <strong>Kapanış Etiketi Eklemek:</strong>
+                    <code>&lt;hr&gt;&lt;/hr&gt;</code> şeklinde yazmak geçersiz HTML sözdizimidir.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

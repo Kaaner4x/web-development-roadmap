@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;br&gt; (Line Break / Satır Sonu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        kbd {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            color: #334155;
+            display: inline-block;
+            font-size: 0.85em;
+            font-weight: 600;
+            line-height: 1;
+            padding: 2px 5px;
+            white-space: nowrap;
+        }
+
+        .demo-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .poem {
+            font-style: italic;
+            background-color: #fff;
+            border-left: 3px solid #3498db;
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .address-box {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        @media (max-width: 600px) {
+            .hide-on-mobile {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;br&gt; (Line Break / Satır Sonu) Etiketi Kapsamlı Rehberi</h1>
+            <p>Phrasing Content Doğası, Semantik Sınırlar, Şiir ve Adres Mimarisi, Erişilebilirlik ve &lt;wbr&gt; Karşılaştırması</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-doga">
+            <h2>1. `&lt;br&gt;` Etiketinin Tanımı ve Anatomik Doğası</h2>
+            <p>
+                <code>&lt;br&gt;</code> etiketi, İngilizce <strong>Break (Kırma / Kesme / Satır Sonu)</strong> kelimesinin kısaltmasıdır.
+                Bulunduğu metin akışı içerisinde satırı keserek ardından gelen metnin <strong>yeni bir satırdan</strong> devam etmesini sağlar.
+            </p>
+            <ul>
+                <li>
+                    <strong>Void / Self-closing Eleman:</strong> Kapanış etiketi (<code>&lt;/br&gt;</code>) yoktur ve içerik barındıramaz.
+                </li>
+                <li>
+                    <strong>Phrasing Content (Satır İçi / Metinsel Eleman):</strong> <code>&lt;br&gt;</code> yeni bir blok başlatmaz; 
+                    var olan bir paragraf veya blok elemanın (örneğin <code>&lt;p&gt;</code> veya <code>&lt;address&gt;</code>) 
+                    içerisinde satırı kırmak üzere konumlanır.
+                </li>
+            </ul>
+
+            <div class="note-box">
+                <p><strong>HTML5 Kuralı:</strong></p>
+                <p>
+                    HTML5'te <code>&lt;br&gt;</code> şeklinde yazılması standarttır. Eski XHTML projelerinden alışılagelen 
+                    <code>&lt;br /&gt;</code> yazımı da geçerli kabul edilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="mesru-kullanim-alanlari">
+            <h2>2. Meşru Kullanım Alanları: `&lt;br&gt;` Ne Zaman Kullanılmalıdır?</h2>
+            <p>
+                W3C spesifikasyonuna göre <code>&lt;br&gt;</code> etiketi yalnızca <strong>satır sonunun içeriğin kendi anlamının bir parçası olduğu</strong> durumlarda kullanılmalıdır:
+            </p>
+
+            <h3>A. Şiir ve Şarkı Sözleri (Dizeler)</h3>
+            <p>
+                Şiirde her dize yeni bir paragraf veya yeni bir konu değildir; tek bir kıtanın (paragrafın) ritmik parçalarıdır:
+            </p>
+            <div class="demo-card">
+                <p class="poem">
+                    Beni bu güzel havalar mahvetti,<br>
+                    Böyle havada istifa ettim<br>
+                    Evkaftaki memuriyetimden.<br>
+                    Tütüne böyle havada alıştım,<br>
+                    Böyle havada aşık oldum.<br>
+                    <em>— Orhan Veli Kanık</em>
+                </p>
+            </div>
+
+            <h3>B. Posta ve Fiziksel Adres Bilgileri</h3>
+            <p>
+                Adres satırları semantik olarak <code>&lt;address&gt;</code> etiketi içinde tek bir blok oluşturur; sokak, ilçe ve şehir ayrımları <code>&lt;br&gt;</code> ile yapılır:
+            </p>
+            <div class="demo-card">
+                <address class="address-box">
+                    <strong>Antigravity Teknoloji A.Ş.</strong><br>
+                    Büyükdere Caddesi, No: 123, Kat: 8<br>
+                    Levent, Şişli / İstanbul<br>
+                    Türkiye
+                </address>
+            </div>
+        </section>
+
+        <section id="en-buyuk-anti-pattern">
+            <h2>3. Web Geliştirmenin En Büyük Hatası: Boşluk Bırakmak İçin `&lt;br&gt;` Kullanmak</h2>
+
+            <div class="danger-box">
+                <p><strong>KESİNLİKLE YAPILMAMASI GEREKEN KULLANIM (Anti-Pattern):</strong></p>
+                <pre><code>&lt;!-- ÇOK YANLIŞ VE KÖTÜ KOD: --&gt;
+&lt;p&gt;Birinci paragraf metni.&lt;/p&gt;
+&lt;br&gt;&lt;br&gt;&lt;br&gt;
+&lt;p&gt;İkinci paragraf metni.&lt;/p&gt;</code></pre>
+                <p>
+                    Öğeler arasına dikey mesafe koymak için arka arkaya <code>&lt;br&gt;</code> eklemek profesyonel web geliştirmede 
+                    kabul edilemez bir hatadır. Boşluklar içerik değil, <strong>sunum (tasarım)</strong> konusudur ve CSS ile yönetilmelidir!
+                </p>
+            </div>
+
+            <h3>Neden Hatalıdır?</h3>
+            <ul>
+                <li><strong>Cihaz ve Ekran Uyumsuzluğu:</strong> Masaüstünde iyi duran 3 tane <code>&lt;br&gt;</code>, mobil ekranda devasa ve çirkin bir boşluğa dönüşür.</li>
+                <li><strong>Bakım Zorluğu:</strong> Boşluk mesafesini değiştirmek istediğinizde tüm HTML sayfalarını tek tek arayıp etiket silmek zorunda kalırsınız.</li>
+                <li><strong>CSS ile Doğru Çözüm:</strong>
+                    <pre><code>p {
+    margin-bottom: 2rem; /* Temiz, ölçeklenebilir ve modern çözüm */
+}</code></pre>
+                </li>
+            </ul>
+        </section>
+
+        <section id="erisilebilirlik-a11y">
+            <h2>4. Erişilebilirlik (Accessibility - a11y) ve Ekran Okuyucu Sorunları</h2>
+            <p>
+                Görme engelli kullanıcıların kullandığı ekran okuyucular (örneğin NVDA veya VoiceOver), boşluk bırakmak amacıyla 
+                kullanılan ardışık <code>&lt;br&gt;</code> etiketlerinde her satırda duraklayabilir veya kullanıcıya 
+                <em>"Boş satır" (Blank line)</em> şeklinde anons yapabilir.
+            </p>
+            <div class="warning-box">
+                <p>
+                    Kullanıcı ardışık üç adet <code>&lt;br&gt;</code> ile karşılaştığında ekran okuyucu üç kez "boş satır" diyerek 
+                    okuma akışını kesintiye uğratır. Bu sebeple <code>&lt;br&gt;</code> yalnızca semantik metin kesilmelerinde kullanılmalıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="wbr-karsilastirma">
+            <h2>5. `&lt;br&gt;` ve `&lt;wbr&gt;` (Word Break Opportunity) Karşılaştırması</h2>
+            <p>
+                HTML5'te <code>&lt;br&gt;</code> etiketinin kardeşi niteliğinde olan bir diğer etiket <code>&lt;wbr&gt;</code> etiketidir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>&lt;br&gt;</code> (Line Break)</th>
+                        <th><code>&lt;wbr&gt;</code> (Word Break Opportunity)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Davranış</strong></td>
+                        <td><strong>Zorunlu Kırma:</strong> Ekran genişliği ne olursa olsun metni mutlaka bir alt satıra indirir.</td>
+                        <td><strong>İsteğe Bağlı Kırma:</strong> Sadece kelime satıra sığmadığında oradan kırılmasına izin verir. Sığarsa hiçbir şey yapmaz.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kullanım Amacı</strong></td>
+                        <td>Şiirler, adresler, sabit satır sonu gereksinimleri.</td>
+                        <td>Çok uzun URL'ler veya birleşik teknik terimlerin taşmasını önlemek.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>&lt;wbr&gt; Örneği:</h3>
+            <pre><code>&lt;!-- Uzun URL mobilde kutudan taşmasın, uygun yerden kırılsın: --&gt;
+&lt;p&gt;https://ornek-alan-adi.com/&lt;wbr&gt;kullanici-paneli/&lt;wbr&gt;ayarlar/&lt;wbr&gt;guvenlik-bildirimleri&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="responsive-br">
+            <h2>6. Duyarlı (Responsive) Tasarımda `&lt;br&gt;` Yönetimi</h2>
+            <p>
+                Bazen masaüstü ekranda bir başlığın estetik görünmesi için satırı kırmak isteriz ancak aynı kırılma mobilde tek kelimeyi aşağıya atarak çirkin bir "yetim kelime" (orphan) oluşturabilir.
+            </p>
+            <p>CSS ile belirli ekranlarda <code>&lt;br&gt;</code> etiketini devre dışı bırakabilirsiniz:</p>
+            <pre><code>/* HTML: */
+&lt;h1&gt;Modern Web Geliştirme &lt;br class="hide-on-mobile"&gt; ve Yazılım Mimarisi&lt;/h1&gt;
+
+/* CSS: */
+@media (max-width: 600px) {
+    .hide-on-mobile {
+        display: none; /* Mobilde satır kırma etkisini iptal eder */
+    }
+}</code></pre>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns) Özeti</h2>
+            <ol>
+                <li><strong>Paragraf Yerine Kullanmak:</strong> İki düşünceyi iki ayrı <code>&lt;p&gt;</code> yerine tek <code>&lt;p&gt;</code> içinde <code>&lt;br&gt;</code> ile bölmek (Semantik paragraf yapısını yok eder).</li>
+                <li><strong>Liste Yerine Kullanmak:</strong> <code>1. Madde&lt;br&gt;2. Madde&lt;br&gt;</code> yazmak yerine <code>&lt;ol&gt;</code> veya <code>&lt;ul&gt;</code> kullanılmalıdır.</li>
+                <li><strong>Eski `clear` Niteliğini Kullanmak:</strong> HTML4 döneminde float temizlemek için kullanılan <code>&lt;br clear="all"&gt;</code> kullanımdan kaldırılmıştır; bunun yerine CSS Flexbox, Grid veya <code>clear: both;</code> kullanılmalıdır.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>
