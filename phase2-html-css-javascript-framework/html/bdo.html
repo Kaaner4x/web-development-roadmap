@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;bdo&gt; (Bidirectional Text Override / Metin Yönünü Zorla Değiştirme) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;bdo&gt; Özel Demo Stilleri */
+        .override-box {
+            font-size: 1.15em;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: #ffffff;
+            border: 1px dashed #3498db;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;bdo&gt; (Bidirectional Text Override / Metin Yönünü Zorla Değiştirme) Etiketi Kapsamlı Rehberi</h1>
+            <p>Unicode BiDi Algoritmasını Geçersiz Kılma, <code>dir="rtl"</code> / <code>dir="ltr"</code> Kullanımı ve Özel Senaryolar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;bdo&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;bdo&gt;</code> etiketi, İngilizce <strong>Bidirectional Text Override (Çift Yönlü Metin Geçersiz Kılma)</strong>
+                ifadesinin kısaltmasıdır. Tarayıcının varsayılan Unicode çift yönlü metin algoritmasını <strong>tamamen devre dışı bırakır</strong>
+                ve içindeki karakterlerin, doğal alfabe yönüne bakılmaksızın belirtilen yönde (sağdan sola veya soldan sağa)
+                birebir dizilmesini zorlar.
+            </p>
+            <p>
+                Örneğin Latin harfleri normalde soldan sağa (LTR) çizilir. <code>&lt;bdo dir="rtl"&gt;</code> içine yazılan
+                bir Türkçe kelime harf harf sağdan sola doğru (ayna sırasıyla) ekrana basılır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Metin Yönünü Zorla Tersine Çevirme</h3>
+                <div class="override-box">
+                    <strong>Normal (LTR):</strong> Merhaba Dünya 123
+                </div>
+                <div class="override-box">
+                    <strong>&lt;bdo dir="rtl"&gt;:</strong> <bdo dir="rtl">Merhaba Dünya 123</bdo>
+                </div>
+                <div class="override-box">
+                    <strong>Palindrom Kontrolü (&lt;bdo dir="rtl"&gt;):</strong> <bdo dir="rtl">EY EDİP ADANADA PİDE YE</bdo>
+                </div>
+                <small><em>*Dikkat: &lt;bdo&gt; karakterleri gerçekten ters sırada çizer; metni fareyle seçmeye çalıştığınızda yönün değiştiğini görebilirsiniz.</em></small>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Zorunlu Nitelik (dir) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;bdo&gt;</code> etiketinin amacını yerine getirebilmesi için <code>dir</code> niteliğinin açıkça
+                <code>ltr</code> veya <code>rtl</code> olarak belirtilmesi gerekir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Geçerli Değerler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>dir</code></td>
+                        <td><code>ltr</code> | <code>rtl</code></td>
+                        <td>
+                            <strong><code>ltr</code>:</strong> Karakterleri zorla soldan sağa (Left-to-Right) dizer.<br>
+                            <strong><code>rtl</code>:</strong> Karakterleri zorla sağdan sola (Right-to-Left) dizer.<br>
+                            <em>Not: <code>dir="auto"</code> değeri <code>&lt;bdo&gt;</code> üzerinde geçersizdir / anlamsızdır.</em>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;bdo&gt; Stili */
+bdo {
+    unicode-bidi: bidi-override;
+}
+
+bdo[dir="ltr" i] {
+    direction: ltr;
+    unicode-bidi: isolate-override;
+}
+
+bdo[dir="rtl" i] {
+    direction: rtl;
+    unicode-bidi: isolate-override;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Günlük web geliştirmede <code>&lt;bdo&gt;</code> oldukça nadir ve özel durumlarda kullanılır.
+                İşte en gerçekçi kullanım alanları:
+            </p>
+
+            <h3>Senaryo A: Dilbilim ve Karakter Kodlama (Unicode) Öğretimi</h3>
+            <p>
+                Arapça veya İbranice karakterlerin bellekte saklandığı mantıksal sırayı (logical order) soldan sağa göstermek
+                istediğinizde <code>&lt;bdo dir="ltr"&gt;</code> kullanılır:
+            </p>
+            <div class="demo-container">
+                <p><strong>Doğal RTL gösterimi:</strong> سلام</p>
+                <p><strong>Bellekteki karakter sırası (&lt;bdo dir="ltr"&gt;):</strong> <bdo dir="ltr">سلام</bdo></p>
+            </div>
+
+            <h3>Senaryo B: Parça Numaraları, Seri Kodları ve Özel Biçimli Veriler</h3>
+            <p>
+                Bazı eski sistemlerde (legacy) veya sabit formatlı envanter kodlarında RTL/LTR karakterler karışık olabilir ve
+                kodun harf sırasının kesinlikle soldan sağa korunması gerekebilir:
+            </p>
+            <pre><code>&lt;!-- 1. RTL karakterleri bellekteki sırasıyla LTR göstermek --&gt;
+&lt;p&gt;Karakter sırası: &lt;bdo dir="ltr"&gt;שלום&lt;/bdo&gt;&lt;/p&gt;
+
+&lt;!-- 2. Özel bulmaca veya ters metin gösterimi --&gt;
+&lt;p&gt;Cevap (tersten okuyun): &lt;bdo dir="rtl"&gt;HTML5&lt;/bdo&gt;&lt;/p&gt;
+
+&lt;!-- 3. Seri numarasının yönünü zorla LTR kilitlemek --&gt;
+&lt;p&gt;Seri No: &lt;bdo dir="ltr"&gt;TR-402-أب-99&lt;/bdo&gt;&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve &lt;bdi&gt; ile Karşılaştırma</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th><code>&lt;bdo&gt;</code> (Override)</th>
+                        <th><code>&lt;bdi&gt;</code> (Isolate)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ne Yapar?</strong></td>
+                        <td>Unicode algoritmasını ezer, karakterleri zorla istenen yöne çevirir.</td>
+                        <td>İçeriği çevresinden izole eder, kendi doğal yönünü korur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>dir</code> Niteliği</strong></td>
+                        <td><code>ltr</code> veya <code>rtl</code> verilmelidir.</td>
+                        <td>Varsayılan olarak <code>auto</code> çalışır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kullanım Sıklığı</strong></td>
+                        <td>Çok nadirdir (dilbilim, ters metin, sabit kod sırası).</td>
+                        <td>Çok yaygındır (çok dilli tüm dinamik kullanıcı verileri).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik (a11y) Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;bdo&gt;</code> görsel sıralamayı ters çevirse de, HTML kaynak kodundaki karakter sırası değişmez.
+                    Bu nedenle ekran okuyucular metni hâlâ kaynak koddaki normal sırasıyla okurken, gören kullanıcılar ters
+                    sırayla görür. Dekoratif veya şaka amaçlı metinlerde bu tutarsızlığı göz önünde bulundurun.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Arapça/İbranice Paragraf Yazmak İçin &lt;bdo&gt; Kullanmayın!</strong></p>
+                <p>
+                    Arapça veya İbranice bir cümleyi sağdan sola hizalamak için <code>&lt;bdo dir="rtl"&gt;</code> kullanmak
+                    büyük bir hatadır; çünkü içindeki sayıları (ör. <code>2026</code> &rarr; <code>6202</code>) ve İngilizce
+                    kelimeleri de tersine çevirerek bozar! Doğru yöntem blok elemanında <code>dir="rtl"</code> kullanmaktır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #ef4444; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Normal RTL paragraf için &lt;bdo&gt; --&gt;
+&lt;bdo dir="rtl"&gt;مرحباً 2026&lt;/bdo&gt;
+&lt;!-- "2026" sayısı "6202" olarak bozulur! --&gt;
+
+&lt;!-- 2. dir niteliğini unutmak --&gt;
+&lt;bdo&gt;Ters dönmez&lt;/bdo&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #22c55e; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Normal RTL paragraf için dir niteliği --&gt;
+&lt;p dir="rtl" lang="ar"&gt;مرحباً 2026&lt;/p&gt;
+&lt;!-- Metin sağdan sola, 2026 sayısı doğru okunur --&gt;
+
+&lt;!-- 2. Gerçekten karakter sırasını ezmek için --&gt;
+&lt;bdo dir="rtl"&gt;Ters döner&lt;/bdo&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

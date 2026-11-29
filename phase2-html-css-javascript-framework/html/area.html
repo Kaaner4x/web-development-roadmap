@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;area&gt; (Image Map Area / Görsel Haritası Bölgesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Area Demo Stilleri */
+        .coord-box {
+            text-align: center;
+        }
+
+        .coord-box img {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;area&gt; (Image Map Area) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tıklanabilir Geometrik Bölgeler (<code>rect</code>, <code>circle</code>, <code>poly</code>, <code>default</code>), Piksel Koordinat Sistemi, <code>href</code> ve <code>alt</code> Zorunluluğu</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;area&gt;` Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;area&gt;</code> etiketi, bir <code>&lt;map&gt;</code> öğesinin içinde yer alarak görsel
+                üzerindeki <strong>tıklanabilir (veya etkileşimli) geometrik bir sıcak noktayı (hotspot)</strong>
+                tanımlar. <strong>Boş (void)</strong> bir HTML öğesidir; yani kapanış etiketi (<code>&lt;/area&gt;</code>)
+                bulunmaz.
+            </p>
+            <p>
+                Tıpkı <code>&lt;a&gt;</code> etiketi gibi çalışır: <code>href</code>, <code>target</code>,
+                <code>rel</code> ve <code>download</code> niteliklerini destekler. Farkı ise bir metin veya kutu
+                yerine görsel üzerindeki X-Y piksel koordinatlarına bağlanmasıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Koordinat Sistemi ve 4 Farklı <code>shape</code> Türü</h3>
+                <div class="coord-box">
+                    <img
+                        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200' viewBox='0 0 500 200'%3E%3Crect width='500' height='200' fill='%23f8fafc' stroke='%23cbd5e1'/%3E%3Ctext x='12' y='20' font-family='monospace' font-size='12' fill='%2364748b'%3E(0,0)%3C/text%3E%3Crect x='30' y='40' width='130' height='110' fill='%233498db' fill-opacity='0.85'/%3E%3Ctext x='95' y='100' fill='white' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'%3Erect%3C/text%3E%3Ccircle cx='250' cy='95' r='55' fill='%2316a085' fill-opacity='0.85'/%3E%3Ctext x='250' y='100' fill='white' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'%3Ecircle%3C/text%3E%3Cpolygon points='410,35 470,155 350,155' fill='%239b59b6' fill-opacity='0.85'/%3E%3Ctext x='410' y='130' fill='white' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'%3Epoly%3C/text%3E%3Ctext x='440' y='190' font-family='monospace' font-size='12' fill='%2364748b'%3E(500,200)%3C/text%3E%3C/svg%3E"
+                        width="500"
+                        height="200"
+                        alt="Dikdörtgen, daire ve üçgen şekillerini gösteren koordinat sistemi diyagramı"
+                        usemap="#sekil-haritasi"
+                    >
+                    <map name="sekil-haritasi">
+                        <area shape="rect" coords="30,40,160,150" href="#nitelikler" alt="Dikdörtgen bölge (rect)" title="shape='rect' coords='30,40,160,150'">
+                        <area shape="circle" coords="250,95,55" href="#sekil-turleri" alt="Daire bölge (circle)" title="shape='circle' coords='250,95,55'">
+                        <area shape="poly" coords="410,35,470,155,350,155" href="#gercek-dunya" alt="Çokgen bölge (poly)" title="shape='poly' coords='410,35,470,155,350,155'">
+                    </map>
+                    <p style="margin: 10px 0 0; font-size: 0.9em; color: #475569;">
+                        <em>Not: Sol üst köşe her zaman <code>(0,0)</code> noktasıdır. X sağa, Y aşağı doğru artar.</em>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler (Attributes) Tablosu</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer / Format</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>shape</code></td>
+                        <td><code>rect</code> | <code>circle</code> | <code>poly</code> | <code>default</code></td>
+                        <td>Tıklanabilir bölgenin geometrik şeklini belirler. Varsayılanı <code>rect</code> (dikdörtgen) şeklidir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>coords</code></td>
+                        <td>Virgülle ayrılmış piksel sayıları</td>
+                        <td>Seçilen <code>shape</code> değerine göre şeklin görsel üzerindeki sınır koordinatlarını tanımlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>href</code></td>
+                        <td>URL / <code>#anchor</code></td>
+                        <td>Bölgeye tıklandığında gidilecek hedef adres. Verilmezse bölge tıklanabilir bağlantı olmaz ("ölü bölge").</td>
+                    </tr>
+                    <tr>
+                        <td><code>alt</code></td>
+                        <td>Açıklayıcı metin</td>
+                        <td><strong><code>href</code> varsa zorunludur!</strong> Ekran okuyucular ve görsel yüklenemediğinde gösterilen alternatif metindir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>target</code></td>
+                        <td><code>_self</code>, <code>_blank</code>, vb.</td>
+                        <td>Bağlantının nerede açılacağını belirler (<code>_blank</code> ile <code>rel="noopener noreferrer"</code> önerilir).</td>
+                    </tr>
+                    <tr>
+                        <td><code>download</code></td>
+                        <td>Dosya adı (opsiyonel)</td>
+                        <td>Hedef URL'ye gitmek yerine bağlantının indirilmesini sağlar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="sekil-turleri"><code>shape</code> ve <code>coords</code> Koordinat Formülleri</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><code>shape</code> Değeri</th>
+                        <th><code>coords</code> Formatı</th>
+                        <th>Anlamı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>rect</code></td>
+                        <td><code>x1,y1,x2,y2</code></td>
+                        <td>Sol üst köşe <code>(x1, y1)</code> ve sağ alt köşe <code>(x2, y2)</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>circle</code></td>
+                        <td><code>x,y,r</code></td>
+                        <td>Merkez noktası <code>(x, y)</code> ve piksel cinsinden yarıçap <code>r</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>poly</code></td>
+                        <td><code>x1,y1,x2,y2,x3,y3,...</code></td>
+                        <td>Çokgenin köşe noktaları. Tarayıcı son noktayı ilk noktaya otomatik kapatır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>default</code></td>
+                        <td><em>(coords kullanılmaz)</em></td>
+                        <td>Diğer bölgelerin dışında kalan tüm görsel alanını kapsar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <h3>Örtüşen Bölgeler ve Sıralama Önceliği (Z-Order)</h3>
+            <p>
+                İki <code>&lt;area&gt;</code> bölgesi birbiriyle çakışırsa, HTML kaynak kodunda <strong>daha üstte
+                (önce) tanımlanan <code>&lt;area&gt;</code> kazanır</strong>. Bu özellik sayesinde bir görselin ortasında
+                tıklanamayan bir "delik" bırakabilir veya geri kalan her yer için en alta <code>shape="default"</code>
+                ekleyebilirsiniz:
+            </p>
+            <pre><code>&lt;map name="urun-detay"&gt;
+    &lt;!-- 1. Öncelik: Ortadaki dairesel "Ölü Bölge" (href yok, tıklanamaz) --&gt;
+    &lt;area shape="circle" coords="250,150,40" alt="Merkez logo (tıklanamaz)"&gt;
+
+    &lt;!-- 2. Öncelik: Üst panel --&gt;
+    &lt;area
+        shape="rect"
+        coords="50,20,450,120"
+        href="/ozellikler/ekran"
+        alt="Ekran teknik özellikleri"
+    &gt;
+
+    &lt;!-- 3. Öncelik: Geri kalan tüm alan --&gt;
+    &lt;area
+        shape="default"
+        href="/urun-genel-bakis"
+        alt="Ürün genel bakış sayfası"
+    &gt;
+&lt;/map&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Semantik Rol (ARIA):</strong></p>
+                <p>
+                    <code>href</code> niteliğine sahip bir <code>&lt;area&gt;</code> öğesi, erişilebilirlik ağacında
+                    otomatik olarak <code>role="link"</code> rolünü alır ve klavye ile gezilebilir. <code>href</code>
+                    olmayan bir <code>&lt;area&gt;</code> ise etkileşimsizdir (<code>role="generic"</code>).
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong><code>alt</code> Niteliği Kuralı:</strong></p>
+                <p>
+                    W3C HTML standardına göre <code>href</code> niteliği bulunan her <code>&lt;area&gt;</code> öğesinde
+                    <code>alt</code> niteliği <strong>zorunludur</strong> ve boş bırakılmamalıdır. Ekran okuyucular,
+                    kullanıcı bölgeye odaklandığında doğrudan <code>alt</code> metnini seslendirir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Sık Yapılan Hata:</strong> <code>&lt;area&gt;</code> öğesine kapanış etiketi eklemek,
+                <code>alt</code> niteliğini unutmak veya <code>shape="default"</code> öğesini diğer bölgelerin üstüne
+                yazarak tüm alt bölgeleri gölgelemek.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;map name="menu"&gt;
+    &lt;!-- default en üstte olduğu için alttaki çalışmaz! --&gt;
+    &lt;area shape="default" href="/anasayfa"&gt;
+    &lt;!-- alt eksik ve gereksiz kapanış etiketi var --&gt;
+    &lt;area shape="rect" coords="10,10,100,50" href="/iletisim"&gt;&lt;/area&gt;
+&lt;/map&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;map name="menu"&gt;
+    &lt;!-- Özel bölgeler üstte, alt nitelikleri eksiksiz --&gt;
+    &lt;area shape="rect" coords="10,10,100,50" href="/iletisim" alt="İletişim sayfası"&gt;
+    &lt;!-- Varsayılan genel bölge en altta --&gt;
+    &lt;area shape="default" href="/anasayfa" alt="Ana sayfaya dön"&gt;
+&lt;/map&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;dfn&gt; (Definition Element / Tanımlanan Terim) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;dfn&gt; Özel Demo Stilleri */
+        .glossary-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+        }
+
+        .glossary-card dfn {
+            color: #0f766e;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .glossary-card dfn:target {
+            background-color: #fef08a;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .term-link {
+            color: #2980b9;
+            text-decoration: underline dashed;
+            text-underline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;dfn&gt; (Definition Element / Tanımlanan Terim) Etiketi Kapsamlı Rehberi</h1>
+            <p>Terim Tanımlama Kuralları, <code>id</code> ile Sayfa İçi Çapraz Bağlantı, &lt;abbr&gt; ve &lt;dl&gt; Entegrasyonu</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;dfn&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;dfn&gt;</code> etiketi, İngilizce <strong>Definition (Tanım)</strong> kelimesinin kısaltmasıdır ve
+                bir cümle, paragraf veya tanım listesi içinde <strong>o anda tanımlanan terimin kendisini</strong> işaretlemek
+                için kullanılır.
+            </p>
+            <p>
+                Önemli nokta şudur: <code>&lt;dfn&gt;</code> etiketi <strong>tanımın açıklamasını değil, yalnızca tanımlanan
+                terimi</strong> sarar. Terimin açıklaması ise en yakın ebeveyn paragraf (<code>&lt;p&gt;</code>),
+                tanım listesi grubu (<code>&lt;dt&gt;</code> / <code>&lt;dd&gt;</code>) veya bölüm (<code>&lt;section&gt;</code>)
+                içinde yer almalıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Tanımlanan Terim ve Sayfa İçi Referans Bağlantısı</h3>
+                <div class="glossary-card">
+                    <p style="margin: 0;">
+                        <dfn id="def-dom"><abbr title="Document Object Model">DOM</abbr></dfn>, HTML ve XML belgelerini
+                        programlama dillerinin erişip değiştirebileceği bir ağaç yapısına dönüştüren standart arayüzdür.
+                    </p>
+                </div>
+                <p style="margin: 0;">
+                    JavaScript, sayfa içeriğini dinamik olarak güncellemek için
+                    <a class="term-link" href="#def-dom">DOM</a> yapısını kullanır.
+                    <small><em>(Bağlantıya tıklayarak yukarıdaki <code>#def-dom</code> tanımına atlayıp vurgulanmasını görebilirsiniz.)</em></small>
+                </p>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler ve Terim Belirleme Önceliği</h2>
+            <p>
+                Tarayıcılar ve yardımcı araçlar, <code>&lt;dfn&gt;</code> ile hangi terimin tanımlandığını şu öncelik sırasıyla
+                belirler:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Öncelik</th>
+                        <th>Kullanım Şekli</th>
+                        <th>Tanımlanan Terim Ne Olur?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Sıra</strong></td>
+                        <td><code>&lt;dfn title="HyperText Transfer Protocol"&gt;HTTP&lt;/dfn&gt;</code></td>
+                        <td><code>&lt;dfn&gt;</code> üzerindeki <code>title</code> niteliğinin değeri.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Sıra</strong></td>
+                        <td><code>&lt;dfn&gt;&lt;abbr title="Application Programming Interface"&gt;API&lt;/abbr&gt;&lt;/dfn&gt;</code></td>
+                        <td>İçindeki tek çocuk eleman <code>&lt;abbr title="..."&gt;</code> ise onun <code>title</code> değeri.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Sıra</strong></td>
+                        <td><code>&lt;dfn&gt;Semantik HTML&lt;/dfn&gt;</code></td>
+                        <td>Doğrudan <code>&lt;dfn&gt;</code> etiketinin metin içeriği.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;dfn&gt; Stili */
+dfn {
+    font-style: italic;
+}</code></pre>
+            <p>
+                <code>&lt;dfn&gt;</code> etiketine <code>id</code> niteliği vermek, belgenin ilerleyen bölümlerinde o terim
+                tekrar geçtiğinde <code>&lt;a href="#terim-id"&gt;</code> ile doğrudan tanıma bağlantı kurabilmenizi sağlar.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: &lt;dfn&gt; + &lt;abbr&gt; + <code>id</code> Birlikteliği</h3>
+            <p>
+                Teknik belgelerde bir kısaltmayı ilk kez tanımlarken <code>&lt;dfn id="..."&gt;</code> içinde
+                <code>&lt;abbr title="..."&gt;</code> kullanmak hem kısaltmanın açılımını verir hem de belgenin diğer
+                yerlerinden bu tanıma link verilmesine olanak tanır:
+            </p>
+            <pre><code>&lt;p&gt;
+    &lt;dfn id="def-seo"&gt;&lt;abbr title="Search Engine Optimization"&gt;SEO&lt;/abbr&gt;&lt;/dfn&gt;,
+    bir web sitesinin arama motorlarında daha üst sıralarda yer alması için yapılan teknik ve içerik iyileştirmeleridir.
+&lt;/p&gt;
+
+&lt;p&gt;
+    Semantik HTML etiketleri kullanmak, güçlü bir &lt;a href="#def-seo"&gt;SEO&lt;/a&gt; stratejisinin ilk adımıdır.
+&lt;/p&gt;</code></pre>
+
+            <h3>Senaryo B: Sözlük / Terimler Sayfasında &lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt; ile Kullanım</h3>
+            <div class="demo-container">
+                <dl style="margin: 0;">
+                    <dt><dfn id="def-hydration">Hydration (Hidrasyon)</dfn></dt>
+                    <dd style="margin-bottom: 10px;">Sunucuda (SSR) oluşturulan statik HTML'e istemci tarafında JavaScript olay dinleyicilerinin bağlanması sürecidir.</dd>
+                    <dt><dfn id="def-ssr">SSR (Server-Side Rendering)</dfn></dt>
+                    <dd>Web sayfasının HTML çıktısının tarayıcı yerine sunucuda üretilip istemciye gönderilmesi yöntemidir.</dd>
+                </dl>
+            </div>
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;&lt;dfn id="def-ssr"&gt;&lt;abbr title="Server-Side Rendering"&gt;SSR&lt;/abbr&gt;&lt;/dfn&gt;&lt;/dt&gt;
+    &lt;dd&gt;Web sayfasının HTML çıktısının sunucuda üretilip tarayıcıya gönderilmesi yöntemidir.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (ARIA) ve SEO Katkısı:</strong></p>
+                <ul>
+                    <li><strong>ARIA Rolü:</strong> <code>&lt;dfn&gt;</code> etiketi örtük olarak <code>term</code> ARIA rolüne karşılık gelir.</li>
+                    <li><strong>Öne Çıkan Snippet'ler (Featured Snippets):</strong> Sözlük, rehber ve dokümantasyon sayfalarında tanımlanan terimlerin <code>&lt;dfn&gt;</code> ile işaretlenmesi arama motorlarının "X nedir?" sorgularında net tanımı yakalamasına yardımcı olur.</li>
+                    <li><strong>Tarayıcı Desteği:</strong> Tüm modern ve eski tarayıcılar tarafından eksiksiz desteklenir.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>İç İçe Kullanım Kısıtlaması:</strong></p>
+                <p>
+                    Bir <code>&lt;dfn&gt;</code> etiketinin içinde başka bir <code>&lt;dfn&gt;</code> etiketi bulunamaz!
+                    Ayrıca bir terim aynı belgede birden fazla kez geçiyorsa, yalnızca <strong>tanımının yapıldığı yerde</strong>
+                    <code>&lt;dfn&gt;</code> kullanılmalı; diğer geçişlerde normal metin veya tanıma giden <code>&lt;a&gt;</code>
+                    bağlantısı tercih edilmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Tanım Cümlesinin Tamamını &lt;dfn&gt; İçine Almayın!</strong></p>
+                <p>
+                    En sık yapılan hata, terimin açıklamasını da <code>&lt;dfn&gt;</code> etiketi içine koymaktır.
+                    <code>&lt;dfn&gt;</code> yalnızca tanımlanan kavramın adını sarmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #ef4444; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Tüm açıklama cümlesini &lt;dfn&gt; içine almak --&gt;
+&lt;p&gt;
+    &lt;dfn&gt;Önbellek, sık kullanılan verilerin hızlı erişim
+    için geçici olarak saklandığı alandır.&lt;/dfn&gt;
+&lt;/p&gt;
+
+&lt;!-- 2. Tanım olmadan her geçişte &lt;dfn&gt; kullanmak --&gt;
+&lt;p&gt;Bugün &lt;dfn&gt;önbellek&lt;/dfn&gt; temizledim.&lt;/p&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #22c55e; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Yalnızca tanımlanan terimi &lt;dfn&gt; içine almak --&gt;
+&lt;p&gt;
+    &lt;dfn id="def-cache"&gt;Önbellek&lt;/dfn&gt;, sık kullanılan
+    verilerin hızlı erişim için geçici olarak saklandığı alandır.
+&lt;/p&gt;
+
+&lt;!-- 2. Sonraki geçişlerde tanıma link vermek --&gt;
+&lt;p&gt;Bugün &lt;a href="#def-cache"&gt;önbellek&lt;/a&gt; temizledim.&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

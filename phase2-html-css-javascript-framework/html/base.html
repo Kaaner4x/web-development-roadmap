@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;base&gt; (Document Base URL / Temel URL) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .url-sim-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.92em;
+        }
+
+        .arrow {
+            color: #2980b9;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;base&gt; (Temel URL ve Hedef Pencere) Etiketi Kapsamlı Rehberi</h1>
+            <p>Göreceli URL Çözümleme, <code>href</code> ve <code>target</code> Nitelikleri, Fragment (#) Etkisi ve CSP Güvenliği</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;base&gt;</code> Etiketinin Tanımı ve Çalışma Mantığı</h2>
+            <p>
+                <code>&lt;base&gt;</code> etiketi, belgedeki <strong>tüm göreceli (relative) URL'ler</strong> için temel adresi
+                (<code>href</code>) ve tüm bağlantılar/formlar için varsayılan hedef pencereyi (<code>target</code>) tanımlayan
+                boş (void) bir <code>&lt;head&gt;</code> etiketidir.
+            </p>
+            <p>
+                Bir HTML belgesinde <strong>en fazla 1 adet</strong> <code>&lt;base&gt;</code> etiketi bulunabilir ve mutlaka
+                URL içeren diğer tüm etiketlerden (<code>&lt;link&gt;</code>, <code>&lt;script&gt;</code> vb.) <strong>önce</strong>
+                tanımlanmalıdır. JavaScript'te çözümlenmiş temel adres <code>document.baseURI</code> üzerinden okunur.
+            </p>
+
+            <div class="demo-container">
+                <h3>URL Çözümleme Simülasyonu</h3>
+                <p style="margin-top:0;">
+                    Belgenin <code>&lt;head&gt;</code> bölümünde <code>&lt;base href="https://cdn.ornek.com/v2/" target="_blank"&gt;</code>
+                    tanımlandığını varsayalım:
+                </p>
+                <div class="url-sim-row">
+                    <code>&lt;img src="img/logo.png"&gt;</code>
+                    <span class="arrow">&rarr;</span>
+                    <code>https://cdn.ornek.com/v2/img/logo.png</code>
+                </div>
+                <div class="url-sim-row">
+                    <code>&lt;a href="docs/giris.html"&gt;</code>
+                    <span class="arrow">&rarr;</span>
+                    <code>https://cdn.ornek.com/v2/docs/giris.html</code> (yeni sekmede açılır)
+                </div>
+                <div class="url-sim-row">
+                    <code>&lt;a href="/hakkimizda"&gt;</code>
+                    <span class="arrow">&rarr;</span>
+                    <code>https://cdn.ornek.com/hakkimizda</code> (başındaki <code>/</code> kök dizine gider)
+                </div>
+                <div class="url-sim-row">
+                    <code>&lt;a href="https://baska.com"&gt;</code>
+                    <span class="arrow">&rarr;</span>
+                    <code>https://baska.com</code> (mutlak URL olduğu için <code>base href</code> etkilemez)
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler (Attributes) ve Kurallar</h2>
+            <p>
+                Geçerli bir <code>&lt;base&gt;</code> etiketinde <code>href</code> ve <code>target</code> niteliklerinden
+                <strong>en az biri</strong> mutlaka bulunmalıdır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değerler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>href</code></td>
+                        <td>Mutlak veya göreceli URL (örn. <code>https://ornek.com/app/</code>, <code>/app/</code>)</td>
+                        <td>Belgedeki tüm göreceli bağlantılar (<code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;form&gt;</code>) için temel yolu belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>target</code></td>
+                        <td><code>_self</code> (varsayılan), <code>_blank</code>, <code>_parent</code>, <code>_top</code>, çerçeve adı</td>
+                        <td>Kendi <code>target</code> niteliği olmayan tüm bağlantı ve formların hangi pencerede/sekmede açılacağını belirler.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* &lt;base&gt; görsel olmayan boş (void) bir metadata öğesidir */
+base {
+    display: none;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>A. Alt Dizinde Barındırılan SPA Uygulamaları (Angular / Router)</h3>
+            <p>
+                Örneğin bir uygulama <code>https://sirket.com/admin/</code> altında çalışıyorsa ve iç rotalar
+                <code>/admin/kullanicilar/42</code> gibi derinleşiyorsa, göreceli varlıkların bozulmaması için <code>&lt;base href="/admin/"&gt;</code> kullanılır:
+            </p>
+            <pre><code>&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;!-- Tüm göreceli CSS, JS ve görsel yolları /admin/ üzerinden çözülür --&gt;
+    &lt;base href="/admin/"&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;   &lt;!-- /admin/styles.css --&gt;
+    &lt;script src="main.js" defer&gt;&lt;/script&gt;       &lt;!-- /admin/main.js --&gt;
+&lt;/head&gt;</code></pre>
+
+            <h3>B. E-posta / Rapor Önizleme Çerçevesinde Tüm Linkleri Yeni Sekmede Açma</h3>
+            <pre><code>&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;!-- Yalnızca target tanımlanabilir; tüm linkler yeni sekmede açılır --&gt;
+    &lt;base target="_blank"&gt;
+&lt;/head&gt;</code></pre>
+        </section>
+
+        <section id="guvenlik-ve-fragment">
+            <h2>4. Fragment (<code>#</code>) Linklere Etkisi, Güvenlik (CSP) ve Erişilebilirlik</h2>
+
+            <div class="warning-box">
+                <p><strong>Sayfa İçi Çapa (<code>#bolum</code>) Linkleri Uyarısı!</strong></p>
+                <p>
+                    <code>&lt;base href="https://ornek.com/ana/"&gt;</code> kullandığınızda, sayfa içindeki <code>&lt;a href="#iletisim"&gt;</code>
+                    linki mevcut sayfada kaydırma yapmak yerine <strong><code>https://ornek.com/ana/#iletisim</code></strong> adresine
+                    gitmeye çalışır! Ayrıca SVG içindeki <code>url(#gradientId)</code> referansları da <code>&lt;base&gt;</code> nedeniyle bozulabilir.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Güvenlik: Base Tag Injection ve CSP <code>base-uri</code></strong></p>
+                <p>
+                    Bir saldırgan XSS açığı ile sayfanın başına kendi <code>&lt;base href="https://saldirgan.com/"&gt;</code> etiketini
+                    enjekte ederse, sayfadaki tüm göreceli <code>&lt;script src="app.js"&gt;</code> ve form gönderimleri saldırganın
+                    sunucusuna yönlendirilir. Bunu önlemek için HTTP başlığında şu Content-Security-Policy kuralı kullanılmalıdır:
+                </p>
+                <pre style="margin-bottom:0;"><code>Content-Security-Policy: base-uri 'self';</code></pre>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Sondaki Eğik Çizgiyi (<code>/</code>) Unutmak!</strong></p>
+                <p>
+                    <code>&lt;base href="https://ornek.com/blog"&gt;</code> yazdığınızda tarayıcı <code>blog</code> kısmını bir dosya adı gibi
+                    görür ve <code>yazi.html</code> linkini <code>https://ornek.com/yazi.html</code> olarak çözer. Dizin belirtmek için
+                    sonuna mutlaka <code>/</code> eklenmelidir!
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color:#dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;head&gt;
+  &lt;!-- link base'den önce gelmiş ve
+       sonda / eksik --&gt;
+  &lt;link rel="stylesheet" href="app.css"&gt;
+  &lt;base href="https://ornek.com/blog"&gt;
+  &lt;base href="https://cdn.ornek.com/"&gt;
+&lt;/head&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color:#16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;!-- Tek base, en üstte ve sonda / ile --&gt;
+  &lt;base href="https://ornek.com/blog/"&gt;
+  &lt;link rel="stylesheet" href="app.css"&gt;
+&lt;/head&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong>Birden Fazla <code>&lt;base&gt;</code> Etiketi Kullanmak:</strong>
+                    Tarayıcı yalnızca ilk geçerli <code>&lt;base href&gt;</code> ve ilk geçerli <code>&lt;base target&gt;</code> değerini
+                    dikkate alır; sonrakiler tamamen yok sayılır.
+                </li>
+                <li>
+                    <strong><code>target="_blank"</code> ile Erişilebilirlik Beklentisini Bozmak:</strong>
+                    <code>&lt;base target="_blank"&gt;</code> kullanımı kullanıcının haberi olmadan her linki yeni sekmede açar;
+                    ekran okuyucu kullanıcıları için "Geri" tuşu beklentisini bozabileceğinden yalnızca gerçekten gerekli olduğunda kullanılmalıdır.
+                </li>
+                <li>
+                    <strong><code>&lt;base&gt;</code> Etiketini <code>&lt;link&gt;</code> veya <code>&lt;script&gt;</code> Sonrasına Koymak:</strong>
+                    <code>&lt;base&gt;</code> etiketinden önce gelen göreceli URL'ler bu tanımdan etkilenmez, tutarsız dosya yüklemeleri oluşur.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

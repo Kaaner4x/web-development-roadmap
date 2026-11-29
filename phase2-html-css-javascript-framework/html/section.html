@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;section&gt; (Section / Tematik Bölüm) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        body > header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;section&gt; Rehberine Özel Demo Stilleri */
+        .demo-landing {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .demo-section-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #3498db;
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+
+        .demo-section-card h4 {
+            margin: 0 0 6px;
+            color: #1e293b;
+        }
+
+        .demo-section-card p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;section&gt; (Section / Tematik Bölüm) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tematik İçerik Gruplama, &lt;section&gt; vs &lt;div&gt; vs &lt;article&gt; Karşılaştırması, Başlık Gereksinimi ve ARIA region Rolü</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;section&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;section&gt;</code> etiketi, bir HTML belgesi içinde <strong>tematik olarak ilişkili içeriği
+                gruplayan bağımsız bir bölümü</strong> temsil eder. Bir kitabın bölümleri, bir ürün sayfasındaki
+                "Özellikler", "Fiyatlandırma", "Sıkça Sorulan Sorular" alanları veya bir uygulamanın sekmeli panelleri
+                <code>&lt;section&gt;</code> için en ideal örneklerdir.
+            </p>
+            <p>
+                HTML5 spesifikasyonunun temel kuralına göre bir <code>&lt;section&gt;</code> etiketi — çok nadir istisnalar
+                dışında — <strong>mutlaka kendi başlık etiketine</strong> (<code>&lt;h2&gt;</code>–<code>&lt;h6&gt;</code>)
+                sahip olmalıdır. Eğer bloğa anlamlı bir başlık bulamıyorsanız, aradığınız etiket büyük olasılıkla
+                <code>&lt;section&gt;</code> değil <code>&lt;div&gt;</code>'dir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Açılış Sayfasının (Landing Page) Tematik Bölümleri</h3>
+                <div class="demo-landing">
+                    <section class="demo-section-card" aria-labelledby="demo-sec-1">
+                        <h4 id="demo-sec-1">1. Bölüm: Ürün Özellikleri</h4>
+                        <p>Yüksek performans, sıfır yapılandırma ve tam TypeScript desteği.</p>
+                    </section>
+                    <section class="demo-section-card" aria-labelledby="demo-sec-2">
+                        <h4 id="demo-sec-2">2. Bölüm: Fiyatlandırma Planları</h4>
+                        <p>Bireysel geliştiriciler için ücretsiz, ekipler için esnek lisanslama.</p>
+                    </section>
+                    <section class="demo-section-card" aria-labelledby="demo-sec-3">
+                        <h4 id="demo-sec-3">3. Bölüm: Sıkça Sorulan Sorular</h4>
+                        <p>İptal koşulları, faturalandırma ve kurumsal destek yanıtları.</p>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-div-article-karsilastirmasi">
+            <h2>2. Karar Tablosu: &lt;section&gt; vs &lt;div&gt; vs &lt;article&gt;</h2>
+            <p>
+                Tarayıcılar <code>&lt;section&gt;</code> etiketine varsayılan olarak yalnızca <code>display: block;</code>
+                stili atar. Ancak semantik seçim açısından şu üç etiket arasındaki farkı net bilmek kritik önem taşır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etiket</th>
+                        <th>Ne Zaman Kullanılır?</th>
+                        <th>Test Sorusu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;article&gt;</code></td>
+                        <td>Kendi başına eksiksiz, başka bir siteye (RSS, sosyal medya) kopyalandığında tek başına anlam taşıyan içeriklerde (blog yazısı, haber, yorum, ürün kartı).</td>
+                        <td><em>"Bu bloğu sayfadan söküp başka bir yere yapıştırsam tek başına mantıklı mı?"</em> → Evet ise <code>&lt;article&gt;</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;section&gt;</code></td>
+                        <td>Sayfanın veya bir makalenin tematik bir alt parçasını oluşturduğunda ve bir başlığı bulunduğunda (Giriş, İletişim, Özellikler).</td>
+                        <td><em>"Bu blok sayfanın içindekiler listesinde bir başlık olarak yer alır mı?"</em> → Evet ise <code>&lt;section&gt;</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;div&gt;</code></td>
+                        <td>Yalnızca CSS yerleşimi (Flexbox/Grid kapsayıcı), görsel stil veya JavaScript kancası gerektiğinde.</td>
+                        <td><em>"Sadece tasarım/hizalama için mi sarıyorum?"</em> → Evet ise <code>&lt;div&gt;</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Erişilebilir <code>region</code> Landmark'ına Dönüştürülmüş Bölümler</h3>
+            <pre><code>&lt;main&gt;
+    &lt;h1&gt;Bulut Depolama Platformu&lt;/h1&gt;
+
+    &lt;section aria-labelledby="guvenlik-baslik"&gt;
+        &lt;h2 id="guvenlik-baslik"&gt;Uçtan Uca Güvenlik&lt;/h2&gt;
+        &lt;p&gt;Tüm dosyalarınız AES-256 standardı ile şifrelenerek saklanır.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section aria-labelledby="sss-baslik"&gt;
+        &lt;h2 id="sss-baslik"&gt;Sıkça Sorulan Sorular&lt;/h2&gt;
+        &lt;div class="faq-grid"&gt;
+            &lt;!-- Görsel grid kapsayıcı için &lt;div&gt; kullanılır --&gt;
+            &lt;details&gt;
+                &lt;summary&gt;Ücretsiz plan ne kadar alan sunar?&lt;/summary&gt;
+                &lt;p&gt;Başlangıç planında 15 GB ücretsiz depolama sunulur.&lt;/p&gt;
+            &lt;/details&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        </section>
+
+        <section id="semantik-ve-a11y">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO / Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;section&gt;</code> etiketinin ARIA rolü erişilebilir bir ada sahip olup olmamasına göre
+                dinamik olarak değişir:
+            </p>
+
+            <div class="note-box">
+                <p><strong>Kritik ARIA Kuralı: Etiketsiz <code>&lt;section&gt;</code> = <code>generic</code>!</strong></p>
+                <ul>
+                    <li><code>&lt;section&gt;</code> üzerinde <code>aria-labelledby</code> veya <code>aria-label</code> <strong>yoksa</strong>, ekran okuyucular onu sıradan bir <code>&lt;div&gt;</code> gibi (<code>role="generic"</code>) görür ve landmark listesine eklemez.</li>
+                    <li><code>aria-labelledby="baslik-id"</code> eklendiğinde ise <code>&lt;section&gt;</code> otomatik olarak <code>role="region"</code> (Bölge) landmark'ına dönüşür.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Her <code>&lt;section&gt;</code>'ı Landmark Yapmayın:</strong></p>
+                <p>
+                    Sayfada 15 farklı <code>&lt;section&gt;</code> varsa hepsine <code>aria-labelledby</code> eklemek
+                    ekran okuyucuların landmark listesini aşırı kalabalıklaştırır. Yalnızca kullanıcıların doğrudan
+                    atlamak isteyeceği en önemli birkaç ana bölümü <code>region</code> olarak adlandırın; diğerlerinde
+                    düzgün başlık hiyerarşisi (<code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>) yeterlidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> Sadece CSS'te <code>display: flex</code> veya arka plan rengi vermek için <code>&lt;div&gt;</code> yerine <code>&lt;section&gt;</code> kullanmak ("Sectionitis" hatası) ve başlık içermeyen çıplak <code>&lt;section&gt;</code> blokları oluşturmak semantik yapıyı zayıflatır.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- Başlıksız ve yalnızca CSS
+     kapsayıcı amaçlı &lt;section&gt; --&gt;
+&lt;section class="flex-row"&gt;
+    &lt;section class="col-left"&gt;
+        &lt;button&gt;Kaydet&lt;/button&gt;
+    &lt;/section&gt;
+    &lt;section class="col-right"&gt;
+        &lt;button&gt;İptal&lt;/button&gt;
+    &lt;/section&gt;
+&lt;/section&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Modern Kullanım</h3>
+                    <pre><code>&lt;!-- Başlıklı tematik bölüm +
+     yerleşim için &lt;div&gt; --&gt;
+&lt;section aria-labelledby="profil-h2"&gt;
+    &lt;h2 id="profil-h2"&gt;Profil Ayarları&lt;/h2&gt;
+    &lt;div class="button-group"&gt;
+        &lt;button&gt;Kaydet&lt;/button&gt;
+        &lt;button&gt;İptal&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong>Her <code>&lt;section&gt;</code> İçinde <code>&lt;h1&gt;</code> Kullanmak:</strong>
+                    Eski HTML5 taslağındaki "Document Outline Algoritması" hiçbir tarayıcı tarafından uygulanmamıştır.
+                    Bu yüzden her <code>&lt;section&gt;</code> içinde yeni bir <code>&lt;h1&gt;</code> başlatmayın;
+                    sayfa genelinde mantıklı <code>&lt;h1&gt;</code> → <code>&lt;h2&gt;</code> → <code>&lt;h3&gt;</code>
+                    sırasını koruyun.
+                </li>
+                <li>
+                    <strong>Bağımsız Makaleleri <code>&lt;section&gt;</code> Yapmak:</strong>
+                    Bir blog listesindeki her bir gönderi kartı kendi başına anlamlı olduğundan <code>&lt;section&gt;</code>
+                    değil <code>&lt;article&gt;</code> olmalıdır (tüm gönderi listesini kapsayan dış blok ise
+                    <code>&lt;section&gt;</code> olabilir).
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;nobr&gt; (Non-Breaking Text / Satır Kırılmasını Engelleme) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .narrow-box {
+            width: 240px;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            padding: 10px 12px;
+            overflow-x: auto;
+        }
+
+        .nowrap-token {
+            white-space: nowrap;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;nobr&gt; (Non-Breaking Text) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Otomatik Satır Kırılmasını Engelleme, &amp;nbsp; ile Farkı ve Modern CSS white-space: nowrap Alternatifi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;nobr&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Standart Dışı ve Kullanımdan Kaldırıldı (Non-Standard &amp; Obsolete):</strong></p>
+                <p>
+                    <code>&lt;nobr&gt;</code> etiketi hiçbir zaman resmi W3C HTML spesifikasyonunun parçası olmamıştır
+                    (Netscape uzantısı olarak doğmuştur). HTML5'te kesinlikle geçersizdir; yerine CSS
+                    <code>white-space: nowrap;</code> özelliği kullanılmalıdır.
+                </p>
+            </div>
+            <p>
+                <code>&lt;nobr&gt;</code> (No Break), içine aldığı metnin kapsayıcı kutu daralsa dahi otomatik olarak
+                alt satıra geçmesini (line wrapping) engellemek amacıyla kullanılan satır içi bir etiketti.
+                Özellikle telefon numaraları, tarihler, birim değerleri veya kısa etiketlerin iki satıra bölünmesini
+                önlemek için kullanılırdı.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Dar Kutuda <code>white-space: nowrap</code> Etkisi</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Normal Akış:</strong>
+                        <div class="narrow-box">
+                            Müşteri hizmetleri numaramız: +90 212 555 01 99 üzerinden ulaşabilirsiniz.
+                        </div>
+                    </div>
+                    <div class="comparison-col">
+                        <strong><code>white-space: nowrap</code> ile:</strong>
+                        <div class="narrow-box">
+                            Müşteri hizmetleri numaramız: <span class="nowrap-token">+90 212 555 01 99</span> üzerinden ulaşabilirsiniz.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tarayici-ve-alternatifler">
+            <h2>2. Tarayıcı Varsayılan Stili ve Modern Alternatifler Tablosu</h2>
+            <p>
+                Tarayıcılar geriye dönük uyumluluk için <code>&lt;nobr&gt;</code> etiketine varsayılan olarak
+                yalnızca tek bir CSS kuralı uygular: <code>nobr { white-space: nowrap; }</code>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İhtiyaç</th>
+                        <th>Modern Yöntem</th>
+                        <th>Ne Zaman Tercih Edilir?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bir ifadeyi veya bileşeni tek satırda tutma</td>
+                        <td><code>white-space: nowrap;</code></td>
+                        <td>Rozetler, butonlar, menü öğeleri, telefon numaraları, fiyatlar.</td>
+                    </tr>
+                    <tr>
+                        <td>Tek satırda tut + taşanı üç nokta (...) ile kes</td>
+                        <td><code>white-space: nowrap; overflow: hidden; text-overflow: ellipsis;</code></td>
+                        <td>Kart başlıkları, tablo hücreleri ve dar kenar çubukları.</td>
+                    </tr>
+                    <tr>
+                        <td>Sadece iki kelime/sayı arasında kırılmayı önleme</td>
+                        <td><code>&amp;nbsp;</code> (Non-Breaking Space)</td>
+                        <td><code>100&amp;nbsp;TL</code>, <code>25&amp;nbsp;km</code> gibi sayı-birim çiftleri.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Gerçek projelerde <code>white-space: nowrap</code> genellikle tek satırlı rozetlerde, tablo
+                sütunlarında ve <code>text-overflow: ellipsis</code> ile birlikte taşma kontrolünde kullanılır:
+            </p>
+
+            <pre><code>&lt;!-- 1. Telefon numarası veya fiyatın bölünmesini engelleme --&gt;
+&lt;p&gt;
+    Destek hattı: &lt;span class="nowrap"&gt;+90 212 555 01 99&lt;/span&gt;
+&lt;/p&gt;
+
+&lt;!-- 2. Dar alanda taşmayı üç nokta (...) ile yönetme --&gt;
+&lt;p class="truncate"&gt;
+    Çok uzun bir dosya adı veya makale başlığı burada tek satırda kesilir.
+&lt;/p&gt;
+
+&lt;style&gt;
+    .nowrap {
+        white-space: nowrap;
+    }
+
+    .truncate {
+        max-width: 260px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu: <code>&lt;wbr&gt;</code> Etiketi Hâlâ Geçerlidir!</strong></p>
+                <p>
+                    <code>&lt;nobr&gt;</code> kullanımdan kaldırılmış olsa da, uzun URL'lerde veya bileşik kelimelerde
+                    tarayıcıya <em>"gerekirse buradan satır kırabilirsin"</em> ipucu veren <code>&lt;wbr&gt;</code>
+                    (Word Break Opportunity) etiketi HTML5'te resmî ve geçerli bir etikettir.
+                </p>
+            </div>
+        </section>
+
+        <section id="erisebilirlik-ve-responsive">
+            <h2>4. Erişilebilirlik (a11y) ve Responsive Tasarım Uyarıları</h2>
+            <div class="warning-box">
+                <p><strong>Yatay Taşma (Horizontal Overflow) Riski:</strong></p>
+                <p>
+                    Uzun bir cümleye <code>white-space: nowrap</code> (veya eskiden <code>&lt;nobr&gt;</code>)
+                    uygulamak, mobil ekranlarda ve %200-%400 yakınlaştırma (WCAG 1.4.10 Reflow) yapan kullanıcılarda
+                    sayfanın yatay olarak taşmasına neden olur. Bu kuralı yalnızca kısa ifadelerde kullanın veya
+                    kapsayıcıya <code>overflow-x: auto</code> ekleyin.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Standart Dışı)</h3>
+                    <pre><code>&lt;p&gt;
+    Toplam Tutar: &lt;nobr&gt;1.450,00 TL&lt;/nobr&gt;
+&lt;/p&gt;</code></pre>
+                    <p><small><em>*HTML5 doğrulamasından hata verir; sunum kuralını HTML'e karıştırır.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (HTML5 + CSS)</h3>
+                    <pre><code>&lt;p&gt;
+    Toplam Tutar: &lt;span class="nowrap"&gt;1.450,00 TL&lt;/span&gt;
+&lt;/p&gt;
+&lt;!-- CSS: .nowrap { white-space: nowrap; } --&gt;</code></pre>
+                    <p><small><em>*Standartlara tam uyumlu, responsive medya sorgularıyla esnek yönetilebilir.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

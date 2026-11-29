@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;applet&gt; (Java Applet / Java Uygulamacığı) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .canvas-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        canvas {
+            background: #0f172a;
+            border-radius: 6px;
+            border: 1px solid #334155;
+        }
+
+        .demo-btn {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .demo-btn:hover {
+            background-color: #1f6694;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;applet&gt; (Java Applet) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Eski Java Tarayıcı Eklentileri, NPAPI Güvenlik Zafiyetleri, &lt;canvas&gt; ve WebAssembly (Wasm) Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;applet&gt;</code> Etiketinin Tanımı, Amacı ve Tarihsel Rolü</h2>
+            <p>
+                <code>&lt;applet&gt;</code> etiketi, 1990'ların sonlarında ve 2000'lerin başlarında derlenmiş <strong>Java
+                uygulamacıklarını (Java Applets)</strong> doğrudan bir HTML sayfasının içine gömmek için kullanılırdı.
+                JavaScript'in henüz ilkel olduğu dönemlerde tarayıcı içinde 2D/3D grafikler, bilimsel simülasyonlar,
+                bankacılık araçları ve çok oyunculu oyunlar çalıştırmak için temel yöntem buydu.
+            </p>
+            <p>
+                Ancak <code>&lt;applet&gt;</code> etiketi HTML 4.01'de kullanımdan kaldırıldı (yerine <code>&lt;object&gt;</code>
+                önerildi), HTML5 ile tamamen standarttan çıkarıldı ve günümüzde <strong>hiçbir modern tarayıcı (Chrome, Firefox,
+                Edge, Safari) Java Applet eklentisini desteklememektedir.</strong>
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Eski Java Applet Yerine Modern <code>&lt;canvas&gt;</code> + JavaScript</h3>
+                <p>Eskiden basit bir etkileşimli çizim veya simülasyon için bile Java eklentisi gerekiyordu. Bugün eklentisiz olarak tarayıcıda doğrudan çalışır:</p>
+                <div class="canvas-box">
+                    <canvas id="modernCanvas" width="380" height="120" aria-label="Etkileşimli dalga çizimi"></canvas>
+                    <button type="button" class="demo-btn" id="redrawBtn">Dalga Fazını Değiştir</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-tablosu">
+            <h2>2. Eski <code>&lt;applet&gt;</code> Nitelikleri (Tarihsel Referans)</h2>
+            <p>
+                Eski sistemlerde (legacy enterprise / kamu yazılımları) bakım yaparken karşılaşabileceğiniz başlıca
+                <code>&lt;applet&gt;</code> nitelikleri şunlardı:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Eski İşlevi</th>
+                        <th>Durumu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>code</code></td>
+                        <td>Çalıştırılacak derlenmiş Java sınıf dosyasının adı (ör. <code>Grafik.class</code>).</td>
+                        <td>Kaldırıldı</td>
+                    </tr>
+                    <tr>
+                        <td><code>codebase</code></td>
+                        <td>Java sınıflarının ve <code>.jar</code> arşivlerinin bulunduğu temel URL dizini.</td>
+                        <td>Kaldırıldı</td>
+                    </tr>
+                    <tr>
+                        <td><code>archive</code></td>
+                        <td>Önceden indirilecek sıkıştırılmış <code>.jar</code> veya <code>.zip</code> dosyaları listesi.</td>
+                        <td>Kaldırıldı</td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code> / <code>height</code></td>
+                        <td>Applet'in sayfada kaplayacağı piksel cinsinden genişlik ve yükseklik.</td>
+                        <td>Kaldırıldı</td>
+                    </tr>
+                    <tr>
+                        <td><code>alt</code></td>
+                        <td>Tarayıcı Java'yı desteklemiyorsa gösterilecek yedek (fallback) metin.</td>
+                        <td>Kaldırıldı</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Modern Kod Örnekleri</h2>
+            <p>
+                Günümüzde eskiden Java Applet ile yapılan yoğun hesaplama, 3D görselleştirme veya özel dosya işleme görevleri
+                <strong>JavaScript, HTML5 Canvas, WebGL ve WebAssembly (Wasm)</strong> ile eklenti kurulumuna gerek kalmadan yapılır.
+            </p>
+
+            <pre><code>&lt;!-- Modern Yaklaşım 1: WebAssembly (Wasm) modülü yükleme --&gt;
+&lt;script type="module"&gt;
+    async function simulasyonuBaslat() {
+        const yanit = await fetch("/wasm/fizik-motoru.wasm");
+        const { instance } = await WebAssembly.instantiateStreaming(yanit);
+        const sonuc = instance.exports.hesapla(42, 100);
+        console.log("Wasm Hesaplama Sonucu:", sonuc);
+    }
+    simulasyonuBaslat();
+&lt;/script&gt;
+
+&lt;!-- Modern Yaklaşım 2: Etkileşimli grafikler için &lt;canvas&gt; --&gt;
+&lt;canvas id="simulasyon" width="600" height="400"&gt;
+    Tarayıcınız HTML5 Canvas öğesini desteklemiyor.
+&lt;/canvas&gt;</code></pre>
+        </section>
+
+        <section id="guvenlik-a11y-destek">
+            <h2>4. Güvenlik, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği: %0 (Tamamen Sonlandırıldı)</strong></p>
+                <p>
+                    Chrome (2015), Firefox (2017) ve Safari (2018), Java Applet'lerin çalışmasını sağlayan
+                    <strong>NPAPI (Netscape Plugin API)</strong> mimarisini tamamen kaldırdı. Oracle da Java 9 ile Applet API'yi
+                    kullanımdan kaldırdı ve Java 17 sonrasında kaldırma sürecini tamamladı.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik Avantajı (Modern Web):</strong></p>
+                <p>
+                    Java Applet'ler tarayıcı DOM ağacının dışında çalışan "kara kutular" olduğu için ekran okuyucular,
+                    tarayıcı yakınlaştırma (zoom) özellikleri ve klavye odağı yönetimi açısından son derece erişilemezdi.
+                    Modern HTML5/SVG/ARIA bileşenleri ise doğrudan tarayıcı erişilebilirlik ağacıyla bütünleşiktir.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern Alternatifleri Nelerdir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Nedenleri (Güvenlik &amp; Mimari):</strong></p>
+                <ul>
+                    <li><strong>Kritik Güvenlik Zafiyetleri:</strong> Java tarayıcı eklentisi, yıllarca fidye yazılımları ve sıfırıncı gün (zero-day) saldırıları için en büyük hedef haline geldi; sandbox kaçışları sıkça yaşandı.</li>
+                    <li><strong>Harici Kurulum Bağımlılığı:</strong> Kullanıcının bilgisayarına ayrıca JRE (Java Runtime Environment) kurması gerekiyordu; mobil cihazlarda (iOS/Android) hiç çalışmadı.</li>
+                    <li><strong>Performans ve Kararlılık:</strong> JVM'in tarayıcı içinde başlatılması yavaş açılışlara, bellek sızıntılarına ve tarayıcı çökmelerine yol açıyordu.</li>
+                </ul>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Kaldırıldı)</h3>
+                    <pre><code>&lt;!-- KULLANMAYIN: Modern tarayıcılarda çalışmaz --&gt;
+&lt;applet
+  code="HesapMakinesi.class"
+  archive="uygulama.jar"
+  width="400"
+  height="300"&gt;
+  &lt;param name="tema" value="koyu"&gt;
+  Tarayıcınız Java desteklemiyor.
+&lt;/applet&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern HTML5 / Wasm Alternatifi</h3>
+                    <pre><code>&lt;!-- ÖNERİLEN: Eklentisiz, güvenli ve hızlı --&gt;
+&lt;div id="uygulama-koku" data-tema="koyu"&gt;
+  &lt;canvas id="ekran" width="400" height="300"&gt;
+  &lt;/canvas&gt;
+&lt;/div&gt;
+&lt;script type="module" src="uygulama.js"&gt;
+&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('modernCanvas');
+            const ctx = canvas.getContext('2d');
+            let phase = 0;
+
+            function drawWave() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let x = 0; x <= canvas.width; x++) {
+                    const y = 60 + Math.sin((x * 0.04) + phase) * 32;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            drawWave();
+            document.getElementById('redrawBtn').addEventListener('click', function () {
+                phase += 1.1;
+                drawWave();
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;article&gt; (Article / Bağımsız İçerik) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Article Demo Stilleri */
+        .demo-article-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+
+        .demo-article-card header {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .demo-article-meta {
+            font-size: 0.85em;
+            color: #64748b;
+            margin: 4px 0 0;
+        }
+
+        .demo-nested-comment {
+            background: #f8fafc;
+            border-left: 3px solid #3498db;
+            padding: 10px 14px;
+            margin-top: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .demo-nested-comment p {
+            margin: 4px 0;
+            font-size: 0.92em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;article&gt; (Bağımsız İçerik) Etiketi Kapsamlı Rehberi</h1>
+            <p>Bağımsız Dağıtılabilir İçerik Birimleri, &lt;article&gt; vs &lt;section&gt; Ayrımı, İç İçe Kullanım ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;article&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;article&gt;</code> etiketi, bir doküman, sayfa veya uygulama içinde <strong>kendi başına anlamlı, bağımsız olarak dağıtılabilir ve yeniden kullanılabilir (self-contained)</strong> bir içerik bileşimini temsil eder.
+            </p>
+            <p>
+                WHATWG HTML standardına göre bir içeriğin <code>&lt;article&gt;</code> olup olmadığını anlamanın en pratik yolu <strong>"RSS / Sendikasyon Testi"</strong>dir: Bu içeriği sayfadan kesip bir RSS akışına, bültene veya başka bir web sitesine koyduğunuzda bağlamını kaybetmeden tek başına anlamlı kalıyor mu? Cevap <em>evet</em> ise doğru etiket <code>&lt;article&gt;</code>'dır.
+            </p>
+            <ul>
+                <li>Blog yazıları, haber makaleleri ve dergi yazıları</li>
+                <li>Forum gönderileri ve kullanıcı yorumları</li>
+                <li>E-ticaret ürün kartları ve sosyal medya paylaşımları</li>
+                <li>Bağımsız etkileşimli bileşenler (örneğin bir hava durumu veya borsa widget'ı)</li>
+            </ul>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Bağımsız Blog Yazısı ve İç İçe Yorum</h3>
+                <article class="demo-article-card">
+                    <header>
+                        <h4 style="margin: 0; color: #2c3e50;">Semantik HTML Neden Performans ve SEO İçin Kritiktir?</h4>
+                        <p class="demo-article-meta">Yazar: Deniz Kaya · <time datetime="2026-11-28">28 Kasım 2026</time></p>
+                    </header>
+                    <p style="margin: 0 0 10px;">
+                        Anlamsal etiketler yalnızca kodu okunaklı kılmaz; arama motoru botlarının ve ekran okuyucuların sayfa hiyerarşisini doğru kavramasını sağlar.
+                    </p>
+                    <section aria-label="Okuyucu Yorumları">
+                        <h5 style="margin: 12px 0 6px; color: #16a085;">Yorumlar (1)</h5>
+                        <article class="demo-nested-comment">
+                            <p><strong>Mert Arslan</strong> · <time datetime="2026-11-28T14:20">14:20</time></p>
+                            <p>İç içe <code>&lt;article&gt;</code> kullanımı sayesinde yorumun bu yazıya ait olduğu makine tarafından da anlaşılıyor.</p>
+                        </article>
+                    </section>
+                </article>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;article&gt;</code> etiketi kendisine özel yerel (local) bir niteliğe sahip değildir; tüm <strong>Global Nitelikleri</strong> (<code>id</code>, <code>class</code>, <code>lang</code>, <code>data-*</code>, <code>aria-*</code>) destekler.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Nitelik</th>
+                        <th>Değer / Açıklama</th>
+                        <th>Kullanım Önerisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>id</code></td>
+                        <td>Benzersiz kimlik</td>
+                        <td>Doğrudan makaleye veya yoruma çapalı link (<code>#yorum-42</code>) vermek ve <code>aria-labelledby</code> bağlamak için kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>aria-labelledby</code></td>
+                        <td>Başlık elemanının <code>id</code> değeri</td>
+                        <td>Uzun listelerde ekran okuyucunun her makaleyi başlığıyla tanımasını kolaylaştırır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>aria-posinset</code> / <code>aria-setsize</code></td>
+                        <td>Pozisyon ve toplam öğe sayısı</td>
+                        <td>Sonsuz kaydırmalı (infinite scroll) akışlarda öğenin sırasını belirtmek için yardımcı olur.</td>
+                    </tr>
+                    <tr>
+                        <td>İçerik Modeli</td>
+                        <td>Flow Content (Akış İçeriği)</td>
+                        <td>İçinde <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;address&gt;</code> ve başka <code>&lt;article&gt;</code> barındırabilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;article&gt; Stili */
+article {
+    display: block;
+}</code></pre>
+            <p>
+                Varsayılan olarak herhangi bir kenar boşluğu (<code>margin</code>), dolgu (<code>padding</code>) veya çerçeve eklemez; yalnızca blok düzeyinde (<code>block</code>) bir kapsayıcı olarak davranır.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: &lt;article&gt; vs &lt;section&gt; ve İç İçe Kullanım</h2>
+            <p>
+                HTML5 mimarisinde en sık karıştırılan ikili <code>&lt;article&gt;</code> ve <code>&lt;section&gt;</code> etiketleridir. İkisi birbirinin rakibi değil, tamamlayıcısıdır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th>&lt;article&gt;</th>
+                        <th>&lt;section&gt;</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Bağımsızlık</strong></td>
+                        <td>Sayfadan bağımsız olarak tek başına dağıtılabilir ve anlamlıdır.</td>
+                        <td>Daha büyük bir bütünün tematik bir parçasıdır; tek başına anlamı eksiktir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tipik Örnek</strong></td>
+                        <td>Bir haber, blog yazısı, ürün kartı, forum gönderisi, yorum.</td>
+                        <td>Bir makalenin "Giriş", "Yöntem", "Sonuç" bölümleri veya ana sayfadaki "Son Yazılar" bloğu.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İç İçe İlişki</strong></td>
+                        <td>Bir <code>&lt;article&gt;</code> içinde birden fazla <code>&lt;section&gt;</code> olabilir.</td>
+                        <td>Bir <code>&lt;section&gt;</code> (ör. "Haberler") içinde birden fazla <code>&lt;article&gt;</code> listelenebilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Senaryo A: İç İçe &lt;article&gt; (Ana Makale + Yorumlar)</h3>
+            <p>
+                HTML spesifikasyonu, bir <code>&lt;article&gt;</code> içine yerleştirilen başka bir <code>&lt;article&gt;</code> elemanının <strong>dış makaleyle doğrudan ilişkili</strong> olduğunu (örneğin bir blog yazısına yapılmış yorum veya bir ürün kartına eklenmiş kullanıcı değerlendirmesi) tanımlar:
+            </p>
+            <pre><code>&lt;article aria-labelledby="yazi-baslik"&gt;
+    &lt;header&gt;
+        &lt;h1 id="yazi-baslik"&gt;Modern CSS Grid Mimarisi&lt;/h1&gt;
+        &lt;p&gt;Yayınlanma: &lt;time datetime="2026-11-20"&gt;20 Kasım 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;Temel Kavramlar&lt;/h2&gt;
+        &lt;p&gt;CSS Grid iki boyutlu yerleşim sistemidir...&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section aria-label="Yorumlar"&gt;
+        &lt;h2&gt;Yorumlar&lt;/h2&gt;
+        &lt;article id="yorum-1"&gt;
+            &lt;footer&gt;&lt;strong&gt;Selin Demir&lt;/strong&gt; yazdı:&lt;/footer&gt;
+            &lt;p&gt;Örnekler çok açıklayıcı olmuş, teşekkürler!&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;footer&gt;
+        &lt;address&gt;Yazar: &lt;a href="mailto:yazar@ornek.com"&gt;yazar@ornek.com&lt;/a&gt;&lt;/address&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+
+            <h3>Senaryo B: Bir &lt;section&gt; İçinde Bağımsız Ürün Kartları</h3>
+            <pre><code>&lt;section aria-labelledby="vitrin-baslik"&gt;
+    &lt;h2 id="vitrin-baslik"&gt;Öne Çıkan Ürünler&lt;/h2&gt;
+    &lt;article class="product-card"&gt;
+        &lt;h3&gt;Mekanik Klavye Pro&lt;/h3&gt;
+        &lt;p&gt;Hot-swap anahtarlı, alüminyum gövdeli klavye.&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;3.499 TL&lt;/strong&gt;&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <div class="note-box">
+                <p><strong>ARIA Rolü ve Tarayıcı Okuyucu Modu (Reader View):</strong></p>
+                <p>
+                    <code>&lt;article&gt;</code> etiketi örtük olarak <code>role="article"</code> ARIA rolüne sahiptir. Safari, Firefox ve Edge'in <strong>Okuyucu Modu (Reader Mode)</strong> algoritmaları, sayfadaki ana içeriği kenar çubuklarından ayırmak için doğrudan <code>&lt;article&gt;</code> sınırlarına güvenir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Başlık (Heading) Kuralı ve Erişilebilirlik İpucu:</strong></p>
+                <p>
+                    Her <code>&lt;article&gt;</code> öğesi ideal olarak kendi içinde bir başlık elemanı (<code>&lt;h2&gt;</code>–<code>&lt;h6&gt;</code>, tekil makale sayfasında <code>&lt;h1&gt;</code>) barındırmalıdır. Ayrıca <code>&lt;article&gt;</code> bir <strong>landmark (yer imi) rolü değildir</strong>; sayfanın ana içeriğini sarmak için tek başına <code>&lt;main&gt;</code> yerine kullanılmamalı, <code>&lt;main&gt;</code> içinde yer almalıdır.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>SEO ve Yapısal Veri:</strong> Arama motorları <code>&lt;article&gt;</code>, <code>&lt;time datetime="..."&gt;</code> ve <code>&lt;address&gt;</code> kombinasyonunu haber/makale indekslemede güçlü bir yapısal sinyal olarak değerlendirir.</li>
+                <li><strong>Tarayıcı Desteği:</strong> Tüm modern masaüstü ve mobil tarayıcılarda (Chrome, Firefox, Safari, Edge) tam ve kararlı desteğe sahiptir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Uyarı:</strong> <code>&lt;article&gt;</code> etiketini yalnızca CSS kutusu (<code>&lt;div&gt;</code> alternatifi) olarak veya tüm sayfayı saran tek kapsayıcı şeklinde kullanmak semantik anlamı bozar.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #dc2626;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- Tüm sayfayı article yapmak --&gt;
+&lt;article&gt;
+    &lt;nav&gt;Ana Menü&lt;/nav&gt;
+    &lt;div&gt;Sayfa içeriği...&lt;/div&gt;
+    &lt;footer&gt;Site telif hakkı&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+                    <p><small>Site navigasyonu ve genel footer bağımsız bir makale değildir; burada <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code> ve <code>&lt;footer&gt;</code> kullanılmalıdır.</small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #16a34a;">Doğru Kullanım</h3>
+                    <pre><code>&lt;nav&gt;Ana Menü&lt;/nav&gt;
+&lt;main&gt;
+    &lt;article&gt;
+        &lt;h1&gt;Makale Başlığı&lt;/h1&gt;
+        &lt;p&gt;Bağımsız içerik...&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;Site telif hakkı&lt;/footer&gt;</code></pre>
+                    <p><small>Sayfa iskeleti landmark etiketlerle kurulur, bağımsız içerik <code>&lt;main&gt;</code> içinde <code>&lt;article&gt;</code> ile sarılır.</small></p>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong>Her Makalede <code>&lt;h1&gt;</code> Kullanmaya Güvenmek:</strong> HTML5'in eski "Document Outline" algoritması hiçbir tarayıcı tarafından uygulanmamıştır. Liste sayfasındaki her <code>&lt;article&gt;</code> kartında <code>&lt;h1&gt;</code> yerine hiyerarşiye uygun <code>&lt;h2&gt;</code> veya <code>&lt;h3&gt;</code> kullanın.</li>
+                <li><strong>Bağımsız Olmayan Blokları <code>&lt;article&gt;</code> Yapmak:</strong> Sadece bir "Hakkımızda" metninin alt başlığını veya görsel bir ızgara sütununu <code>&lt;article&gt;</code> içine almayın; bunlarda <code>&lt;section&gt;</code> veya <code>&lt;div&gt;</code> tercih edin.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

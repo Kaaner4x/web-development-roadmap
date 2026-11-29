@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;center&gt; (Centered Text / Ortalama) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-text-center {
+            text-align: center;
+            background: #ffffff;
+            border: 1px dashed #94a3b8;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .demo-flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90px;
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .demo-box-item {
+            background: #0284c7;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .demo-margin-center {
+            width: 260px;
+            margin-inline: auto;
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;center&gt; (Centered Content) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>İçeriği Yatay Ortalama Tarihçesi ve Modern CSS text-align, margin: auto, Flexbox ile Grid Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;center&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Kullanımdan Kaldırıldı (Deprecated in HTML 4, Obsolete in HTML5):</strong></p>
+                <p>
+                    <code>&lt;center&gt;</code> etiketi HTML 4'te kullanımdan kaldırılmış, HTML5'te ise tamamen
+                    geçersiz sayılmıştır. Tarayıcılar eski sayfaları bozmamak için bu etiketi hâlâ desteklese de,
+                    modern web projelerinde ortalama işlemleri mutlaka CSS ile yapılmalıdır.
+                </p>
+            </div>
+            <p>
+                <code>&lt;center&gt;</code>, içine aldığı hem satır içi (metin, görsel) hem de blok düzeyindeki
+                (<code>&lt;div&gt;</code>, <code>&lt;table&gt;</code>) tüm öğeleri kapsayıcı içinde yatay olarak
+                ortalamak için kullanılan bir blok etiketiydi. Aslında <code>&lt;div align="center"&gt;</code>
+                ifadesinin kısaltması olarak tasarlanmıştı.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern CSS ile 3 Temel Ortalama Yöntemi</h3>
+                <div class="demo-text-center">
+                    <strong>1. Metin Ortalama:</strong> <code>text-align: center;</code>
+                </div>
+                <div class="demo-flex-center">
+                    <div class="demo-box-item">2. Flexbox (Yatay + Dikey Ortalama)</div>
+                </div>
+                <div class="demo-margin-center">
+                    <strong>3. Blok Ortalama:</strong> <code>margin-inline: auto;</code>
+                </div>
+            </div>
+        </section>
+
+        <section id="modern-yontemler-tablosu">
+            <h2>2. Hangi Durumda Hangi CSS Ortalama Yöntemi Kullanılır?</h2>
+            <p>
+                <code>&lt;center&gt;</code> etiketinin aksine CSS, metinleri, tekil blok kutuları ve çoklu düzenleri
+                ayrı ayrı ve hem yatay hem dikey eksende kontrol etmenizi sağlar:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Senaryo</th>
+                        <th>Modern CSS Yöntemi</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Metin veya satır içi öğeler</td>
+                        <td><code>text-align: center;</code></td>
+                        <td>Paragraf, başlık veya satır içi görselleri yatay olarak ortalar.</td>
+                    </tr>
+                    <tr>
+                        <td>Sabit genişlikli blok kutu</td>
+                        <td><code>margin-inline: auto;</code></td>
+                        <td>Genişliği belirlenmiş (<code>width</code> / <code>max-width</code>) blok elemanı yatay ortalar.</td>
+                    </tr>
+                    <tr>
+                        <td>Yatay + Dikey tam ortalama (Flexbox)</td>
+                        <td><code>display: flex; justify-content: center; align-items: center;</code></td>
+                        <td>Kart, modal veya kahraman (hero) alanları için en yaygın yöntemdir.</td>
+                    </tr>
+                    <tr>
+                        <td>Tek satırda tam ortalama (CSS Grid)</td>
+                        <td><code>display: grid; place-items: center;</code></td>
+                        <td>Modern CSS Grid ile hem yatay hem dikey ortalamayı tek bildirimde çözer.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Aşağıdaki örnekte bir kahraman (hero) bölümünün, kartın ve sayfa kapsayıcısının <code>&lt;center&gt;</code>
+                kullanmadan modern CSS ile nasıl hizalandığını görebilirsiniz:
+            </p>
+
+            <pre><code>&lt;!-- Modern HTML5 + CSS Ortalama Örnekleri --&gt;
+&lt;section class="hero"&gt;
+    &lt;h2&gt;Hoş Geldiniz&lt;/h2&gt;
+    &lt;p&gt;Modern CSS ile hem yatay hem dikey eksende kusursuz hizalama.&lt;/p&gt;
+    &lt;a href="#basla" class="btn"&gt;Hemen Başla&lt;/a&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+    /* 1. Kapsayıcıyı sayfada yatay ortalama */
+    .container {
+        max-width: 960px;
+        margin-inline: auto; /* margin-left: auto; margin-right: auto; */
+    }
+
+    /* 2. Hero alanını CSS Grid ile tam ortalama */
+    .hero {
+        display: grid;
+        place-items: center;
+        text-align: center;
+        min-height: 240px;
+        gap: 12px;
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu: <code>margin-inline: auto</code> Nedir?</strong></p>
+                <p>
+                    CSS Mantıksal Özellikleri (Logical Properties) ile gelen <code>margin-inline: auto</code>,
+                    soldan sağa (LTR) ve sağdan sola (RTL) dillerde yatay eksen kenar boşluklarını otomatik olarak
+                    eşitler ve <code>margin: 0 auto</code> ifadesinin daha güvenli, modern karşılığıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Bakım Kolaylığı</h2>
+            <ul>
+                <li><strong>Semantik Rol:</strong> Hizalama bir içerik anlamı değil, tamamen görsel tasarım kararıdır. HTML ağacını <code>&lt;center&gt;</code> etiketleriyle sarmak DOM yapısını gereksiz yere derinleştirir.</li>
+                <li><strong>Duyarlı (Responsive) Tasarım:</strong> Mobil ekranlarda ortalanmış, masaüstünde sola yaslı olması gereken bir başlığı <code>&lt;center&gt;</code> ile yönetemezsiniz; CSS medya sorguları (<code>@media</code>) ile tek bir sınıftan kolayca değiştirebilirsiniz.</li>
+                <li><strong>Okunabilirlik Uyarısı:</strong> Uzun metin paragraflarını ortalamak okuma hızını düşürür ve disleksisi olan kullanıcılar için satır başını takip etmeyi zorlaştırır. Ortalamayı başlıklar, kısa özetler ve görsel bileşenlerle sınırlayın.</li>
+            </ul>
+
+            <div class="warning-box">
+                <p><strong>Eski E-posta Şablonları İstisnası:</strong></p>
+                <p>
+                    Modern web sayfalarında <code>&lt;center&gt;</code> tamamen terk edilmiştir. Yalnızca çok eski
+                    HTML e-posta istemcileri (Outlook'un eski sürümleri gibi) için yapılan tablo tabanlı e-posta
+                    kodlamasında nadiren geriye dönük uyumluluk amaçlı karşınıza çıkabilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (HTML 3.2 - Hatalı)</h3>
+                    <pre><code>&lt;center&gt;
+    &lt;h2&gt;Ürün Kataloğu&lt;/h2&gt;
+    &lt;img src="urun.jpg" alt="Ürün"&gt;
+    &lt;p&gt;Özel tasarım koleksiyon&lt;/p&gt;
+&lt;/center&gt;</code></pre>
+                    <p><small><em>*Sunum kodunu HTML içine gömer ve dikey ortalama yapamaz.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (HTML5 + CSS)</h3>
+                    <pre><code>&lt;section class="catalog-header"&gt;
+    &lt;h2&gt;Ürün Kataloğu&lt;/h2&gt;
+    &lt;img src="urun.jpg" alt="Ürün"&gt;
+    &lt;p&gt;Özel tasarım koleksiyon&lt;/p&gt;
+&lt;/section&gt;
+&lt;!-- CSS: .catalog-header { text-align: center; } --&gt;</code></pre>
+                    <p><small><em>*Semantik <code>&lt;section&gt;</code> etiketi + temiz CSS hizalaması.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

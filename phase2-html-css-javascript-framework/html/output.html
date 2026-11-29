@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;output&gt; (Calculation Output / Hesaplama Sonucu Çıktısı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Output Demo Stilleri */
+        .calc-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .calc-row input[type="number"] {
+            width: 90px;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .calc-result {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-weight: 700;
+            font-size: 1.15em;
+            padding: 6px 14px;
+            border-radius: 6px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .slider-grid {
+            display: grid;
+            gap: 14px;
+            max-width: 480px;
+        }
+
+        .slider-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .summary-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;output&gt; (Hesaplama Sonucu Çıktısı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Dinamik Hesaplama Sonuçları, for ve name Nitelikleri, Canlı JavaScript Entegrasyonu ve ARIA Live Bölgesi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;output&gt; Etiketinin Tanımı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;output&gt;</code> etiketi, bir web uygulamasının veya kullanıcının form kontrollerinde yaptığı
+                etkileşimler sonucunda elde edilen <strong>hesaplama çıktısını</strong> (örneğin sepet toplamı, KDV tutarı,
+                slider değeri, kredi taksiti vb.) semantik olarak temsil eden HTML5 form elemanıdır.
+            </p>
+            <p>
+                Sıradan bir <code>&lt;span&gt;</code> kullanmak yerine <code>&lt;output&gt;</code> kullanmanın en büyük
+                avantajı, sonucun hangi giriş alanlarından hesaplandığını <code>for</code> niteliğiyle açıkça belirtmesi ve
+                ekran okuyucular için yerleşik bir canlı bildirim bölgesi (<code>role="status"</code>) sunmasıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Temel Kullanım: Anlık Toplama Hesaplayıcısı</h3>
+                <form onsubmit="event.preventDefault();" oninput="toplam.value = Number(sayi1.value) + Number(sayi2.value)">
+                    <div class="calc-row">
+                        <label for="sayi1">1. Sayı:</label>
+                        <input type="number" id="sayi1" name="sayi1" value="15">
+                        <strong>+</strong>
+                        <label for="sayi2">2. Sayı:</label>
+                        <input type="number" id="sayi2" name="sayi2" value="27">
+                        <strong>=</strong>
+                        <output name="toplam" for="sayi1 sayi2" class="calc-result">42</output>
+                    </div>
+                </form>
+            </div>
+
+            <pre><code>&lt;form oninput="toplam.value = Number(sayi1.value) + Number(sayi2.value)"&gt;
+    &lt;input type="number" id="sayi1" name="sayi1" value="15"&gt; +
+    &lt;input type="number" id="sayi2" name="sayi2" value="27"&gt; =
+    &lt;output name="toplam" for="sayi1 sayi2"&gt;42&lt;/output&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;output&gt;</code> etiketi üç temel niteliğe sahiptir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Açıklama</th>
+                        <th>Örnek Değer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>for</code></td>
+                        <td>Hesaplamaya katkıda bulunan kaynak elemanların <strong>boşlukla ayrılmış <code>id</code> listesini</strong> belirtir.</td>
+                        <td><code>for="fiyat adet kdv"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td>Elemana JavaScript'ten (<code>form.elements.sonuc</code>) kolayca erişmek için ad verir.</td>
+                        <td><code>name="genelToplam"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>form</code></td>
+                        <td><code>&lt;output&gt;</code> etiketi bir <code>&lt;form&gt;</code> dışında bulunsa bile <code>id</code> aracılığıyla o forma bağlanmasını sağlar.</td>
+                        <td><code>form="hesap-formu"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>output {
+    display: inline; /* Varsayılan olarak satır içi elemandır; tasarım için CSS ile özelleştirilir */
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Senaryosu: Canlı KDV &amp; Fiyat Hesaplayıcı (JS Demosu)</h2>
+            <p>
+                Aşağıdaki örnekte kullanıcı birim fiyat, adet ve KDV oranını değiştirdikçe JavaScript hem ara değerleri hem
+                de genel toplamı anlık olarak <code>&lt;output&gt;</code> elemanlarına yazar.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Sepet ve KDV Hesaplayıcı</h3>
+                <form id="sepet-formu" class="slider-grid" onsubmit="event.preventDefault();">
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <label for="birim-fiyat">Birim Fiyat:</label>
+                            <output id="fiyat-gosterge" for="birim-fiyat">250 TL</output>
+                        </div>
+                        <input type="range" id="birim-fiyat" min="50" max="1000" step="50" value="250">
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <label for="urun-adet">Adet:</label>
+                            <output id="adet-gosterge" for="urun-adet">2 adet</output>
+                        </div>
+                        <input type="range" id="urun-adet" min="1" max="10" step="1" value="2">
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <label for="kdv-orani">KDV Oranı (%):</label>
+                            <output id="kdv-gosterge" for="kdv-orani">%20</output>
+                        </div>
+                        <input type="range" id="kdv-orani" min="0" max="20" step="10" value="20">
+                    </div>
+
+                    <div class="summary-box">
+                        <span><strong>KDV Dahil Genel Toplam:</strong></span>
+                        <output id="genel-toplam" name="genelToplam" for="birim-fiyat urun-adet kdv-orani" class="calc-result">600,00 TL</output>
+                    </div>
+                </form>
+            </div>
+
+            <pre><code>&lt;output id="genel-toplam" name="genelToplam"
+        for="birim-fiyat urun-adet kdv-orani"&gt;600,00 TL&lt;/output&gt;
+
+&lt;script&gt;
+    function hesapla() {
+        const fiyat = Number(birimFiyat.value);
+        const adet = Number(urunAdet.value);
+        const kdv = Number(kdvOrani.value);
+        const toplam = fiyat * adet * (1 + kdv / 100);
+        genelToplam.value = `${toplam.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL`;
+    }
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-semantik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Form Gönderimi</h2>
+            <p>
+                <code>&lt;output&gt;</code> etiketi modern tarayıcılarda örtülü (implicit) olarak <code>role="status"</code>
+                ve <code>aria-live="polite"</code> davranışına sahiptir. Yani içeriği JavaScript ile güncellendiğinde,
+                ekran okuyucu kullanıcının mevcut okumasını kesmeden yeni sonucu seslendirir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>İpucu — <code>.value</code> Özelliği:</strong></p>
+                <p>
+                    JavaScript'te <code>&lt;output&gt;</code> elemanının içeriğini değiştirmek için <code>textContent</code>
+                    yerine doğrudan <code>outputEl.value = "..."</code> kullanabilirsiniz. Ayrıca bir <code>&lt;form&gt;</code>
+                    sıfırlandığında (<code>reset</code>), <code>&lt;output&gt;</code> otomatik olarak
+                    <code>defaultValue</code> değerine geri döner.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Kritik Bilgi — Sunucuya Gönderilmez!</strong></p>
+                <p>
+                    <code>&lt;output&gt;</code> üzerinde <code>name</code> niteliği bulunsa bile, form <code>submit</code>
+                    edildiğinde <strong>değeri HTTP isteğine (GET/POST) dahil edilmez</strong>. Güvenlik gereği fiyat
+                    veya toplam gibi hesaplanmış değerler sunucu tarafında yeniden hesaplanmalı; istemciden gönderilmesi
+                    gerekiyorsa gizli bir <code>&lt;input type="hidden"&gt;</code> kullanılmalıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata: <code>for</code> Niteliğinde Virgül Kullanmak veya Yanlış Eleman Seçmek</strong></p>
+                <p>
+                    <code>for</code> niteliğindeki birden fazla <code>id</code> değeri virgülle değil <strong>boşlukla</strong>
+                    ayrılmalıdır. Ayrıca <code>&lt;output&gt;</code> yalnızca dinamik hesaplama sonuçları içindir; sabit
+                    metinler veya sunucu logları için kullanılmamalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color: #dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. Virgülle ayırmak geçersizdir --&gt;
+&lt;output for="sayi1, sayi2"&gt;42&lt;/output&gt;
+
+&lt;!-- 2. Hesaplama sonucunu semantik olmayan
+     span içine koymak --&gt;
+&lt;span id="sonuc"&gt;42&lt;/span&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color: #16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. ID'ler boşlukla ayrılır --&gt;
+&lt;output name="sonuc" for="sayi1 sayi2"&gt;42&lt;/output&gt;
+
+&lt;!-- 2. Erişilebilir canlı sonuç alanı --&gt;
+&lt;label for="genel-toplam"&gt;Toplam:&lt;/label&gt;
+&lt;output id="genel-toplam" for="fiyat adet"&gt;600 TL&lt;/output&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const birimFiyat = document.getElementById('birim-fiyat');
+        const urunAdet = document.getElementById('urun-adet');
+        const kdvOrani = document.getElementById('kdv-orani');
+        const fiyatGosterge = document.getElementById('fiyat-gosterge');
+        const adetGosterge = document.getElementById('adet-gosterge');
+        const kdvGosterge = document.getElementById('kdv-gosterge');
+        const genelToplam = document.getElementById('genel-toplam');
+
+        function sepetiHesapla() {
+            const fiyat = Number(birimFiyat.value);
+            const adet = Number(urunAdet.value);
+            const kdv = Number(kdvOrani.value);
+            const toplam = fiyat * adet * (1 + kdv / 100);
+
+            fiyatGosterge.value = `${fiyat} TL`;
+            adetGosterge.value = `${adet} adet`;
+            kdvGosterge.value = `%${kdv}`;
+            genelToplam.value = `${toplam.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL`;
+        }
+
+        [birimFiyat, urunAdet, kdvOrani].forEach((el) => {
+            el.addEventListener('input', sepetiHesapla);
+        });
+    </script>
+
+</body>
+
+</html>

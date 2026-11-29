@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;noframes&gt; (No Frames Fallback / Çerçevesiz Yedek İçerik) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .fallback-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0284c7;
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;noframes&gt; (Çerçevesiz Yedek İçerik) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Frameset Desteklemeyen Tarayıcılar İçin Eski Yedekleme Mekanizması ve Modern Aşamalı İyileştirme (Progressive Enhancement)</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;noframes&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Kullanımdan Kaldırıldı (Obsolete in HTML5):</strong></p>
+                <p>
+                    <code>&lt;noframes&gt;</code> etiketi, bağlı olduğu <code>&lt;frameset&gt;</code> ve
+                    <code>&lt;frame&gt;</code> etiketleriyle birlikte HTML5'ten tamamen kaldırılmıştır. Günümüzde
+                    çerçeve tabanlı sayfa düzenleri kullanılmadığı için bu etikete hiçbir ihtiyaç kalmamıştır.
+                </p>
+            </div>
+            <p>
+                <code>&lt;noframes&gt;</code>, 1990'lı yıllarda çerçeve (frame) özelliğini desteklemeyen eski tarayıcılar
+                (örneğin metin tabanlı Lynx tarayıcısı) veya çerçeveleri devre dışı bırakan kullanıcılar için
+                <code>&lt;frameset&gt;</code> içine yerleştirilen yedek (fallback) içerik bloğuydu. Çerçeve destekleyen
+                tarayıcılar bu bloğun içindekini gizler, desteklemeyenler ise <code>&lt;noframes&gt;</code> içindeki
+                <code>&lt;body&gt;</code> metnini ekrana basardı.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern Yedekleme (Fallback) Yaklaşımı</h3>
+                <div class="fallback-card">
+                    <strong>Modern Web'de Yedek İçerik Nasıl Sunulur?</strong>
+                    <p style="margin-bottom: 0;">
+                        Günümüzde çerçeve yedeklemesi yerine; JavaScript kapalıysa <code>&lt;noscript&gt;</code>,
+                        video/ses desteklenmiyorsa <code>&lt;video&gt;</code> içindeki metin ve yeni CSS özellikleri
+                        için <code>@supports</code> kuralı kullanılır.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="modern-yedekleme-tablosu">
+            <h2>2. Modern HTML5 ve CSS'te Yedekleme (Fallback) Mekanizmaları</h2>
+            <p>
+                <code>&lt;noframes&gt;</code> etiketinin kendine özgü hiçbir niteliği yoktu. Modern web standartlarında
+                farklı yetenekler için kullanılan geçerli yedekleme mekanizmaları şunlardır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Senaryo</th>
+                        <th>Modern Yöntem</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>JavaScript devre dışı bırakılmışsa</td>
+                        <td><code>&lt;noscript&gt;...&lt;/noscript&gt;</code></td>
+                        <td>Betikler çalışmadığında kullanıcıya alternatif içerik veya uyarı gösterir.</td>
+                    </tr>
+                    <tr>
+                        <td>Gömülü medya / harici nesne yüklenemezse</td>
+                        <td><code>&lt;video&gt;</code> / <code>&lt;object&gt;</code> iç metni</td>
+                        <td>Etiket içine yazılan bağlantı veya açıklama yalnızca destek yoksa görünür.</td>
+                    </tr>
+                    <tr>
+                        <td>Yeni bir CSS düzeni desteklenmiyorsa</td>
+                        <td>CSS <code>@supports (display: grid) { ... }</code></td>
+                        <td>Özellik sorgusuyla tarayıcı yeteneğine göre aşamalı stil uygular.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: Aşamalı İyileştirme Örnekleri</h2>
+            <p>
+                Modern projelerde "tarayıcınız bu özelliği desteklemiyor" mesajı vermek yerine, temel HTML içeriğinin
+                her cihazda çalışmasını sağlayıp gelişmiş özellikleri katman katman eklemek (Progressive Enhancement) esastır:
+            </p>
+
+            <pre><code>&lt;!-- 1. JavaScript kapalıysa alternatif bilgi sunma --&gt;
+&lt;noscript&gt;
+    &lt;div class="warning-box"&gt;
+        Etkileşimli grafikler için tarayıcınızda JavaScript'i etkinleştirin veya
+        &lt;a href="/veri-tablosu.html"&gt;statik veri tablosunu&lt;/a&gt; görüntüleyin.
+    &lt;/div&gt;
+&lt;/noscript&gt;
+
+&lt;!-- 2. CSS @supports ile güvenli özellik algılama --&gt;
+&lt;style&gt;
+    .panel-layout {
+        display: block; /* Temel yedek düzen */
+    }
+
+    @supports (display: grid) {
+        .panel-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 20px;
+        }
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu: <code>&lt;iframe&gt;</code> İçindeki Yedek Metin</strong></p>
+                <p>
+                    Eski tarayıcılar için <code>&lt;iframe&gt;</code> içine yazılan yedek metinler de artık neredeyse
+                    hiç kullanılmaz çünkü tüm modern tarayıcılar <code>&lt;iframe&gt;</code> destekler; bunun yerine
+                    mutlaka anlamlı bir <code>title</code> niteliği eklemek gerekir.
+                </p>
+            </div>
+        </section>
+
+        <section id="seo-ve-erisebilirlik">
+            <h2>4. SEO, Erişilebilirlik (a11y) ve Tarihsel Kötüye Kullanım</h2>
+            <div class="warning-box">
+                <p><strong>Tarihsel SEO Spam Sorunu:</strong></p>
+                <p>
+                    2000'li yılların başında birçok site sahibi <code>&lt;noframes&gt;</code> etiketini gerçek bir
+                    yedek içerik sunmak yerine, kullanıcılardan gizli anahtar kelime yığınları (keyword stuffing)
+                    eklemek için kötüye kullandı. Arama motorları bu taktiği hızla spam olarak sınıflandırdı ve
+                    <code>&lt;noframes&gt;</code> içeriğine verilen değeri sıfırladı.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Tekil İçerik İlkesi:</strong> Çerçevesiz, doğrudan semantik HTML5 ile yazılmış bir sayfa hem ekran okuyucular hem de arama motorları için ekstra yedek bloğa ihtiyaç duymadan doğal olarak erişilebilirdir.</li>
+            </ul>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (HTML 4 Frameset)</h3>
+                    <pre><code>&lt;frameset cols="200,*"&gt;
+    &lt;frame src="menu.html"&gt;
+    &lt;frame src="icerik.html"&gt;
+    &lt;noframes&gt;
+        &lt;body&gt;
+            &lt;p&gt;Tarayıcınız çerçeveleri desteklemiyor.&lt;/p&gt;
+        &lt;/body&gt;
+    &lt;/noframes&gt;
+&lt;/frameset&gt;</code></pre>
+                    <p><small><em>*HTML5'te tamamen kaldırılmıştır; gereksiz ve geçersizdir.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (Standart HTML5)</h3>
+                    <pre><code>&lt;body&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Ana İçerik&lt;/h1&gt;
+        &lt;p&gt;Tüm cihazlarda doğrudan çalışır.&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+                    <p><small><em>*Çerçeve bağımlılığı olmadığı için yedek çerçeve bloğuna gerek kalmaz.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

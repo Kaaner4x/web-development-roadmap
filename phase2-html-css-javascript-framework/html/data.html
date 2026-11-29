@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;data&gt; (Machine-Readable Data / Makine Okunabilir Veri) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;data&gt; Özel Demo Stilleri */
+        .product-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .product-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+
+        .sku-pill {
+            font-size: 0.8em;
+            color: #475569;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .demo-btn {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 8px;
+        }
+
+        .demo-btn:hover {
+            background-color: #1f6694;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;data&gt; (Machine-Readable Data / Makine Okunabilir Veri) Etiketi Kapsamlı Rehberi</h1>
+            <p>İnsan Okunabilir Metni Makine Okunabilir <code>value</code> Değeriyle Eşleştirme, DOM Erişimi ve &lt;time&gt; Farkı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;data&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;data&gt;</code> etiketi, kullanıcıya gösterilen <strong>insan okunabilir bir içeriği</strong>,
+                yazılımların, betiklerin (JavaScript) ve arama botlarının kolayca işleyebileceği <strong>makine okunabilir bir
+                karşılıkla (<code>value</code> niteliği)</strong> eşleştirmek için kullanılır.
+            </p>
+            <p>
+                Örneğin bir e-ticaret sayfasında kullanıcı "Kablosuz Mekanik Klavye" metnini görürken, bu metnin arka plandaki
+                stok kodu (<code>SKU-9042</code>) veya bir tablodaki "1,5 Milyon TL" ifadesinin ham sayısal değeri
+                (<code>1500000</code>) <code>&lt;data value="..."&gt;</code> içinde saklanabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Ürün Listesi ve JavaScript ile <code>value</code> Okuma</h3>
+                <ul class="product-list" id="demo-products">
+                    <li>
+                        <data value="SKU-1042">Kablosuz Ergonomik Fare</data>
+                        <span class="sku-pill">value: SKU-1042</span>
+                    </li>
+                    <li>
+                        <data value="SKU-2088">27 inç 4K IPS Monitör</data>
+                        <span class="sku-pill">value: SKU-2088</span>
+                    </li>
+                    <li>
+                        <data value="SKU-3195">USB-C Çoklayıcı İstasyonu</data>
+                        <span class="sku-pill">value: SKU-3195</span>
+                    </li>
+                </ul>
+                <button class="demo-btn" type="button" onclick="showDataValues()">DOM'dan <code>value</code> Değerlerini Oku</button>
+                <p id="data-output" style="margin: 10px 0 0 0; font-size: 0.92em; color: #0f766e;"></p>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Zorunlu Nitelik (value) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;data&gt;</code> etiketinin tek özel ve <strong>zorunlu</strong> niteliği <code>value</code> niteliğidir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Zorunlu mu?</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>value</code></td>
+                        <td>Evet (Zorunlu)</td>
+                        <td>Etiket içindeki metnin makine okunabilir karşılığını tutar (SKU kodu, ham sayı, ISO ülke/para kodu, puan vb.). JavaScript'te <code>element.value</code> özelliği ile doğrudan okunur.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>/* &lt;data&gt; etiketinin özel bir görsel varsayılan stili yoktur */
+data {
+    /* Satır içi (inline) eleman olarak düz metin gibi görünür */
+}</code></pre>
+            <p>
+                Tarayıcılar <code>&lt;data&gt;</code> etiketine görsel olarak hiçbir ekstra stil (kalınlık, renk, alt çizgi vb.)
+                uygulamaz. Tamamen anlamsal ve veri taşıma odaklıdır.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: Tablolarda Sayısal Sıralama (Sorting)</h3>
+            <p>
+                Kullanıcıya "2,4 Milyon" veya "450 Bin" gibi okunaklı metinler gösterirken, JavaScript sıralama algoritmasının
+                metin ayrıştırmakla uğraşmadan doğrudan <code>dataEl.value</code> üzerinden sayısal sıralama yapmasını sağlar:
+            </p>
+            <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Şehir&lt;/th&gt;&lt;th&gt;Nüfus&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;İstanbul&lt;/td&gt;
+            &lt;td&gt;&lt;data value="15655924"&gt;15,6 Milyon&lt;/data&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Ankara&lt;/td&gt;
+            &lt;td&gt;&lt;data value="5803482"&gt;5,8 Milyon&lt;/data&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+            <h3>Senaryo B: CSS <code>attr()</code> ve JavaScript <code>HTMLDataElement</code> Erişimi</h3>
+            <pre><code>&lt;!-- E-ticaret ürün kartında SKU eşleştirmesi --&gt;
+&lt;ul&gt;
+    &lt;li&gt;&lt;data value="978-975-08-0294-2"&gt;Tutunamayanlar&lt;/data&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;data value="978-975-07-1938-7"&gt;Kürk Mantolu Madonna&lt;/data&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;script&gt;
+    const kitaplar = document.querySelectorAll('li data');
+    kitaplar.forEach(item =&gt; {
+        console.log(item.textContent, '-&gt; ISBN:', item.value);
+    });
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. &lt;data&gt; vs &lt;time&gt; vs <code>data-*</code> Nitelikleri</h2>
+            <p>
+                Geliştiricilerin en sık karıştırdığı üç yapının farkı aşağıda özetlenmiştir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yapı</th>
+                        <th>Ne Zaman Kullanılır?</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;data value="..."&gt;</code></td>
+                        <td>Metnin makine okunabilir karşılığı <strong>tarih/saat dışındaki</strong> genel verilerse (SKU, sayı, kod).</td>
+                        <td><code>&lt;data value="499.90"&gt;499,90 TL&lt;/data&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;time datetime="..."&gt;</code></td>
+                        <td>Veri bir <strong>tarih, saat veya süre</strong> ise mutlaka <code>&lt;time&gt;</code> kullanılmalıdır.</td>
+                        <td><code>&lt;time datetime="2026-11-28"&gt;28 Kasım 2026&lt;/time&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>data-*</code> nitelikleri</td>
+                        <td>Sadece kendi uygulamanızın özel JS/CSS mantığı için herhangi bir elemana özel veri eklerken.</td>
+                        <td><code>&lt;button data-modal-id="login"&gt;Giriş&lt;/button&gt;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) ve Tarayıcı Desteği:</strong></p>
+                <p>
+                    <code>&lt;data&gt;</code> tüm modern tarayıcılarda tam desteklenir. Ekran okuyucular <code>value</code>
+                    niteliğini değil, etiketin içindeki insan okunabilir metni seslendirir; böylece kullanıcılar ham kodlarla
+                    rahatsız edilmez.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Tarih ve Saatler İçin &lt;data&gt; Kullanmayın!</strong></p>
+                <p>
+                    HTML5 spesifikasyonu açıkça belirtir: İçerik bir tarih, saat veya zaman aralığıysa <code>&lt;data&gt;</code>
+                    yerine <code>&lt;time&gt;</code> etiketi kullanılmalıdır. Ayrıca <code>value</code> niteliği olmadan
+                    <code>&lt;data&gt;</code> yazmak geçersiz HTML'dir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #ef4444; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Tarih için &lt;data&gt; kullanmak --&gt;
+&lt;data value="2026-05-19"&gt;19 Mayıs 2026&lt;/data&gt;
+
+&lt;!-- 2. Zorunlu value niteliğini unutmak --&gt;
+&lt;data&gt;SKU-1042&lt;/data&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #22c55e; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Tarih için &lt;time&gt; kullanmak --&gt;
+&lt;time datetime="2026-05-19"&gt;19 Mayıs 2026&lt;/time&gt;
+
+&lt;!-- 2. İnsan okunabilir metin + value --&gt;
+&lt;data value="SKU-1042"&gt;Ergonomik Fare&lt;/data&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showDataValues() {
+            const items = document.querySelectorAll('#demo-products data');
+            const summary = Array.from(items)
+                .map(el => `${el.textContent} (${el.value})`)
+                .join(' | ');
+            document.getElementById('data-output').textContent = 'Okunan değerler: ' + summary;
+        }
+    </script>
+
+</body>
+
+</html>

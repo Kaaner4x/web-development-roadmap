@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;li&gt; (List Item / Liste Öğesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .rich-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .rich-list li {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+
+        .rich-list h4 {
+            margin: 0 0 6px 0;
+            color: #2c3e50;
+        }
+
+        .rich-list p {
+            margin: 0;
+            font-size: 0.92em;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;li&gt; (List Item / Liste Öğesi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Liste Öğesi Semantiği, &lt;ol&gt; İçinde value Niteliği, İçerik Modeli ve Erişilebilirlik Standartları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;li&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;li&gt;</code> etiketi, İngilizce <strong>List Item (Liste Öğesi)</strong> ifadesinin kısaltmasıdır.
+                Bir listedeki tekil bir maddeyi temsil eder ve <strong>yalnızca geçerli bir liste kapsayıcısının içinde</strong>
+                kullanılabilir:
+            </p>
+            <ul>
+                <li><code>&lt;ol&gt;</code> (Sıralı Liste)</li>
+                <li><code>&lt;ul&gt;</code> (Sırasız Liste)</li>
+                <li><code>&lt;menu&gt;</code> (Etkileşimli Komut Listesi)</li>
+            </ul>
+            <p>
+                <code>&lt;li&gt;</code> bir <strong>Flow Content</strong> kapsayıcısıdır; yani içine sadece düz metin değil,
+                paragraflar (<code>&lt;p&gt;</code>), başlıklar, görseller, butonlar ve hatta başka iç içe listeler yerleştirebilirsiniz.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Üç Geçerli Ebeveyn İçinde &lt;li&gt;</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong><code>&lt;ol&gt;</code> içinde:</strong>
+                        <ol>
+                            <li>İlk adım</li>
+                            <li>İkinci adım</li>
+                        </ol>
+                    </div>
+                    <div class="comparison-col">
+                        <strong><code>&lt;ul&gt;</code> içinde:</strong>
+                        <ul>
+                            <li>Birinci madde</li>
+                            <li>İkinci madde</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-varsayilan-stiller">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Durum</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>value</code></td>
+                        <td>Aktif (HTML5) — Yalnızca <code>&lt;ol&gt;</code> içinde</td>
+                        <td>Bir tam sayı alır ve o <code>&lt;li&gt;</code> öğesinin sıra numarasını doğrudan değiştirir. <strong>Kendinden sonra gelen tüm <code>&lt;li&gt;</code> öğeleri bu yeni değerden itibaren saymaya devam eder.</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>type</code></td>
+                        <td>Kullanımdan Kaldırıldı (Deprecated)</td>
+                        <td>Eski HTML sürümlerinde tekil öğenin işaretçi tipini değiştirirdi. Modern web'de yerine CSS <code>list-style-type</code> kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;li&gt; Stili */
+li {
+    display: list-item;   /* Blok kutu + ::marker işaretçi kutusu üretir */
+    text-align: match-parent;
+}</code></pre>
+            <p>
+                <code>display: list-item;</code> değeri, <code>&lt;li&gt;</code> öğesini sıradan bir blok elemandan ayırır ve tarayıcının
+                otomatik olarak bir <code>::marker</code> sözde öğesi (madde işareti veya sayı) oluşturmasını sağlar.
+            </p>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>A. `&lt;ol&gt;` İçinde `value` Niteliği ile Numaralandırma Atlama</h3>
+            <p>
+                Bazı maddelerin çıkarıldığı veya belirli bir numaradan devam etmesi gereken kanun maddeleri, yarışma sıralamaları
+                veya sürüm notlarında <code>value</code> niteliği büyük kolaylık sağlar:
+            </p>
+            <pre><code>&lt;ol&gt;
+    &lt;li&gt;Madde 1: Giriş&lt;/li&gt;
+    &lt;li&gt;Madde 2: Kapsam&lt;/li&gt;
+    &lt;li value="10"&gt;Madde 10: Özel Hükümler (3-9 arası yürürlükten kaldırıldı)&lt;/li&gt;
+    &lt;li&gt;Madde 11: Otomatik olarak 10'dan sonra devam eder&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+            <div class="demo-container">
+                <strong>Canlı <code>value</code> Çıktısı:</strong>
+                <ol>
+                    <li>Giriş</li>
+                    <li>Kapsam</li>
+                    <li value="10">Özel Hükümler (<code>value="10"</code> ile atlandı)</li>
+                    <li>Yürürlük (otomatik olarak 11 oldu)</li>
+                </ol>
+            </div>
+
+            <h3>B. Zengin İçerikli (Flow Content) Liste Öğeleri</h3>
+            <p>
+                Bir blog yazısı listesi veya bildirim akışı gibi bileşenlerde her kartı <code>&lt;li&gt;</code> içine almak hem semantik
+                hem de erişilebilir bir yapı sunar:
+            </p>
+            <div class="demo-container">
+                <ul class="rich-list" role="list">
+                    <li>
+                        <h4>Yeni Sürüm Yayınlandı (v2.4)</h4>
+                        <p>Performans iyileştirmeleri ve erişilebilirlik güncellemeleri içerir.</p>
+                    </li>
+                    <li>
+                        <h4>Güvenlik Yaması Uygulandı</h4>
+                        <p>Oturum belirteçleri için ek doğrulama katmanı devreye alındı.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="erisebilirlik-ve-tarayici">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Ekran Okuyucu Deneyimi:</strong></p>
+                <ul>
+                    <li><strong>Örtük ARIA Rolü:</strong> Geçerli bir <code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code> veya <code>&lt;menu&gt;</code> içinde bulunduğunda <code>role="listitem"</code> rolünü üstlenir.</li>
+                    <li><strong>Konum Bildirimi:</strong> Ekran okuyucular kullanıcıya listedeki toplam öğe sayısını ve o an hangi öğede olduğunu (örneğin <em>"4 öğeden 2.si"</em>) bildirir; ayrıca klavye kısayollarıyla öğeler arasında hızlıca zıplamaya olanak tanır.</li>
+                    <li><strong><code>value</code> Desteği:</strong> <code>&lt;ol&gt;</code> içindeki <code>value</code> niteliği tüm modern tarayıcılar tarafından eksiksiz desteklenir.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Sık Yapılan Hatalar ve Doğru Yaklaşımlar:</strong></p>
+                <ol>
+                    <li><strong><code>&lt;li&gt;</code> Etiketini Ebeveyn Liste Olmadan Kullanmak:</strong> Doğrudan <code>&lt;div&gt;</code> veya <code>&lt;body&gt;</code> içine <code>&lt;li&gt;</code> yazmak geçersiz HTML'dir ve erişilebilirlik ağacında <code>listitem</code> rolünün kopmasına neden olur.</li>
+                    <li><strong><code>&lt;ul&gt;</code> İçinde <code>value</code> Kullanmak:</strong> <code>value</code> niteliği yalnızca <code>&lt;ol&gt;</code> içinde anlamlıdır; <code>&lt;ul&gt;</code> veya <code>&lt;menu&gt;</code> içinde hiçbir etkisi yoktur.</li>
+                    <li><strong><code>&lt;li&gt;</code> Kardeşi Olarak <code>&lt;hr&gt;</code> veya <code>&lt;div&gt;</code> Eklemek:</strong> Liste öğeleri arasında görsel ayırıcı gerekiyorsa araya <code>&lt;hr&gt;</code> koymak yerine CSS <code>border-bottom</code> kullanın.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

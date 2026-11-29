@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;image&gt; (Eski Görsel Etiketi) Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .parser-output {
+            font-family: monospace;
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;image&gt; (Eski Görsel Etiketi) Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>HTML5 Ayrıştırıcısının (Parser) &lt;image&gt; → &lt;img&gt; Otomatik Dönüşümü, SVG &lt;image&gt; İstisnası ve Modern &lt;img&gt;</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-parser-davranisi">
+            <h2>1. <code>&lt;image&gt;</code> Etiketinin Tanımı ve HTML Ayrıştırıcı Davranışı</h2>
+            <p>
+                <code>&lt;image&gt;</code> etiketi, HTML'in çok eski sürümlerinde geliştiricilerin <code>&lt;img&gt;</code>
+                yerine yanlışlıkla sık sık <code>&lt;image&gt;</code> yazması nedeniyle eski tarayıcılar tarafından
+                <code>&lt;img&gt;</code> etiketi için bir <strong>takma ad (alias)</strong> olarak desteklenmiştir.
+            </p>
+            <p>
+                İşin en ilginç teknik detayı WHATWG HTML5 ayrıştırma (parsing) algoritmasında gizlidir: Tarayıcı HTML
+                bağlamında bir <code>&lt;image&gt;</code> başlangıç etiketi gördüğünde bunu <strong>ayrıştırma hatası (parse error)</strong>
+                kabul eder, ancak geriye dönük uyumluluk gereği etiket adını anında <code>&lt;img&gt;</code> olarak değiştirir
+                ve DOM ağacına bir <code>HTMLImageElement</code> düğümü ekler!
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: HTML Ayrıştırıcısı <code>&lt;image&gt;</code> Etiketini Nasıl Dönüştürür?</h3>
+                <p>Aşağıdaki küçük JavaScript testi, <code>DOMParser</code> ile <code>&lt;image src="..."&gt;</code> metnini ayrıştırıp ortaya çıkan gerçek DOM etiket adını gösterir:</p>
+                <div class="parser-output" id="parserResult">Ayrıştırılıyor...</div>
+            </div>
+        </section>
+
+        <section id="svg-istisnasi">
+            <h2>2. Kritik Ayrım: HTML <code>&lt;image&gt;</code> vs SVG <code>&lt;image&gt;</code></h2>
+            <p>
+                HTML bağlamında <code>&lt;image&gt;</code> etiketi kesinlikle geçersiz ve kullanımdan kaldırılmış olsa da,
+                <strong><code>&lt;svg&gt;</code> etiketinin içinde</strong> yer alan <code>&lt;image&gt;</code> etiketi
+                tamamen geçerli ve modern bir <strong>SVG standardı</strong> öğesidir!
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bağlam (Namespace)</th>
+                        <th>Etiket</th>
+                        <th>Durum</th>
+                        <th>DOM Arayüzü</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML Belgesi (<code>text/html</code>)</td>
+                        <td><code>&lt;image&gt;</code></td>
+                        <td>Kullanımdan Kaldırıldı (Parser hatası)</td>
+                        <td>Ayrıştırıcı tarafından <code>&lt;img&gt;</code> (<code>HTMLImageElement</code>) yapılır</td>
+                    </tr>
+                    <tr>
+                        <td>HTML Belgesi (<code>text/html</code>)</td>
+                        <td><code>&lt;img&gt;</code></td>
+                        <td>Aktif HTML5 Standardı</td>
+                        <td><code>HTMLImageElement</code></td>
+                    </tr>
+                    <tr>
+                        <td>SVG İçeriği (<code>&lt;svg&gt;...&lt;/svg&gt;</code>)</td>
+                        <td><code>&lt;image&gt;</code></td>
+                        <td>Aktif SVG 2 Standardı (Geçerli!)</td>
+                        <td><code>SVGImageElement</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Modern Kod Örnekleri</h2>
+            <p>
+                HTML belgelerinde görsel eklerken daima modern <code>&lt;img&gt;</code> (veya duyarlı sanat yönlendirmesi için
+                <code>&lt;picture&gt;</code> + <code>&lt;img&gt;</code>) kullanılmalıdır. SVG içinde raster görsel gömülürken ise
+                <code>&lt;image href="..."&gt;</code> kullanılır:
+            </p>
+
+            <pre><code>&lt;!-- 1. HTML'de Doğru Modern Görsel Kullanımı --&gt;
+&lt;img
+    src="manzara.webp"
+    alt="Gün batımında Kapadokya vadisi"
+    width="800"
+    height="450"
+    loading="lazy"
+    decoding="async"&gt;
+
+&lt;!-- 2. SVG İçinde Geçerli &lt;image&gt; Kullanımı --&gt;
+&lt;svg viewBox="0 0 200 100" width="200" height="100" role="img" aria-label="SVG görsel örneği"&gt;
+    &lt;image href="logo.png" x="10" y="10" width="180" height="80" /&gt;
+&lt;/svg&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve XHTML/XML Farkı</h2>
+            <div class="warning-box">
+                <p><strong>XHTML / XML ve JSX (React) Uyarısı:</strong></p>
+                <p>
+                    Tarayıcının <code>&lt;image&gt;</code> etiketini <code>&lt;img&gt;</code> olarak düzeltmesi yalnızca
+                    esnek <code>text/html</code> ayrıştırıcısında çalışır. <strong>XHTML (<code>application/xhtml+xml</code>)</strong>,
+                    <strong>React (JSX)</strong> veya <strong>Vue/Angular</strong> şablonlarında <code>&lt;image&gt;</code>
+                    yazmak kırık DOM öğelerine, derleyici uyarılarına veya hiç görünmeyen resimlere yol açar.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik ve Performans İpucu:</strong></p>
+                <p>
+                    Modern <code>&lt;img&gt;</code> etiketinde daima anlamlı bir <code>alt</code> niteliği (dekoratif
+                    görsellerde <code>alt=""</code>), düzen kaymasını (CLS) önlemek için <code>width</code> ve
+                    <code>height</code> nitelikleri ile performans için <code>loading="lazy"</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanılmamalı ve Modern HTML5 Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma / Yasaklanma Nedeni:</strong></p>
+                <p>
+                    <code>&lt;image&gt;</code> hiçbir zaman resmi bir HTML etiketi olmamıştır; yalnızca 1990'lardaki yazım
+                    hatalarını kurtarmak için tarayıcı ayrıştırıcılarına eklenmiş tarihsel bir kurtarma kuralıdır.
+                    W3C HTML doğrulayıcıları bunu kesin hata sayar ve modern çerçevelerle uyumsuzdur.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski / Hatalı Kullanım</h3>
+                    <pre><code>&lt;!-- KULLANMAYIN: Ayrıştırıcı hatası --&gt;
+&lt;image src="urun.jpg" alt="Ürün"&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;!-- ÖNERİLEN: Standart &lt;img&gt; --&gt;
+&lt;img
+  src="urun.jpg"
+  alt="Ürün"
+  width="600"
+  height="400"
+  loading="lazy"&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString('<image src="ornek.png" alt="Test">', 'text/html');
+            const node = doc.body.firstElementChild;
+            document.getElementById('parserResult').textContent =
+                'Girdi HTML  : <image src="ornek.png" alt="Test">\n' +
+                'DOM tagName : ' + node.tagName + ' (Ayrıştırıcı otomatik olarak IMG yaptı!)\n' +
+                'DOM Çıktısı : ' + node.outerHTML;
+        })();
+    </script>
+
+</body>
+
+</html>

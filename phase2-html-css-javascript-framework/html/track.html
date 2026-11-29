@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;track&gt; (Text Track / Zamanlanmış Medya Metin Parçası) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* WebVTT Simülasyon Kutusu */
+        .vtt-stage {
+            position: relative;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            border-radius: 8px;
+            height: 190px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .vtt-cue-preview {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fde047;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            max-width: 90%;
+        }
+
+        .vtt-meta-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;track&gt; (Text Track) Etiketi Kapsamlı Rehberi</h1>
+            <p>WebVTT (<code>.vtt</code>) Altyazılar, İşitme Engelli Açıklamaları (Captions), Video Bölümleri (Chapters), <code>kind</code>, <code>srclang</code> ve CSS <code>::cue</code></p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;track&gt;` Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;track&gt;</code> etiketi, <code>&lt;video&gt;</code> ve <code>&lt;audio&gt;</code> medya
+                öğelerinin içine yerleştirilen ve medyaya <strong>zaman senkronlu metin parçaları (timed text tracks)</strong>
+                ekleyen <strong>boş (void)</strong> bir HTML5 öğesidir.
+            </p>
+            <p>
+                Tarayıcılar tarafından standart olarak <strong>WebVTT (Web Video Text Tracks — <code>.vtt</code>)</strong>
+                dosya formatı desteklenir. Yalnızca çeviri altyazıları için değil; işitme engelli açıklamaları
+                (<code>captions</code>), görme engelli sahne betimlemeleri (<code>descriptions</code>), video bölüm
+                başlıkları (<code>chapters</code>) ve JavaScript ile işlenecek senkronize üst veriler
+                (<code>metadata</code>) için de kullanılır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Görsel Önizleme: CSS <code>::cue</code> ile Stilize Edilmiş WebVTT Altyazı Görünümü</h3>
+                <div class="vtt-stage">
+                    <span class="vtt-meta-tag">CC • Türkçe (tr) • default</span>
+                    <div class="vtt-cue-preview">
+                        [Klavye sesi] Şimdi &lt;track&gt; etiketiyle WebVTT altyazımızı bağlıyoruz.
+                    </div>
+                </div>
+                <p style="font-size: 0.88em; color: #475569; margin: 10px 0 0;">
+                    <em>Yukarıdaki görünüm, bir <code>&lt;video&gt;</code> öğesi içinde <code>video::cue</code> sözde öğesiyle özelleştirilmiş WebVTT altyazı katmanını temsil eder.</em>
+                </p>
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler (Attributes) ve <code>kind</code> Türleri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Zorunluluk</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td>Zorunlu</td>
+                        <td><code>.vtt</code> (WebVTT) dosyasının URL yolu. Aynı kökende (same-origin) olmalı veya <code>crossorigin</code> ile CORS izni verilmelidir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>kind</code></td>
+                        <td>Opsiyonel (Varsayılan: <code>subtitles</code>)</td>
+                        <td>Metin parçasının türünü belirtir: <code>subtitles</code>, <code>captions</code>, <code>descriptions</code>, <code>chapters</code>, <code>metadata</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>srclang</code></td>
+                        <td><code>kind="subtitles"</code> ise zorunlu</td>
+                        <td>BCP 47 dil kodu (ör. <code>tr</code>, <code>en</code>, <code>de</code>, <code>ja</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>label</code></td>
+                        <td>Önerilen</td>
+                        <td>Video oynatıcının altyazı seçim menüsünde kullanıcıya gösterilen okunabilir ad (ör. <code>Türkçe</code>, <code>English (CC)</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>default</code></td>
+                        <td>Boolean</td>
+                        <td>Kullanıcının farklı bir tercihi yoksa bu parçanın varsayılan olarak etkinleştirilmesini ister. Her medya öğesinde <strong>en fazla bir</strong> <code>&lt;track&gt;</code> üzerinde olmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>5 Farklı <code>kind</code> Değerinin Karşılaştırması</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><code>kind</code> Değeri</th>
+                        <th>Hedef Kitle / Kullanım Amacı</th>
+                        <th>Ekranda Görünür mü?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>subtitles</code></td>
+                        <td>Diyalogların başka bir dile çevirisi (ses duyulabiliyor varsayılır).</td>
+                        <td>Evet</td>
+                    </tr>
+                    <tr>
+                        <td><code>captions</code></td>
+                        <td>İşitme engelli veya sessiz ortamda izleyenler için diyalog + ses efektleri + konuşmacı bilgisi.</td>
+                        <td>Evet</td>
+                    </tr>
+                    <tr>
+                        <td><code>descriptions</code></td>
+                        <td>Görme engelli kullanıcılar için görsel olayların metin betimlemesi (ekran okuyucu tarafından okunur).</td>
+                        <td>Hayır (Seslendirilir)</td>
+                    </tr>
+                    <tr>
+                        <td><code>chapters</code></td>
+                        <td>Videonun zaman çizelgesinde bölüm başlıkları ve hızlı gezinme işaretçileri.</td>
+                        <td>Oynatıcı menüsünde</td>
+                    </tr>
+                    <tr>
+                        <td><code>metadata</code></td>
+                        <td>JavaScript <code>TextTrack</code> API ile yakalanacak JSON/veri işaretçileri (ör. zamanlı slayt değişimi).</td>
+                        <td>Hayır (JS ile işlenir)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve WebVTT Formatı</h2>
+
+            <h3>Senaryo A: Çok Dilli Altyazı ve Bölüm Parçaları Bağlama</h3>
+            <pre><code>&lt;video controls width="960" height="540" crossorigin="anonymous"&gt;
+    &lt;source src="/media/egitim.webm" type="video/webm"&gt;
+    &lt;source src="/media/egitim.mp4" type="video/mp4"&gt;
+
+    &lt;!-- Varsayılan Türkçe İşitme Engelli Açıklamalı Altyazı --&gt;
+    &lt;track
+        kind="captions"
+        src="/vtt/egitim-tr.vtt"
+        srclang="tr"
+        label="Türkçe (CC)"
+        default
+    &gt;
+
+    &lt;!-- İngilizce Çeviri Altyazısı --&gt;
+    &lt;track
+        kind="subtitles"
+        src="/vtt/egitim-en.vtt"
+        srclang="en"
+        label="English"
+    &gt;
+
+    &lt;!-- Bölüm İşaretçileri --&gt;
+    &lt;track
+        kind="chapters"
+        src="/vtt/egitim-bolumler.vtt"
+        srclang="tr"
+        label="Bölümler"
+    &gt;
+&lt;/video&gt;</code></pre>
+
+            <h3>Senaryo B: Geçerli Bir WebVTT (<code>egitim-tr.vtt</code>) Dosyası Nasıl Yazılır?</h3>
+            <p>
+                Her WebVTT dosyası mutlaka ilk satırda <code>WEBVTT</code> başlığıyla başlamalı, ardından bir boş satır
+                bırakılmalıdır. Zaman damgalarında nokta (<code>.</code>) ile milisaniye ayrılır (SRT'deki virgül
+                <code>,</code> yerine!):
+            </p>
+            <pre><code>WEBVTT
+
+00:00:01.000 --&gt; 00:00:04.500
+[Hafif giriş müziği]
+Merhaba, HTML5 medya rehberine hoş geldiniz.
+
+00:00:05.000 --&gt; 00:00:09.250 align:center line:85%
+&lt;v Eğitmen&gt;Bugün &lt;b&gt;&amp;lt;track&amp;gt;&lt;/b&gt; etiketini ve WebVTT formatını öğreniyoruz.</code></pre>
+
+            <h3>Senaryo C: CSS <code>::cue</code> ile Altyazıları Özelleştirme</h3>
+            <pre><code>video::cue {
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #fde047;
+    font-family: system-ui, sans-serif;
+    font-size: 1.1rem;
+}
+
+video::cue(b) {
+    color: #38bdf8;
+}</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve CORS / Sunucu Ayarları</h2>
+            <div class="note-box">
+                <p><strong>Sunucu MIME Tipi ve CORS Gereksinimi:</strong></p>
+                <p>
+                    Web sunucunuzun <code>.vtt</code> dosyalarını <code>Content-Type: text/vtt; charset=utf-8</code>
+                    başlığıyla sunması gerekir. Ayrıca <code>.vtt</code> dosyası farklı bir alan adında (CDN'de)
+                    barındırılıyorsa, <code>&lt;video crossorigin="anonymous"&gt;</code> eklenmeden ve CDN'den
+                    <code>Access-Control-Allow-Origin</code> başlığı dönmeden tarayıcı altyazıyı güvenlik nedeniyle
+                    <strong>sessizce engeller</strong>!
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong><code>subtitles</code> vs <code>captions</code> Farkını Doğru Seçin:</strong></p>
+                <p>
+                    Erişilebilirlik denetimlerinde (WCAG 1.2.2) ses efektlerini ve konuşmacı değişikliklerini içeren
+                    parçalar mutlaka <code>kind="captions"</code> olarak işaretlenmelidir; yalnızca çeviri metinleri için
+                    <code>kind="subtitles"</code> kullanılmalıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>En Yaygın 3 Hata:</strong> (1) <code>.vtt</code> yerine tarayıcıların desteklemediği
+                <code>.srt</code> dosyası bağlamak, (2) birden fazla <code>&lt;track&gt;</code> öğesine aynı anda
+                <code>default</code> yazmak, (3) <code>&lt;track&gt;</code> etiketini <code>&lt;source&gt;</code>
+                etiketlerinin üstüne koymak yerine doğru sırayı bozmak veya <code>file://</code> protokolünde CORS
+                hatasına takılmak.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;video controls src="ders.mp4"&gt;
+    &lt;!-- .srt desteklenmez, srclang eksik --&gt;
+    &lt;track src="altyazi.srt" default&gt;
+    &lt;!-- İkinci default geçersizdir --&gt;
+    &lt;track src="en.vtt" kind="subtitles" default&gt;
+&lt;/video&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;video controls crossorigin="anonymous"&gt;
+    &lt;source src="ders.mp4" type="video/mp4"&gt;
+    &lt;track src="tr.vtt" kind="captions" srclang="tr" label="Türkçe" default&gt;
+    &lt;track src="en.vtt" kind="subtitles" srclang="en" label="English"&gt;
+&lt;/video&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;tbody&gt; (Table Body / Tablo Gövdesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .multi-tbody-demo {
+            background: #ffffff;
+        }
+
+        .multi-tbody-demo thead th {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+
+        .multi-tbody-demo tbody.group-frontend {
+            border-top: 3px solid #3498db;
+        }
+
+        .multi-tbody-demo tbody.group-backend {
+            border-top: 3px solid #16a085;
+        }
+
+        .multi-tbody-demo tbody tr.group-header th {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.95em;
+            letter-spacing: 0.02em;
+        }
+
+        .multi-tbody-demo tbody.group-backend tr.group-header th {
+            background-color: #ecfdf5;
+            color: #047857;
+        }
+
+        .multi-tbody-demo tbody:hover {
+            background-color: #fafcff;
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;tbody&gt; (Table Body / Tablo Gövdesi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tablo Veri Satırlarını Gruplama, Çoklu &lt;tbody&gt; Mimarisi, Otomatik DOM Enjeksiyonu ve CSS/Print Davranışları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;tbody&gt;</code> Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;tbody&gt;</code> (Table Body / Tablo Gövdesi) etiketi, bir HTML <code>&lt;table&gt;</code> içindeki
+                <strong>asıl veri satırlarını (<code>&lt;tr&gt;</code>)</strong> mantıksal bir grup altında kapsüller.
+                <code>&lt;thead&gt;</code> (başlık bölümü) ve <code>&lt;tfoot&gt;</code> (alt toplam/özet bölümü) ile birlikte
+                tablonun üç ana yapısal katmanından birini oluşturur.
+            </p>
+            <p>
+                Pek çok geliştirici bir tabloda yalnızca tek bir <code>&lt;tbody&gt;</code> kullanılabileceğini düşünür;
+                oysa HTML5 standardı, ilgili veri kümelerini kendi içinde bölümlemek için <strong>aynı tabloda birden fazla <code>&lt;tbody&gt;</code> kullanılmasına</strong>
+                açıkça izin verir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Temel <code>&lt;tbody&gt;</code> Kullanımı</h3>
+                <table style="background: #ffffff; margin: 10px 0 0;">
+                    <thead>
+                        <tr>
+                            <th scope="col">Sipariş No</th>
+                            <th scope="col">Müşteri</th>
+                            <th scope="col" class="num">Tutar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1041</td>
+                            <td>Zeynep Kaya</td>
+                            <td class="num">1.250,00 TL</td>
+                        </tr>
+                        <tr>
+                            <td>#1042</td>
+                            <td>Mert Demir</td>
+                            <td class="num">890,00 TL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                HTML5 ile birlikte eski sunumsal niteliklerin tamamı kaldırıldığı için <code>&lt;tbody&gt;</code>
+                etiketinin kendine özgü modern bir niteliği yoktur; tüm <strong>Global Nitelikleri</strong>
+                (<code>id</code>, <code>class</code>, <code>data-*</code>, <code>aria-*</code>, <code>hidden</code> vb.) kabul eder.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Durum</th>
+                        <th>Açıklama / Modern Alternatif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Global Nitelikler (<code>class</code>, <code>id</code>, <code>data-*</code>)</td>
+                        <td>Geçerli (HTML5)</td>
+                        <td>CSS stillendirme, JavaScript DOM erişimi (ör. <code>table.tBodies</code>) ve veri gruplama için kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>align</code>, <code>valign</code>, <code>char</code>, <code>charoff</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td>Yerine CSS <code>text-align</code> ve <code>vertical-align</code> özellikleri kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;tbody&gt; Stili */
+tbody {
+    display: table-row-group;
+    vertical-align: middle;
+    border-color: inherit;
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Kritik DOM Davranışı: Örtük (Implicit) <code>&lt;tbody&gt;</code> Enjeksiyonu</strong></p>
+                <p>
+                    HTML kaynak kodunda <code>&lt;table&gt;</code> içine doğrudan <code>&lt;tr&gt;</code> yazsanız bile,
+                    tarayıcı HTML ayrıştırıcısı (parser) DOM ağacını oluştururken bu satırları otomatik olarak bir
+                    <code>&lt;tbody&gt;</code> içine sarar! Bu yüzden CSS'te <code>table &gt; tr</code> seçicisi
+                    beklediğiniz gibi çalışmaz; her zaman <code>&lt;tbody&gt;</code> etiketini açıkça yazın.
+                </p>
+            </div>
+        </section>
+
+        <section id="coklu-tbody-ve-senaryolar">
+            <h2>3. Gerçek Dünya Senaryosu: Birden Fazla <code>&lt;tbody&gt;</code> ile Kategori Gruplama</h2>
+            <p>
+                Büyük veri tablolarında (örneğin departman bazlı çalışan listesi, çeyrek dönemlik finansal veriler veya
+                kategori bazlı ürün katalogları) her mantıksal grup için ayrı bir <code>&lt;tbody&gt;</code> kullanmak hem
+                semantik yapıyı güçlendirir hem de CSS ve JavaScript ile grup bazlı işlem yapmayı (aç/kapa, kenarlık ayırıcı,
+                grup vurgusu) son derece kolaylaştırır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Çoklu <code>&lt;tbody&gt;</code> ile Ekip Bazlı Görev Dağılımı</h3>
+                <table class="multi-tbody-demo">
+                    <thead>
+                        <tr>
+                            <th scope="col">Ekip / Üye</th>
+                            <th scope="col">Uzmanlık</th>
+                            <th scope="col" class="num">Tamamlanan Görev</th>
+                        </tr>
+                    </thead>
+                    <tbody class="group-frontend">
+                        <tr class="group-header">
+                            <th colspan="3" scope="rowgroup">Frontend Ekibi (1. &lt;tbody&gt;)</th>
+                        </tr>
+                        <tr>
+                            <td>Selin Arslan</td>
+                            <td>CSS Mimarisi &amp; Erişilebilirlik</td>
+                            <td class="num">18</td>
+                        </tr>
+                        <tr>
+                            <td>Can Yılmaz</td>
+                            <td>TypeScript &amp; Bileşen Sistemi</td>
+                            <td class="num">22</td>
+                        </tr>
+                    </tbody>
+                    <tbody class="group-backend">
+                        <tr class="group-header">
+                            <th colspan="3" scope="rowgroup">Backend Ekibi (2. &lt;tbody&gt;)</th>
+                        </tr>
+                        <tr>
+                            <td>Emre Aydın</td>
+                            <td>API Tasarımı &amp; Güvenlik</td>
+                            <td class="num">15</td>
+                        </tr>
+                        <tr>
+                            <td>Deniz Koç</td>
+                            <td>Veritabanı Optimizasyonu</td>
+                            <td class="num">19</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope="col"&gt;Ekip / Üye&lt;/th&gt;
+            &lt;th scope="col"&gt;Uzmanlık&lt;/th&gt;
+            &lt;th scope="col"&gt;Tamamlanan Görev&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+
+    &lt;!-- 1. Veri Grubu --&gt;
+    &lt;tbody class="group-frontend"&gt;
+        &lt;tr class="group-header"&gt;
+            &lt;th colspan="3" scope="rowgroup"&gt;Frontend Ekibi&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Selin Arslan&lt;/td&gt;
+            &lt;td&gt;CSS Mimarisi &amp;amp; Erişilebilirlik&lt;/td&gt;
+            &lt;td&gt;18&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+
+    &lt;!-- 2. Veri Grubu --&gt;
+    &lt;tbody class="group-backend"&gt;
+        &lt;tr class="group-header"&gt;
+            &lt;th colspan="3" scope="rowgroup"&gt;Backend Ekibi&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Emre Aydın&lt;/td&gt;
+            &lt;td&gt;API Tasarımı &amp;amp; Güvenlik&lt;/td&gt;
+            &lt;td&gt;15&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+            <h3>JavaScript DOM API: <code>table.tBodies</code></h3>
+            <p>
+                JavaScript üzerinden bir tablodaki tüm gövde gruplarına doğrudan <code>HTMLTableElement.tBodies</code>
+                koleksiyonuyla erişebilir, belirli bir grubun satırlarını dinamik olarak sıralayabilir veya gizleyebilirsiniz:
+            </p>
+            <pre><code>const table = document.querySelector('.multi-tbody-demo');
+console.log(table.tBodies.length); // 2
+// İlk tbody içine yeni satır ekleme:
+const yeniSatir = table.tBodies[0].insertRow();
+yeniSatir.insertCell().textContent = 'Ece Şahin';</code></pre>
+        </section>
+
+        <section id="semantik-erisilebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Yazdırma Desteği</h2>
+            <div class="note-box">
+                <p><strong>ARIA Rolü ve Ekran Okuyucu Uyumluluğu:</strong></p>
+                <p>
+                    <code>&lt;tbody&gt;</code> etiketinin örtük ARIA rolü <code>rowgroup</code>'tur. Birden fazla
+                    <code>&lt;tbody&gt;</code> kullanıldığında her grubun başlık hücresinde <code>scope="rowgroup"</code>
+                    kullanmak, ekran okuyucuların hangi verilerin hangi gruba ait olduğunu doğru biçimde aktarmasını sağlar.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Yazdırma (Print) Avantajı:</strong> Uzun bir tablo birden fazla sayfaya taşarak yazdırıldığında, tarayıcılar <code>&lt;thead&gt;</code> ve <code>&lt;tfoot&gt;</code> bölümlerini her sayfada tekrarlarken yalnızca <code>&lt;tbody&gt;</code> içeriğini sayfalara böler.</li>
+                <li><strong>SEO ve Veri Ayrıştırma:</strong> Arama motorları ve veri toplayıcıları, <code>&lt;thead&gt;</code> ile <code>&lt;tbody&gt;</code> ayrımı sayesinde sütun başlıklarını gerçek veri kayıtlarından hatasız ayırır.</li>
+                <li><strong>Tarayıcı Desteği:</strong> HTML 4.0'dan bu yana tüm masaüstü ve mobil tarayıcılarda %100 desteklenir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Dikkat:</strong> <code>&lt;tbody&gt;</code> sadece <code>&lt;tr&gt;</code> elemanlarını doğrudan çocuk olarak alabilir. İçine doğrudan <code>&lt;td&gt;</code>, <code>&lt;div&gt;</code> veya metin düğümü koymak geçersiz HTML üretir ve tarayıcıların DOM yapısını bozarak öğeleri tablo dışına atmasına yol açar.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- 1. table &gt; tr seçicisine güvenmek --&gt;
+&lt;style&gt;
+  table &gt; tr { background: #eee; }
+  /* Çalışmaz! Tarayıcı araya tbody ekler. */
+&lt;/style&gt;
+
+&lt;!-- 2. tbody içine doğrudan div koymak --&gt;
+&lt;tbody&gt;
+  &lt;div class="wrapper"&gt;
+    &lt;tr&gt;&lt;td&gt;Hatalı&lt;/td&gt;&lt;/tr&gt;
+  &lt;/div&gt;
+&lt;/tbody&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım (Best Practice)</h3>
+                    <pre><code>&lt;!-- 1. Açıkça tbody yazmak ve hedeflemek --&gt;
+&lt;style&gt;
+  tbody &gt; tr { background: #f8fafc; }
+&lt;/style&gt;
+
+&lt;!-- 2. Gruplama için ikinci tbody kullanmak --&gt;
+&lt;tbody class="grup-a"&gt;
+  &lt;tr&gt;&lt;td&gt;Doğru ve Geçerli&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>&lt;tbody&gt;</code>'ye <code>display: block</code> Verip Sütun Hizasını Bozmak:</strong> Kaydırılabilir tablo gövdesi yapmak için <code>tbody { display: block; overflow-y: auto; }</code> yazıldığında <code>&lt;thead&gt;</code> ve <code>&lt;tbody&gt;</code> sütun genişlikleri birbirinden kopar. Bunun yerine tabloyu <code>overflow: auto</code> bir kapsayıcıya alıp <code>thead th { position: sticky; top: 0; }</code> kullanın.</li>
+                <li><strong><code>&lt;tbody&gt;</code> ile <code>&lt;tr&gt;</code> Kardeşliğini Karıştırmak:</strong> HTML5 spesifikasyonuna göre bir tabloda hem çıplak <code>&lt;tr&gt;</code> hem de <code>&lt;tbody&gt;</code> aynı seviyede karıştırılmamalıdır; ya tüm veri satırları <code>&lt;tbody&gt;</code> içinde olmalı ya da hiç kullanılmamalıdır (önerilen her zaman açıkça kullanmaktır).</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

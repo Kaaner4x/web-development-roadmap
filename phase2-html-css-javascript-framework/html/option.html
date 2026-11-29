@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;option&gt; (Option / Seçenek Öğesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .demo-control {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.95em;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;option&gt; (Seçenek Öğesi) Etiketi Kapsamlı Rehberi</h1>
+            <p>value, selected, disabled, label Nitelikleri, &lt;select&gt; ve &lt;datalist&gt; İçinde Kullanım ve En İyi Uygulamalar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;option&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;option&gt;</code> etiketi, bir <code>&lt;select&gt;</code> açılır listesi, bir <code>&lt;optgroup&gt;</code>
+                grubu veya bir <code>&lt;datalist&gt;</code> otomatik tamamlama listesi içerisindeki <strong>tek bir seçeneği</strong>
+                temsil eder.
+            </p>
+            <p>
+                Kullanıcıya görünen metin ile sunucuya gönderilen teknik değer (<code>value</code>) birbirinden ayrılabilir.
+                Örneğin ekranda <em>"Türkiye (+90)"</em> görünürken sunucuya yalnızca temiz bir ISO kodu olan <code>TR</code> gönderilebilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: &lt;select&gt; ve &lt;datalist&gt; İçinde &lt;option&gt;</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <label for="beden-sec" style="font-weight:600;">Ürün Bedeni (<code>&lt;select&gt;</code>):</label>
+                        <select id="beden-sec" name="beden" class="demo-control">
+                            <option value="S">Small (S)</option>
+                            <option value="M" selected>Medium (M) - Varsayılan</option>
+                            <option value="L">Large (L)</option>
+                            <option value="XL" disabled>X-Large (XL - Tükendi)</option>
+                        </select>
+                    </div>
+                    <div class="comparison-col">
+                        <label for="tarayici-in" style="font-weight:600;">Favori Tarayıcı (<code>&lt;datalist&gt;</code>):</label>
+                        <input list="tarayicilar" id="tarayici-in" name="tarayici" class="demo-control" placeholder="Yazmaya başlayın...">
+                        <datalist id="tarayicilar">
+                            <option value="Google Chrome"></option>
+                            <option value="Mozilla Firefox"></option>
+                            <option value="Apple Safari"></option>
+                            <option value="Microsoft Edge"></option>
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-varsayilan-stiller">
+            <h2>2. Önemli Nitelikler (Attributes) ve Davranışları</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Tip / Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>value</code></td>
+                        <td>Metin</td>
+                        <td>Bu seçenek seçildiğinde form ile sunucuya gönderilecek değer. Belirtilmezse öğenin içindeki metin değer olarak kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>selected</code></td>
+                        <td>Boolean nitelik</td>
+                        <td>Sayfa ilk yüklendiğinde bu seçeneğin varsayılan olarak seçili gelmesini sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>disabled</code></td>
+                        <td>Boolean nitelik</td>
+                        <td>Seçeneği gri ve tıklanamaz yapar; kullanıcı seçemez ve değeri gönderilmez (örneğin tükenen stok).</td>
+                    </tr>
+                    <tr>
+                        <td><code>label</code></td>
+                        <td>Metin</td>
+                        <td>Seçeneğin görünen metni için alternatif kısa etiket. Belirtilirse tarayıcı etiket içeriği yerine <code>label</code> değerini gösterebilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>option {
+    font-weight: normal;
+    display: block;
+    min-height: 1.2em;
+    padding: 0 2px 1px;
+    white-space: nowrap;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Temiz Veritabanı Kodları ve Stok Yönetimi</h3>
+            <pre><code>&lt;label for="abonelik"&gt;Abonelik Paketi:&lt;/label&gt;
+&lt;select id="abonelik" name="paket_kodu" required&gt;
+    &lt;option value=""&gt;-- Paket Seçiniz --&lt;/option&gt;
+    &lt;option value="starter_monthly"&gt;Başlangıç (Aylık ₺199)&lt;/option&gt;
+    &lt;option value="pro_monthly" selected&gt;Profesyonel (Aylık ₺499)&lt;/option&gt;
+    &lt;option value="enterprise" disabled&gt;Kurumsal (Satış Ekibiyle Görüşün)&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+
+            <h3>Senaryo 2: <code>&lt;datalist&gt;</code> ile Değer + Açıklama Önerisi</h3>
+            <pre><code>&lt;label for="para-birimi"&gt;Para Birimi:&lt;/label&gt;
+&lt;input list="birimler" id="para-birimi" name="currency"&gt;
+&lt;datalist id="birimler"&gt;
+    &lt;option value="TRY"&gt;Türk Lirası&lt;/option&gt;
+    &lt;option value="USD"&gt;Amerikan Doları&lt;/option&gt;
+    &lt;option value="EUR"&gt;Euro&lt;/option&gt;
+&lt;/datalist&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>İçerik Kısıtı (Yalnızca Düz Metin):</strong></p>
+                <p>
+                    Geleneksel HTML5 kurallarına göre <code>&lt;option&gt;</code> yalnızca düz metin (ve karakter referansları)
+                    içerebilir; içine <code>&lt;img&gt;</code>, <code>&lt;span&gt;</code> veya <code>&lt;strong&gt;</code>
+                    koymak tarayıcılar tarafından yok sayılır. Semantik rolü <code>role="option"</code> olarak tanımlıdır.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong><code>disabled</code> + <code>selected</code> Yer Tutucu Dikkat:</strong></p>
+                <p>
+                    <code>&lt;option value="" disabled selected&gt;Seçiniz...&lt;/option&gt;</code> kalıbı sık kullanılsa da,
+                    isteğe bağlı (<code>required</code> olmayan) bir alanda kullanıcı bir kez seçim yaptıktan sonra tekrar "boş"
+                    duruma dönemez. Alan zorunlu değilse <code>disabled</code> eklememek daha erişilebilirdir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong><code>value</code> Niteliğini Atlayıp Görünen Metne Güvenmek:</strong></p>
+                <p>
+                    <code>value</code> yazmazsanız sunucuya görünen metin (örneğin <em>"Medium (M) - En Çok Satan"</em>) gider.
+                    Arayüz metni çevrildiğinde veya güncellendiğinde backend kodunuz kırılır! Her zaman sabit, makine tarafından okunabilir
+                    bir <code>value</code> tanımlayın.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- value yok, içeride HTML etiketi var --&gt;
+&lt;select name="durum"&gt;
+    &lt;option&gt;&lt;b&gt;Aktif&lt;/b&gt; (Önerilen)&lt;/option&gt;
+    &lt;option&gt;Pasif&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5):</strong>
+                    <pre><code>&lt;!-- Sabit value ve temiz düz metin --&gt;
+&lt;select name="durum"&gt;
+    &lt;option value="active" selected&gt;Aktif (Önerilen)&lt;/option&gt;
+    &lt;option value="inactive"&gt;Pasif&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong>Tekli <code>&lt;select&gt;</code> İçinde Birden Fazla <code>selected</code> Koymak:</strong> Tarayıcı yalnızca son <code>selected</code> seçeneğini geçerli kılar; mantık hatalarına yol açar.</li>
+                <li><strong><code>value=""</code> Yerine Boşluk Bırakmak (<code>value=" "</code>):</strong> <code>required</code> doğrulaması tek bir boşluk karakterini "dolu" kabul eder ve formu geçirir.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

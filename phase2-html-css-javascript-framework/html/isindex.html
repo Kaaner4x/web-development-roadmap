@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;isindex&gt; (Indexed Search Input / Eski Arama Girdisi) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .modern-search-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .modern-search-form input[type="search"] {
+            flex: 1;
+            min-width: 220px;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .modern-search-form button {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modern-search-form button:hover {
+            background-color: #1f6694;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;isindex&gt; (Eski Arama Girdisi) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>HTML 1.0 Tek Satırlık Dizin Arama Kutusu, Tarayıcı Otomatik Form Üretimi ve Modern &lt;search&gt; + &lt;form&gt; + &lt;input type="search"&gt;</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;isindex&gt;</code> Etiketinin Tanımı, Amacı ve Tarihsel Rolü</h2>
+            <p>
+                <code>&lt;isindex&gt;</code>, HTML'in en eski sürümlerinde (henüz <code>&lt;form&gt;</code> ve
+                <code>&lt;input&gt;</code> etiketleri bile ortada yokken, 1993 civarında) bir belgenin sunucu tarafında
+                aranabilir bir dizin olduğunu belirtmek için <code>&lt;head&gt;</code> veya <code>&lt;body&gt;</code> içine
+                eklenen boş (void) bir etiketti.
+            </p>
+            <p>
+                Tarayıcı bu etiketi gördüğünde sayfanın üstüne otomatik olarak iki yatay çizgi (<code>&lt;hr&gt;</code>)
+                arasında tek satırlık bir metin kutusu yerleştirirdi. Kullanıcı bir kelime yazıp Enter'a bastığında tarayıcı
+                aynı URL'nin sonuna <code>?anahtar+kelime</code> ekleyerek GET isteği gönderirdi.
+                HTML 4.01'de kullanımdan kaldırılmış, HTML5 ile tamamen çıkarılmıştır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern <code>&lt;search&gt;</code> + <code>&lt;form&gt;</code> + <code>&lt;input type="search"&gt;</code></h3>
+                <search>
+                    <form class="modern-search-form" id="demoSearchForm" role="search">
+                        <label for="site-arama"><strong>Belgede Ara:</strong></label>
+                        <input type="search" id="site-arama" name="q" placeholder="Örn: semantik HTML5..." required>
+                        <button type="submit">Ara</button>
+                    </form>
+                </search>
+                <p id="searchFeedback" style="margin-top: 10px; font-size: 0.9em; color: #64748b;"></p>
+            </div>
+        </section>
+
+        <section id="nitelikler-tablosu">
+            <h2>2. Eski <code>&lt;isindex&gt;</code> Nitelikleri ve Modern Karşılıkları</h2>
+            <p>
+                <code>&lt;isindex&gt;</code> yalnızca çok sınırlı iki nitelik sunuyordu ve karmaşık sorgular için yetersizdi:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Eski İşlevi</th>
+                        <th>Modern HTML5 Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>prompt</code></td>
+                        <td>Girdi kutusunun solunda gösterilecek açıklama metni (varsayılan: <em>"This is a searchable index..."</em>).</td>
+                        <td><code>&lt;label for="..."&gt;</code> ve <code>placeholder="..."</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>action</code></td>
+                        <td>Arama sorgusunun gönderileceği hedef URL (HTML5 öncesi bazı tarayıcılarda).</td>
+                        <td><code>&lt;form action="/ara" method="get"&gt;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Modern Kod Örnekleri</h2>
+            <p>
+                Modern HTML Living Standard, arama alanlarını semantik olarak işaretlemek için <strong><code>&lt;search&gt;</code></strong>
+                (HTML5'in yeni landmark etiketi) ile <code>&lt;form&gt;</code> ve <code>&lt;input type="search"&gt;</code>
+                birlikteliğini önerir:
+            </p>
+
+            <pre><code>&lt;!-- Modern, erişilebilir ve SEO dostu arama formu --&gt;
+&lt;search&gt;
+    &lt;form action="/arama" method="get"&gt;
+        &lt;label for="sorgu"&gt;Site içi arama:&lt;/label&gt;
+        &lt;input
+            type="search"
+            id="sorgu"
+            name="q"
+            placeholder="Anahtar kelime girin..."
+            autocomplete="off"
+            required&gt;
+        &lt;button type="submit"&gt;Ara&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/search&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği: Kaldırıldı</strong></p>
+                <p>
+                    Chrome, Firefox, Edge ve Safari, <code>&lt;isindex&gt;</code> için özel arama kutusu oluşturma davranışını
+                    uzun yıllar önce tamamen kaldırdı. Modern tarayıcılarda <code>&lt;isindex&gt;</code> etiketi yalnızca
+                    sıradan bilinmeyen (unknown) bir boş etiket olarak görülür ve ekranda hiçbir arama kutusu çizmez.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) Avantajları:</strong></p>
+                <p>
+                    <code>&lt;search&gt;</code> etiketi ekran okuyuculara doğrudan bir <code>search</code> yer imi (landmark)
+                    sunar. <code>&lt;input type="search"&gt;</code> ise mobil cihazlarda sanal klavyede "Ara" (Search) tuşunun
+                    çıkmasını ve kutu içinde hızlı temizleme (×) düğmesini sağlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern HTML5 Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Nedeni:</strong></p>
+                <p>
+                    HTML 2.0 ile <code>&lt;form&gt;</code> ve <code>&lt;input&gt;</code> etiketlerinin gelmesiyle birlikte
+                    <code>&lt;isindex&gt;</code> tamamen işlevsiz ve kısıtlı kaldı. Yalnızca tek bir parametre gönderebiliyor,
+                    POST metodunu desteklemiyor, stillerle özelleştirilemiyor ve doğrulama (validation) sunmuyordu.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Kaldırıldı)</h3>
+                    <pre><code>&lt;!-- KULLANMAYIN: Modern tarayıcıda çalışmaz --&gt;
+&lt;isindex
+  prompt="Belgede aramak için yazın: "&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;!-- ÖNERİLEN: &lt;search&gt; + &lt;form&gt; --&gt;
+&lt;search&gt;
+  &lt;form action="/ara" method="get"&gt;
+    &lt;label for="q"&gt;Arama:&lt;/label&gt;
+    &lt;input id="q" name="q" type="search"&gt;
+    &lt;button type="submit"&gt;Ara&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/search&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('demoSearchForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const val = document.getElementById('site-arama').value.trim();
+            document.getElementById('searchFeedback').textContent =
+                'Oluşturulan GET sorgusu: ?q=' + encodeURIComponent(val);
+        });
+    </script>
+
+</body>
+
+</html>

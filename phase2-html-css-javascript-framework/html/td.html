@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;td&gt; (Table Data / Tablo Veri Hücresi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .span-demo {
+            background: #ffffff;
+        }
+
+        .span-demo thead th {
+            background-color: #1e293b;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .span-demo .highlight-cell {
+            background-color: #ecfdf5;
+            color: #065f46;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .span-demo .lunch-cell {
+            background-color: #fef3c7;
+            color: #92400e;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;td&gt; (Table Data / Tablo Veri Hücresi) Etiketi Kapsamlı Rehberi</h1>
+            <p>colspan &amp; rowspan Hücre Birleştirme, headers İlişkisi, Sayısal Tipografi ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;td&gt;</code> Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;td&gt;</code> (Table Data / Tablo Veri Hücresi) etiketi, bir HTML tablosunun satır (<code>&lt;tr&gt;</code>)
+                içindeki <strong>gerçek veri değerini</strong> tutan temel hücre birimidir. Metin, sayı, tarih, bağlantı,
+                görsel, rozet veya form kontrolü gibi neredeyse tüm akış içeriklerini (flow content) barındırabilir.
+            </p>
+            <p>
+                Hücrelerin yatayda ve dikeyde birleştirilmesi (<code>colspan</code> / <code>rowspan</code>) ve karmaşık
+                tablolarda hangi başlığa ait olduğunun açıkça bağlanması (<code>headers</code>) doğrudan <code>&lt;td&gt;</code>
+                üzerinden yönetilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: <code>colspan</code> ve <code>rowspan</code> ile Haftalık Ders Programı</h3>
+                <table class="span-demo" style="margin: 10px 0 0;">
+                    <thead>
+                        <tr>
+                            <th scope="col">Saat</th>
+                            <th scope="col">Pazartesi</th>
+                            <th scope="col">Salı</th>
+                            <th scope="col">Çarşamba</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">09:00 - 11:00</th>
+                            <td rowspan="2" class="highlight-cell">HTML5 &amp; Semantik<br><small>(rowspan="2")</small></td>
+                            <td>CSS Grid</td>
+                            <td>JavaScript</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">11:00 - 12:30</th>
+                            <td>Flexbox</td>
+                            <td>DOM API</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">12:30 - 13:30</th>
+                            <td colspan="3" class="lunch-cell">Öğle Arası (colspan="3")</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;td&gt;</code> etiketinin HTML5 standardında geçerli üç özel niteliği vardır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>colspan</code></td>
+                        <td>Pozitif tam sayı (varsayılan: <code>1</code>, maks: <code>1000</code>)</td>
+                        <td>Hücrenin yatayda kaç sütun boyunca genişleyeceğini belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>rowspan</code></td>
+                        <td>Negatif olmayan tam sayı (varsayılan: <code>1</code>, maks: <code>65534</code>)</td>
+                        <td>Hücrenin dikeyde kaç satır boyunca uzanacağını belirler. <code>0</code> değeri, bulunduğu <code>&lt;tbody&gt;</code>/<code>&lt;thead&gt;</code> bölümünün son satırına kadar uzanmasını sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>headers</code></td>
+                        <td>Boşlukla ayrılmış <code>id</code> listesi</td>
+                        <td>Bu veri hücresini bir veya birden fazla <code>&lt;th id="..."&gt;</code> başlık hücresine kesin olarak bağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>align</code>, <code>bgcolor</code>, <code>width</code>, <code>nowrap</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td>Yerine CSS <code>text-align</code>, <code>background-color</code>, <code>width</code> ve <code>white-space: nowrap</code> kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;td&gt; Stili */
+td {
+    display: table-cell;
+    vertical-align: inherit;
+}</code></pre>
+        </section>
+
+        <section id="headers-ve-senaryolar">
+            <h2>3. Gerçek Dünya Senaryosu: Karmaşık Tablolarda <code>headers</code> İlişkisi</h2>
+            <p>
+                Bir veri hücresi hem üst kategori başlığına, hem alt sütun başlığına hem de satır başlığına bağlıysa
+                (örneğin birden fazla <code>colspan</code>/<code>rowspan</code> içeren finansal matrisler),
+                <code>scope</code> niteliği yetersiz kalabilir. Bu durumda her <code>&lt;th&gt;</code>'ye benzersiz bir
+                <code>id</code> verilir ve <code>&lt;td headers="..."&gt;</code> ile tam ilişki kurulur.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>headers</code> ile Çoklu Başlık Eşleştirme ve Sayısal Hizalama</h3>
+                <table class="span-demo">
+                    <thead>
+                        <tr>
+                            <th id="h-urun" rowspan="2">Ürün</th>
+                            <th id="h-turkiye" colspan="2">Türkiye</th>
+                            <th id="h-avrupa" colspan="2">Avrupa</th>
+                        </tr>
+                        <tr>
+                            <th id="h-tr-q1" headers="h-turkiye">Q1</th>
+                            <th id="h-tr-q2" headers="h-turkiye">Q2</th>
+                            <th id="h-eu-q1" headers="h-avrupa">Q1</th>
+                            <th id="h-eu-q2" headers="h-avrupa">Q2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th id="r-lisans" headers="h-urun">Pro Lisans</th>
+                            <td headers="r-lisans h-turkiye h-tr-q1" class="num">1.450</td>
+                            <td headers="r-lisans h-turkiye h-tr-q2" class="num">1.820</td>
+                            <td headers="r-lisans h-avrupa h-eu-q1" class="num">2.310</td>
+                            <td headers="r-lisans h-avrupa h-eu-q2" class="num">2.790</td>
+                        </tr>
+                        <tr>
+                            <th id="r-kurumsal" headers="h-urun">Kurumsal</th>
+                            <td headers="r-kurumsal h-turkiye h-tr-q1" class="num">320</td>
+                            <td headers="r-kurumsal h-turkiye h-tr-q2" class="num">410</td>
+                            <td headers="r-kurumsal h-avrupa h-eu-q1" class="num">640</td>
+                            <td headers="r-kurumsal h-avrupa h-eu-q2" class="num">715</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code>&lt;tr&gt;
+    &lt;th id="r-lisans" headers="h-urun"&gt;Pro Lisans&lt;/th&gt;
+    &lt;td headers="r-lisans h-turkiye h-tr-q1"&gt;1.450&lt;/td&gt;
+    &lt;td headers="r-lisans h-turkiye h-tr-q2"&gt;1.820&lt;/td&gt;
+    &lt;td headers="r-lisans h-avrupa h-eu-q1"&gt;2.310&lt;/td&gt;
+    &lt;td headers="r-lisans h-avrupa h-eu-q2"&gt;2.790&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+
+            <h3>Sayısal Veriler İçin Altın Tipografi Kuralı</h3>
+            <p>
+                Fiyat, adet veya yüzde gibi sayısal verileri içeren <code>&lt;td&gt;</code> hücrelerini sağa hizalayıp
+                <code>font-variant-numeric: tabular-nums;</code> uygulamak, tüm rakamların aynı genişlikte çizilerek
+                basamakların alt alta kusursuz hizalanmasını sağlar:
+            </p>
+            <pre><code>td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums; /* Rakamları eşit genişlikte hizalar */
+    white-space: nowrap;                /* "1.450 TL" ifadesinin ikiye bölünmesini önler */
+}</code></pre>
+        </section>
+
+        <section id="semantik-erisilebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Responsive Tasarım</h2>
+            <div class="note-box">
+                <p><strong>Örtük ARIA Rolü ve Boş Veri Hücreleri:</strong></p>
+                <p>
+                    <code>&lt;td&gt;</code> etiketinin örtük ARIA rolü <code>cell</code>'dir (etkileşimli <code>role="grid"</code>
+                    tablolarında <code>gridcell</code>). Bir hücrede veri yoksa tamamen boş bırakmak yerine görsel olarak
+                    <code>—</code> (em-dash) koyup ekran okuyucu için <code>aria-label="Veri yok"</code> sağlamak kafa karışıklığını önler.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Mobil Responsive Yaklaşım:</strong> Geniş tabloları mobilde okunabilir kılmanın en güvenli ve erişilebilir yolu, tabloyu <code>overflow-x: auto;</code> ve <code>tabindex="0"</code> özellikli bir kapsayıcı <code>&lt;div&gt;</code> içine almaktır.</li>
+                <li><strong><code>data-label</code> Kart Dönüşümü:</strong> Mobilde satırları karta çevirirken CSS <code>td::before { content: attr(data-label); }</code> tekniği kullanılabilir; ancak <code>display: block</code> vermek bazı ekran okuyucularda tablo semantiğini bozabileceği için dikkatle test edilmelidir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Asla Yapmayın:</strong> Sayfa düzeni (layout) oluşturmak, iki sütunlu form yapmak veya öğeleri yan yana dizmek için <code>&lt;table&gt;</code> ve <code>&lt;td&gt;</code> kullanmak 1990'lardan kalma bir anti-pattern'dir. Sayfa düzeni için daima <strong>CSS Grid</strong> ve <strong>Flexbox</strong> kullanın.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- 1. rowspan sonrası fazla hücre koymak --&gt;
+&lt;tr&gt;
+  &lt;td rowspan="2"&gt;A&lt;/td&gt;
+  &lt;td&gt;B1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td&gt;Fazla!&lt;/td&gt; &lt;!-- 3. sütuna taşar --&gt;
+  &lt;td&gt;B2&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;!-- 2. Sayfa düzeni için tablo kullanmak --&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;Sol Menü&lt;/td&gt;&lt;td&gt;İçerik&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım (Best Practice)</h3>
+                    <pre><code>&lt;!-- 1. rowspan kapsanan satırda o hücreyi atlamak --&gt;
+&lt;tr&gt;
+  &lt;td rowspan="2"&gt;A&lt;/td&gt;
+  &lt;td&gt;B1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td&gt;B2&lt;/td&gt; &lt;!-- A hücresi 1. sütunu doldurur --&gt;
+&lt;/tr&gt;
+
+&lt;!-- 2. Sayfa düzeni için CSS Grid / Flexbox --&gt;
+&lt;div class="layout-grid"&gt;
+  &lt;aside&gt;Sol Menü&lt;/aside&gt;&lt;main&gt;İçerik&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>colspan</code> / <code>rowspan</code> Sayısını Yanlış Hesaplamak:</strong> <code>rowspan="2"</code> uygulanan bir hücrenin altındaki satırda o sütun için yeni bir <code>&lt;td&gt;</code> yazılmamalıdır; aksi halde tüm satır sağa kayar.</li>
+                <li><strong><code>headers</code> İçine Yanlış <code>id</code> Vermek:</strong> <code>headers</code> niteliği yalnızca aynı <code>&lt;table&gt;</code> içindeki <code>&lt;th&gt;</code> elemanlarının <code>id</code>'lerine işaret etmelidir.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

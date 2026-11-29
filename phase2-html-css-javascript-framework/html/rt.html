@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;rt&gt; (Ruby Text / Ruby Telaffuz Metni) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* rt Demo Stilleri */
+        .rt-demo-line {
+            font-size: 1.65rem;
+            line-height: 2.5;
+            background: #ffffff;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .rt-styled rt {
+            color: #e11d48;
+            font-size: 0.6em;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .rt-subtle rt {
+            color: #64748b;
+            font-size: 0.5em;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;rt&gt; (Ruby Text) Etiketi Kapsamlı Rehberi</h1>
+            <p>Ruby Açıklama Metni, Üst/Alt Telaffuz Konumlandırma, Tipografik Ölçekleme ve Hizalama Kuralları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;rt&gt;` Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;rt&gt;</code> (<strong>Ruby Text</strong>) etiketi, bir <code>&lt;ruby&gt;</code> kapsayıcısı
+                içinde yer alan temel metnin <strong>telaffuzunu, çevirisini veya fonetik okunuşunu</strong> taşıyan
+                açıklama bileşenidir.
+            </p>
+            <p>
+                Tarayıcılar, <code>&lt;rt&gt;</code> içindeki metni otomatik olarak temel metinden daha küçük bir yazı
+                tipi boyutuna küçültür (genellikle <code>%50</code> oranında) ve yatay yazım modunda temel karakterin tam
+                üstüne, dikey Doğu Asya yazım modunda (<code>writing-mode: vertical-rl</code>) ise karakterin sağına
+                hizalar.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Varsayılan vs. Özelleştirilmiş `&lt;rt&gt;` Görünümü</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Vurgulu Telaffuz Stili:</strong>
+                        <div class="rt-demo-line rt-styled" lang="ja">
+                            <ruby>
+                                桜<rp>(</rp><rt>さくら</rt><rp>)</rp>
+                                並<rp>(</rp><rt>なみ</rt><rp>)</rp>
+                                木<rp>(</rp><rt>き</rt><rp>)</rp>
+                            </ruby>
+                        </div>
+                        <small><em>"Sakura namiki" (Kiraz ağacı bulvarı) — belirgin kırmızı <code>&lt;rt&gt;</code> metni.</em></small>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>Sade Akademik Stil:</strong>
+                        <div class="rt-demo-line rt-subtle">
+                            <ruby>
+                                Carpe Diem<rp>(</rp><rt>günü yakala</rt><rp>)</rp>
+                            </ruby>
+                        </div>
+                        <small><em>Latince deyimin hemen üstünde küçük ve italik açıklama metni.</em></small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Teknik Özellikler, Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;rt&gt;</code> etiketi yalnızca <strong>Global HTML Niteliklerini</strong> destekler. Ancak HTML
+                ayrıştırma kuralları açısından kapanış etiketi (<code>&lt;/rt&gt;</code>) konusunda önemli bir teknik
+                detaya sahiptir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Değer / Davranış</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Zorunlu Ebeveyn</strong></td>
+                        <td><code>&lt;ruby&gt;</code></td>
+                        <td><code>&lt;rt&gt;</code> mutlaka bir <code>&lt;ruby&gt;</code> (veya <code>&lt;rtc&gt;</code>) öğesinin doğrudan çocuğu olmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İçerik Modeli</strong></td>
+                        <td>Phrasing Content</td>
+                        <td>Yalnızca satır içi (inline) metin ve ifadeler içerebilir; <code>&lt;div&gt;</code> veya <code>&lt;p&gt;</code> gibi blok elemanlar konulamaz.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kapanış Etiketi</strong></td>
+                        <td>Opsiyonel (ancak yazılması önerilir)</td>
+                        <td>Hemen ardından yeni bir <code>&lt;rt&gt;</code>, <code>&lt;rp&gt;</code> veya <code>&lt;/ruby&gt;</code> geliyorsa ayrıştırıcı otomatik kapatabilir; okunabilirlik için her zaman <code>&lt;/rt&gt;</code> yazılmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSS <code>display</code></strong></td>
+                        <td><code>ruby-text</code></td>
+                        <td>Tarayıcının metni temel karakterin üstüne/altına yerleştirmesini sağlayan özel görüntüleme türüdür.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tarayıcı Varsayılan Stili (User-Agent Stylesheet) */
+rt {
+    display: ruby-text;
+    font-size: 50%;
+    line-height: 1;
+    font-variant-east-asian: ruby; /* Destekleyen fontlarda özel ruby gliflerini seçer */
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: Dil Öğrenimi İçin Satır Arası Fonetik (IPA) Kılavuzu</h3>
+            <p>
+                Yabancı dil sözlüklerinde veya telaffuz rehberlerinde, kelimenin hemen üstüne Uluslararası Fonetik
+                Alfabe (IPA) karşılığını yerleştirmek okuma akışını bozmadan telaffuzu öğretir:
+            </p>
+            <div class="demo-container">
+                <p style="font-size: 1.25rem; line-height: 2.3; margin: 0;">
+                    İngilizce
+                    <ruby class="rt-styled" lang="en">
+                        queue<rp>(</rp><rt>/kjuː/</rt><rp>)</rp>
+                    </ruby>
+                    ve
+                    <ruby class="rt-styled" lang="en">
+                        colonel<rp>(</rp><rt>/ˈkɜːr.nəl/</rt><rp>)</rp>
+                    </ruby>
+                    kelimeleri yazıldığından oldukça farklı okunur.
+                </p>
+            </div>
+            <pre><code>&lt;p&gt;
+    İngilizce
+    &lt;ruby lang="en"&gt;
+        queue&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;/kjuː/&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+    &lt;/ruby&gt;
+    ve
+    &lt;ruby lang="en"&gt;
+        colonel&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;/ˈkɜːr.nəl/&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+    &lt;/ruby&gt;
+    kelimeleri yazıldığından oldukça farklı okunur.
+&lt;/p&gt;</code></pre>
+
+            <h3>Senaryo B: CSS ile Okunabilirliği Artırma (Satır Yüksekliği ve Minimum Font Boyutu)</h3>
+            <p>
+                Varsayılan <code>font-size: 50%</code> değeri 14px gövde metninde 7px gibi okunması zor bir boyut
+                üretebilir. Bu nedenle CSS'te <code>clamp()</code> veya <code>max()</code> kullanarak minimum boyutu
+                garanti altına almak profesyonel bir yaklaşımdır:
+            </p>
+            <pre><code>ruby {
+    line-height: 2.2; /* Üstteki rt metninin bir üst satırla çakışmasını önler */
+}
+
+rt {
+    font-size: max(0.55em, 10px); /* Asla 10px altına düşmesin */
+    color: #475569;
+    user-select: none; /* Kullanıcı metni kopyalarken rt metninin karışmasını engeller */
+}</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <div class="note-box">
+                <p><strong><code>user-select: none;</code> İpucu:</strong></p>
+                <p>
+                    Japonca veya Çince bir makaleden metin kopyalayan kullanıcılar, <code>&lt;rt&gt;</code> içindeki
+                    okunuşların kopyalanan metnin arasına karışmasını istemez (örneğin <code>東京とうきょう</code>).
+                    <code>rt { user-select: none; }</code> kuralı, görsel telaffuzu korurken temiz metin kopyalamayı
+                    sağlar.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong>Satır Yüksekliği (Line-Height) Çakışması:</strong></p>
+                <p>
+                    Paragraflarda çok sıkışık <code>line-height</code> (örneğin <code>1.2</code>) kullanıldığında,
+                    <code>&lt;rt&gt;</code> metni bir üst satırdaki harflerin alt uzantılarıyla (g, y, p, j) üst üste
+                    binebilir. <code>&lt;ruby&gt;</code> barındıran metinlerde en az <code>line-height: 1.8</code>
+                    kullanılması önerilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> <code>&lt;rt&gt;</code> etiketini <code>&lt;ruby&gt;</code> dışında
+                tek başına kullanmak geçersiz HTML üretir ve tarayıcıların metni doğru konumlandırmasını engeller.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- &lt;ruby&gt; kapsayıcısı olmadan &lt;rt&gt; --&gt;
+&lt;p&gt;東京&lt;rt&gt;とうきょう&lt;/rt&gt;&lt;/p&gt;
+
+&lt;!-- &lt;rt&gt; içine blok eleman koymak --&gt;
+&lt;ruby&gt;
+    漢
+    &lt;rt&gt;&lt;div&gt;かん&lt;/div&gt;&lt;/rt&gt;
+&lt;/ruby&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- &lt;ruby&gt; içinde geçerli kullanım --&gt;
+&lt;p&gt;
+    &lt;ruby lang="ja"&gt;
+        東京&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;とうきょう&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+    &lt;/ruby&gt;
+&lt;/p&gt;
+
+&lt;!-- Yalnızca satır içi metin/span --&gt;
+&lt;ruby lang="ja"&gt;
+    漢&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;&lt;span&gt;かん&lt;/span&gt;&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

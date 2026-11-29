@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;search&gt; (Search / Arama ve Filtreleme Bölümü) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Search Demo Stilleri */
+        .demo-search-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .demo-search-bar label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .demo-search-bar input[type="search"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+
+        .demo-search-bar button {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .demo-search-bar button:hover {
+            background-color: #1f6694;
+        }
+
+        .demo-filter-list {
+            margin: 12px 0 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;search&gt; (Arama ve Filtreleme Bölümü) Etiketi Kapsamlı Rehberi</h1>
+            <p>Modern HTML Living Standard Arama Landmark'ı, role="search" İlişkisi, Formlu/Formsuz Kullanım ve Tarayıcı Desteği</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;search&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;search&gt;</code> etiketi, HTML Living Standard'a <strong>2023 yılında</strong> eklenen modern bir semantik kapsayıcıdır. Bir web sayfası, uygulama veya belirli bir veri listesi içinde <strong>arama ya da filtreleme işlemi</strong> gerçekleştiren form kontrollerini bir araya getirir.
+            </p>
+            <p>
+                Eskiden geliştiriciler bu semantik rolü kazandırmak için <code>&lt;div role="search"&gt;</code> veya <code>&lt;form role="search"&gt;</code> yazmak zorundaydı. <code>&lt;search&gt;</code> etiketi, tıpkı <code>&lt;nav&gt;</code> ve <code>&lt;main&gt;</code> gibi <strong>yerleşik (native) bir HTML landmark etiketi</strong> sunarak ekstra ARIA rolü yazma ihtiyacını ortadan kaldırır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Site İçi Arama Bölümü</h3>
+                <search aria-label="Rehberde Ara">
+                    <form class="demo-search-bar" action="#" method="get" onsubmit="event.preventDefault(); document.getElementById('demo-sonuc').textContent = 'Aranan ifade: ' + (this.q.value || '(boş)');">
+                        <label for="rehber-ara">Etiket Ara:</label>
+                        <input type="search" id="rehber-ara" name="q" placeholder="Örn: article, aside, dialog...">
+                        <button type="submit">Ara</button>
+                    </form>
+                </search>
+                <p id="demo-sonuc" style="margin: 10px 0 0; font-size: 0.9em; color: #16a085;"><em>Test etmek için bir kelime yazıp Ara butonuna tıklayın.</em></p>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler, Tarayıcı Varsayılan Stilleri ve Desteği</h2>
+            <p>
+                <code>&lt;search&gt;</code> etiketinin kendine özgü yerel nitelikleri yoktur; tüm global nitelikleri kabul eder. Kendisi bir form değildir ve sunucuya istek gönderme özelliği taşımaz — bunun için içinde <code>&lt;form&gt;</code> veya istemci tarafı JavaScript kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Nitelik</th>
+                        <th>Değer / Açıklama</th>
+                        <th>Kullanım Önerisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>aria-label</code></td>
+                        <td>Arama bölgesine özel ad (ör. <code>"Site Geneli Arama"</code>)</td>
+                        <td>Sayfada birden fazla <code>&lt;search&gt;</code> varsa (ör. üst menüde site araması + tabloda filtre) mutlaka kullanın.</td>
+                    </tr>
+                    <tr>
+                        <td><code>aria-labelledby</code></td>
+                        <td>Görünür başlık <code>id</code> bağlantısı</td>
+                        <td>Arama panelinin kendi görünür başlığı (<code>&lt;h2 id="filtre-baslik"&gt;</code>) varsa tercih edin.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tarayıcı Desteği</strong></td>
+                        <td>Chrome 118+, Edge 118+, Firefox 118+, Safari 17+</td>
+                        <td><strong>Baseline (2023'ten beri tüm modern tarayıcılarda yaygın destek).</strong> Çok eski tarayıcılar bilinmeyen etiketleri satır içi gösterdiği için CSS'te <code>search { display: block; }</code> eklemek güvenli bir fallback sağlar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;search&gt; Stili */
+search {
+    display: block;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: Klasik Sunucu Tabanlı Site Araması (&lt;search&gt; + &lt;form&gt;)</h3>
+            <p>
+                Arama işlemi sunucuya bir GET isteği gönderiyorsa <code>&lt;form&gt;</code> etiketi <code>&lt;search&gt;</code> içine yerleştirilir:
+            </p>
+            <pre><code>&lt;header&gt;
+    &lt;nav aria-label="Ana Menü"&gt;...&lt;/nav&gt;
+    &lt;search aria-label="Site İçi Arama"&gt;
+        &lt;form action="/ara" method="get"&gt;
+            &lt;label for="site-q"&gt;Sitede Ara&lt;/label&gt;
+            &lt;input type="search" id="site-q" name="q" autocomplete="off"&gt;
+            &lt;button type="submit"&gt;Ara&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/search&gt;
+&lt;/header&gt;</code></pre>
+
+            <h3>Senaryo B: İstemci Tarafı (JavaScript) Filtreleme — &lt;form&gt; Zorunlu Değildir!</h3>
+            <p>
+                Modern tek sayfa uygulamalarında (SPA) veya tablo filtrelemelerinde sayfa yenilenmeden anlık filtreleme yapılır. Bu durumda <code>&lt;form&gt;</code> kullanmak zorunlu değildir; filtre kontrolleri doğrudan <code>&lt;search&gt;</code> içinde yer alabilir:
+            </p>
+            <pre><code>&lt;section aria-labelledby="urunler-baslik"&gt;
+    &lt;h2 id="urunler-baslik"&gt;Ürün Kataloğu&lt;/h2&gt;
+
+    &lt;search aria-label="Ürünleri Filtrele"&gt;
+        &lt;label for="filtre-metin"&gt;İsme göre filtrele:&lt;/label&gt;
+        &lt;input type="search" id="filtre-metin" placeholder="Klavye, monitör..."&gt;
+
+        &lt;label for="kategori-sec"&gt;Kategori:&lt;/label&gt;
+        &lt;select id="kategori-sec"&gt;
+            &lt;option value="tumu"&gt;Tümü&lt;/option&gt;
+            &lt;option value="donanim"&gt;Donanım&lt;/option&gt;
+            &lt;option value="yazilim"&gt;Yazılım&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/search&gt;
+
+    &lt;!-- Arama/filtreleme sonuçları &lt;search&gt; DIŞINDA yer alır! --&gt;
+    &lt;ul id="urun-listesi"&gt;
+        &lt;li&gt;Mekanik Klavye&lt;/li&gt;
+        &lt;li&gt;4K Monitör&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve <code>role="search"</code> İlişkisi</h2>
+            <div class="note-box">
+                <p><strong>Örtük Landmark Rolü: <code>role="search"</code></strong></p>
+                <p>
+                    <code>&lt;search&gt;</code> etiketi, erişilebilirlik ağacına otomatik olarak <strong><code>role="search"</code></strong> landmark rolünü aktarır. Ekran okuyucu kullanıcıları landmark listesini açtığında doğrudan "Arama" bölgesine atlayabilir. Bu nedenle <code>&lt;search role="search"&gt;</code> yazmak gereksiz tekrardır (redundant ARIA).
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Birden Fazla Arama Kutusu Kuralı:</strong></p>
+                <p>
+                    Bir sayfada hem üst menüde genel site araması hem de ana içerikte tablo filtresi bulunuyorsa, her <code>&lt;search&gt;</code> elemanına benzersiz bir <code>aria-label</code> veya <code>aria-labelledby</code> verin. Aksi halde ekran okuyucu kullanıcıları iki farklı "Arama" bölgesini birbirinden ayırt edemez.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>&lt;input type="search"&gt;</code> ile Farkı:</strong> <code>&lt;input type="search"&gt;</code> yalnızca tek bir metin kutusu kontrolüdür (landmark oluşturmaz). <code>&lt;search&gt;</code> ise arama kutusunu, etiketini, filtre seçeneklerini ve gönder butonunu kapsayan anlamsal bölgedir. İkisi birlikte kullanılmalıdır.</li>
+                <li><strong>Eski Tarayıcı Uyumluluğu:</strong> Çok eski kurumsal tarayıcıları desteklemeniz gerekiyorsa yalnızca geçici olarak <code>&lt;search role="search"&gt;</code> ve CSS'te <code>search { display: block; }</code> eklenebilir; ancak modern tarayıcı hedeflerinde <code>role="search"</code> gereksizdir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Kural:</strong> Arama sonuçlarını <code>&lt;search&gt;</code> etiketinin içine koymayın! <code>&lt;search&gt;</code> yalnızca arama/filtreleme işlemini başlatan kontrolleri sarmalıdır; dönen sonuçlar ana içerik akışında (örneğin bir <code>&lt;section&gt;</code> veya <code>&lt;ul&gt;</code> içinde) yer almalıdır.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #dc2626;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Gereksiz role="search" ve sonuçları içine almak --&gt;
+&lt;search role="search"&gt;
+    &lt;input type="search" name="q"&gt;
+    &lt;h2&gt;Arama Sonuçları (42)&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Sonuç 1&lt;/li&gt;
+        &lt;li&gt;Sonuç 2&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/search&gt;</code></pre>
+                    <p><small>Arama sonuçları landmark bölgesini şişirir. Ayrıca modern tarayıcılarda <code>role="search"</code> tekrarı gereksizdir.</small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #16a34a;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- Sadece arama kontrolleri &lt;search&gt; içinde --&gt;
+&lt;search aria-label="Doküman Arama"&gt;
+    &lt;form action="/ara"&gt;
+        &lt;label for="q"&gt;Ara&lt;/label&gt;
+        &lt;input type="search" id="q" name="q"&gt;
+        &lt;button type="submit"&gt;Bul&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/search&gt;
+
+&lt;section aria-live="polite"&gt;
+    &lt;h2&gt;Arama Sonuçları (42)&lt;/h2&gt;
+    &lt;ul&gt;&lt;li&gt;Sonuç 1&lt;/li&gt;&lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+                    <p><small>Arama kontrolleri temiz bir <code>&lt;search&gt;</code> landmark'ı içindedir; sonuçlar ayrı bir <code>&lt;section&gt;</code> içinde sunulur.</small></p>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>&lt;search&gt;</code> Etiketini <code>&lt;form&gt;</code> Yerine Sanmak:</strong> <code>&lt;search&gt;</code> etiketinin <code>action</code> veya <code>method</code> niteliği yoktur; klasik form gönderimi ve Enter tuşuyla submit davranışı için içinde mutlaka <code>&lt;form&gt;</code> bulunmalıdır.</li>
+                <li><strong>Arama İlgisi Olmayan Formlarda Kullanmak:</strong> Giriş (login), kayıt veya iletişim formları için <code>&lt;search&gt;</code> kullanılmaz; yalnızca arama ve filtreleme amaçlı olmalıdır.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

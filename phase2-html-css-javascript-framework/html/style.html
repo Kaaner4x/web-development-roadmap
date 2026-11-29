@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;style&gt; (Style Information / Belge İçi Stil) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Canlı Demo: media sorgusu etkileşimli kart */
+        .media-demo-card {
+            padding: 16px;
+            border-radius: 6px;
+            background: #dbeafe;
+            border: 2px solid #2563eb;
+            color: #1e3a8a;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            .media-demo-card {
+                background: #dcfce7;
+                border-color: #16a34a;
+                color: #14532d;
+            }
+        }
+    </style>
+    <style media="print">
+        .no-print-demo {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;style&gt; (Belge İçi Stil) Etiketi Kapsamlı Rehberi</h1>
+            <p>Internal CSS, <code>media</code> Niteliği, Critical CSS Performans Stratejisi ve Content Security Policy (<code>nonce</code>)</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;style&gt;</code> Etiketinin Tanımı ve CSS Ekleme Yöntemleri</h2>
+            <p>
+                <code>&lt;style&gt;</code> etiketi, bir HTML belgesinin doğrudan içine <strong>CSS (Cascading Style Sheets)</strong>
+                kuralları yazmak için kullanılır. Standart olarak <code>&lt;head&gt;</code> etiketi içinde yer alır ve
+                ek bir HTTP isteği gerektirmeden sayfanın ilk yüklenişinde hemen uygulanır.
+            </p>
+            <p>
+                CSS'i bir sayfaya eklemenin 3 temel yolu vardır: harici dosya (<code>&lt;link rel="stylesheet"&gt;</code>),
+                belge içi (<code>&lt;style&gt;</code>) ve satır içi nitelik (<code>style="..."</code>).
+                <code>&lt;style&gt;</code> etiketi, özellikle tek sayfalık belgelerde, HTML e-postalarda, Web Components
+                (Shadow DOM) içinde ve <strong>Critical CSS</strong> optimizasyonunda vazgeçilmezdir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>&lt;style&gt;</code> ve Duyarlı Medya Kuralı</h3>
+                <div class="media-demo-card">
+                    Bu kutunun stili bu sayfanın <code>&lt;head&gt;</code> bölümündeki <code>&lt;style&gt;</code> bloğuyla tanımlanmıştır.<br>
+                    <small>(Tarayıcı genişliği 640px altına indiğinde mavi temadan yeşil temaya otomatik geçer.)</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-karsilastirma">
+            <h2>2. Önemli Nitelikler ve CSS Yöntemleri Karşılaştırması</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Örnek Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>media</code></td>
+                        <td><code>"print"</code>, <code>"(min-width: 768px)"</code></td>
+                        <td>Stil bloğunun hangi cihaz veya medya koşulunda uygulanacağını belirler. Varsayılanı <code>all</code>'dır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>nonce</code></td>
+                        <td><code>"rAnd0mN0nc3Valu3"</code></td>
+                        <td><strong>Content Security Policy (CSP)</strong> ile güvenli satır içi stil çalıştırmak için sunucunun her istekte ürettiği tek kullanımlık kriptografik belirteç.</td>
+                    </tr>
+                    <tr>
+                        <td><code>blocking</code></td>
+                        <td><code>"render"</code></td>
+                        <td>Stil bloğu işlenene kadar tarayıcının sayfa boyamasını (render) bilinçli olarak bekletmesini belirtir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>title</code></td>
+                        <td><code>"Yüksek Kontrast"</code></td>
+                        <td>Alternatif stil sayfaları (Alternative Stylesheets) tanımlamak için kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>type</code> / <code>scoped</code></td>
+                        <td><em>[Gereksiz / Kaldırıldı]</em></td>
+                        <td><code>type="text/css"</code> HTML5'te gereksizdir; <code>scoped</code> niteliği standarttan kaldırılmıştır (yerini CSS <code>@scope</code> ve Shadow DOM almıştır).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3><code>&lt;style&gt;</code> vs <code>&lt;link rel="stylesheet"&gt;</code> Karşılaştırması</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th><code>&lt;style&gt;</code> (Belge İçi)</th>
+                        <th><code>&lt;link rel="stylesheet"&gt;</code> (Harici)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTTP İsteği</td>
+                        <td>Ek istek yok (HTML ile birlikte gelir)</td>
+                        <td>Ek ağ isteği gerekir</td>
+                    </tr>
+                    <tr>
+                        <td>Tarayıcı Önbelleği (Cache)</td>
+                        <td>Sayfalar arası önbelleklenmez; her HTML'de tekrar iner</td>
+                        <td>Bir kez indirilir, tüm sayfalarda önbellekten okunur</td>
+                    </tr>
+                    <tr>
+                        <td>İdeal Kullanım</td>
+                        <td>Critical CSS, tek sayfalık dokümanlar, Shadow DOM</td>
+                        <td>Çok sayfalı web siteleri ve büyük tasarım sistemleri</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>A. Critical CSS (Above-the-Fold) Performans Stratejisi</h3>
+            <p>
+                İlk ekranda görünen (above-the-fold) kritik stilleri küçük bir <code>&lt;style&gt;</code> bloğu içine gömmek,
+                kullanıcının beyaz ekran beklemesini (FOUC) önler ve <strong>First Contentful Paint (FCP)</strong> süresini hızlandırır:
+            </p>
+            <pre><code>&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;!-- 1. İlk ekran için kritik minimal stiller anında uygulanır --&gt;
+    &lt;style&gt;
+        body { margin: 0; font-family: system-ui, sans-serif; }
+        .hero { min-height: 60vh; display: grid; place-items: center; }
+    &lt;/style&gt;
+
+    &lt;!-- 2. Yazdırma stilleri sadece yazıcıda devreye girer --&gt;
+    &lt;style media="print"&gt;
+        nav, footer, .reklam { display: none; }
+    &lt;/style&gt;
+
+    &lt;!-- 3. Geri kalan tüm uygulama stilleri harici dosyadan yüklenir --&gt;
+    &lt;link rel="stylesheet" href="/assets/full-app.css"&gt;
+&lt;/head&gt;</code></pre>
+
+            <h3>B. CSP Güvenliği ile <code>nonce</code> Kullanımı</h3>
+            <pre><code>&lt;!-- HTTP Yanıt Başlığı:
+     Content-Security-Policy: style-src 'self' 'nonce-8IBTHwOdqNKAWeKl7plt8g==' --&gt;
+&lt;style nonce="8IBTHwOdqNKAWeKl7plt8g=="&gt;
+    .banner { background: #1e293b; color: #f8fafc; }
+&lt;/style&gt;</code></pre>
+        </section>
+
+        <section id="csp-ve-performans">
+            <h2>4. Güvenlik (CSP), Performans ve Cascade Önceliği</h2>
+
+            <div class="note-box">
+                <p><strong>Sıralama (Cascade) Kuralı:</strong></p>
+                <p>
+                    Birden fazla <code>&lt;style&gt;</code> ve <code>&lt;link rel="stylesheet"&gt;</code> etiketi varsa,
+                    aynı özgüllüğe (specificity) sahip kurallarda <strong>HTML'de daha sonra gelen</strong> stil bloğu öncekini ezer.
+                    Bu nedenle bileşen bazlı <code>&lt;style&gt;</code> geçersiz kılmaları, ana <code>&lt;link&gt;</code> etiketinden sonra yerleştirilir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>CSP ve <code>'unsafe-inline'</code> Uyarısı:</strong></p>
+                <p>
+                    Sıkı bir Content Security Policy (<code>style-src 'self'</code>) kullanıyorsanız, tarayıcılar güvenlik gereği
+                    tüm <code>&lt;style&gt;</code> etiketlerini engeller. Bunu aşmak için geniş bir <code>'unsafe-inline'</code> izni
+                    vermek yerine, her istekte değişen <code>nonce</code> veya SHA-256 hash yöntemi kullanılmalıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong><code>&lt;body&gt;</code> İçine <code>&lt;style&gt;</code> Yerleştirmek:</strong></p>
+                <p>
+                    Tarayıcılar <code>&lt;body&gt;</code> içindeki <code>&lt;style&gt;</code> etiketlerini çalıştırsa da bu kullanım
+                    HTML standardına aykırıdır ve tarayıcıyı sayfayı sonradan yeniden boyamaya (reflow / repaint) zorlayarak
+                    <strong>FOUC (Flash of Unstyled Content)</strong> titremesine yol açar.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color:#dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;body&gt;
+  &lt;!-- Eski scoped niteliği ve body içi style --&gt;
+  &lt;style type="text/css" scoped&gt;
+    p { color: red; }
+  &lt;/style&gt;
+  &lt;p&gt;Metin&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color:#16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;head&gt;
+  &lt;!-- Modern @scope ile head içinde --&gt;
+  &lt;style&gt;
+    @scope (.uyari-karti) {
+      p { color: #dc2626; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong>Devasa CSS Dosyalarını Her Sayfaya <code>&lt;style&gt;</code> İle Gömmek:</strong>
+                    100 KB'lık bir CSS'i <code>&lt;style&gt;</code> içine koymak, kullanıcının gezdiği her sayfada o 100 KB'ı
+                    sıfırdan indirmesine neden olur. Yalnızca kritik stiller (&lt;14 KB) inline tutulmalı, gerisi önbelleklenebilir harici CSS dosyasına alınmalıdır.
+                </li>
+                <li>
+                    <strong><code>&lt;style&gt;</code> İçinde <code>@import</code> Kullanmak:</strong>
+                    <code>&lt;style&gt;@import url("extra.css");&lt;/style&gt;</code> yazmak tarayıcının Preload Scanner mekanizmasını
+                    atlatır ve dosyaların paralel yerine seri (yavaş) inmesine sebep olur; bunun yerine <code>&lt;link rel="stylesheet"&gt;</code> kullanın.
+                </li>
+                <li>
+                    <strong>Kaldırılmış <code>scoped</code> Niteliğine Güvenmek:</strong>
+                    <code>&lt;style scoped&gt;</code> tüm modern tarayıcılardan kaldırılmıştır. Kapsamlı stiller için modern CSS
+                    <code>@scope</code> kuralını, CSS Modules yapısını veya Shadow DOM'u kullanın.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;link&gt; (External Resource Link / Harici Kaynak Bağlantısı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .rel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .rel-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #3498db;
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .rel-card strong {
+            color: #2980b9;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .rel-card p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #475569;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;link&gt; (Harici Kaynak Bağlantısı) Etiketi Kapsamlı Rehberi</h1>
+            <p>CSS Stil Dosyaları, Favicon, Performans İpuçları (<code>preload</code>, <code>preconnect</code>), <code>canonical</code> SEO ve PWA Manifest</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;link&gt;</code> Etiketinin Tanımı ve Temel Kullanım Alanları</h2>
+            <p>
+                <code>&lt;link&gt;</code> etiketi, mevcut HTML belgesi ile harici bir kaynak (CSS dosyası, site ikonu, font,
+                PWA manifest dosyası veya SEO açısından ilişkili bir sayfa) arasındaki <strong>ilişkiyi</strong> tanımlar.
+                Kapanış etiketi olmayan boş (void) bir elemandır ve neredeyse her zaman <code>&lt;head&gt;</code> içinde kullanılır.
+            </p>
+            <p>
+                Kullanıcıların tıkladığı <code>&lt;a&gt;</code> (hyperlink) etiketinden farklı olarak <code>&lt;link&gt;</code>,
+                tarayıcının arka planda kaynakları yüklemesi ve arama motorlarının belge ilişkilerini anlaması içindir.
+            </p>
+
+            <div class="demo-container">
+                <h3>En Yaygın <code>rel</code> (Relationship) Değerleri Özeti</h3>
+                <div class="rel-grid">
+                    <div class="rel-card">
+                        <strong><code>rel="stylesheet"</code></strong>
+                        <p>Harici CSS dosyasını belgeye bağlar ve sayfa stillerini uygular.</p>
+                    </div>
+                    <div class="rel-card">
+                        <strong><code>rel="icon"</code></strong>
+                        <p>Tarayıcı sekmesi ve yer imlerinde görünen site ikonunu (favicon) tanımlar.</p>
+                    </div>
+                    <div class="rel-card">
+                        <strong><code>rel="preload"</code></strong>
+                        <p>Kritik font, görsel veya CSS kaynağını yüksek öncelikle önceden indirir.</p>
+                    </div>
+                    <div class="rel-card">
+                        <strong><code>rel="preconnect"</code></strong>
+                        <p>Üçüncü parti alan adına (örn. CDN/Font) DNS + TCP + TLS el sıkışmasını erkenden başlatır.</p>
+                    </div>
+                    <div class="rel-card">
+                        <strong><code>rel="canonical"</code></strong>
+                        <p>Yinelenen içeriklerde arama motorlarına asıl (tercih edilen) URL'yi bildirir.</p>
+                    </div>
+                    <div class="rel-card">
+                        <strong><code>rel="manifest"</code></strong>
+                        <p>Progressive Web App (PWA) uygulama adı, ikon ve tema verilerini içeren JSON dosyasını bağlar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler (Attributes) Tablosu</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Örnek Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>rel</code></td>
+                        <td><code>"stylesheet"</code>, <code>"preload"</code>, <code>"canonical"</code></td>
+                        <td><strong>Zorunludur.</strong> Harici kaynağın mevcut belge ile ilişkisini belirtir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>href</code></td>
+                        <td><code>"/css/style.css"</code></td>
+                        <td>Bağlanılan harici kaynağın göreceli veya mutlak URL adresi.</td>
+                    </tr>
+                    <tr>
+                        <td><code>as</code></td>
+                        <td><code>"font"</code>, <code>"style"</code>, <code>"image"</code>, <code>"script"</code></td>
+                        <td>Yalnızca <code>rel="preload"</code> (veya <code>modulepreload</code>) ile kullanılır; tarayıcının doğru öncelik ve CSP kontrolü yapmasını sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>media</code></td>
+                        <td><code>"print"</code>, <code>"(min-width: 768px)"</code></td>
+                        <td>Stil dosyasının hangi medya veya ekran genişliğinde uygulanacağını belirler (eşleşmeyenler render'ı engellemez).</td>
+                    </tr>
+                    <tr>
+                        <td><code>crossorigin</code></td>
+                        <td><code>"anonymous"</code>, <code>"use-credentials"</code></td>
+                        <td>CORS isteği başlatır. Font <code>preload</code> ederken ve SRI kullanırken kritik öneme sahiptir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>integrity</code></td>
+                        <td><code>"sha384-oqVuAfXR..."</code></td>
+                        <td><strong>Subresource Integrity (SRI):</strong> CDN'den gelen dosyanın değiştirilmediğini kriptografik hash ile doğrular.</td>
+                    </tr>
+                    <tr>
+                        <td><code>sizes</code> / <code>type</code></td>
+                        <td><code>sizes="32x32"</code>, <code>type="image/svg+xml"</code></td>
+                        <td>İkon boyutlarını ve kaynağın MIME türünü tanımlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>hreflang</code></td>
+                        <td><code>"tr"</code>, <code>"en"</code>, <code>"x-default"</code></td>
+                        <td><code>rel="alternate"</code> ile birlikte çok dilli sayfaların dil/bölge eşleşmesini arama motorlarına bildirir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>A. Performans İpuçları (Resource Hints) ve Medya Bazlı CSS</h3>
+            <pre><code>&lt;!-- 1. Kritik harici alan adına erken bağlantı kur --&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link rel="dns-prefetch" href="https://analytics.ornek.com"&gt;
+
+&lt;!-- 2. LCP (Largest Contentful Paint) görselini ve fontu önceden yükle --&gt;
+&lt;link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="preload" href="/img/hero.webp" as="image" fetchpriority="high"&gt;
+
+&lt;!-- 3. Normal ve sadece yazdırma (print) için CSS dosyaları --&gt;
+&lt;link rel="stylesheet" href="/css/main.css"&gt;
+&lt;link rel="stylesheet" href="/css/print.css" media="print"&gt;</code></pre>
+
+            <h3>B. Modern Favicon, PWA Manifest, SRI Güvenliği ve Çok Dilli SEO</h3>
+            <pre><code>&lt;!-- Modern Favicon + Apple Touch Icon + PWA Manifest --&gt;
+&lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;
+&lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;
+&lt;link rel="manifest" href="/site.webmanifest"&gt;
+
+&lt;!-- CDN dosyasını SRI (Subresource Integrity) ile güvenle yükleme --&gt;
+&lt;link rel="stylesheet"
+      href="https://cdn.example.com/lib.min.css"
+      integrity="sha384-HASH_DEGERI_BURAYA"
+      crossorigin="anonymous"&gt;
+
+&lt;!-- SEO: Canonical ve Çok Dilli (hreflang) Alternatifler --&gt;
+&lt;link rel="canonical" href="https://ornek.com/tr/urunler"&gt;
+&lt;link rel="alternate" hreflang="tr" href="https://ornek.com/tr/urunler"&gt;
+&lt;link rel="alternate" hreflang="en" href="https://ornek.com/en/products"&gt;</code></pre>
+        </section>
+
+        <section id="performans-ve-seo">
+            <h2>4. Performans, Güvenlik ve SEO İpuçları</h2>
+
+            <div class="note-box">
+                <p><strong>SEO'da <code>rel="canonical"</code> Önemi:</strong></p>
+                <p>
+                    Aynı ürün sayfasına <code>?utm_source=instagram</code> veya <code>?sort=price</code> gibi parametrelerle
+                    farklı URL'lerden erişilebiliyorsa, <code>&lt;link rel="canonical" href="https://ornek.com/urun"&gt;</code>
+                    eklemek arama motorlarının tüm otoriteyi (link equity) tek bir ana URL'de toplamasını sağlar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Font <code>preload</code> Ederken <code>crossorigin</code> Şartı:</strong></p>
+                <p>
+                    Font dosyaları aynı sunucuda (same-origin) barındırılsa bile CSS tarafından CORS modunda istenir.
+                    <code>&lt;link rel="preload" as="font"&gt;</code> etiketine <code>crossorigin</code> eklemezseniz,
+                    tarayıcı fontu <strong>iki kez indirir</strong> ve konsolda uyarı verir!
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Her Kaynağı <code>preload</code> Etmek Performansı Düşürür!</strong></p>
+                <p>
+                    <code>rel="preload"</code> tarayıcıya yüksek öncelikli indirme emri verir. Sayfadaki 15 farklı görsel veya
+                    ikincil betiğe <code>preload</code> vermek ağ bant genişliğini tıkar ve gerçekten kritik olan CSS ile
+                    LCP görselinin yüklenmesini geciktirir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color:#dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- as ve crossorigin eksik --&gt;
+&lt;link rel="preload" href="/font.woff2"&gt;
+
+&lt;!-- Göreceli canonical URL --&gt;
+&lt;link rel="canonical" href="/urunler"&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color:#16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- as ve crossorigin eksiksiz --&gt;
+&lt;link rel="preload" href="/font.woff2"
+      as="font" type="font/woff2" crossorigin&gt;
+
+&lt;!-- Mutlak (tam) canonical URL --&gt;
+&lt;link rel="canonical"
+      href="https://ornek.com/urunler"&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>rel="stylesheet"</code> İçin <code>type="text/css"</code> Yazma Alışkanlığı:</strong>
+                    HTML5'te CSS varsayılan stil dilidir; <code>type="text/css"</code> yazmak gereksizdir ve W3C doğrulayıcı tarafından bilgi uyarısı olarak işaretlenir.
+                </li>
+                <li>
+                    <strong><code>rel="preload"</code> Kullanıp <code>as</code> Niteliğini Unutmak:</strong>
+                    <code>as</code> olmadan tarayıcı dosyanın türünü bilemez, doğru öncelik atayamaz ve kaynak çift kez indirilebilir.
+                </li>
+                <li>
+                    <strong><code>&lt;link&gt;</code> Etiketine Kapanış Etiketi Koymak:</strong>
+                    <code>&lt;/link&gt;</code> geçersizdir; <code>&lt;link&gt;</code> boş (void) bir etikettir.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

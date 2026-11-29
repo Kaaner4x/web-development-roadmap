@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;del&gt; (Deleted Text / Silinmiş Metin) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Demo Özel Stiller */
+        .styled-del {
+            background-color: #fee2e2;
+            color: #991b1b;
+            text-decoration: line-through;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .styled-ins {
+            background-color: #dcfce7;
+            color: #166534;
+            text-decoration: none;
+            border-bottom: 2px solid #22c55e;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .a11y-del::before,
+        .a11y-del::after {
+            clip-path: inset(100%);
+            clip: rect(1px, 1px, 1px, 1px);
+            height: 1px;
+            overflow: hidden;
+            position: absolute;
+            white-space: nowrap;
+            width: 1px;
+        }
+
+        .a11y-del::before {
+            content: " [silinen metin başlangıcı] ";
+        }
+
+        .a11y-del::after {
+            content: " [silinen metin bitişi] ";
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;del&gt; (Deleted Text / Silinmiş Metin) Etiketi Kapsamlı Rehberi</h1>
+            <p>Belge Revizyon Takibi, cite ve datetime Nitelikleri, &lt;s&gt; ile Farkı ve Ekran Okuyucu Erişilebilirliği</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;del&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;del&gt;</code> etiketi, İngilizce <strong>Deleted Text (Silinmiş Metin)</strong> ifadesinin kısaltmasıdır.
+                Bir belgeden <strong>sonradan çıkarılmış veya silinmiş metin aralığını</strong> işaretlemek için kullanılır.
+                Genellikle belgenin değişiklik geçmişini (diff), sözleşme revizyonlarını veya güncellenmiş görev listelerini
+                göstermek amacıyla <code>&lt;ins&gt;</code> etiketiyle birlikte kullanılır.
+            </p>
+            <p>
+                Tarayıcılar <code>&lt;del&gt;</code> içindeki metni varsayılan olarak <strong>üstü çizili</strong> şekilde görüntüler.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Belge Revizyonu</h3>
+                <p>
+                    Toplantı tarihi <del class="styled-del" datetime="2026-11-28T10:00:00+03:00">Cuma 14:00</del>
+                    <ins class="styled-ins" datetime="2026-11-28T10:00:00+03:00">Pazartesi 10:30</ins> olarak güncellenmiştir.
+                </p>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-varsayilan-stiller">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer Biçimi</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cite</code></td>
+                        <td>Geçerli bir URL (örn. <code>https://ornek.com/revizyon-notu</code>)</td>
+                        <td>Metnin neden silindiğini açıklayan kaynağa (toplantı tutanağı, issue veya PR bağlantısı) referans verir. Görsel olarak gösterilmez; araçlar ve JavaScript tarafından okunabilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>datetime</code></td>
+                        <td>ISO 8601 tarih/saat (örn. <code>2026-11-28</code> veya <code>2026-11-28T14:30:00+03:00</code>)</td>
+                        <td>Silme işleminin gerçekleştiği tarih ve isteğe bağlı saati makine tarafından okunabilir biçimde saklar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;del&gt; Stili */
+del {
+    text-decoration: line-through;
+}</code></pre>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve `&lt;del&gt;` vs `&lt;s&gt;` Farkı</h2>
+            <p>
+                Geliştiricilerin en sık karıştırdığı iki üstü çizili etiket <code>&lt;del&gt;</code> ve <code>&lt;s&gt;</code> etiketleridir:
+            </p>
+
+            <div class="demo-container">
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong><code>&lt;del&gt;</code> (Belgeden Silinen İçerik):</strong>
+                        <p>
+                            Yıllık izin süresi <del class="styled-del" datetime="2026-01-15">14 iş günü</del>
+                            <ins class="styled-ins" datetime="2026-01-15">20 iş günü</ins> olarak değiştirildi.
+                        </p>
+                        <small><em>*Belge düzenleme ve değişiklik takibi için kullanılır.</em></small>
+                    </div>
+                    <div class="comparison-col">
+                        <strong><code>&lt;s&gt;</code> (Artık Geçerli Olmayan Bilgi):</strong>
+                        <p>
+                            Kampanya Fiyatı: <s>1.299 TL</s> <strong>899 TL</strong>
+                        </p>
+                        <small><em>*İndirimli fiyatlar bir belge revizyonu değildir; burada <code>&lt;s&gt;</code> doğrudur.</em></small>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Kod Örneği: `cite` ve `datetime` ile Denetlenebilir Revizyon</h3>
+            <pre><code>&lt;p&gt;
+    API v1 desteği
+    &lt;del cite="https://docs.ornek.com/changelog#v2" datetime="2026-06-01"&gt;
+        2026 sonuna kadar sürecektir
+    &lt;/del&gt;
+    &lt;ins cite="https://docs.ornek.com/changelog#v2" datetime="2026-06-01"&gt;
+        1 Haziran 2026 itibarıyla sonlandırılmıştır
+    &lt;/ins&gt;.
+&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik">
+            <h2>4. Semantik Rol, Ekran Okuyucu Desteği (a11y) ve Tarayıcı Desteği</h2>
+            <div class="warning-box">
+                <p><strong>Kritik Ekran Okuyucu Kısıtı:</strong></p>
+                <p>
+                    <code>&lt;del&gt;</code> etiketi ARIA'da <code>role="deletion"</code> rolüne karşılık gelse de, <strong>NVDA, JAWS ve VoiceOver
+                    gibi ekran okuyucuların çoğu varsayılan ayarlarda silinmiş metni sesli olarak duyurmaz!</strong> Görme engelli bir kullanıcı
+                    "Cuma 14:00 Pazartesi 10:30" şeklinde iki ifadeyi peş peşe duyup hangisinin silindiğini anlayamayabilir.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik Çözümü (CSS <code>::before</code> / <code>::after</code> + Visually Hidden):</strong></p>
+                <p>
+                    Değişikliğin anlaşılması kritik olan (hukuki metinler, diff ekranları) arayüzlerde, ekran okuyucular için görsel olarak gizli
+                    başlangıç/bitiş metinleri eklemek en iyi pratiktir:
+                </p>
+            </div>
+
+            <pre><code>del::before, del::after {
+    clip-path: inset(100%);
+    clip: rect(1px, 1px, 1px, 1px);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+del::before { content: " [silinen metin başlangıcı] "; }
+del::after  { content: " [silinen metin bitişi] "; }</code></pre>
+
+            <div class="demo-container">
+                <p>
+                    Erişilebilir örnek: Eski kural <del class="styled-del a11y-del">her kullanıcı en fazla 2 proje açabilir</del> kaldırıldı.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kaçınılması Gereken 3 Hata:</strong></p>
+                <ol>
+                    <li><strong>Sadece Üstü Çizili Görünüm İçin <code>&lt;del&gt;</code> Kullanmak:</strong> Eski ürün fiyatı veya artık geçersiz bir bilgi için <code>&lt;s&gt;</code>, tamamen dekoratif üst çizgi için CSS <code>text-decoration: line-through;</code> kullanın.</li>
+                    <li><strong>Geçersiz <code>datetime</code> Formatı Yazmak:</strong> <code>datetime="28.11.2026"</code> gibi yerel biçimler geçersizdir; her zaman ISO 8601 (<code>YYYY-MM-DD</code> veya <code>YYYY-MM-DDThh:mm:ssZ</code>) kullanın.</li>
+                    <li><strong>Ekran Okuyucu Duyurusunu Test Etmemek:</strong> Yalnızca kırmızı renk ve üst çizgiye güvenmek, hem renk körü hem de ekran okuyucu kullanan ziyaretçiler için anlam kaybına yol açar.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

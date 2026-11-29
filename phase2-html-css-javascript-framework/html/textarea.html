@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;textarea&gt; (Multiline Text Input / Çok Satırlı Metin Alanı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Textarea Özel Demo Stilleri */
+        .demo-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+
+        .styled-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95em;
+            line-height: 1.5;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .styled-textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .resize-vertical {
+            resize: vertical;
+            min-height: 80px;
+            max-height: 220px;
+        }
+
+        .resize-none {
+            resize: none;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85em;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .char-counter.limit-near {
+            color: #ea580c;
+            font-weight: 600;
+        }
+
+        .char-counter.limit-full {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;textarea&gt; (Çok Satırlı Metin Alanı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Çok Satırlı Kullanıcı Girdisi, rows/cols, maxlength, wrap Davranışı, CSS resize Kontrolü ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;textarea&gt; Etiketinin Tanımı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;textarea&gt;</code> etiketi, kullanıcıların birden fazla satırdan oluşan düz metin (yorum, adres,
+                biyografi, destek talebi, kod parçacığı vb.) girebilmesini sağlayan standart HTML5 form kontrolüdür.
+            </p>
+            <p>
+                Tek satırlık <code>&lt;input type="text"&gt;</code> elemanından farklı olarak <code>&lt;textarea&gt;</code>
+                kendi kendini kapatan (void) bir etiket değildir; mutlaka açılış ve kapanış etiketiyle
+                (<code>&lt;textarea&gt;...&lt;/textarea&gt;</code>) yazılır. Ayrıca başlangıç değeri <code>value</code>
+                niteliğiyle değil, doğrudan iki etiket arasındaki metin içeriği olarak verilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Temel Kullanım</h3>
+                <form onsubmit="event.preventDefault();">
+                    <label for="yorum-alani" class="demo-label">Ürün Değerlendirmeniz:</label>
+                    <textarea id="yorum-alani" name="yorum" rows="4" cols="50" class="styled-textarea resize-vertical"
+                        placeholder="Deneyiminizi birkaç cümle ile paylaşın..."></textarea>
+                </form>
+            </div>
+
+            <pre><code>&lt;label for="yorum-alani"&gt;Ürün Değerlendirmeniz:&lt;/label&gt;
+&lt;textarea id="yorum-alani" name="yorum" rows="4" cols="50"
+          placeholder="Deneyiminizi birkaç cümle ile paylaşın..."&gt;&lt;/textarea&gt;</code></pre>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;textarea&gt;</code> etiketi hem boyutlandırma hem de veri doğrulama ve form gönderimi için
+                zengin niteliklere sahiptir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Açıklama</th>
+                        <th>Örnek Değer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td>Form sunucuya gönderildiğinde verinin anahtar (key) adını belirler.</td>
+                        <td><code>name="mesaj"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>rows</code></td>
+                        <td>Görünen metin satırı sayısını (varsayılan yükseklik) belirler. Varsayılanı <code>2</code>'dir.</td>
+                        <td><code>rows="5"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>cols</code></td>
+                        <td>Ortalama karakter genişliği cinsinden sütun sayısını belirler. Varsayılanı <code>20</code>'dir.</td>
+                        <td><code>cols="40"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>maxlength</code> / <code>minlength</code></td>
+                        <td>Girilebilecek maksimum ve minimum karakter sayısını sınırlar.</td>
+                        <td><code>minlength="10" maxlength="280"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>wrap</code></td>
+                        <td>Form gönderilirken satır sonlarının nasıl işleneceğini belirler: <code>soft</code> (varsayılan, satır sonu eklemez) veya <code>hard</code> (<code>cols</code> genişliğinde <code>\r\n</code> ekler).</td>
+                        <td><code>wrap="hard" cols="40"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>placeholder</code></td>
+                        <td>Alan boşken kullanıcıya gösterilen ipucu metni.</td>
+                        <td><code>placeholder="Notunuz..."</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>readonly</code> / <code>disabled</code></td>
+                        <td><code>readonly</code> düzenlemeyi kapatır ama veriyi sunucuya gönderir; <code>disabled</code> alanı tamamen devre dışı bırakır ve veriyi göndermez.</td>
+                        <td><code>readonly</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>required</code></td>
+                        <td>Form gönderilmeden önce alanın doldurulmasını zorunlu kılar.</td>
+                        <td><code>required</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>spellcheck</code></td>
+                        <td>Tarayıcının yazım denetimini etkinleştirir veya kapatır (<code>true</code> / <code>false</code>).</td>
+                        <td><code>spellcheck="false"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>textarea {
+    display: inline-block;
+    font-family: monospace;      /* Çoğu tarayıcıda varsayılan monospace'dir */
+    resize: both;                /* Hem yatay hem dikey yeniden boyutlandırma */
+    overflow: auto;              /* İçerik taştığında kaydırma çubuğu çıkar */
+    white-space: pre-wrap;       /* Boşlukları ve satır sonlarını korur, satırı sarar */
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Senaryoları: Karakter Sayacı ve CSS resize Kontrolü</h2>
+            <p>
+                Modern arayüzlerde <code>&lt;textarea&gt;</code> genellikle <code>maxlength</code> ile birlikte canlı bir
+                karakter sayacıyla sunulur. Ayrıca varsayılan <code>resize: both</code> özelliği sayfa düzenini (layout)
+                yatayda bozabildiği için CSS ile <code>resize: vertical</code> veya <code>resize: none</code> tercih edilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Karakter Sayaçlı Biyografi Alanı ve Resize Karşılaştırması</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <label for="bio-alani" class="demo-label">Kısa Biyografi (<code>resize: vertical</code>):</label>
+                        <textarea id="bio-alani" rows="4" maxlength="160" class="styled-textarea resize-vertical"
+                            aria-describedby="bio-sayac"
+                            placeholder="Kendinizden kısaca bahsedin (en fazla 160 karakter)..."></textarea>
+                        <div id="bio-sayac" class="char-counter" aria-live="polite">0 / 160 karakter</div>
+                    </div>
+                    <div class="comparison-col">
+                        <label for="sabit-alan" class="demo-label">Sabit Boyutlu Not (<code>resize: none</code>):</label>
+                        <textarea id="sabit-alan" rows="4" class="styled-textarea resize-none"
+                            placeholder="Bu alanın sağ alt köşesinden boyutlandırma tutamacı kaldırılmıştır."></textarea>
+                        <small style="color: #64748b;">Katı kart düzenlerinde taşmayı önlemek için <code>resize: none</code> kullanılır.</small>
+                    </div>
+                </div>
+            </div>
+
+            <pre><code>&lt;label for="bio-alani"&gt;Kısa Biyografi:&lt;/label&gt;
+&lt;textarea id="bio-alani" name="bio" rows="4" maxlength="160"
+          aria-describedby="bio-sayac"&gt;&lt;/textarea&gt;
+&lt;div id="bio-sayac" aria-live="polite"&gt;0 / 160 karakter&lt;/div&gt;
+
+&lt;style&gt;
+    textarea {
+        font-family: inherit;    /* Sayfa yazı tipini miras al */
+        resize: vertical;        /* Sadece dikey genişlemeye izin ver */
+        min-height: 80px;
+        max-height: 240px;
+    }
+&lt;/style&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-semantik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;textarea&gt;</code> yerel olarak <code>role="textbox"</code> ve <code>aria-multiline="true"</code>
+                semantiğine sahiptir. Tüm modern ve eski tarayıcılarda %100 desteklenir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) En İyi Uygulamaları:</strong></p>
+                <ul>
+                    <li>Her <code>&lt;textarea&gt;</code> mutlaka <code>for</code>/<code>id</code> eşleşmesiyle bir <code>&lt;label&gt;</code> etiketine bağlanmalıdır.</li>
+                    <li>Karakter sınırı veya yardım metni varsa <code>aria-describedby</code> ile metin alanına bağlayın.</li>
+                    <li>CSS <code>font-family: inherit;</code> tanımlamayı unutmayın; aksi halde tarayıcının varsayılan monospace yazı tipi tasarım dilinizden kopuk görünür.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong><code>wrap="hard"</code> Kullanım Uyarısı:</strong></p>
+                <p>
+                    <code>wrap="hard"</code> niteliği yalnızca <code>cols</code> niteliği de belirtildiğinde çalışır.
+                    Sunucuya gönderilen metne otomatik satır sonu (<code>\r\n</code>) eklediği için, veritabanında saf
+                    metin saklamak istiyorsanız varsayılan <code>wrap="soft"</code> davranışını korumanız önerilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata: <code>value</code> Niteliği Kullanmak ve Etiket İçinde İstenmeyen Boşluk Bırakmak</strong></p>
+                <p>
+                    <code>&lt;textarea&gt;</code> etiketi <code>value</code> niteliğini HTML içinde tanımaz. Ayrıca
+                    açılış ve kapanış etiketleri arasında girinti (indentation) veya yeni satır bırakırsanız, bu boşluklar
+                    doğrudan alanın varsayılan metni olarak görünür ve <code>placeholder</code> metninin gizlenmesine yol açar!
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color: #dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. value niteliği çalışmaz --&gt;
+&lt;textarea value="Merhaba"&gt;&lt;/textarea&gt;
+
+&lt;!-- 2. İçerideki boşluk placeholder'ı bozar --&gt;
+&lt;textarea placeholder="Yazınız..."&gt;
+    
+&lt;/textarea&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color: #16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. Varsayılan metin etiket arasına yazılır --&gt;
+&lt;textarea&gt;Merhaba&lt;/textarea&gt;
+
+&lt;!-- 2. Boş alan için bitişik yazılır --&gt;
+&lt;textarea placeholder="Yazınız..."&gt;&lt;/textarea&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const bioAlani = document.getElementById('bio-alani');
+        const bioSayac = document.getElementById('bio-sayac');
+
+        bioAlani.addEventListener('input', () => {
+            const uzunluk = bioAlani.value.length;
+            const maks = Number(bioAlani.getAttribute('maxlength'));
+            bioSayac.textContent = `${uzunluk} / ${maks} karakter`;
+            bioSayac.classList.toggle('limit-near', uzunluk >= 130 && uzunluk < maks);
+            bioSayac.classList.toggle('limit-full', uzunluk >= maks);
+        });
+    </script>
+
+</body>
+
+</html>

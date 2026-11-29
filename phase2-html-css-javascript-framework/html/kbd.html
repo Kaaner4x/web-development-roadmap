@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;kbd&gt; (Keyboard Input / Kullanıcı Girdisi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;kbd&gt; Özel Tuş Kapağı (Keycap) Stilleri */
+        .keycap-demo kbd {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-bottom: 3px solid #94a3b8;
+            border-radius: 5px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+            color: #1e293b;
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85em;
+            font-weight: 600;
+            line-height: 1.1;
+            padding: 3px 7px;
+            white-space: nowrap;
+        }
+
+        .keycap-demo kbd > kbd {
+            border-color: #94a3b8;
+        }
+
+        .menu-path kbd {
+            background-color: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: inherit;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .menu-path samp {
+            font-family: inherit;
+            font-weight: 600;
+            color: #0f766e;
+        }
+
+        .terminal-box {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 14px 18px;
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.92em;
+        }
+
+        .terminal-box samp {
+            color: #94a3b8;
+        }
+
+        .terminal-box kbd {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;kbd&gt; (Keyboard Input / Kullanıcı Girdisi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Klavye Kısayolları, Sesli Komutlar, İç İçe &lt;kbd&gt; + &lt;samp&gt; Yapıları ve Keycap Tasarımı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;kbd&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;kbd&gt;</code> etiketi, İngilizce <strong>Keyboard Input (Klavye Girdisi)</strong> ifadesinden gelir;
+                ancak HTML5 spesifikasyonuna göre yalnızca klavye tuşlarıyla sınırlı değildir. Kullanıcının sisteme girdiği
+                <strong>her türlü metinsel girdi, kısayol kombinasyonu, menü seçimi veya sesli komut</strong> bu etiketle işaretlenir.
+            </p>
+
+            <div class="demo-container keycap-demo">
+                <h3>Canlı Örnek: Klavye Kısayolları ve Sesli Komut</h3>
+                <ul>
+                    <li>Sayfayı yenilemek için <kbd><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></kbd> tuşlarına basın.</li>
+                    <li>macOS üzerinde hızlı arama için <kbd><kbd>⌘</kbd> + <kbd>Space</kbd></kbd> kombinasyonunu kullanın.</li>
+                    <li>Akıllı asistana sesli komut vermek için <kbd>"Hey Asistan, alarmı saat 07:00'ye kur"</kbd> deyin.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-nitelikler">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve İç İçe Anlamsal Kalıplar</h2>
+            <p>
+                Tarayıcılar <code>&lt;kbd&gt;</code> etiketini varsayılan olarak yalnızca eşit aralıklı (monospace) yazı tipiyle
+                gösterir; üç boyutlu "tuş kapağı (keycap)" görünümü CSS ile sonradan kazandırılır.
+            </p>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;kbd&gt; Stili */
+kbd {
+    display: inline;
+    font-family: monospace;
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İç İçe Kullanım Kalıbı</th>
+                        <th>HTML5 Semantik Anlamı</th>
+                        <th>Örnek Senaryo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;kbd&gt;&lt;kbd&gt;...&lt;/kbd&gt; + &lt;kbd&gt;...&lt;/kbd&gt;&lt;/kbd&gt;</code></td>
+                        <td>Tek bir kısayol eylemini oluşturan ayrı fiziksel tuşları gruplar.</td>
+                        <td><code>Ctrl + C</code> kopyalama kısayolu</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;kbd&gt;&lt;samp&gt;...&lt;/samp&gt;&lt;/kbd&gt;</code></td>
+                        <td>Sistemin ekranda gösterdiği bir arayüz öğesine (menü, buton) kullanıcı tarafından tıklanması / seçilmesi.</td>
+                        <td><code>Dosya &rarr; Yeni Pencere</code> menü yolu</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;samp&gt;...&lt;kbd&gt;...&lt;/kbd&gt;&lt;/samp&gt;</code></td>
+                        <td>Sistem çıktısı (terminal, konsol) içinde kullanıcının yazıp sistemin yankıladığı (echo) komut.</td>
+                        <td><code>$ git status</code> terminal satırı</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Teknik dokümantasyonlarda, yazılım kılavuzlarında ve terminal eğitimlerinde <code>&lt;kbd&gt;</code> ile
+                <code>&lt;samp&gt;</code> etiketlerini bir arada kullanmak en temiz anlamsal yapıyı oluşturur.
+            </p>
+
+            <pre><code>&lt;!-- 1. Menü seçimi: Sistemin sunduğu öğeyi (&lt;samp&gt;) kullanıcının seçmesi (&lt;kbd&gt;) --&gt;
+&lt;p&gt;
+    Ayarları açmak için &lt;kbd&gt;&lt;kbd&gt;&lt;samp&gt;Dosya&lt;/samp&gt;&lt;/kbd&gt; &amp;rarr;
+    &lt;kbd&gt;&lt;samp&gt;Tercihler&lt;/samp&gt;&lt;/kbd&gt; &amp;rarr;
+    &lt;kbd&gt;&lt;samp&gt;Ayarlar&lt;/samp&gt;&lt;/kbd&gt;&lt;/kbd&gt; yolunu izleyin.
+&lt;/p&gt;
+
+&lt;!-- 2. Terminal diyaloğu: Sistem çıktısı (&lt;samp&gt;) içinde kullanıcı komutu (&lt;kbd&gt;) --&gt;
+&lt;div class="terminal"&gt;
+    &lt;samp&gt;user@dev:~$ &lt;kbd&gt;npm run build&lt;/kbd&gt;&lt;/samp&gt;
+&lt;/div&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Menü Yolu ve Terminal Girdisi</h3>
+                <p class="menu-path">
+                    Ayarları açmak için <kbd><kbd><samp>Dosya</samp></kbd> &rarr; <kbd><samp>Tercihler</samp></kbd> &rarr; <kbd><samp>Ayarlar</samp></kbd></kbd> yolunu izleyin.
+                </p>
+                <div class="terminal-box">
+                    <samp>user@dev:~$ <kbd>npm run build</kbd></samp><br>
+                    <samp>&#10004; Derleme 1.42s içinde başarıyla tamamlandı.</samp>
+                </div>
+            </div>
+        </section>
+
+        <section id="erisebilirlik-ve-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Kısaltma İpuçları</h2>
+            <p>
+                <code>&lt;kbd&gt;</code> etiketinin örtük ARIA rolü <code>generic</code>tir; ancak klavye kısayollarını
+                erişilebilir kılmak için tuş isimlerinin açık ve anlaşılır yazılması önemlidir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Ekran Okuyucular İçin Sembol ve Kısaltma İpucu:</strong></p>
+                <p>
+                    <code>⌘</code>, <code>⌥</code> veya <code>Ctrl</code> gibi kısaltma/sembolleri tek başına bırakmak yerine
+                    <code>&lt;abbr title="Control"&gt;Ctrl&lt;/abbr&gt;</code> kullanmak veya sembolün yanına okunabilir
+                    metin eklemek (örneğin <code>Command (⌘)</code>) görme engelli kullanıcılar için netlik sağlar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>İç İçe <code>&lt;kbd&gt;</code> Stillerine Dikkat:</strong></p>
+                <p>
+                    Eğer tüm <code>&lt;kbd&gt;</code> etiketlerine kenarlık (border) ve gölge verirseniz,
+                    <code>&lt;kbd&gt;&lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt;&lt;/kbd&gt;</code> yapısında
+                    iç içe çift kutu oluşabilir. Dış sarmalayıcıya özel bir sınıf vererek veya CSS <code>kbd:has(kbd)</code>
+                    seçicisiyle dıştaki çerçeveyi sıfırlayarak çok daha temiz bir görünüm elde edebilirsiniz.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kaynak Kod veya Sistem Çıktısı İçin &lt;kbd&gt; Kullanmayın!</strong></p>
+                <p>
+                    Programlama kodları için <code>&lt;code&gt;</code>, programın ekrana bastığı çıktı için <code>&lt;samp&gt;</code>,
+                    yalnızca kullanıcının girdiği komut veya tuşlar için <code>&lt;kbd&gt;</code> kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Tüm kısayolu tek &lt;kbd&gt; içine sıkıştırmak --&gt;
+&lt;p&gt;Kopyalamak için &lt;kbd&gt;Ctrl + C&lt;/kbd&gt; basın.&lt;/p&gt;
+
+&lt;!-- Program çıktısını &lt;kbd&gt; ile yazmak --&gt;
+&lt;p&gt;Hata mesajı: &lt;kbd&gt;404 Not Found&lt;/kbd&gt;&lt;/p&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5 Standardı):</strong>
+                    <pre><code>&lt;!-- Her fiziksel tuşu ayrı &lt;kbd&gt; ile ayırmak --&gt;
+&lt;p&gt;Kopyalamak için &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt; basın.&lt;/p&gt;
+
+&lt;!-- Program çıktısı için &lt;samp&gt; kullanmak --&gt;
+&lt;p&gt;Hata mesajı: &lt;samp&gt;404 Not Found&lt;/samp&gt;&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

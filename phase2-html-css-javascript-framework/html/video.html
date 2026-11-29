@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;video&gt; (Video Player / Yerel Video Oynatıcı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Video Demo Stilleri */
+        .video-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            background-color: #0f172a;
+            display: block;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;video&gt; (Video Oynatıcı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Yerel Video Gömme, <code>poster</code>, <code>muted</code> + <code>playsinline</code> Mobil Autoplay Kuralları, Çoklu Codec ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;video&gt;` Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;video&gt;</code> etiketi, harici eklentiye ihtiyaç duymadan web sayfalarına doğrudan
+                <strong>video akışı ve film oynatıcı</strong> yerleştirmek için kullanılan yerel HTML5 medya öğesidir.
+            </p>
+            <p>
+                Responsive tasarımda <code>width</code> ve <code>height</code> niteliklerinin HTML'de belirtilmesi
+                (en-boy oranını rezerve edip CLS/düzen kaymasını önlemek için) ve CSS'te <code>max-width: 100%; height: auto;</code>
+                verilmesi standart yaklaşımdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>poster</code> Kapak Görselli HTML5 Video Oynatıcı</h3>
+                <div class="video-wrapper">
+                    <video
+                        controls
+                        preload="none"
+                        width="640"
+                        height="360"
+                        playsinline
+                        poster="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' fill='url(%23g)'/%3E%3Ccircle cx='320' cy='165' r='44' fill='%233498db' fill-opacity='0.9'/%3E%3Cpolygon points='308,145 308,185 344,165' fill='white'/%3E%3Ctext x='320' y='245' fill='%23e2e8f0' font-family='sans-serif' font-size='18' font-weight='bold' text-anchor='middle'%3EHTML5 &amp;lt;video&amp;gt; Poster Kapak G%C3%B6rseli%3C/text%3E%3Ctext x='320' y='272' fill='%2394a3b8' font-family='sans-serif' font-size='13' text-anchor='middle'%3E16:9 En-Boy Oran%C4%B1 (640x360) %E2%80%A2 controls + poster + playsinline%3C/text%3E%3C/svg%3E"
+                    >
+                        Tarayıcınız HTML5 <code>&lt;video&gt;</code> etiketini desteklemiyor.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler (Attributes) Tablosu</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Tür / Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>controls</code></td>
+                        <td>Boolean</td>
+                        <td>Oynat/duraklat, ses, tam ekran, altyazı (CC) ve resim içinde resim (PiP) kontrollerini gösterir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>poster</code></td>
+                        <td>Görsel URL'si</td>
+                        <td>Video yüklenirken veya kullanıcı oynat tuşuna basmadan önce gösterilen kapak fotoğrafıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>muted</code></td>
+                        <td>Boolean</td>
+                        <td>Videoyu sessiz başlatır. Modern tarayıcılarda <code>autoplay</code> çalışması için <strong>zorunludur</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>playsinline</code></td>
+                        <td>Boolean</td>
+                        <td>iOS Safari'de videonun otomatik olarak tam ekrana fırlamadan sayfa içinde (satır içi) oynatılmasını sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>autoplay</code></td>
+                        <td>Boolean</td>
+                        <td>Video hazır olur olmaz otomatik başlatır (yalnızca <code>muted</code> ile birlikte güvenilir çalışır).</td>
+                    </tr>
+                    <tr>
+                        <td><code>loop</code></td>
+                        <td>Boolean</td>
+                        <td>Video sona erdiğinde başa sarıp sonsuz döngüde oynatır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>preload</code></td>
+                        <td><code>none</code> | <code>metadata</code> | <code>auto</code></td>
+                        <td>Sayfa yüklenirken tamponlama davranışı. Kapak görseli (<code>poster</code>) varsa <code>preload="none"</code> ciddi veri tasarrufu sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code> / <code>height</code></td>
+                        <td>Piksel sayısı</td>
+                        <td>Videonun doğal en-boy oranını bildirerek sayfa yüklenirken düzen kaymasını (CLS) engeller.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: Çoklu Codec + Altyazılı (<code>&lt;track&gt;</code>) Tam Özellikli Video Oynatıcı</h3>
+            <p>
+                Modern tarayıcılara daha küçük boyutlu <strong>AV1 / WebM (VP9)</strong>, tüm cihazlara ise evrensel
+                yedek olarak <strong>MP4 (H.264)</strong> sunmak bant genişliğinden %30-50 tasarruf sağlar:
+            </p>
+            <pre><code>&lt;video
+    controls
+    preload="metadata"
+    width="1280"
+    height="720"
+    poster="/images/ders-kapak.webp"
+    playsinline
+&gt;
+    &lt;!-- 1. Tercih: Yüksek sıkıştırmalı WebM (VP9/Opus) --&gt;
+    &lt;source src="/videos/html5-dersi.webm" type="video/webm"&gt;
+    &lt;!-- 2. Tercih: Evrensel MP4 (H.264/AAC) --&gt;
+    &lt;source src="/videos/html5-dersi.mp4" type="video/mp4"&gt;
+
+    &lt;!-- Erişilebilirlik: Türkçe ve İngilizce WebVTT altyazılar --&gt;
+    &lt;track
+        src="/subtitles/html5-dersi-tr.vtt"
+        kind="captions"
+        srclang="tr"
+        label="Türkçe"
+        default
+    &gt;
+    &lt;track
+        src="/subtitles/html5-dersi-en.vtt"
+        kind="subtitles"
+        srclang="en"
+        label="English"
+    &gt;
+
+    &lt;p&gt;
+        Tarayıcınız HTML5 videoyu desteklemiyor.
+        &lt;a href="/videos/html5-dersi.mp4"&gt;Videoyu MP4 olarak indirin&lt;/a&gt;.
+    &lt;/p&gt;
+&lt;/video&gt;</code></pre>
+
+            <h3>Senaryo B: GIF Yerine Arka Plan / Hero Videosu (Sessiz Otomatik Oynatma)</h3>
+            <p>
+                Hareketli GIF dosyaları devasa boyutludur ve yalnızca 256 renk destekler. Bunun yerine sessiz, döngülü
+                bir <code>&lt;video&gt;</code> kullanmak dosya boyutunu %80'e kadar küçültür:
+            </p>
+            <pre><code>&lt;video
+    autoplay
+    muted
+    loop
+    playsinline
+    width="1920"
+    height="1080"
+    poster="/images/hero-first-frame.jpg"
+    aria-hidden="true"
+&gt;
+    &lt;source src="/videos/hero-bg.webm" type="video/webm"&gt;
+    &lt;source src="/videos/hero-bg.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Performans</h2>
+            <div class="note-box">
+                <p><strong>WCAG Erişilebilirlik Gereksinimleri:</strong></p>
+                <ul>
+                    <li><strong>Altyazı (<code>&lt;track kind="captions"&gt;</code>):</strong> İşitme engelli kullanıcılar için yalnızca konuşmaları değil, önemli ses efektlerini de (<em>[kapı zili çalar]</em>) içermelidir.</li>
+                    <li><strong>Sesli Betimleme (<code>kind="descriptions"</code>):</strong> Görme engelli kullanıcılar için görsel sahneyi anlatan metin veya ikinci ses kanalı sağlanmalıdır.</li>
+                    <li><strong>Hareket Hassasiyeti:</strong> Otomatik oynatılan arka plan videoları için CSS/JS ile <code>prefers-reduced-motion: reduce</code> tercihi kontrol edilip video duraklatılmalıdır.</li>
+                </ul>
+            </div>
+            <div class="warning-box">
+                <p><strong>Mobil Veri ve CLS Uyarısı:</strong></p>
+                <p>
+                    <code>width</code> ve <code>height</code> belirtilmemiş bir <code>&lt;video&gt;</code>, dosya
+                    yüklendiğinde aniden genişleyip sayfa düzenini aşağı iter (Core Web Vitals CLS hatası). Ayrıca
+                    <code>poster</code> görselinin WebP/AVIF formatında optimize edilmesi LCP performansını korur.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> Mobilde arka plan videosuna <code>muted</code> ve
+                <code>playsinline</code> eklemeyi unutmak! Bu iki nitelik olmadan iOS Safari videoyu otomatik başlatmaz
+                veya oynatıldığında zorla tam ekrana geçer.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- muted ve playsinline yok, boyutsuz, altyazısız --&gt;
+&lt;video src="tanitim.mp4" autoplay loop&gt;&lt;/video&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- Sessiz hero videosu: tüm mobil kurallara uyumlu --&gt;
+&lt;video
+    autoplay
+    muted
+    loop
+    playsinline
+    width="1280"
+    height="720"
+    poster="tanitim-kapak.webp"
+&gt;
+    &lt;source src="tanitim.webm" type="video/webm"&gt;
+    &lt;source src="tanitim.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

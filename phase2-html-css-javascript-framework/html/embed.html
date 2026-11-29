@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;embed&gt; (External Content Embed / Harici İçerik Gömme) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .embed-preview {
+            display: block;
+            width: 100%;
+            height: 150px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;embed&gt; (Harici İçerik Gömme) Etiketi Kapsamlı Rehberi</h1>
+            <p>Harici Uygulama ve Belge Gömme, src / type Nitelikleri, Eklenti Devrinin Sonu ve Modern HTML5 Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;embed&gt;` Etiketinin Tanımı ve Tarihsel Bağlamı</h2>
+            <p>
+                <code>&lt;embed&gt;</code>, harici bir uygulamayı, etkileşimli içeriği veya PDF/SVG gibi tarayıcı dışı kaynakları
+                doğrudan belgenin belirli bir noktasına yerleştirmek için kullanılan <strong>boş (void) bir HTML5 etiketidir</strong>.
+                Kapanış etiketi (<code>&lt;/embed&gt;</code>) bulunmaz.
+            </p>
+            <p>
+                Geçmişte Adobe Flash (<code>.swf</code>), Java Applet ve Silverlight gibi tarayıcı eklentilerini (NPAPI plugins)
+                çalıştırmak için yaygın olarak kullanılmıştır. Günümüzde modern tarayıcıların tamamı bu eski eklentileri güvenlik
+                nedenleriyle kaldırdığı için <code>&lt;embed&gt;</code> etiketi artık çok dar senaryolarda (ör. yerleşik PDF görüntüleyici)
+                karşımıza çıkar ve çoğu durumda daha semantik HTML5 alternatifleri tercih edilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: `&lt;embed&gt;` ile Vektörel SVG Kaynağı Gömme</h3>
+                <p>Aşağıdaki örnekte <code>type="image/svg+xml"</code> ile harici bir SVG içeriği <code>&lt;embed&gt;</code> içine yerleştirilmiştir:</p>
+                <embed
+                    class="embed-preview"
+                    type="image/svg+xml"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 150'%3E%3Crect width='760' height='150' fill='%23f1f5f9'/%3E%3Crect x='20' y='20' width='720' height='110' rx='8' fill='%230f172a'/%3E%3Ctext x='380' y='68' font-family='sans-serif' font-size='22' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3E&lt;embed type=&quot;image/svg+xml&quot;&gt; Canl%C4%B1 %C3%96nizleme%3C/text%3E%3Ctext x='380' y='102' font-family='sans-serif' font-size='14' fill='%23cbd5e1' text-anchor='middle'%3EBo%C5%9F (void) etiket oldu%C4%9Fu i%C3%A7in i%C3%A7inde yedek (fallback) metin bar%C4%B1nd%C4%B1ramaz.%3C/text%3E%3C/svg%3E"
+                    width="760"
+                    height="150">
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler (Attributes)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Zorunlu mu?</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td>Evet (pratikte)</td>
+                        <td>Gömülecek harici kaynağın URL adresi (ör. <code>katalog.pdf</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>type</code></td>
+                        <td>Önerilen</td>
+                        <td>Kaynağın MIME tipi (ör. <code>application/pdf</code>, <code>image/svg+xml</code>). Tarayıcıya içeriği nasıl işleyeceğini bildirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code></td>
+                        <td>Önerilen</td>
+                        <td>Gömülü kaynağın CSS pikseli cinsinden genişliği.</td>
+                    </tr>
+                    <tr>
+                        <td><code>height</code></td>
+                        <td>Önerilen</td>
+                        <td>Gömülü kaynağın CSS pikseli cinsinden yüksekliği.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-ve-alternatifler">
+            <h2>3. Kullanım Örneği ve Modern HTML5 Alternatifleri</h2>
+            <p>
+                Günümüzde <code>&lt;embed&gt;</code> en çok hızlı bir PDF önizlemesi göstermek için kullanılır:
+            </p>
+            <pre><code>&lt;!-- PDF dosyasını tarayıcının yerleşik görüntüleyicisiyle gömme --&gt;
+&lt;embed
+    src="rapor-2026.pdf"
+    type="application/pdf"
+    width="100%"
+    height="600"&gt;</code></pre>
+
+            <h3>Hangi Durumda Hangi Modern Etiketi Seçmelisiniz?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>İçerik Türü</th>
+                        <th>Önerilen Modern Etiket</th>
+                        <th>Neden `&lt;embed&gt;` Yerine Tercih Edilmeli?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Görsel (PNG, WebP, SVG)</td>
+                        <td><code>&lt;img&gt;</code> veya <code>&lt;picture&gt;</code></td>
+                        <td><code>alt</code> metni, <code>srcset</code> ve <code>loading="lazy"</code> desteği sunar.</td>
+                    </tr>
+                    <tr>
+                        <td>Video</td>
+                        <td><code>&lt;video&gt;</code></td>
+                        <td>Yerel kontroller, <code>&lt;track&gt;</code> altyazı ve çoklu kodek (<code>&lt;source&gt;</code>) desteği verir.</td>
+                    </tr>
+                    <tr>
+                        <td>Ses</td>
+                        <td><code>&lt;audio&gt;</code></td>
+                        <td>Standart ses oynatıcı arayüzü ve JS Media API erişimi sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td>Başka bir Web Sayfası</td>
+                        <td><code>&lt;iframe&gt;</code></td>
+                        <td><code>sandbox</code> güvenliği, <code>title</code> ve <code>loading="lazy"</code> sunar.</td>
+                    </tr>
+                    <tr>
+                        <td>PDF (Yedek İçerikli)</td>
+                        <td><code>&lt;object&gt;</code></td>
+                        <td>Görüntüleyici yoksa (ör. mobil tarayıcılar) içeride indirme linki (fallback) gösterebilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="a11y-ve-kisitlamalar">
+            <h2>4. Erişilebilirlik (a11y) ve Fallback Kısıtlaması</h2>
+
+            <div class="warning-box">
+                <p><strong>En Büyük Eksiklik: Yedek İçerik (Fallback) Yoktur!</strong></p>
+                <p>
+                    <code>&lt;embed&gt;</code> boş (void) bir etiket olduğu için açılış ve kapanış etiketi arasına yedek metin veya
+                    indirme bağlantısı yazamazsınız. Mobil tarayıcıların çoğu gömülü PDF'leri doğrudan sayfa içinde çizemediği için
+                    kullanıcı boş veya bozuk bir kutu ile karşılaşır.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik İpucu:</strong></p>
+                <p>
+                    Eğer mutlaka <code>&lt;embed&gt;</code> kullanmanız gerekiyorsa, ekran okuyucu kullanıcılarına neyin gömüldüğünü
+                    anlatmak için <code>title</code> veya <code>aria-label</code> niteliği ekleyin ve hemen altına doğrudan dosya
+                    indirme bağlantısı yerleştirin.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Anti-Pattern: Video, Ses veya Flash İçin `&lt;embed&gt;` Kullanmak</strong></p>
+                <p>
+                    Flash (<code>application/x-shockwave-flash</code>) 2020 sonunda tüm büyük tarayıcılardan tamamen kaldırılmıştır.
+                    Video veya ses dosyalarını <code>&lt;embed&gt;</code> ile gömmek hem erişilebilirliği hem de mobil uyumluluğu bozar.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Fallback Yok):</strong>
+                    <pre><code>&lt;!-- Mobilde PDF açılmazsa kullanıcı hiçbir şey görmez --&gt;
+&lt;embed src="kullanim-kilavuzu.pdf"
+       type="application/pdf"
+       width="100%" height="500"&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Daha İyi Alternatif (`&lt;object&gt;` + Fallback):</strong>
+                    <pre><code>&lt;!-- Görüntülenemezse yedek indirme linki çıkar --&gt;
+&lt;object data="kullanim-kilavuzu.pdf"
+        type="application/pdf"
+        width="100%" height="500"&gt;
+    &lt;p&gt;PDF görüntülenemedi.
+       &lt;a href="kullanim-kilavuzu.pdf"&gt;Buradan indirin&lt;/a&gt;.&lt;/p&gt;
+&lt;/object&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;form&gt; (Form / Form Konteyneri) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Form Demo Stilleri */
+        .demo-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 480px;
+        }
+
+        .demo-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.95em;
+        }
+
+        .demo-form input[type="text"],
+        .demo-form input[type="email"],
+        .demo-form input[type="file"],
+        .demo-form select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 0.95em;
+        }
+
+        .demo-form button {
+            align-self: flex-start;
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .demo-form button:hover {
+            background-color: #1f6694;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;form&gt; (Form Konteyneri) Etiketi Kapsamlı Rehberi</h1>
+            <p>HTTP Veri Gönderimi, action &amp; method (GET/POST), enctype Kodlama Türleri, novalidate, autocomplete ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;form&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;form&gt;</code> etiketi, kullanıcıdan veri toplamak ve bu veriyi bir web sunucusuna veya istemci taraflı
+                JavaScript işleyicisine göndermek için kullanılan <strong>etkileşimli konteyner</strong> öğesidir.
+                İçerisinde <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>,
+                <code>&lt;button&gt;</code> ve <code>&lt;fieldset&gt;</code> gibi form kontrollerini barındırır.
+            </p>
+            <p>
+                Bir form gönderildiğinde (<em>submit</em> olayı tetiklendiğinde), tarayıcı form içindeki <code>name</code>
+                niteliğine sahip aktif kontrollerin değerlerini toplar, belirlenen <code>enctype</code> biçiminde kodlar ve
+                <code>method</code> ile belirtilen HTTP yöntemini kullanarak <code>action</code> adresine iletir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Temel İletişim Formu</h3>
+                <form class="demo-form" action="#tanim-ve-temel-kullanim" method="get" autocomplete="on" onsubmit="event.preventDefault(); alert('Form doğrulandı ve gönderilmeye hazır!');">
+                    <div>
+                        <label for="demo-ad">Adınız Soyadınız:</label>
+                        <input type="text" id="demo-ad" name="ad_soyad" placeholder="Örn: Ayşe Demir" required>
+                    </div>
+                    <div>
+                        <label for="demo-eposta">E-posta Adresiniz:</label>
+                        <input type="email" id="demo-eposta" name="eposta" placeholder="ayse@ornek.com" required>
+                    </div>
+                    <button type="submit">Gönder</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-varsayilan-stiller">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;form&gt;</code> etiketinin davranışı, sunucu ile kurduğu HTTP iletişimini belirleyen niteliklerle yönetilir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Alabileceği Değerler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>action</code></td>
+                        <td>URL (örn: <code>/api/kayit</code>)</td>
+                        <td>Form verisinin gönderileceği hedef adres. Boş bırakılırsa mevcut sayfa URL'sine gönderilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>method</code></td>
+                        <td><code>get</code> (varsayılan), <code>post</code>, <code>dialog</code></td>
+                        <td>HTTP istek yöntemi. <code>dialog</code> yalnızca <code>&lt;dialog&gt;</code> içindeki formları kapatmak için kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>enctype</code></td>
+                        <td><code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code>, <code>text/plain</code></td>
+                        <td>Yalnızca <code>method="post"</code> ile geçerlidir. Dosya yüklemesi (<code>type="file"</code>) varsa mutlaka <code>multipart/form-data</code> olmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>autocomplete</code></td>
+                        <td><code>on</code> (varsayılan), <code>off</code></td>
+                        <td>Tarayıcının form alanlarını önceki girişlere göre otomatik doldurup doldurmayacağını belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>novalidate</code></td>
+                        <td>Boolean nitelik</td>
+                        <td>Tarayıcının yerleşik HTML5 doğrulamasını (<code>required</code>, <code>type="email"</code> vb.) devre dışı bırakır. Özel JS doğrulama akışlarında kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>target</code></td>
+                        <td><code>_self</code>, <code>_blank</code>, <code>_parent</code>, <code>_top</code></td>
+                        <td>Sunucu yanıtının nerede açılacağını belirtir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td>Benzersiz metin</td>
+                        <td>Forma DOM üzerinden (<code>document.forms['ad']</code>) erişim ve erişilebilirlik etiketi sağlar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>GET vs POST Karşılaştırması</h3>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong><code>method="get"</code></strong>
+                    <ul>
+                        <li>Veriler URL sorgu dizesine eklenir (<code>?q=html&amp;sayfa=2</code>).</li>
+                        <li>Yer imlerine eklenebilir ve paylaşılabilir.</li>
+                        <li>Arama, filtreleme ve sayfalama formları için idealdir.</li>
+                        <li>Hassas veriler (parola, kart no) için <strong>asla</strong> kullanılmamalıdır.</li>
+                    </ul>
+                </div>
+                <div class="comparison-col">
+                    <strong><code>method="post"</code></strong>
+                    <ul>
+                        <li>Veriler HTTP istek gövdesinde (request body) taşınır.</li>
+                        <li>URL uzunluk sınırına takılmaz, büyük veri ve dosya yükleyebilir.</li>
+                        <li>Kayıt, giriş, ödeme ve veri değiştirme işlemleri için standarttır.</li>
+                        <li><code>enctype="multipart/form-data"</code> ile dosya aktarımını destekler.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>form {
+    display: block;
+    margin-top: 0em;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Dosya Yükleme Formu (<code>multipart/form-data</code>)</h3>
+            <p>
+                Özgeçmiş veya profil fotoğrafı yüklenen formlarda <code>method="post"</code> ve
+                <code>enctype="multipart/form-data"</code> birlikte tanımlanmazsa dosya içeriği yerine yalnızca dosya adı metin olarak gider.
+            </p>
+            <pre><code>&lt;form action="/profil/avatar-yukle" method="post" enctype="multipart/form-data"&gt;
+    &lt;label for="avatar"&gt;Profil Fotoğrafı Seçin (PNG/JPG):&lt;/label&gt;
+    &lt;input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" required&gt;
+    &lt;button type="submit"&gt;Fotoğrafı Yükle&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+            <h3>Senaryo 2: Arama Formu (<code>method="get"</code>)</h3>
+            <p>
+                Arama sonuçlarının URL üzerinden paylaşılabilmesi ve tarayıcı geri tuşunun sorunsuz çalışması için <code>get</code> kullanılır:
+            </p>
+            <pre><code>&lt;form action="/arama" method="get" role="search"&gt;
+    &lt;label for="site-arama"&gt;Rehberde Ara:&lt;/label&gt;
+    &lt;input type="search" id="site-arama" name="q" placeholder="Örn: HTML5 form"&gt;
+    &lt;button type="submit"&gt;Ara&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Dosya Yükleme ve Arama Formu Önizlemesi</h3>
+                <form class="demo-form" action="/yukle" method="post" enctype="multipart/form-data" onsubmit="event.preventDefault(); alert('Dosya yükleme formu simüle edildi.');">
+                    <div>
+                        <label for="demo-cv">Özgeçmiş Dosyası (PDF):</label>
+                        <input type="file" id="demo-cv" name="cv" accept=".pdf">
+                    </div>
+                    <button type="submit">Başvuruyu Tamamla</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>ARIA Landmark Davranışı:</strong></p>
+                <p>
+                    Bir <code>&lt;form&gt;</code> öğesi ancak kendisine erişilebilir bir isim (<code>aria-label</code>,
+                    <code>aria-labelledby</code> veya <code>title</code>) verildiğinde ekran okuyucular tarafından bir
+                    <strong>form landmark</strong> (bölge) olarak duyurulur. Sayfada birden fazla form varsa her birini etiketlemek navigasyonu ciddi ölçüde kolaylaştırır.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong>Güvenlik ve CSRF Koruması:</strong></p>
+                <p>
+                    Sunucuda durum değiştiren tüm <code>POST</code> formları mutlaka HTTPS üzerinden sunulmalı ve
+                    Cross-Site Request Forgery (CSRF) saldırılarına karşı gizli doğrulama belirteci (CSRF token) içermelidir.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Klavye Kullanımı:</strong> <code>&lt;form&gt;</code> içindeki herhangi bir metin alanında <kbd>Enter</kbd> tuşuna basmak formu otomatik olarak gönderir; bu davranış <code>&lt;div&gt;</code> ile taklit edilemez.</li>
+                <li><strong>Tarayıcı Desteği:</strong> <code>&lt;form&gt;</code> HTML'in en eski temel etiketlerindendir ve tüm tarayıcılarda %100 desteklenir. <code>method="dialog"</code> modern tarayıcıların tamamında desteklenmektedir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>İç İçe <code>&lt;form&gt;</code> Yasaktır!</strong></p>
+                <p>
+                    HTML5 standardı bir <code>&lt;form&gt;</code> etiketinin içine başka bir <code>&lt;form&gt;</code>
+                    yerleştirilmesini kesinlikle yasaklar. Tarayıcı ayrıştırıcısı içteki formu bozar veya dış formun yapısını kırar.
+                    Farklı hedeflere gönderim gerekiyorsa buton üzerinde <code>formaction</code> veya <code>form="form-id"</code> nitelikleri kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- İç içe form geçersizdir --&gt;
+&lt;form action="/ana"&gt;
+    &lt;input name="baslik"&gt;
+    &lt;form action="/sil"&gt;
+        &lt;button&gt;Sil&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5):</strong>
+                    <pre><code>&lt;!-- formaction ile güvenli çözüm --&gt;
+&lt;form action="/ana" method="post"&gt;
+    &lt;input name="baslik"&gt;
+    &lt;button type="submit"&gt;Kaydet&lt;/button&gt;
+    &lt;button type="submit" formaction="/sil"&gt;
+        Sil
+    &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>&lt;form&gt;</code> Olmadan <code>&lt;div&gt;</code> + JS Kullanmak:</strong> Klavye ile <kbd>Enter</kbd> gönderimi, tarayıcı otomatik doldurma ve yerel doğrulama avantajlarını kaybedersiniz.</li>
+                <li><strong>Dosya Yüklerken <code>enctype</code> Unutmak:</strong> <code>enctype="multipart/form-data"</code> eklenmezse sunucu dosya baytlarını alamaz.</li>
+                <li><strong><code>novalidate</code> Kullanıp Özel Doğrulama Yazmamak:</strong> Boş veya hatalı verilerin doğrudan sunucuya ulaşmasına neden olur.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

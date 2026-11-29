@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;audio&gt; (Audio Player / Yerel Ses Oynatıcı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Audio Demo Stili */
+        .audio-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .audio-card audio {
+            width: 100%;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;audio&gt; (Ses Oynatıcı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Yerel Tarayıcı Ses Oynatıcısı, Çoklu <code>&lt;source&gt;</code> Codec Yönetimi, <code>preload</code> Stratejileri, <code>autoplay</code> Politikaları ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;audio&gt;` Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;audio&gt;</code> etiketi, üçüncü parti eklentilere (eski Flash Player gibi) gerek kalmadan
+                doğrudan web sayfası içine <strong>müzik, podcast, sesli anlatım veya ses efektleri</strong> yerleştirmek
+                için kullanılan yerel HTML5 medya öğesidir.
+            </p>
+            <p>
+                Ses kaynağını doğrudan <code>src</code> niteliğiyle verebilir ya da farklı tarayıcıların desteklediği
+                kodekleri (Opus, MP3, AAC, WAV) sırayla sunmak için içine birden fazla <code>&lt;source&gt;</code>
+                etiketi yerleştirebilirsiniz. Tarayıcı desteklediği ilk formatı otomatik olarak seçip oynatır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Yerel HTML5 Ses Oynatıcı Arayüzü</h3>
+                <figure class="audio-card" style="margin: 0;">
+                    <figcaption><strong>Örnek Podcast / Bildirim Oynatıcısı (<code>controls</code> açık):</strong></figcaption>
+                    <audio controls preload="metadata">
+                        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=" type="audio/wav">
+                        Tarayıcınız HTML5 <code>&lt;audio&gt;</code> öğesini desteklemiyor.
+                    </audio>
+                    <p style="font-size: 0.85em; color: #64748b; margin: 8px 0 0;">
+                        <em>Not: Yukarıdaki oynatıcı tamamen çevrimdışı çalışan minimal bir WAV veri URI'si ile tarayıcının yerel kontrol çubuğunu sergiler.</em>
+                    </p>
+                </figure>
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler (Attributes) ve Medya Formatları</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Tür / Değerler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>controls</code></td>
+                        <td>Boolean</td>
+                        <td>Tarayıcının yerleşik oynat/duraklat, zaman çizelgesi ve ses seviyesi kontrollerini gösterir. Verilmezse oynatıcı sayfada görünmez!</td>
+                    </tr>
+                    <tr>
+                        <td><code>preload</code></td>
+                        <td><code>none</code> | <code>metadata</code> | <code>auto</code></td>
+                        <td>Sayfa yüklendiğinde ses dosyasının ne kadarının önceden indirileceğini belirler. Bant genişliği için <code>metadata</code> veya <code>none</code> önerilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>autoplay</code></td>
+                        <td>Boolean</td>
+                        <td>Sayfa açıldığında otomatik başlatmayı dener. Modern tarayıcılar kullanıcı etkileşimi olmadan sesli <code>autoplay</code> işlemini engeller!</td>
+                    </tr>
+                    <tr>
+                        <td><code>loop</code></td>
+                        <td>Boolean</td>
+                        <td>Ses bittiğinde otomatik olarak başa sarıp tekrar oynatır (arka plan müziği veya kısa efektler için).</td>
+                    </tr>
+                    <tr>
+                        <td><code>muted</code></td>
+                        <td>Boolean</td>
+                        <td>Oynatıcının başlangıçta sessiz (ses kapalı) durumda açılmasını sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>controlslist</code></td>
+                        <td><code>nodownload</code>, <code>noplaybackrate</code></td>
+                        <td>Chromium tabanlı tarayıcılarda indirme veya oynatma hızı menüsü gibi yerleşik butonları gizlemeye yarar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>crossorigin</code></td>
+                        <td><code>anonymous</code> | <code>use-credentials</code></td>
+                        <td>Farklı bir alan adından (CDN) gelen sesi Web Audio API ile analiz ederken CORS izinlerini yönetir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Ses Formatları (Codec) Karşılaştırması</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>MIME Tipi</th>
+                        <th>Avantaj / Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Opus (WebM / Ogg)</strong></td>
+                        <td><code>audio/webm; codecs=opus</code> veya <code>audio/ogg</code></td>
+                        <td>Düşük bit hızında en yüksek ses kalitesi; modern web için birincil tercih.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MP3</strong></td>
+                        <td><code>audio/mpeg</code></td>
+                        <td>Evrensel tarayıcı desteği; mükemmel yedek (fallback) format.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AAC (M4A)</strong></td>
+                        <td><code>audio/mp4</code></td>
+                        <td>Özellikle Apple/Safari ekosisteminde yüksek verimlilik.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WAV</strong></td>
+                        <td><code>audio/wav</code></td>
+                        <td>Sıkıştırmasız kayıpsız ses; dosya boyutu çok büyük olduğu için yalnızca çok kısa efektlerde önerilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: Çoklu <code>&lt;source&gt;</code> ile Maksimum Uyumluluk ve Yedek İndirme Bağlantısı</h3>
+            <p>
+                En iyi pratik, en verimli modern formatı (Opus/Ogg) ilk sıraya, evrensel formatı (MP3) ikinci sıraya
+                koymak ve etiketin içine desteklemeyen ortamlar için bir indirme bağlantısı eklemektir:
+            </p>
+            <pre><code>&lt;figure&gt;
+    &lt;figcaption&gt;Bölüm 12: Web Performansı ve Önbellekleme (24:15)&lt;/figcaption&gt;
+    &lt;audio controls preload="metadata"&gt;
+        &lt;source src="/media/bolum-12.ogg" type="audio/ogg; codecs=opus"&gt;
+        &lt;source src="/media/bolum-12.mp3" type="audio/mpeg"&gt;
+        &lt;!-- Tarayıcı &lt;audio&gt; desteklemiyorsa gösterilecek yedek metin --&gt;
+        &lt;p&gt;
+            Tarayıcınız yerleşik ses oynatıcıyı desteklemiyor.
+            &lt;a href="/media/bolum-12.mp3" download&gt;Ses dosyasını MP3 olarak indirin&lt;/a&gt;.
+        &lt;/p&gt;
+    &lt;/audio&gt;
+&lt;/figure&gt;</code></pre>
+
+            <h3>Senaryo B: <code>preload</code> Değerlerinin Performansa Etkisi</h3>
+            <ul>
+                <li><code>preload="none"</code>: Kullanıcı oynat tuşuna basana kadar tek bayt bile indirmez (onlarca ses dosyasının olduğu listelerde idealdir).</li>
+                <li><code>preload="metadata"</code>: Yalnızca sesin toplam süresini ve temel üst verilerini çeker (çoğu sayfa için en dengeli seçim).</li>
+                <li><code>preload="auto"</code>: Tarayıcıya tüm dosyayı önceden tamponlama izni verir (mobil kullanıcıların kotasını tüketebilir).</li>
+            </ul>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Politikaları</h2>
+            <div class="note-box">
+                <p><strong>İşitme Engelli Kullanıcılar İçin Transkript (Metin Dökümü):</strong></p>
+                <p>
+                    <code>&lt;audio&gt;</code> etiketinin görsel bir alanı olmadığı için altyazılar doğrudan üzerinde
+                    görünmez. WCAG AA standardına uymak için podcast ve sesli anlatımların hemen altına
+                    <code>&lt;details&gt;&lt;summary&gt;Ses Metin Dökümü (Transkript)&lt;/summary&gt;...&lt;/details&gt;</code>
+                    eklemek hem erişilebilirliği hem de SEO'yu (arama motorlarının ses içeriğini indekslemesini) dramatik
+                    şekilde güçlendirir.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong>Tarayıcı Autoplay Engeli:</strong></p>
+                <p>
+                    Chrome, Safari ve Firefox, kullanıcı sayfayla etkileşime girmeden (tıklama/dokunma) sesli
+                    <code>autoplay</code> başlatılmasını katı biçimde engeller. Sesli içerikler her zaman kullanıcının
+                    açık kontrolüne bırakılmalıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kullanıcı Deneyimi Felaketi:</strong> Sayfa açılır açılmaz izinsiz çalan arka plan müziği
+                veya <code>controls</code> niteliği unutulduğu için kullanıcının kapatamadığı gizli ses oynatıcılar.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- Kontrolsüz, otomatik ve kotaları tüketen WAV --&gt;
+&lt;audio src="muzik.wav" autoplay loop preload="auto"&gt;&lt;/audio&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- Kontrollü, metadata önyüklemeli ve çoklu kaynak --&gt;
+&lt;audio controls preload="metadata"&gt;
+    &lt;source src="muzik.ogg" type="audio/ogg"&gt;
+    &lt;source src="muzik.mp3" type="audio/mpeg"&gt;
+    &lt;a href="muzik.mp3"&gt;Sesi indir&lt;/a&gt;
+&lt;/audio&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;rp&gt; (Ruby Fallback Parenthesis / Ruby Yedek Parantezi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Fallback Simülasyonu */
+        .sim-modern {
+            font-size: 1.6rem;
+            line-height: 2.3;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .sim-legacy {
+            font-size: 1.6rem;
+            line-height: 2.3;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .sim-legacy ruby,
+        .sim-legacy rt,
+        .sim-legacy rp {
+            display: inline !important;
+            font-size: 1em !important;
+        }
+
+        .sim-legacy rp {
+            color: #e11d48;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;rp&gt; (Ruby Fallback Parenthesis) Etiketi Kapsamlı Rehberi</h1>
+            <p>Zarif Bozulma (Graceful Degradation), Eski Tarayıcı ve Metin Tabanlı İstemci Desteği</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;rp&gt;` Etiketinin Tanımı, Amacı ve Çalışma Prensibi</h2>
+            <p>
+                <code>&lt;rp&gt;</code> (<strong>Ruby Fallback Parenthesis</strong>) etiketi, <code>&lt;ruby&gt;</code>
+                açıklamalarını desteklemeyen tarayıcılar, e-posta istemcileri, RSS okuyucular veya salt metin tabanlı
+                araçlar için <code>&lt;rt&gt;</code> metninin etrafına yerleştirilecek <strong>yedek ayraçları
+                (genellikle parantezleri)</strong> tanımlar.
+            </p>
+            <p>
+                Modern tarayıcılar <code>&lt;ruby&gt;</code> yapısını desteklediği için <code>&lt;rp&gt;</code>
+                içindeki parantezleri <code>display: none;</code> kuralıyla gizler. Ancak ruby desteği olmayan bir ortam
+                bu etiketleri yok sayıp yalnızca içindeki metni yan yana bastığında, <code>&lt;rp&gt;</code> sayesinde
+                temel metin ile telaffuz birbirine karışmaz: <code>漢かん</code> yerine okunaklı biçimde
+                <code>漢(かん)</code> görünür.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Simülasyon: Modern Tarayıcı vs. Ruby Desteksiz Ortam</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Modern Tarayıcı (<code>&lt;rp&gt;</code> gizli):</strong>
+                        <div class="sim-modern" lang="ja">
+                            <ruby>
+                                漢<rp>(</rp><rt>かん</rt><rp>)</rp>
+                                字<rp>(</rp><rt>じ</rt><rp>)</rp>
+                            </ruby>
+                        </div>
+                        <small><em>Parantezler tarayıcı tarafından gizlenir, telaffuz üstte durur.</em></small>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>Ruby Desteksiz Ortam (<code>&lt;rp&gt;</code> görünür):</strong>
+                        <div class="sim-legacy" lang="ja">
+                            <ruby>
+                                漢<rp>(</rp><rt>かん</rt><rp>)</rp>
+                                字<rp>(</rp><rt>じ</rt><rp>)</rp>
+                            </ruby>
+                        </div>
+                        <small><em>CSS ile simüle edilmiştir: parantezler devreye girerek okunabilirliği korur.</em></small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teknik-ozellikler">
+            <h2>2. Teknik Kurallar ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;rp&gt;</code> etiketi kendine has bir niteliğe sahip değildir (yalnızca Global Nitelikleri
+                alır) ve her zaman bir <code>&lt;rt&gt;</code> öğesinin hemen öncesinde ve hemen sonrasında çift halinde
+                kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Durum</th>
+                        <th><code>&lt;rp&gt;</code> Kullanılmadığında</th>
+                        <th><code>&lt;rp&gt;</code> Kullanıldığında</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Modern Tarayıcı</strong></td>
+                        <td>Üstte telaffuz görünür.</td>
+                        <td>Üstte telaffuz görünür (<code>&lt;rp&gt;</code> gizlidir).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eski Tarayıcı / RSS / E-posta</strong></td>
+                        <td><code>東京とうきょう</code> (Metin ve okunuş yapışır, anlam bozulur)</td>
+                        <td><code>東京(とうきょう)</code> (Temiz ve anlaşılır yedek görünüm)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Terminal Tarayıcı (Lynx vb.)</strong></td>
+                        <td><code>你好nǐhǎo</code></td>
+                        <td><code>你好(nǐhǎo)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;rp&gt; Stili */
+rp {
+    display: none; /* Ruby destekleyen tüm tarayıcılar &lt;rp&gt; içeriğini gizler */
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: Farklı Ayraç Stilleri (Standart Parantez, Köşeli Parantez, Tam Genişlikli Parantez)</h3>
+            <p>
+                <code>&lt;rp&gt;</code> içine yalnızca <code>(</code> ve <code>)</code> değil, dilin tipografi
+                geleneklerine uygun olarak köşeli parantez <code>[ ]</code> veya Doğu Asya tam genişlikli parantezleri
+                <code>（ ）</code> de yerleştirilebilir:
+            </p>
+            <pre><code>&lt;!-- Standart ASCII parantezleri --&gt;
+&lt;ruby lang="zh-Hans"&gt;
+    中文&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;Zhōngwén&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;
+
+&lt;!-- Japonca tam genişlikli (full-width) parantezler --&gt;
+&lt;ruby lang="ja"&gt;
+    新幹線&lt;rp&gt;（&lt;/rp&gt;&lt;rt&gt;しんかんせん&lt;/rt&gt;&lt;rp&gt;）&lt;/rp&gt;
+&lt;/ruby&gt;
+
+&lt;!-- Fonetik sözlük için köşeli parantez --&gt;
+&lt;ruby lang="en"&gt;
+    epitome&lt;rp&gt; [&lt;/rp&gt;&lt;rt&gt;ɪˈpɪt.ə.mi&lt;/rt&gt;&lt;rp&gt;]&lt;/rp&gt;
+&lt;/ruby&gt;</code></pre>
+
+            <h3>Senaryo B: HTML E-posta Bültenleri ve E-Kitap (EPUB) İçerikleri</h3>
+            <p>
+                Modern web tarayıcılarının neredeyse tamamı <code>&lt;ruby&gt;</code> desteklese de, eski e-posta
+                istemcileri, bazı e-mürekkep (e-reader) cihazlar ve haber okuyucu uygulamaları <code>&lt;ruby&gt;</code>
+                render motoruna sahip olmayabilir. Bu platformlara gönderilen içeriklerde <code>&lt;rp&gt;</code>
+                eklemek, metnin bozulmamasını garanti eder.
+            </p>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Zarif Bozulma (Graceful Degradation) Örneği:</strong></p>
+                <p>
+                    <code>&lt;rp&gt;</code>, HTML5'in geriye dönük uyumluluk felsefesinin en zarif örneklerinden biridir.
+                    Modern tarayıcılarda sıfır görsel maliyetle tamamen görünmez kalır; desteklemeyen bir araçla
+                    karşılaştığında ise JavaScript veya ekstra CSS gerektirmeden anında devreye girer.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong>Ekran Okuyucular ve <code>&lt;rp&gt;</code>:</strong></p>
+                <p>
+                    Modern tarayıcılarda <code>rp { display: none; }</code> uygulandığı için erişilebilirlik ağacında
+                    (Accessibility Tree) yer almaz ve ekran okuyucular tarafından "sol parantez / sağ parantez" diye
+                    gereksiz yere okunmaz.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Dikkat:</strong> <code>&lt;rp&gt;</code> içine önemli bilgi veya açıklama metni yazmayın!
+                Modern tarayıcılar <code>&lt;rp&gt;</code> içeriğini gizlediği için kullanıcılar bu metni asla
+                göremez.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- Açıklamayı yanlışlıkla rp içine koymak --&gt;
+&lt;ruby&gt;
+    漢&lt;rp&gt;okunuşu: &lt;/rp&gt;&lt;rt&gt;かん&lt;/rt&gt;
+&lt;/ruby&gt;
+
+&lt;!-- Kapanış parantezini unutmak --&gt;
+&lt;ruby&gt;
+    漢&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;かん&lt;/rt&gt;
+&lt;/ruby&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- Yalnızca simetrik açılış ve kapanış ayraçları --&gt;
+&lt;ruby lang="ja"&gt;
+    漢&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;かん&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

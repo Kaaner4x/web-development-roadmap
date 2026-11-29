@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;math&gt; (MathML / Matematiksel Biçimlendirme Dili) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .math-display-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 18px;
+            font-size: 1.35em;
+            text-align: center;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;math&gt; (MathML) Etiketi Kapsamlı Rehberi</h1>
+            <p>HTML5 İçine Doğrudan Gömülen Matematiksel İfadeler, MathML Core Alt Elementleri ve Yerel Tarayıcı Desteği</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;math&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;math&gt;</code> etiketi, <strong>MathML (Mathematical Markup Language)</strong> ifadelerini harici bir
+                JavaScript kütüphanesi (MathJax veya KaTeX gibi) yüklemeden doğrudan HTML5 belgesi içine yerleştirmek için kullanılan
+                kök kapsayıcı etikettir.
+            </p>
+            <p>
+                Tıpkı <code>&lt;svg&gt;</code> gibi HTML5 ayrıştırıcısı tarafından yerel olarak tanınır. İfadeleri ekran görüntüsü
+                (PNG) olarak koymak yerine semantik MathML ile yazmak; metnin seçilebilmesini, yüksek DPI ekranlarda keskin
+                görünmesini ve ekran okuyucular tarafından matematiksel olarak doğru okunmasını sağlar.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Yerel MathML ile İkinci Dereceden Denklem Kök Formülü</h3>
+                <div class="math-display-box">
+                    <math display="block">
+                        <mi>x</mi>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow>
+                                <mo>−</mo>
+                                <mi>b</mi>
+                                <mo>±</mo>
+                                <msqrt>
+                                    <msup>
+                                        <mi>b</mi>
+                                        <mn>2</mn>
+                                    </msup>
+                                    <mo>−</mo>
+                                    <mn>4</mn>
+                                    <mi>a</mi>
+                                    <mi>c</mi>
+                                </msqrt>
+                            </mrow>
+                            <mrow>
+                                <mn>2</mn>
+                                <mi>a</mi>
+                            </mrow>
+                        </mfrac>
+                    </math>
+                </div>
+                <p style="margin-bottom: 0;">
+                    Satır içi (inline) kullanım örneği: Pisagor teoremi
+                    <math display="inline">
+                        <msup><mi>a</mi><mn>2</mn></msup>
+                        <mo>+</mo>
+                        <msup><mi>b</mi><mn>2</mn></msup>
+                        <mo>=</mo>
+                        <msup><mi>c</mi><mn>2</mn></msup>
+                    </math>
+                    şeklinde metnin akışını bozmadan gösterilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-alt-elementler">
+            <h2>2. Önemli Nitelikler ve Temel MathML Core Alt Elementleri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik / Element</th>
+                        <th>Anlamı</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>display="block" | "inline"</code></td>
+                        <td>Görüntüleme Modu</td>
+                        <td><code>block</code> formülü ayrı ve ortalanmış blok olarak, <code>inline</code> (varsayılan) paragraf içinde satır içi gösterir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;mi&gt;</code></td>
+                        <td>Identifier (Değişken)</td>
+                        <td><code>x</code>, <code>y</code>, <code>a</code>, <code>π</code> gibi matematiksel tanımlayıcıları (genellikle italik) temsil eder.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;mn&gt;</code></td>
+                        <td>Number (Sayı)</td>
+                        <td><code>2</code>, <code>3.14</code>, <code>100</code> gibi sayısal sabitleri temsil eder.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;mo&gt;</code></td>
+                        <td>Operator (İşleç)</td>
+                        <td><code>+</code>, <code>−</code>, <code>=</code>, <code>±</code>, <code>∑</code> gibi operatör ve ayraçları temsil eder.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;mrow&gt;</code></td>
+                        <td>Yatay Grup</td>
+                        <td>Birden fazla alt ifadeyi mantıksal tek bir grup halinde toplar (özellikle kesir pay/paydası için kritiktir).</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;mfrac&gt;</code></td>
+                        <td>Kesir (Fraction)</td>
+                        <td>Tam olarak <strong>iki</strong> çocuk alır: ilki pay (numerator), ikincisi payda (denominator).</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;msqrt&gt;</code></td>
+                        <td>Karekök (Square Root)</td>
+                        <td>İçindeki ifadenin karekökünü çizer.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;msup&gt;</code> / <code>&lt;msub&gt;</code></td>
+                        <td>Üs / Alt İndis</td>
+                        <td>İlk çocuk taban, ikinci çocuk üs (<code>msup</code>) veya alt indis (<code>msub</code>) olur.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Aşağıdaki kod, yukarıdaki canlı demoda gördüğünüz kuadratik kök formülünün temiz MathML Core yazımıdır:
+            </p>
+
+            <pre><code>&lt;math display="block"&gt;
+    &lt;mi&gt;x&lt;/mi&gt;
+    &lt;mo&gt;=&lt;/mo&gt;
+    &lt;mfrac&gt;
+        &lt;mrow&gt;
+            &lt;mo&gt;−&lt;/mo&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;mo&gt;±&lt;/mo&gt;
+            &lt;msqrt&gt;
+                &lt;msup&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;
+                &lt;mo&gt;−&lt;/mo&gt;&lt;mn&gt;4&lt;/mn&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mi&gt;c&lt;/mi&gt;
+            &lt;/msqrt&gt;
+        &lt;/mrow&gt;
+        &lt;mrow&gt;
+            &lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;a&lt;/mi&gt;
+        &lt;/mrow&gt;
+    &lt;/mfrac&gt;
+&lt;/math&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+
+            <div class="note-box">
+                <p><strong>Baseline Tarayıcı Desteği (MathML Core):</strong></p>
+                <p>
+                    Chrome 109+ (Ocak 2023) ile birlikte <strong>MathML Core</strong> tüm büyük tarayıcılarda
+                    (Chrome, Edge, Firefox, Safari) yerel olarak desteklenmeye başlamıştır. Artık bilimsel makaleler ve eğitim
+                    siteleri ağır JS bundle'larına bağımlı kalmadan standart formül sunabilir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik (a11y) ve Font İpucu:</strong></p>
+                <p>
+                    Ekran okuyucular (NVDA + MathCAT, JAWS, VoiceOver) MathML ağaçlarını anlamsal olarak parçalayıp
+                    <em>"x eşittir eksi b artı eksi karekök içinde..."</em> biçiminde seslendirir. Görsel kalitenin tüm işletim
+                    sistemlerinde tutarlı olması için <code>Cambria Math</code>, <code>STIX Two Math</code> veya <code>Latin Modern Math</code>
+                    gibi OpenType MATH tablosuna sahip fontlar önerilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> <code>&lt;mfrac&gt;</code> içine ikiden fazla doğrudan çocuk koymak kesrin bozulmasına yol açar! Pay veya paydada birden fazla terim varsa mutlaka <code>&lt;mrow&gt;</code> ile sarılmalıdır.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım</h3>
+                    <pre><code>&lt;!-- YANLIŞ: mfrac içinde 3 çocuk var! --&gt;
+&lt;mfrac&gt;
+    &lt;mi&gt;a&lt;/mi&gt;
+    &lt;mo&gt;+&lt;/mo&gt;
+    &lt;mi&gt;b&lt;/mi&gt;
+    &lt;mn&gt;2&lt;/mn&gt;
+&lt;/mfrac&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- DOĞRU: Pay kısmı mrow ile gruplandı --&gt;
+&lt;mfrac&gt;
+    &lt;mrow&gt;
+        &lt;mi&gt;a&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mi&gt;b&lt;/mi&gt;
+    &lt;/mrow&gt;
+    &lt;mn&gt;2&lt;/mn&gt;
+&lt;/mfrac&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

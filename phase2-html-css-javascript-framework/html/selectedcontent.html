@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;selectedcontent&gt; (Selected Option Content / Seçili İçerik Yansıtıcı) Etiketi Kapsamlı Rehberi [Deneysel]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Özelleştirilebilir Select (Destekleyen tarayıcılarda aktifleşir) */
+        .rich-select,
+        .rich-select::picker(select) {
+            appearance: base-select;
+        }
+
+        .rich-select {
+            padding: 8px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            min-width: 260px;
+            font-size: 0.95em;
+        }
+
+        .rich-select option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;selectedcontent&gt; (Selected Option Content) Etiketi Rehberi [Deneysel]</h1>
+            <p>Özelleştirilebilir <code>&lt;select&gt;</code> Bileşenleri, <code>appearance: base-select</code> ve Zengin HTML Seçenek Yansıtma</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;selectedcontent&gt; Etiketinin Tanımı ve Amacı [Deneysel]</h2>
+
+            <div class="warning-box">
+                <p><strong>Deneysel Özellik Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;selectedcontent&gt;</code>, Open UI ve WHATWG kapsamında geliştirilen <strong>Customizable Select</strong>
+                    (özelleştirilebilir açılır liste) standardının bir parçasıdır. Chrome 135+ ile kullanıma sunulmuş olup
+                    tüm tarayıcılarda henüz Baseline seviyesine ulaşmamıştır; ancak desteklemeyen tarayıcılarda standart
+                    <code>&lt;select&gt;</code> olarak zarifçe geri dönüş (graceful degradation) yapar.
+                </p>
+            </div>
+
+            <p>
+                Geleneksel <code>&lt;select&gt;</code> kutularında <code>&lt;option&gt;</code> içine yalnızca düz metin yazılabiliyor,
+                ikon, bayrak veya rozet (badge) eklemek için karmaşık JavaScript kütüphaneleri gerekiyordu.
+                <code>&lt;selectedcontent&gt;</code> etiketi, özelleştirilebilir bir <code>&lt;select&gt;</code> içindeki
+                <code>&lt;button&gt;</code> tetikleyicisine yerleştirilir ve <strong>seçili olan <code>&lt;option&gt;</code>
+                içindeki tüm zengin HTML içeriğini (ikonlar, span'lar, görseller) otomatik olarak kopyalayıp gösterir</strong>.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>appearance: base-select</code> ve <code>&lt;selectedcontent&gt;</code></h3>
+                <label for="status-select" style="display: block; margin-bottom: 8px; font-weight: 600;">Görev Durumu Seçin:</label>
+                <select id="status-select" class="rich-select">
+                    <button>
+                        <selectedcontent></selectedcontent>
+                    </button>
+                    <option value="active">
+                        <span class="status-dot" style="background: #22c55e;"></span>
+                        <span>Aktif / Yayında</span>
+                    </option>
+                    <option value="review">
+                        <span class="status-dot" style="background: #f97316;"></span>
+                        <span>İnceleme Bekliyor</span>
+                    </option>
+                    <option value="archived">
+                        <span class="status-dot" style="background: #64748b;"></span>
+                        <span>Arşivlendi</span>
+                    </option>
+                </select>
+                <p style="font-size: 0.85em; color: #64748b; margin-top: 10px; margin-bottom: 0;">
+                    <em>*Chrome 135+ tarayıcılarında renkli durum noktası seçili kutuda görünür; eski tarayıcılarda standart yerel select çalışır.</em>
+                </p>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-css">
+            <h2>2. İlişkili CSS Özellikleri ve Yapısal Kurallar</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yapı / CSS Kuralı</th>
+                        <th>Rolü</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>appearance: base-select;</code></td>
+                        <td>Etkinleştirme (Opt-in)</td>
+                        <td>Hem <code>select</code> hem de <code>select::picker(select)</code> için yeni özelleştirilebilir render motorunu açar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;button&gt;</code> (select ilk çocuğu)</td>
+                        <td>Tetikleyici Buton</td>
+                        <td>Açılır listeyi açan özel düğmeyi temsil eder; <code>&lt;selectedcontent&gt;</code> bunun içine yazılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;selectedcontent&gt;</code></td>
+                        <td>İçerik Aynası</td>
+                        <td>Kullanıcı yeni bir <code>&lt;option&gt;</code> seçtiğinde, o seçeneğin alt DOM yapısını klonlayarak kendi içine yerleştirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>::picker(select)</code></td>
+                        <td>CSS Sözde Öğe</td>
+                        <td>Açılan popover liste kutusunun kendisini (gölge, kenarlık, animasyon vb.) stillendirmeyi sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>option::checkmark</code></td>
+                        <td>CSS Sözde Öğe</td>
+                        <td>Seçili öğenin yanındaki onay işaretini özelleştirir veya gizler.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryosu: İkonlu Ülke / Dil Seçici</h2>
+            <pre><code>&lt;style&gt;
+select.lang-picker,
+select.lang-picker::picker(select) {
+    appearance: base-select;
+}
+
+select.lang-picker::picker(select) {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+&lt;/style&gt;
+
+&lt;select class="lang-picker" name="lang"&gt;
+    &lt;button&gt;
+        &lt;selectedcontent&gt;&lt;/selectedcontent&gt;
+    &lt;/button&gt;
+    &lt;option value="tr"&gt;
+        &lt;strong&gt;TR&lt;/strong&gt; — Türkçe
+    &lt;/option&gt;
+    &lt;option value="en"&gt;
+        &lt;strong&gt;EN&lt;/strong&gt; — English
+    &lt;/option&gt;
+&lt;/select&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Aşamalı İyileştirme</h2>
+
+            <div class="note-box">
+                <p><strong>Neden Özel Div Dropdown'lardan Üstündür?</strong></p>
+                <p>
+                    Özel <code>&lt;div&gt;</code> dropdown kütüphaneleri klavye navigasyonu, mobil seçiciler, form gönderimi ve
+                    ekran okuyucu uyumluluğunda sıkça hata üretir. <code>&lt;selectedcontent&gt;</code> ise tamamen standart
+                    <code>&lt;select&gt;</code> semantiğini korur; klavye ok tuşları, harf yazarak arama (typeahead) ve
+                    yerel form doğrulama eksiksiz çalışır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> <code>&lt;option&gt;</code> içine başka bir etkileşimli öğe (örneğin <code>&lt;a&gt;</code> veya <code>&lt;button&gt;</code>) koymak geçersizdir; seçili içerik butona klonlandığında iç içe etkileşimli öğe hatası oluşur.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım</h3>
+                    <pre><code>&lt;!-- YANLIŞ: appearance: base-select olmadan --&gt;
+&lt;select&gt;
+    &lt;selectedcontent&gt;&lt;/selectedcontent&gt;
+    &lt;option&gt;Seçenek 1&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+                    <small><em>*<code>&lt;button&gt;</code> sarmalayıcısı ve <code>appearance: base-select</code> olmadan çalışmaz.</em></small>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- DOĞRU: button içinde selectedcontent --&gt;
+&lt;select class="base-select-enabled"&gt;
+    &lt;button&gt;&lt;selectedcontent&gt;&lt;/selectedcontent&gt;&lt;/button&gt;
+    &lt;option&gt;&lt;span&gt;Seçenek 1&lt;/span&gt;&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+                    <small><em>*Eski tarayıcılar bilinmeyen etiketleri yok sayar ve standart select'i sorunsuz çalıştırır.</em></small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

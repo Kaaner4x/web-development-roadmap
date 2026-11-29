@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;thead&gt; (Table Head / Tablo Üst Başlık Grubu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .sticky-scroll-box {
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .sticky-table {
+            margin: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .sticky-table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #1e293b;
+            color: #ffffff;
+            border-color: #334155;
+            z-index: 2;
+        }
+
+        .multi-header-table {
+            background-color: #ffffff;
+            margin: 10px 0 0;
+        }
+
+        .multi-header-table thead th {
+            background-color: #e0f2fe;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        @media print {
+            thead {
+                display: table-header-group;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;thead&gt; (Table Head / Tablo Üst Başlık Grubu) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tablo Üst Başlık Satırlarını Gruplama, Yazdırmada Başlık Tekrarı ve Yapışkan (Sticky) Başlıklar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;thead&gt; Etiketinin Tanımı, Amacı ve Hiyerarşik Konumu</h2>
+            <p>
+                <code>&lt;thead&gt;</code> (Table Head) etiketi, bir HTML tablosundaki <strong>sütun başlıklarını tanımlayan
+                bir veya daha fazla satırı (<code>&lt;tr&gt;</code>)</strong> mantıksal bir başlık grubu altında toplar.
+                <code>&lt;tbody&gt;</code> ve <code>&lt;tfoot&gt;</code> etiketleriyle birlikte tablonun yapısal üçlüsünü oluşturur.
+            </p>
+            <p>
+                Her <code>&lt;table&gt;</code> içinde <strong>en fazla bir adet</strong> <code>&lt;thead&gt;</code> bulunabilir.
+                Konum olarak varsa <code>&lt;caption&gt;</code> ve <code>&lt;colgroup&gt;</code> etiketlerinden sonra, ancak
+                <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code> ve doğrudan <code>&lt;tr&gt;</code> etiketlerinden
+                <strong>önce</strong> yer almalıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Çok Satırlı Üst Başlık Grubu</h3>
+                <table class="multi-header-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2">Öğrenci</th>
+                            <th scope="colgroup" colspan="2">Sınav Notları</th>
+                            <th scope="col" rowspan="2">Ortalama</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">Vize (%40)</th>
+                            <th scope="col">Final (%60)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Zeynep Kaya</th>
+                            <td>85</td>
+                            <td>95</td>
+                            <td>91</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Kerem Demir</th>
+                            <td>70</td>
+                            <td>80</td>
+                            <td>76</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve Kaldırılan Nitelikler</h2>
+            <p>
+                <code>&lt;thead&gt;</code> etiketi HTML5'te yalnızca global nitelikleri kabul eder. HTML4'ten kalma hizalama
+                nitelikleri kaldırılmıştır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik (Kullanma)</th>
+                        <th>Durumu</th>
+                        <th>Modern CSS Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>align="left|center|right"</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td><code>thead th { text-align: center; }</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>valign="top|middle|bottom"</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td><code>thead th { vertical-align: middle; }</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bgcolor</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td><code>thead th { background-color: #1e293b; }</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>thead {
+    display: table-header-group; /* Yazdırmada her sayfada tekrar etme davranışını sağlayan değer */
+    vertical-align: middle;
+    border-color: inherit;
+}</code></pre>
+        </section>
+
+        <section id="yazdirma-ve-sticky-senaryolari">
+            <h2>3. Gerçek Dünya Senaryoları: Yazdırmada Başlık Tekrarı ve Yapışkan Başlık</h2>
+
+            <h3>Senaryo A: Çok Sayfalı Yazdırmada (Print / PDF) Otomatik Başlık Tekrarı</h3>
+            <p>
+                <code>&lt;thead&gt;</code> kullanmanın en pratik avantajlarından biri yazdırma (<code>Ctrl+P</code> veya PDF
+                dışa aktarım) sırasında ortaya çıkar. Tablo birden fazla sayfaya taştığında, tarayıcılar
+                <code>display: table-header-group;</code> sayesinde <code>&lt;thead&gt;</code> içindeki başlık satırlarını
+                <strong>her yeni sayfanın en üstünde otomatik olarak tekrarlar</strong>.
+            </p>
+            <pre><code>@media print {
+    thead {
+        display: table-header-group; /* Her yazdırılan sayfada üst başlığı tekrarla */
+    }
+    tr {
+        break-inside: avoid;         /* Bir satırın sayfa ortasında ikiye bölünmesini önle */
+    }
+}</code></pre>
+
+            <h3>Senaryo B: Kaydırılabilir Tablolarda Yapışkan (Sticky) Üst Başlık</h3>
+            <p>
+                Uzun veri listelerinde kullanıcı aşağı kaydırdıkça sütun başlıklarının görünür kalması için
+                <code>thead th</code> elemanlarına <code>position: sticky; top: 0;</code> uygulanır:
+            </p>
+
+            <pre><code>.sticky-scroll-box {
+    max-height: 220px;
+    overflow-y: auto;
+}
+.sticky-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #1e293b;
+    color: #ffffff;
+    z-index: 2;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Aşağı Kaydırılabilir Yapışkan &lt;thead&gt;</h3>
+                <p><small>Kutunun içini aşağı kaydırarak başlık satırının üstte sabit kaldığını gözlemleyin:</small></p>
+                <div class="sticky-scroll-box" tabindex="0">
+                    <table class="sticky-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Kod</th>
+                                <th scope="col">Şehir</th>
+                                <th scope="col">Bölge</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>01</td><td>Adana</td><td>Akdeniz</td></tr>
+                            <tr><td>06</td><td>Ankara</td><td>İç Anadolu</td></tr>
+                            <tr><td>07</td><td>Antalya</td><td>Akdeniz</td></tr>
+                            <tr><td>16</td><td>Bursa</td><td>Marmara</td></tr>
+                            <tr><td>25</td><td>Erzurum</td><td>Doğu Anadolu</td></tr>
+                            <tr><td>34</td><td>İstanbul</td><td>Marmara</td></tr>
+                            <tr><td>35</td><td>İzmir</td><td>Ege</td></tr>
+                            <tr><td>55</td><td>Samsun</td><td>Karadeniz</td></tr>
+                            <tr><td>61</td><td>Trabzon</td><td>Karadeniz</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;thead&gt;</code> etiketi örtük olarak <code>role="rowgroup"</code> ARIA rolüne sahiptir. Tüm modern
+                ve eski tarayıcılar tarafından %100 desteklenir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Semantik Ayrımın Gücü:</strong></p>
+                <p>
+                    <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> ve <code>&lt;tfoot&gt;</code> ayrımı; hem CSS
+                    seçicilerinin (<code>tbody tr:nth-child(even)</code> yazarken başlık satırını etkilememek gibi) hem de
+                    JavaScript tablo sıralama (sorting) kütüphanelerinin başlık satırını verilerle karıştırmamasını sağlar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Önemli Erişilebilirlik Notu:</strong></p>
+                <p>
+                    <code>&lt;thead&gt;</code> etiketi tek başına içindeki hücreleri "başlık hücresi" yapmaz! Ekran okuyucuların
+                    sütun başlıklarını tanıması için <code>&lt;thead&gt;</code> içindeki hücrelerde mutlaka
+                    <code>&lt;th scope="col"&gt;</code> kullanılmalıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>&lt;thead&gt; İçinde &lt;td&gt; Kullanmak veya Birden Fazla &lt;thead&gt; Tanımlamak</strong></p>
+                <p>
+                    Başlık satırında <code>&lt;th&gt;</code> yerine <code>&lt;td&gt;</code> kullanıp CSS ile kalınlaştırmak
+                    erişilebilirliği bozar. Ayrıca bir tabloda yalnızca tek bir <code>&lt;thead&gt;</code> bulunabilir; ara
+                    bölümler için birden fazla <code>&lt;tbody&gt;</code> kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Yanlış: &lt;thead&gt; İçinde &lt;td&gt;</h3>
+                    <pre><code>&lt;thead&gt;
+  &lt;tr&gt;
+    &lt;!-- HATALI: Başlık hücresi td değil th olmalı --&gt;
+    &lt;td&gt;&lt;strong&gt;Ürün&lt;/strong&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;strong&gt;Fiyat&lt;/strong&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/thead&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru: &lt;thead&gt; + &lt;th scope="col"&gt;</h3>
+                    <pre><code>&lt;thead&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;Ürün&lt;/th&gt;
+    &lt;th scope="col"&gt;Fiyat&lt;/th&gt;
+  &lt;/tr&gt;
+&lt;/thead&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

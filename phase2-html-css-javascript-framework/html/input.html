@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;input&gt; (Input / Veri Giriş Alanı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field-group label {
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .field-group input[type="text"],
+        .field-group input[type="email"],
+        .field-group input[type="password"],
+        .field-group input[type="number"],
+        .field-group input[type="date"],
+        .field-group input[type="file"] {
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+
+        .field-group input:focus {
+            outline: 2px solid #3498db;
+            border-color: #3498db;
+        }
+
+        .inline-checks {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;input&gt; (Veri Giriş Alanı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tüm Temel Input Tipleri, Yerel HTML5 Doğrulama (Constraint Validation), Mobil Klavye Uyumu ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;input&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;input&gt;</code> etiketi, HTML formlarının en çok yönlü <strong>boş (void / kendi kendini kapatan)</strong>
+                öğesidir. Tek bir etiket olmasına rağmen <code>type</code> niteliğine göre metin kutusu, parola alanı, tarih seçici,
+                onay kutusu, renk paleti veya dosya yükleyici gibi 20'den fazla farklı arayüz bileşenine dönüşebilir.
+            </p>
+            <p>
+                Doğru <code>type</code> seçimi yalnızca görsel düzeni değil; mobil cihazlarda açılan sanal klavyeyi (örneğin
+                <code>email</code> için <code>@</code> tuşlu klavye, <code>tel</code> için sayısal tuş takımı) ve tarayıcının yerleşik
+                veri doğrulama mekanizmasını da doğrudan belirler.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Önemli HTML5 Input Tipleri</h3>
+                <div class="input-grid">
+                    <div class="field-group">
+                        <label for="in-text">Metin (<code>type="text"</code>)</label>
+                        <input type="text" id="in-text" placeholder="Kullanıcı adı">
+                    </div>
+                    <div class="field-group">
+                        <label for="in-email">E-posta (<code>type="email"</code>)</label>
+                        <input type="email" id="in-email" placeholder="ornek@alanadi.com">
+                    </div>
+                    <div class="field-group">
+                        <label for="in-pass">Parola (<code>type="password"</code>)</label>
+                        <input type="password" id="in-pass" value="gizli123">
+                    </div>
+                    <div class="field-group">
+                        <label for="in-num">Sayı (<code>type="number"</code>)</label>
+                        <input type="number" id="in-num" min="1" max="100" step="5" value="25">
+                    </div>
+                    <div class="field-group">
+                        <label for="in-range">Aralık (<code>type="range"</code>)</label>
+                        <input type="range" id="in-range" min="0" max="100" value="60">
+                    </div>
+                    <div class="field-group">
+                        <label for="in-date">Tarih (<code>type="date"</code>)</label>
+                        <input type="date" id="in-date">
+                    </div>
+                    <div class="field-group">
+                        <label for="in-color">Renk (<code>type="color"</code>)</label>
+                        <input type="color" id="in-color" value="#2980b9">
+                    </div>
+                    <div class="field-group">
+                        <label for="in-file">Dosya (<code>type="file"</code>)</label>
+                        <input type="file" id="in-file">
+                    </div>
+                </div>
+                <div class="inline-checks" style="margin-top: 16px;">
+                    <label><input type="checkbox" checked> Bülten aboneliği (<code>checkbox</code>)</label>
+                    <label><input type="radio" name="plan" value="ucretsiz" checked> Ücretsiz (<code>radio</code>)</label>
+                    <label><input type="radio" name="plan" value="pro"> Pro (<code>radio</code>)</label>
+                </div>
+            </div>
+        </section>
+
+        <section id="tipler-ve-nitelikler">
+            <h2>2. Input Tipleri ve Doğrulama Nitelikleri (Attributes)</h2>
+            <p>
+                En sık kullanılan <code>type</code> değerleri ve kullanım amaçları:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tip (<code>type</code>)</th>
+                        <th>Amaç</th>
+                        <th>Öne Çıkan Özellik / Mobil Klavye</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td>Tek satırlık genel metin girişi (varsayılan)</td>
+                        <td><code>maxlength</code>, <code>pattern</code> ile kısıtlanabilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>email</code> / <code>url</code> / <code>tel</code></td>
+                        <td>E-posta, web adresi ve telefon numarası</td>
+                        <td>Mobilde özel klavye açar; <code>email</code> ve <code>url</code> format doğrulaması yapar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>password</code></td>
+                        <td>Gizli metin girişi</td>
+                        <td>Karakterleri maskeler; parola yöneticileri ile entegre çalışır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>number</code> / <code>range</code></td>
+                        <td>Sayısal değer ve kaydırıcı seçimi</td>
+                        <td><code>min</code>, <code>max</code> ve <code>step</code> nitelikleriyle çalışır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>date</code> / <code>time</code> / <code>datetime-local</code></td>
+                        <td>Tarih ve saat seçimi</td>
+                        <td>İşletim sisteminin yerel takvim/saat arayüzünü açar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>checkbox</code> / <code>radio</code></td>
+                        <td>Çoklu onay veya tekli seçenek seçimi</td>
+                        <td>Aynı <code>name</code> değerine sahip <code>radio</code> düğmeleri tek seçim grubu oluşturur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>file</code> / <code>color</code> / <code>hidden</code></td>
+                        <td>Dosya seçici, renk paleti, gizli veri</td>
+                        <td><code>file</code> için <code>accept</code> ve <code>multiple</code>; <code>hidden</code> için sunucu tokenları.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Temel Doğrulama ve Davranış Nitelikleri</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>İşlevi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>required</code></td>
+                        <td>Alan doldurulmadan formun gönderilmesini engeller.</td>
+                    </tr>
+                    <tr>
+                        <td><code>minlength</code> / <code>maxlength</code></td>
+                        <td>Metin tabanlı alanlarda minimum ve maksimum karakter sayısını sınırlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>min</code> / <code>max</code> / <code>step</code></td>
+                        <td>Sayı, aralık ve tarih girişlerinde alt/üst sınır ve artış adımını belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>pattern</code></td>
+                        <td>Değerin uyması gereken düzenli ifadeyi (RegEx) tanımlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>readonly</code> vs <code>disabled</code></td>
+                        <td><code>readonly</code> odaklanılabilir ve form verisiyle gönderilir; <code>disabled</code> odaklanılamaz ve gönderilmez.</td>
+                    </tr>
+                    <tr>
+                        <td><code>autocomplete</code> / <code>inputmode</code></td>
+                        <td>Otomatik doldurma ipucu (<code>given-name</code>, <code>one-time-code</code>) ve sanal klavye tipi (<code>numeric</code>, <code>decimal</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                JavaScript yazmadan yalnızca HTML5 yerel doğrulama nitelikleriyle güçlü bir kayıt formu oluşturabilirsiniz:
+            </p>
+            <pre><code>&lt;form action="/kayit" method="post"&gt;
+    &lt;label for="kullanici"&gt;Kullanıcı Adı (3-16 karakter, harf/rakam):&lt;/label&gt;
+    &lt;input
+        type="text"
+        id="kullanici"
+        name="kullanici"
+        minlength="3"
+        maxlength="16"
+        pattern="[A-Za-z0-9_]+"
+        autocomplete="username"
+        required
+    &gt;
+
+    &lt;label for="sms-kodu"&gt;6 Haneli Doğrulama Kodu:&lt;/label&gt;
+    &lt;input
+        type="text"
+        id="sms-kodu"
+        name="otp"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        pattern="[0-9]{6}"
+        required
+    &gt;
+&lt;/form&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Yerel HTML5 Doğrulamayı Test Edin</h3>
+                <form onsubmit="event.preventDefault(); alert('Tüm alanlar HTML5 doğrulamasından başarıyla geçti!');" style="display:flex; flex-direction:column; gap:12px; max-width:420px;">
+                    <div class="field-group">
+                        <label for="val-user">Kullanıcı Adı (en az 3 harf/rakam):</label>
+                        <input type="text" id="val-user" name="user" minlength="3" pattern="[A-Za-z0-9_]+" title="Yalnızca İngilizce harf, rakam ve alt çizgi kullanın" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="val-age">Yaş (18 - 99 arası):</label>
+                        <input type="number" id="val-age" name="age" min="18" max="99" required>
+                    </div>
+                    <button type="submit" style="align-self:flex-start; background:#2980b9; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; font-weight:600;">Doğrula ve Gönder</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Erişilebilir İsim ve Hata Mesajları:</strong></p>
+                <p>
+                    Her <code>&lt;input&gt;</code> mutlaka ilişkili bir <code>&lt;label&gt;</code> etiketine sahip olmalıdır.
+                    Ek açıklama veya doğrulama hata mesajları <code>aria-describedby="hata-id"</code> ile bağlanmalı, geçersiz
+                    durumlarda <code>aria-invalid="true"</code> kullanılmalıdır.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong>İstemci Doğrulaması Güvenlik Değildir:</strong></p>
+                <p>
+                    <code>required</code>, <code>pattern</code> ve <code>maxlength</code> yalnızca kullanıcı deneyimini iyileştirir.
+                    Saldırganlar bu nitelikleri kolayca kaldırabilir; bu nedenle <strong>sunucu taraflı doğrulama her zaman zorunludur</strong>.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong><code>placeholder</code> Etiket Yerine Kullanılamaz!</strong></p>
+                <p>
+                    Kullanıcı yazmaya başladığı anda <code>placeholder</code> kaybolur, kontrastı genellikle düşüktür ve ekran okuyucular
+                    tarafından tutarlı bir etiket olarak okunmaz. Her zaman gerçek bir <code>&lt;label&gt;</code> kullanın.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Kredi kartı veya TC no için type="number" --&gt;
+&lt;input type="number" placeholder="TC Kimlik No"&gt;</code></pre>
+                    <small><em>Sayısal kaydırma okları çıkar, baştaki sıfırlar silinebilir ve mouse tekerleği değeri bozabilir.</em></small>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5):</strong>
+                    <pre><code>&lt;label for="tc"&gt;TC Kimlik No&lt;/label&gt;
+&lt;input type="text" id="tc" name="tc"
+    inputmode="numeric" pattern="[0-9]{11}"
+    maxlength="11" required&gt;</code></pre>
+                    <small><em>Mobilde sayısal klavye açılır, baştaki sıfır korunur ve tam 11 hane doğrulanır.</em></small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

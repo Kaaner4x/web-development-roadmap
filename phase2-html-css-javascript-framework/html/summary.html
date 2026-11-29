@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;summary&gt; (Disclosure Summary / Detay Özet Başlığı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        kbd {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            color: #334155;
+            display: inline-block;
+            font-size: 0.85em;
+            font-weight: 600;
+            line-height: 1;
+            padding: 2px 5px;
+            white-space: nowrap;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Summary Özel Marker Stilleri */
+        .custom-marker-color summary {
+            cursor: pointer;
+            font-weight: 600;
+            padding: 8px 0;
+        }
+
+        .custom-marker-color summary::marker {
+            color: #e11d48;
+            font-size: 1.2em;
+        }
+
+        .custom-plus-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .custom-plus-box summary {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .custom-plus-box summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .custom-plus-box summary::after {
+            content: "+";
+            font-size: 1.3em;
+            color: #2980b9;
+            font-weight: 700;
+            transition: transform 0.2s ease;
+        }
+
+        .custom-plus-box[open] summary::after {
+            content: "−";
+            color: #e11d48;
+        }
+
+        .custom-plus-box .content {
+            padding: 0 16px 14px;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;summary&gt; (Disclosure Summary) Etiketi Kapsamlı Rehberi</h1>
+            <p>&lt;details&gt; Tetikleyici Başlığı, <code>::marker</code> Özelleştirme, Safari Uyumluluğu ve Erişilebilirlik (a11y) Kuralları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;summary&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;summary&gt;</code> etiketi, bir <code>&lt;details&gt;</code> öğesinin <strong>görünür başlığını, özetini veya tetikleyici etiketini</strong>
+                tanımlar. Kullanıcı bu başlığa tıkladığında ya da klavye ile etkinleştirdiğinde üstündeki <code>&lt;details&gt;</code> kutusu açılır veya kapanır.
+            </p>
+            <p>
+                <code>&lt;summary&gt;</code> tek başına anlamlı değildir; HTML5 spesifikasyonuna göre yalnızca bir <code>&lt;details&gt;</code>
+                öğesinin <strong>ilk çocuk elementi</strong> olarak kullanılabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Varsayılan Üçgen İkon ve Özel Marker Stilleri</h3>
+
+                <details class="custom-marker-color">
+                    <summary>Renklendirilmiş <code>::marker</code> ok ikonu ile özet başlığı</summary>
+                    <p style="margin: 8px 0 0 18px;">Sadece <code>summary::marker</code> seçicisiyle varsayılan üçgenin rengi ve boyutu kolayca değiştirilebilir.</p>
+                </details>
+
+                <details class="custom-plus-box">
+                    <summary>Varsayılan oku gizleyip özel (+ / −) ikonu kullanma</summary>
+                    <div class="content">
+                        <code>list-style: none;</code> ve <code>::-webkit-details-marker { display: none; }</code> kurallarıyla
+                        varsayılan üçgen kaldırılır, yerine CSS <code>::after</code> veya SVG ikonu yerleştirilir.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="varsayilan-stiller-ve-nitelikler">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve <code>::marker</code> Mekanizması</h2>
+            <p>
+                <code>&lt;summary&gt;</code> etiketine özgü yerel bir HTML niteliği yoktur; yalnızca global nitelikleri
+                (<code>id</code>, <code>class</code>, <code>title</code>, <code>data-*</code> vb.) kabul eder.
+                Ancak CSS tarafında çok özel bir <code>display</code> değerine sahiptir:
+            </p>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;summary&gt; Stili */
+summary {
+    display: list-item;            /* Başındaki üçgen ok bu özellikten gelir! */
+    counter-increment: list-item 0;
+    list-style: disclosure-closed inside;
+}
+
+details[open] &gt; summary {
+    list-style-type: disclosure-open;
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>CSS Seçicisi / Özelliği</th>
+                        <th>Görev ve Etki</th>
+                        <th>Tarayıcı Notu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>summary::marker</code></td>
+                        <td>Varsayılan üçgen işaretçinin rengini, boyutunu veya <code>content</code> değerini değiştirir.</td>
+                        <td>Chrome, Firefox ve modern Edge'de desteklenir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style: none;</code></td>
+                        <td><code>display: list-item</code> ile gelen varsayılan üçgeni standart yoldan gizler.</td>
+                        <td>Firefox ve Chrome'da üçgeni kaldırır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>summary::-webkit-details-marker</code></td>
+                        <td>WebKit tabanlı tarayıcılarda üçgen ikonu gizlemek için <code>display: none;</code> verilir.</td>
+                        <td>Safari uyumluluğu için mutlaka eklenmelidir!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Tasarım sistemlerinde genellikle ok ikonunu sağ tarafa almak ve açıldığında 180 derece döndürmek istenir.
+                Bunun için tüm tarayıcılarda (Safari dahil) sorunsuz çalışan modern CSS deseni aşağıdadır:
+            </p>
+
+            <pre><code>&lt;details class="faq-item"&gt;
+    &lt;summary&gt;
+        &lt;span&gt;Ödeme bilgilerim güvende mi?&lt;/span&gt;
+    &lt;/summary&gt;
+    &lt;p&gt;Tüm işlemler 256-bit SSL şifreleme ve 3D Secure ile korunmaktadır.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;style&gt;
+.faq-item summary {
+    list-style: none;               /* Standart üçgeni kaldır */
+    display: flex;                  /* Başlık ve ikonu iki uca yasla */
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Safari için ek gizleme kuralı */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Özel sağ ikon */
+.faq-item summary::after {
+    content: "▾";
+    transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(180deg);
+}
+&lt;/style&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Klavye Etkileşimi</h2>
+
+            <div class="note-box">
+                <p><strong>Yerleşik Buton Rolü (<code>role="button"</code>):</strong></p>
+                <p>
+                    Tarayıcılar <code>&lt;summary&gt;</code> öğesini erişilebilirlik ağacında (Accessibility Tree)
+                    otomatik olarak bir <strong>düğme (button)</strong> olarak eşler. Kullanıcı <kbd>Tab</kbd> ile başlığa
+                    odaklanabilir, <kbd>Enter</kbd> veya <kbd>Space</kbd> tuşlarıyla içeriği açıp kapatabilir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Önemli a11y Uyarısı: İç İçe Başlıklar ve Etkileşimli Öğeler!</strong></p>
+                <p>
+                    <code>&lt;summary&gt;</code> kendisi bir düğme rolüne sahip olduğu için, içine yerleştirilen
+                    <code>&lt;h2&gt;</code> veya <code>&lt;h3&gt;</code> gibi başlık etiketlerinin semantik başlık rolü
+                    bazı ekran okuyucularda (özellikle VoiceOver ve NVDA kombinasyonlarında) baskılanabilir. Ayrıca
+                    <code>&lt;summary&gt;</code> içine <code>&lt;a&gt;</code> veya <code>&lt;button&gt;</code> gibi başka
+                    etkileşimli öğeler koymak klavye ve tıklama çakışmalarına yol açar.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Uyarı:</strong> <code>display: flex</code> verirseniz varsayılan üçgen kaybolabilir; bunu bilinçli yapmıyorsanız tasarımınız tarayıcılar arasında farklı görünür.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım</h3>
+                    <pre><code>&lt;!-- YANLIŞ: Summary içinde buton/link --&gt;
+&lt;details&gt;
+    &lt;summary&gt;
+        Ayarlar &lt;button&gt;Sıfırla&lt;/button&gt;
+    &lt;/summary&gt;
+    &lt;p&gt;Detaylar...&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;!-- YANLIŞ: Details dışında summary --&gt;
+&lt;section&gt;
+    &lt;summary&gt;Özet Metni&lt;/summary&gt;
+&lt;/section&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- DOĞRU: Sade ve net metin başlığı --&gt;
+&lt;details&gt;
+    &lt;summary&gt;Gelişmiş Ayarlar&lt;/summary&gt;
+    &lt;div&gt;
+        &lt;p&gt;Detaylar...&lt;/p&gt;
+        &lt;button type="button"&gt;Sıfırla&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/details&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>cursor: pointer</code> Eklemeyi Unutmak:</strong> Çoğu tarayıcı varsayılan olarak <code>&lt;summary&gt;</code> üzerinde el (pointer) imleci göstermez; tıklanabilirliği vurgulamak için CSS ile <code>cursor: pointer;</code> verilmelidir.</li>
+                <li><strong>Birden Fazla <code>&lt;summary&gt;</code> Kullanmak:</strong> Bir <code>&lt;details&gt;</code> içinde yalnızca bir adet <code>&lt;summary&gt;</code> geçerlidir; ikincisi normal metin gibi davranır.</li>
+                <li><strong><code>outline: none</code> ile Odak Halkasını Silmek:</strong> Klavye kullanıcılarının hangi başlıkta olduğunu görebilmesi için <code>:focus-visible</code> stili mutlaka korunmalıdır.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

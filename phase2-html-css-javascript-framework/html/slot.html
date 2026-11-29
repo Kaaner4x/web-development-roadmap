@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;slot&gt; (Web Component Slot / Shadow DOM Yuvası) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;slot&gt; (Web Component Slot) Etiketi Kapsamlı Rehberi</h1>
+            <p>Shadow DOM İçerik Yansıtma (Projection), Adlandırılmış Slotlar (Named Slots), Yedek İçerik (Fallback) ve <code>::slotted()</code></p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;slot&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;slot&gt;</code> etiketi, <strong>Web Components</strong> mimarisinin bir parçası olup Shadow DOM içinde
+                dışarıdan (Light DOM'dan) gelecek içerikler için ayrılmış bir <strong>yer tutucu (yuva)</strong> görevi görür.
+            </p>
+            <p>
+                React'teki <code>props.children</code> veya Vue'daki <code>&lt;slot&gt;</code> kavramının doğrudan tarayıcı standardı
+                olan yerel karşılığıdır. Bu sayede bileşenin iç iskeleti ve stilleri kapsüllenirken, içine dinamik HTML içeriği
+                esnek biçimde aktarılabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Shadow DOM İçinde Adlandırılmış ve Varsayılan Slotlar</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <info-card>
+                            <span slot="title">Özel Başlık Aktarıldı</span>
+                            <p>Bu paragraf <strong>varsayılan (isimsiz)</strong> slot yuvasına otomatik yerleşti.</p>
+                            <small slot="footer">Son güncelleme: Bugün</small>
+                        </info-card>
+                    </div>
+                    <div class="comparison-col">
+                        <info-card>
+                            <!-- Hiçbir içerik verilmediğinde fallback devreye girer -->
+                        </info-card>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-api">
+            <h2>2. Önemli Nitelikler, CSS Seçicileri ve DOM API</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Metot</th>
+                        <th>Kapsam</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td><code>&lt;slot&gt;</code> Niteliği</td>
+                        <td>Yuvaya bir kimlik adı verir (örn: <code>&lt;slot name="header"&gt;</code>). Light DOM'daki <code>slot="header"</code> öğeleri buraya yansıtılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>slot="..."</code></td>
+                        <td>Global HTML Niteliği</td>
+                        <td>Light DOM'daki bir öğenin Shadow DOM içindeki hangi adlandırılmış slota yerleşeceğini belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>::slotted(selector)</code></td>
+                        <td>Shadow CSS</td>
+                        <td>Slot içine dışarıdan yansıtılan üst düzey (top-level) öğeleri Shadow DOM içinden stillendirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>assignedElements()</code></td>
+                        <td>JS Metodu</td>
+                        <td>Bir <code>&lt;slot&gt;</code> öğesine atanmış gerçek DOM elementlerinin dizisini döndürür.</td>
+                    </tr>
+                    <tr>
+                        <td><code>slotchange</code></td>
+                        <td>JS Olayı</td>
+                        <td>Slota atanmış düğümler (nodes) değiştiğinde tetiklenir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Aşağıdaki örnekte bir kart bileşeninin <code>&lt;template&gt;</code> ve Shadow DOM kullanarak
+                adlandırılmış slotları (<code>title</code>, <code>footer</code>), varsayılan slotu ve yedek (fallback)
+                içerikleri nasıl yönettiğini görebilirsiniz:
+            </p>
+
+            <pre><code>&lt;!-- 1. Bileşen Şablonu (Shadow DOM içi) --&gt;
+&lt;template id="card-tpl"&gt;
+    &lt;style&gt;
+        .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }
+        .title { color: #2980b9; font-weight: 700; margin-bottom: 8px; }
+        ::slotted(p) { color: #334155; margin: 8px 0; }
+        .footer { border-top: 1px solid #e2e8f0; margin-top: 10px; padding-top: 8px; font-size: 0.85em; }
+    &lt;/style&gt;
+    &lt;div class="card"&gt;
+        &lt;div class="title"&gt;&lt;slot name="title"&gt;Varsayılan Kart Başlığı&lt;/slot&gt;&lt;/div&gt;
+        &lt;div class="body"&gt;&lt;slot&gt;İçerik girilmedi (Fallback).&lt;/slot&gt;&lt;/div&gt;
+        &lt;div class="footer"&gt;&lt;slot name="footer"&gt;Varsayılan Alt Bilgi&lt;/slot&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;!-- 2. Bileşenin Sayfada Kullanımı (Light DOM) --&gt;
+&lt;info-card&gt;
+    &lt;span slot="title"&gt;Bildirim&lt;/span&gt;
+    &lt;p&gt;Hesap ayarlarınız başarıyla kaydedildi.&lt;/p&gt;
+    &lt;small slot="footer"&gt;Az önce&lt;/small&gt;
+&lt;/info-card&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+
+            <div class="note-box">
+                <p><strong>Light DOM ve SEO / Erişilebilirlik Avantajı:</strong></p>
+                <p>
+                    Slota aktarılan içerik fiziksel olarak Shadow DOM'a kopyalanmaz; hâlâ sayfanın <strong>Light DOM</strong>
+                    ağacında yaşamaya devam eder ve yalnızca görsel olarak slota <em>yansıtılır (projected)</em>.
+                    Bu sayede arama motorları, ekran okuyucular ve dış sayfa stilleri içerikle doğal biçimde etkileşime girer.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>CSS <code>::slotted()</code> Kısıtlaması:</strong></p>
+                <p>
+                    <code>::slotted()</code> yalnızca slota doğrudan verilen üst düzey öğeyi seçebilir (örn: <code>::slotted(div)</code>);
+                    onun içindeki torun öğeleri (<code>::slotted(div p)</code>) seçemez. Ayrıca dış sayfa CSS kuralları,
+                    Shadow DOM içindeki <code>::slotted()</code> kurallarından daha yüksek önceliğe sahiptir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> <code>&lt;slot&gt;</code> etiketi Shadow DOM olmadan normal HTML içinde kullanılırsa yuva mekanizması çalışmaz; yalnızca içindeki yedek metin düz biçimde ekranda görünür.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım</h3>
+                    <pre><code>&lt;!-- YANLIŞ: Derin toruna slot niteliği vermek --&gt;
+&lt;info-card&gt;
+    &lt;div&gt;
+        &lt;span slot="title"&gt;Çalışmaz!&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/info-card&gt;</code></pre>
+                    <small><em>*<code>slot="..."</code> niteliği yalnızca Shadow Host'un doğrudan çocuklarında çalışır.</em></small>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- DOĞRU: Doğrudan çocuk öğeye slot vermek --&gt;
+&lt;info-card&gt;
+    &lt;span slot="title"&gt;Doğru Eşleşir&lt;/span&gt;
+&lt;/info-card&gt;</code></pre>
+                    <small><em>*Doğrudan çocuk öğe ilgili adlandırılmış slota sorunsuz yansıtılır.</em></small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <template id="live-info-card-tpl">
+        <style>
+            .card {
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                padding: 14px;
+                background: #ffffff;
+            }
+            .title {
+                color: #2980b9;
+                font-weight: 700;
+                font-size: 1.05em;
+                margin-bottom: 6px;
+            }
+            .body {
+                color: #334155;
+                font-size: 0.95em;
+            }
+            .footer {
+                border-top: 1px solid #e2e8f0;
+                margin-top: 10px;
+                padding-top: 6px;
+                color: #64748b;
+                font-size: 0.85em;
+            }
+        </style>
+        <div class="card">
+            <div class="title"><slot name="title">Varsayılan Kart Başlığı (Fallback)</slot></div>
+            <div class="body"><slot>Bu alan boş bırakıldığı için yedek içerik gösteriliyor.</slot></div>
+            <div class="footer"><slot name="footer">Varsayılan Alt Bilgi</slot></div>
+        </div>
+    </template>
+
+    <script>
+        class InfoCard extends HTMLElement {
+            constructor() {
+                super();
+                const shadow = this.attachShadow({ mode: 'open' });
+                const tpl = document.getElementById('live-info-card-tpl');
+                shadow.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+        customElements.define('info-card', InfoCard);
+    </script>
+
+</body>
+
+</html>

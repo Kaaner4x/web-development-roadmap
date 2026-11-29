@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;source&gt; (Media Resource / Medya Kaynağı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .source-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .flow-step {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #3498db;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;source&gt; (Medya Kaynağı) Etiketi Kapsamlı Rehberi</h1>
+            <p>&lt;picture&gt;, &lt;audio&gt; ve &lt;video&gt; İçin Çoklu Medya Kaynakları, MIME Tipleri, srcset, sizes ve media Kuralları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;source&gt;` Etiketinin Tanımı ve Çalışma Mantığı</h2>
+            <p>
+                <code>&lt;source&gt;</code>, <strong>boş (void) bir HTML5 etiketidir</strong> — kapanış etiketi (<code>&lt;/source&gt;</code>) yoktur
+                ve kendi başına görsel bir çıktı üretmez. Görevi, ebeveyn olarak bulunduğu <code>&lt;picture&gt;</code>,
+                <code>&lt;audio&gt;</code> veya <code>&lt;video&gt;</code> etiketlerine birden fazla alternatif medya dosyası (farklı kodekler,
+                farklı formatlar veya farklı çözünürlükler) sunmaktır.
+            </p>
+            <p>
+                Tarayıcı, ebeveyn kapsayıcının içindeki <code>&lt;source&gt;</code> satırlarını sırayla kontrol eder ve
+                desteklediği <strong>ilk geçerli kaynağı</strong> seçerek yalnızca o dosyayı indirir. Böylece hem tarayıcı uyumluluğu sağlanır
+                hem de gereksiz bant genişliği tüketimi önlenir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Tarayıcının `&lt;source&gt;` Seçim Akışı ve Görsel Örneği</h3>
+                <picture>
+                    <source type="image/svg+xml" srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 150'%3E%3Crect width='760' height='150' rx='8' fill='%231e293b'/%3E%3Ctext x='380' y='65' font-family='sans-serif' font-size='24' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3E&lt;source type=&quot;image/svg+xml&quot;&gt; Se%C3%A7ildi!%3C/text%3E%3Ctext x='380' y='105' font-family='sans-serif' font-size='15' fill='%23cbd5e1' text-anchor='middle'%3ETaray%C4%B1c%C4%B1 ilk desteklenen kayna%C4%9F%C4%B1 y%C3%BCkledi ve di%C4%9Ferlerini atlad%C4%B1.%3C/text%3E%3C/svg%3E">
+                    <img src="fallback.png" alt="Source etiketi seçim örneği" style="width: 100%; border-radius: 6px; display: block;">
+                </picture>
+                <div class="source-flow">
+                    <div class="flow-step"><strong>Adım 1:</strong> Tarayıcı 1. <code>&lt;source&gt;</code> etiketindeki <code>type</code> ve <code>media</code> koşullarını test eder.</div>
+                    <div class="flow-step"><strong>Adım 2:</strong> Destekleniyorsa ilgili <code>src</code> / <code>srcset</code> kaynağını indirir ve aramayı durdurur.</div>
+                    <div class="flow-step"><strong>Adım 3:</strong> Desteklenmiyorsa sonraki <code>&lt;source&gt;</code> satırına geçer; hiçbiri uymazsa yedek içeriğe düşer.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-tablosu">
+            <h2>2. Önemli Nitelikler (Attributes) ve Ebeveyn Bağlamı</h2>
+            <p>
+                <code>&lt;source&gt;</code> etiketinin hangi niteliklerinin geçerli olduğu, doğrudan hangi ebeveyn etiketin
+                içinde kullanıldığına bağlıdır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Kullanıldığı Ebeveyn</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td><code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code></td>
+                        <td>Ses veya video kaynağının URL adresi. <code>&lt;picture&gt;</code> içinde <strong>yok sayılır!</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>srcset</code></td>
+                        <td><code>&lt;picture&gt;</code></td>
+                        <td>Virgülle ayrılmış görsel URL ve genişlik (<code>800w</code>) veya piksel yoğunluğu (<code>2x</code>) listesi.</td>
+                    </tr>
+                    <tr>
+                        <td><code>sizes</code></td>
+                        <td><code>&lt;picture&gt;</code></td>
+                        <td><code>srcset</code> içinde genişlik tanımlayıcıları (<code>w</code>) kullanıldığında görselin ekranda kaplayacağı tahmini genişliği belirtir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>type</code></td>
+                        <td>Tümü (<code>picture</code>, <code>audio</code>, <code>video</code>)</td>
+                        <td>Kaynağın MIME tipi ve isteğe bağlı <code>codecs</code> parametresi (ör. <code>video/mp4; codecs="avc1.42E01E"</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>media</code></td>
+                        <td><code>&lt;picture&gt;</code> (ve modern <code>&lt;video&gt;</code>)</td>
+                        <td>Kaynağın hangi CSS medya sorgusunda geçerli olacağını belirler (ör. <code>(min-width: 768px)</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code> / <code>height</code></td>
+                        <td><code>&lt;picture&gt;</code></td>
+                        <td>Art direction senaryolarında her kırpmanın kendi doğal en-boy oranını bildirerek CLS'yi önler.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları</h2>
+
+            <h3>Senaryo A: `&lt;video&gt;` İçinde Çoklu Video Kodeği Sunma</h3>
+            <p>
+                Modern tarayıcılara daha verimli WebM (VP9/AV1) kodeğini, eski veya sınırlı cihazlara ise evrensel H.264 MP4 formatını sunun:
+            </p>
+            <pre><code>&lt;video controls width="720" poster="kapak.jpg" preload="metadata"&gt;
+    &lt;!-- 1. Tercih: Yüksek sıkıştırmalı WebM (VP9 + Opus) --&gt;
+    &lt;source src="tanitim.webm" type='video/webm; codecs="vp9, opus"'&gt;
+    &lt;!-- 2. Tercih: Evrensel MP4 (H.264 + AAC) --&gt;
+    &lt;source src="tanitim.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'&gt;
+    &lt;!-- Yedek metin --&gt;
+    Tarayıcınız HTML5 video oynatmayı desteklemiyor.
+    &lt;a href="tanitim.mp4"&gt;Videoyu indir&lt;/a&gt;.
+&lt;/video&gt;</code></pre>
+
+            <h3>Senaryo B: `&lt;audio&gt;` İçinde Yüksek Kaliteli Ses Formatları</h3>
+            <pre><code>&lt;audio controls preload="none"&gt;
+    &lt;source src="podcast-bolum1.ogg" type="audio/ogg; codecs=opus"&gt;
+    &lt;source src="podcast-bolum1.mp3" type="audio/mpeg"&gt;
+    Tarayıcınız ses oynatıcısını desteklemiyor.
+&lt;/audio&gt;</code></pre>
+
+            <h3>Senaryo C: `&lt;picture&gt;` İçinde `srcset` + `sizes` + `media`</h3>
+            <pre><code>&lt;picture&gt;
+    &lt;source
+        media="(min-width: 800px)"
+        type="image/webp"
+        srcset="banner-800.webp 800w, banner-1600.webp 1600w"
+        sizes="(min-width: 1200px) 1000px, 85vw"
+        width="1600"
+        height="600"&gt;
+    &lt;img src="banner-mobile.jpg" alt="Yaz kampanyası afişi" width="600" height="400"&gt;
+&lt;/picture&gt;</code></pre>
+        </section>
+
+        <section id="a11y-performans">
+            <h2>4. Performans, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+
+            <div class="note-box">
+                <p><strong>`type` Niteliği Neden Performans İçin Kritiktir?</strong></p>
+                <p>
+                    <code>type</code> niteliğini yazmazsanız tarayıcı o dosyanın formatını anlayabilmek için sunucuya HTTP isteği atıp
+                    dosyanın ilk baytlarını indirmek zorunda kalır. <code>type="video/webm"</code> veya <code>type="image/avif"</code>
+                    belirttiğinizde, tarayıcı desteklemediği formatı <strong>hiç ağ isteği yapmadan</strong> milisaniyeler içinde atlar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>JavaScript ile Dinamik Değişiklik Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;video&gt;</code> veya <code>&lt;audio&gt;</code> içindeki bir <code>&lt;source&gt;</code> etiketinin
+                    <code>src</code> değerini JavaScript ile sonradan değiştirirseniz, yeni kaynağın yüklenmesi için mutlaka ebeveyn medya
+                    öğesi üzerinde <code>videoElement.load()</code> metodunu çağırmanız gerekir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>En Yaygın Hata: `&lt;picture&gt;` İçinde `src` Kullanmak!</strong></p>
+                <p>
+                    <code>&lt;picture&gt;</code> içindeki <code>&lt;source&gt;</code> etiketi <code>src</code> niteliğini
+                    <strong>kesinlikle okumaz</strong>; mutlaka <code>srcset</code> kullanılmalıdır. Benzer şekilde <code>&lt;video&gt;</code>
+                    ve <code>&lt;audio&gt;</code> içinde de <code>srcset</code> değil <code>src</code> kullanılır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım:</strong>
+                    <pre><code>&lt;picture&gt;
+    &lt;!-- HATA: picture içinde src çalışmaz --&gt;
+    &lt;source src="gorsel.webp" type="image/webp"&gt;
+    &lt;img src="gorsel.jpg" alt="Örnek"&gt;
+&lt;/picture&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım:</strong>
+                    <pre><code>&lt;picture&gt;
+    &lt;!-- DOĞRU: srcset kullanılmalı --&gt;
+    &lt;source srcset="gorsel.webp" type="image/webp"&gt;
+    &lt;img src="gorsel.jpg" alt="Örnek"&gt;
+&lt;/picture&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>&lt;source&gt;</code> Etiketini Tek Başına Kullanmak:</strong>
+                    <code>&lt;picture&gt;</code>, <code>&lt;audio&gt;</code> veya <code>&lt;video&gt;</code> dışında yazılan bir
+                    <code>&lt;source&gt;</code> geçersiz HTML'dir ve hiçbir işlevi yoktur.
+                </li>
+                <li>
+                    <strong>Kapanış Etiketi Yazmak:</strong>
+                    <code>&lt;source ...&gt;&lt;/source&gt;</code> şeklinde kapatma etiketi eklemek HTML5 doğrulayıcılarında (W3C Validator) hata verir.
+                </li>
+                <li>
+                    <strong><code>type</code> Değerinde Yanlış MIME Tipi Yazmak:</strong>
+                    Örneğin <code>type="image/jpg"</code> geçersizdir; standart MIME tipi <code>type="image/jpeg"</code> olmalıdır.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

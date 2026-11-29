@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;meta&gt; (Document Metadata / Üstveri) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Open Graph Sosyal Medya Kart Simülasyonu */
+        .og-card {
+            max-width: 500px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .og-image {
+            background: linear-gradient(135deg, #0f172a, #2980b9);
+            color: #ffffff;
+            padding: 36px 24px;
+            font-weight: 700;
+            font-size: 1.15em;
+            text-align: center;
+        }
+
+        .og-body {
+            padding: 14px 16px;
+        }
+
+        .og-domain {
+            font-size: 0.78em;
+            text-transform: uppercase;
+            color: #64748b;
+            letter-spacing: 0.04em;
+        }
+
+        .og-title {
+            font-weight: 700;
+            color: #0f172a;
+            margin: 4px 0;
+        }
+
+        .og-desc {
+            font-size: 0.88em;
+            color: #475569;
+            margin: 0;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;meta&gt; (Üstveri) Etiketi Kapsamlı Rehberi</h1>
+            <p><code>charset</code>, <code>viewport</code>, SEO (<code>description</code>, <code>robots</code>), Open Graph Sosyal Kartları ve <code>http-equiv</code></p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;meta&gt;</code> Etiketinin Tanımı ve Görevleri</h2>
+            <p>
+                <code>&lt;meta&gt;</code> etiketi, diğer metadata etiketleriyle (<code>&lt;title&gt;</code>, <code>&lt;base&gt;</code>,
+                <code>&lt;link&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;script&gt;</code>) ifade edilemeyen her türlü
+                <strong>belge üstverisini (metadata)</strong> tanımlamak için kullanılan boş (void) bir <code>&lt;head&gt;</code> etiketidir.
+            </p>
+            <p>
+                Karakter kodlamasından mobil ekran ölçeklemesine, arama motoru tarama izinlerinden sosyal medya paylaşım kartlarına
+                kadar modern web'in teknik altyapısını yönetir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Görsel Önizleme: Open Graph (<code>og:*</code>) Sosyal Medya Paylaşım Kartı</h3>
+                <p style="margin-top:0;">Linkiniz LinkedIn, WhatsApp, Discord veya X'te paylaşıldığında <code>&lt;meta property="og:*"&gt;</code> verileri şu karta dönüşür:</p>
+                <div class="og-card">
+                    <div class="og-image">HTML5 &lt;meta&gt; Rehberi &bull; 1200&times;630 og:image</div>
+                    <div class="og-body">
+                        <div class="og-domain">ornek-rehber.dev</div>
+                        <div class="og-title">HTML5 &lt;meta&gt; Etiketi Kapsamlı Rehberi</div>
+                        <p class="og-desc">charset, responsive viewport, SEO description, robots direktifleri ve Open Graph kartlarının doğru kullanımı.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler">
+            <h2>2. Önemli Nitelikler ve Meta Kategorileri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Kullanım Amacı</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>charset</code></td>
+                        <td>Belgenin karakter kodlamasını belirtir (her zaman <code>UTF-8</code> olmalı).</td>
+                        <td><code>&lt;meta charset="UTF-8"&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>name</code> + <code>content</code></td>
+                        <td>Belge düzeyinde anahtar-değer üstverisi tanımlar (<code>viewport</code>, <code>description</code>, <code>robots</code>, <code>theme-color</code>, <code>color-scheme</code>).</td>
+                        <td><code>&lt;meta name="description" content="..."&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>property</code> + <code>content</code></td>
+                        <td>Open Graph (RDFa) protokolü ile sosyal medya önizleme bilgilerini tanımlar.</td>
+                        <td><code>&lt;meta property="og:title" content="..."&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>http-equiv</code> + <code>content</code></td>
+                        <td>HTTP yanıt başlığı (header) gibi davranan tarayıcı direktifleri verir (<code>content-security-policy</code>, <code>refresh</code>).</td>
+                        <td><code>&lt;meta http-equiv="refresh" content="5;url=/yeni"&gt;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>A. Temel Teknik, Mobil ve Tema Meta Etiketleri</h3>
+            <pre><code>&lt;!-- 1. Karakter seti (ilk 1024 baytta olmalı) --&gt;
+&lt;meta charset="UTF-8"&gt;
+
+&lt;!-- 2. Duyarlı (Responsive) tasarım için zorunlu viewport --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+&lt;!-- 3. Tarayıcı adres çubuğu rengi ve koyu/açık tema desteği --&gt;
+&lt;meta name="theme-color" content="#2980b9" media="(prefers-color-scheme: light)"&gt;
+&lt;meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)"&gt;
+&lt;meta name="color-scheme" content="light dark"&gt;</code></pre>
+
+            <h3>B. SEO, Arama Motoru Botları ve Sosyal Medya (Open Graph + X Card)</h3>
+            <pre><code>&lt;!-- Arama sonuçlarında görünen özet (150-160 karakter ideal) --&gt;
+&lt;meta name="description" content="Modern web geliştirme için kapsamlı HTML5 meta etiketleri rehberi."&gt;
+
+&lt;!-- Arama motoru indeksleme kontrolü (test ortamında noindex kullanılır) --&gt;
+&lt;meta name="robots" content="index, follow"&gt;
+
+&lt;!-- Open Graph (WhatsApp, LinkedIn, Facebook, Discord) --&gt;
+&lt;meta property="og:type" content="article"&gt;
+&lt;meta property="og:title" content="HTML5 &lt;meta&gt; Etiketi Kapsamlı Rehberi"&gt;
+&lt;meta property="og:description" content="charset, viewport, SEO ve Open Graph kullanımı."&gt;
+&lt;meta property="og:image" content="https://ornek.com/img/og-meta.jpg"&gt;
+&lt;meta property="og:url" content="https://ornek.com/html/meta"&gt;
+&lt;meta property="og:locale" content="tr_TR"&gt;
+
+&lt;!-- X (Twitter) Büyük Görselli Kart --&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
+
+            <h3>C. <code>http-equiv</code> ile Content Security Policy (CSP)</h3>
+            <pre><code>&lt;!-- HTTP başlığı ayarlanamayan statik ortamlarda CSP tanımı --&gt;
+&lt;meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https:; script-src 'self'"&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-seo">
+            <h2>4. Erişilebilirlik (a11y), SEO ve Tarayıcı Desteği</h2>
+
+            <div class="note-box">
+                <p><strong><code>meta name="keywords"</code> Neden Artık Kullanılmıyor?</strong></p>
+                <p>
+                    Google, 2009 yılından bu yana <code>&lt;meta name="keywords"&gt;</code> etiketini sıralama faktörü olarak
+                    <strong>tamamen yok saymaktadır</strong> (kötüye kullanım/spam nedeniyle). Bunun yerine kaliteli başlık,
+                    <code>description</code> ve semantik içerik yapısına odaklanılmalıdır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong><code>http-equiv="refresh"</code> Erişilebilirlik Riski (WCAG 2.2.1):</strong></p>
+                <p>
+                    Sayfayı birkaç saniye sonra otomatik yönlendirmek veya yenilemek, ekran okuyucu kullanan veya yavaş okuyan
+                    kullanıcıların odağını kaybetmesine neden olur. Yönlendirme gerektiğinde mutlaka sunucu tarafı
+                    <strong>HTTP 301 / 302</strong> durum kodları tercih edilmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>KRİTİK ERİŞİLEBİLİRLİK HATASI: Yakınlaştırmayı (Zoom) Engellemek!</strong></p>
+                <p>
+                    <code>viewport</code> içine <code>user-scalable=no</code> veya <code>maximum-scale=1.0</code> yazmak,
+                    görme zorluğu yaşayan kullanıcıların mobilde iki parmakla metni büyütmesini engeller. Bu, WCAG 1.4.4
+                    (Resize Text) ihlalidir ve Google Lighthouse erişilebilirlik puanınızı doğrudan düşürür!
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color:#dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- Zoom engellenmiş (Anti-Pattern!) --&gt;
+&lt;meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no"&gt;
+
+&lt;!-- og:image için göreceli yol --&gt;
+&lt;meta property="og:image" content="/og.png"&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color:#16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- Erişilebilir standart viewport --&gt;
+&lt;meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0"&gt;
+
+&lt;!-- og:image için tam HTTPS URL --&gt;
+&lt;meta property="og:image"
+      content="https://ornek.com/og.png"&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong>Canlı Ortamda <code>noindex</code> Unutmak:</strong>
+                    Test (staging) ortamından canlıya geçerken <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code>
+                    etiketini kaldırmamak, tüm sitenin arama sonuçlarından silinmesine yol açar.
+                </li>
+                <li>
+                    <strong><code>&lt;meta charset="UTF-8"&gt;</code> Etiketini <code>&lt;title&gt;</code> Altına Koymak:</strong>
+                    Türkçe karakterler (<code>ğ, ü, ş, ı, ö, ç</code>) içeren <code>&lt;title&gt;</code> etiketi <code>charset</code>
+                    bildiriminden önce gelirse bozuk (mojibake) görünebilir. <code>charset</code> her zaman <code>&lt;head&gt;</code> içindeki ilk etiket olmalıdır.
+                </li>
+                <li>
+                    <strong>Eski <code>X-UA-Compatible</code> Etiketini Gereksiz Yere Taşımak:</strong>
+                    <code>&lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;</code> yalnızca Internet Explorer 8-10 uyumluluk
+                    modu içindi; IE desteği sonlandığı için modern projelerde gerekli değildir.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

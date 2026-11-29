@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;menu&gt; (Menu / Etkileşimli Komut Listesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Toolbar Demo Stilleri */
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 10px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .editor-toolbar button {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            color: #1e293b;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .editor-toolbar button:hover {
+            background-color: #e2e8f0;
+        }
+
+        .card-demo {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+            padding: 12px 0 0 0;
+            margin: 12px 0 0 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .card-actions button {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #2980b9;
+            color: #ffffff;
+        }
+
+        .btn-danger {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;menu&gt; (Menu / Etkileşimli Komut Listesi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Araç Çubukları (Toolbars), Etkileşimli Eylem Listeleri, &lt;ul&gt; ile Semantik Farkı ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;menu&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;menu&gt;</code> etiketi, HTML Living Standard'a göre kullanıcının gerçekleştirebileceği
+                <strong>etkileşimli komutların veya eylemlerin sırasız listesini</strong> temsil eder.
+                <code>&lt;ul&gt;</code> etiketinin semantik bir alternatifidir; farkı, salt bilgilendirici maddeler yerine
+                <strong>aksiyon/komut öğeleri</strong> (butonlar, araç çubuğu kontrolleri, kart eylemleri) barındırmasıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Metin Editörü Araç Çubuğu (&lt;menu&gt;)</h3>
+                <menu class="editor-toolbar" aria-label="Metin Biçimlendirme Araç Çubuğu">
+                    <li><button type="button" onclick="this.textContent='Kalın ✓'"><strong>B</strong> Kalın</button></li>
+                    <li><button type="button" onclick="this.textContent='İtalik ✓'"><em>I</em> İtalik</button></li>
+                    <li><button type="button" onclick="this.textContent='Altı Çizili ✓'"><u>U</u> Altı Çizili</button></li>
+                    <li><button type="button" onclick="this.textContent='Kopyalandı ✓'">Kopyala</button></li>
+                    <li><button type="button" onclick="this.textContent='Kaydedildi ✓'">Kaydet</button></li>
+                </menu>
+            </div>
+        </section>
+
+        <section id="menu-ve-ul-farki">
+            <h2>2. &lt;menu&gt; ile &lt;ul&gt; Farkı ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                Tarayıcılar ve erişilebilirlik ağaçları <code>&lt;menu&gt;</code> etiketini teknik olarak <code>&lt;ul&gt;</code> ile
+                birebir aynı şekilde işler. Fark tamamen <strong>semantik niyet</strong> düzeyindedir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>&lt;ul&gt;</code></th>
+                        <th><code>&lt;menu&gt;</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Semantik Amaç</td>
+                        <td>Genel amaçlı sırasız bilgi/içerik listesi veya site navigasyonu.</td>
+                        <td>Kullanıcının tetikleyebileceği etkileşimli komut ve araç çubuğu listesi.</td>
+                    </tr>
+                    <tr>
+                        <td>Tipik İçerik</td>
+                        <td>Metin maddeleri, kartlar, <code>&lt;nav&gt;</code> içindeki <code>&lt;a&gt;</code> bağlantıları.</td>
+                        <td><code>&lt;button&gt;</code>, form kontrolleri, paylaş/sil/düzenle eylemleri.</td>
+                    </tr>
+                    <tr>
+                        <td>Görsel Varsayılan</td>
+                        <td><code>list-style-type: disc;</code> ve soldan <code>40px</code> padding.</td>
+                        <td><code>&lt;ul&gt;</code> ile birebir aynıdır.</td>
+                    </tr>
+                    <tr>
+                        <td>Örtük ARIA Rolü</td>
+                        <td><code>role="list"</code></td>
+                        <td><code>role="list"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;menu&gt; Stili */
+menu {
+    display: block;
+    list-style-type: disc;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+}</code></pre>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Modern web uygulamalarında <code>&lt;menu&gt;</code> en çok <strong>araç çubukları</strong>, <strong>modal/diyalog alt eylem çubukları</strong>
+                ve <strong>kart üzerindeki aksiyon butonları</strong> için tercih edilir:
+            </p>
+
+            <pre><code>&lt;article class="card"&gt;
+    &lt;h3&gt;Rapor_2026.pdf&lt;/h3&gt;
+    &lt;p&gt;Son güncelleme: 28 Kasım 2026&lt;/p&gt;
+    &lt;menu class="card-actions"&gt;
+        &lt;li&gt;&lt;button type="button"&gt;İndir&lt;/button&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button type="button"&gt;Paylaş&lt;/button&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button type="button"&gt;Sil&lt;/button&gt;&lt;/li&gt;
+    &lt;/menu&gt;
+&lt;/article&gt;</code></pre>
+
+            <div class="demo-container">
+                <article class="card-demo">
+                    <h4 style="margin: 0 0 6px 0;">Rapor_2026.pdf</h4>
+                    <p style="margin: 0; color: #64748b; font-size: 0.92em;">Dosya boyutu: 2.4 MB • Son güncelleme: 28 Kasım 2026</p>
+                    <menu class="card-actions">
+                        <li><button type="button" class="btn-primary">İndir</button></li>
+                        <li><button type="button" class="btn-secondary">Paylaş</button></li>
+                        <li><button type="button" class="btn-danger">Sil</button></li>
+                    </menu>
+                </article>
+            </div>
+        </section>
+
+        <section id="erisebilirlik-ve-tarihce">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarihçe Notu</h2>
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (ARIA) Rehberi:</strong></p>
+                <ul>
+                    <li><code>&lt;menu&gt;</code> etiketinin örtük rolü <code>list</code>'tir, ARIA <code>menu</code> rolü <strong>değildir</strong>!</li>
+                    <li>Eğer masaüstü uygulamalarındaki gibi ok tuşlarıyla gezilen bir açılır menü veya araç çubuğu yapıyorsanız, JavaScript klavye yönetimiyle birlikte <code>role="toolbar"</code> veya <code>role="menu"</code> eklemelisiniz.</li>
+                    <li>Basit buton gruplarında varsayılan <code>list</code> semantiği (ekran okuyucuda <em>"Liste, 3 öğe"</em>) en güvenli ve erişilebilir seçenektir.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Eski HTML5.1 Özelliği Uyarısı (<code>type="context"</code> ve <code>&lt;menuitem&gt;</code>):</strong></p>
+                <p>
+                    Bir dönem <code>&lt;menu type="context"&gt;</code> ve <code>&lt;menuitem&gt;</code> ile tarayıcının sağ tık menüsünü özelleştirme
+                    önerilmişti; ancak bu özellikler standarttan <strong>tamamen kaldırıldı</strong> ve modern tarayıcılarda desteklenmiyor.
+                    Günümüzde <code>&lt;menu&gt;</code> yalnızca <code>&lt;li&gt;</code> öğeleri içeren etkileşimli komut listesi olarak kullanılır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kaçınılması Gereken Hatalar:</strong></p>
+                <ol>
+                    <li><strong>Site Navigasyonu İçin <code>&lt;nav&gt;&lt;ul&gt;</code> Yerine <code>&lt;menu&gt;</code> Kullanmak:</strong> Sayfalar arası gezinme bağlantıları bir komut listesi değil, navigasyon listesidir; bunun için <code>&lt;nav&gt;&lt;ul&gt;</code> standardı kullanılmalıdır.</li>
+                    <li><strong><code>&lt;li&gt;</code> Olmadan Doğrudan <code>&lt;button&gt;</code> Koymak:</strong> <code>&lt;menu&gt;</code> içinde her komut mutlaka bir <code>&lt;li&gt;</code> etiketiyle sarılmalıdır.</li>
+                    <li><strong>Kaldırılmış <code>type</code> veya <code>label</code> Niteliklerini Yazmak:</strong> Modern HTML'de <code>&lt;menu&gt;</code> etiketinin kendine özgü aktif bir niteliği yoktur; erişilebilir etiketleme için <code>aria-label</code> kullanın.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

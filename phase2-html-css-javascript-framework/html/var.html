@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;var&gt; (Variable / Değişken) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .math-demo {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.15em;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        .styled-var {
+            font-style: italic;
+            font-weight: 600;
+            color: #7c3aed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;var&gt; (Variable / Değişken) Etiketi Kapsamlı Rehberi</h1>
+            <p>Matematiksel İfadeler, Programlama Değişkenleri, Teknik Dokümantasyon Ailesi (&lt;code&gt;, &lt;kbd&gt;, &lt;samp&gt;, &lt;var&gt;) ve Semantik Kullanım</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;var&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;var&gt;</code> etiketi, İngilizce <strong>Variable (Değişken)</strong> kelimesinin kısaltmasıdır.
+                Bir <strong>matematiksel ifadedeki değişkeni</strong> (örneğin <var>x</var>, <var>y</var>, <var>r</var>)
+                veya bir <strong>programlama bağlamındaki değişkeni, fonksiyon parametresini ya da yer tutucu (placeholder)</strong>
+                değerini semantik olarak işaretlemek için kullanılır.
+            </p>
+            <p>
+                Tarayıcılar <code>&lt;var&gt;</code> etiketini geleneksel tipografi kurallarına uygun olarak
+                <strong>eğik (italic)</strong> yazı tipiyle gösterir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Matematiksel ve Programlama Değişkenleri</h3>
+                <div class="math-demo">
+                    Bir dairenin alanı <var class="styled-var">A</var> = &pi;<var class="styled-var">r</var><sup>2</sup>
+                    formülü ile hesaplanır; burada <var class="styled-var">r</var> dairenin yarıçapıdır.
+                </div>
+                <p>
+                    Döngü her çalıştığında <var class="styled-var">toplamTutar</var> değişkeni
+                    <var class="styled-var">birimFiyat</var> kadar artırılır.
+                </p>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-ailesi">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve Teknik Bilgisayar Etiketleri Ailesi</h2>
+            <p>
+                Tarayıcıların <code>&lt;var&gt;</code> etiketi için varsayılan (User-Agent) CSS kuralı şöyledir:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;var&gt; Stili */
+var {
+    font-style: italic;
+}</code></pre>
+
+            <p>
+                HTML5'te teknik dokümantasyon yazarken <code>&lt;var&gt;</code> tek başına değil, diğer 3 semantik
+                kardeşiyle birlikte bir bütün oluşturur:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etiket</th>
+                        <th>Anlamsal Rolü</th>
+                        <th>Varsayılan Stil</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;var&gt;</code></td>
+                        <td>Matematiksel veya programlama değişkeni / yer tutucu</td>
+                        <td>Eğik (italic)</td>
+                        <td><var>x</var>, <var>userId</var></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;code&gt;</code></td>
+                        <td>Bilgisayar kaynak kodu parçası</td>
+                        <td>Monospace</td>
+                        <td><code>const x = 5;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;kbd&gt;</code></td>
+                        <td>Kullanıcının klavyeden girdiği tuş veya komut</td>
+                        <td>Monospace</td>
+                        <td>Ctrl + C</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;samp&gt;</code></td>
+                        <td>Programın veya terminalin ürettiği örnek çıktı</td>
+                        <td>Monospace</td>
+                        <td><samp>Build succeeded.</samp></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                <code>&lt;var&gt;</code> etiketi özellikle teknik dokümantasyonlarda, API rehberlerinde, CLI (komut satırı)
+                kullanım kılavuzlarında ve eğitim platformlarında sıklıkla kullanılır:
+            </p>
+
+            <pre><code>&lt;!-- 1. Matematiksel Formül + &lt;sup&gt; / &lt;sub&gt; Entegrasyonu --&gt;
+&lt;p&gt;
+    Pisagor teoremine göre bir dik üçgende
+    &lt;var&gt;a&lt;/var&gt;&lt;sup&gt;2&lt;/sup&gt; + &lt;var&gt;b&lt;/var&gt;&lt;sup&gt;2&lt;/sup&gt; = &lt;var&gt;c&lt;/var&gt;&lt;sup&gt;2&lt;/sup&gt;
+    eşitliği sağlanır.
+&lt;/p&gt;
+
+&lt;!-- 2. Komut Satırı (CLI) Yer Tutucu Parametresi --&gt;
+&lt;p&gt;
+    Yeni bir proje oluşturmak için terminalde
+    &lt;code&gt;git clone &lt;var&gt;depo-adresi&lt;/var&gt;&lt;/code&gt; komutunu çalıştırın.
+&lt;/p&gt;
+
+&lt;!-- 3. Algoritma ve Fonksiyon Açıklaması --&gt;
+&lt;p&gt;
+    &lt;code&gt;hesapla(&lt;var&gt;fiyat&lt;/var&gt;, &lt;var&gt;kdvOrani&lt;/var&gt;)&lt;/code&gt; fonksiyonu,
+    verilen &lt;var&gt;fiyat&lt;/var&gt; üzerinden vergili tutarı döndürür.
+&lt;/p&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Senaryo Çıktısı</h3>
+                <p>
+                    <strong>Matematik:</strong> Pisagor teoremine göre <var>a</var><sup>2</sup> + <var>b</var><sup>2</sup> = <var>c</var><sup>2</sup> eşitliği sağlanır.
+                </p>
+                <p>
+                    <strong>CLI Dokümantasyonu:</strong> Yeni bir projeyi indirmek için
+                    <code>git clone <var style="color: #0369a1;">depo-adresi</var></code> komutunu çalıştırın.
+                </p>
+                <p>
+                    <strong>API Dokümantasyonu:</strong> <code>hesapla(<var>fiyat</var>, <var>kdvOrani</var>)</code> fonksiyonu,
+                    verilen <var>fiyat</var> üzerinden vergili tutarı döndürür.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;var&gt;</code> etiketi HTML'in ilk sürümlerinden beri var olduğundan tüm tarayıcılarda
+                %100 desteklenir. ARIA erişilebilirlik ağacında genel (generic) role sahiptir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Semantik Temizlik ve Kod Okunabilirliği:</strong></p>
+                <p>
+                    Değişkenleri <code>&lt;i&gt;</code> veya <code>&lt;em&gt;</code> yerine <code>&lt;var&gt;</code> ile
+                    işaretlemek, sayfanızdaki tüm matematiksel ve yazılımsal değişkenleri tek bir CSS seçicisi
+                    (<code>var { ... }</code>) ile tutarlı şekilde stillendirmenizi ve belge yapısını anlamlı kılmanızı sağlar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Karmaşık Matematiksel Denklemler İçin Not:</strong></p>
+                <p>
+                    Tek satırlık basit formüller için <code>&lt;var&gt;</code>, <code>&lt;sup&gt;</code> ve <code>&lt;sub&gt;</code>
+                    yeterlidir. Ancak kesirler, integraller, toplam sembolleri veya matrisler gibi karmaşık akademik
+                    denklemler için <strong>MathML</strong> (<code>&lt;math&gt;</code>) kullanılması önerilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Sırf Eğik (İtalik) Yazmak İçin &lt;var&gt; Kullanmak:</strong></p>
+                <p>
+                    <code>&lt;var&gt;</code> etiketi yalnızca değişkenler içindir. Vurgu için <code>&lt;em&gt;</code>,
+                    yabancı dildeki kelimeler veya teknik terimler için <code>&lt;i&gt;</code>, alıntılanan eser adları
+                    için <code>&lt;cite&gt;</code> kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Normal metin vurgusu için var --&gt;
+&lt;p&gt;Bu konu &lt;var&gt;gerçekten&lt;/var&gt; çok önemli.&lt;/p&gt;
+
+&lt;!-- Tüm kod satırı için var --&gt;
+&lt;var&gt;let x = 10; console.log(x);&lt;/var&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (Best Practice):</strong>
+                    <pre><code>&lt;!-- Vurgu için em etiketi --&gt;
+&lt;p&gt;Bu konu &lt;em&gt;gerçekten&lt;/em&gt; çok önemli.&lt;/p&gt;
+
+&lt;!-- Kod bloğu için code, değişken adı için var --&gt;
+&lt;p&gt;&lt;code&gt;let x = 10;&lt;/code&gt; satırında &lt;var&gt;x&lt;/var&gt; değişkeni tanımlanır.&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

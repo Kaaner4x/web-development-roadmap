@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;acronym&gt; (Acronym / Akronim) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .modern-abbr {
+            text-decoration: underline dotted #2980b9;
+            text-underline-offset: 3px;
+            cursor: help;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;acronym&gt; (Acronym / Akronim) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>HTML 4.01 Akronim Tanımlaması, &lt;acronym&gt; vs &lt;abbr&gt; Tarihsel Farkı, Erişilebilirlik ve Modern &lt;abbr&gt; Geçişi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;acronym&gt;</code> Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;acronym&gt;</code> etiketi, HTML 4.01 döneminde kelimelerin baş harflerinden oluşan ve tek bir kelime
+                gibi telaffuz edilebilen kısaltmaları (örneğin <strong>NASA</strong>, <strong>NATO</strong>, <strong>RADAR</strong>)
+                işaretlemek amacıyla tanımlanmış satır içi (inline) bir etikettir.
+            </p>
+            <p>
+                HTML5 standardı ile birlikte <strong>tamamen kullanımdan kaldırılmış (obsolete / deprecated)</strong> ve yerini
+                tüm kısaltma türlerini tek çatı altında toplayan <code>&lt;abbr&gt;</code> etiketine bırakmıştır. Tarayıcılar
+                geriye dönük uyumluluk için <code>&lt;acronym&gt;</code> etiketini hâlâ işleyebilse de W3C HTML doğrulayıcıları
+                (validator) bu etiketi hata olarak raporlar.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern <code>&lt;abbr&gt;</code> ile Akronim Gösterimi</h3>
+                <p>
+                    Fare imlecini aşağıdaki kısaltmaların üzerine getirerek <code>title</code> açılımlarını görebilirsiniz:
+                </p>
+                <p>
+                    <abbr class="modern-abbr" title="National Aeronautics and Space Administration">NASA</abbr>, uzay araştırmalarında
+                    <abbr class="modern-abbr" title="HyperText Markup Language">HTML</abbr> ve
+                    <abbr class="modern-abbr" title="Application Programming Interface">API</abbr> tabanlı açık veri portalları kullanır.
+                </p>
+                <small><em>*Yukarıdaki canlı örnekte standart dışı <code>&lt;acronym&gt;</code> yerine geçerli HTML5 <code>&lt;abbr&gt;</code> etiketi kullanılmıştır.</em></small>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Önemli Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;acronym&gt;</code> etiketinin kendine özgü hiçbir özel niteliği (element-specific attribute) yoktu;
+                yalnızca küresel HTML niteliklerini desteklerdi. Bunlar arasında en kritik olanı <code>title</code> niteliğidir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Rolü ve Kullanımı</th>
+                        <th>Modern Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>title</code></td>
+                        <td>Akronimin tam açılımını belirtir; tarayıcıda ipucu (tooltip) olarak görünür.</td>
+                        <td><code>&lt;abbr title="..."&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>lang</code></td>
+                        <td>Kısaltmanın orijinal dilini belirtir (örneğin Türkçe metin içinde İngilizce akronim).</td>
+                        <td><code>&lt;abbr lang="en" title="..."&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>id</code>, <code>class</code>, <code>style</code></td>
+                        <td>CSS stillendirme ve DOM erişimi için standart küresel nitelikler.</td>
+                        <td>Aynı şekilde <code>&lt;abbr&gt;</code> üzerinde kullanılır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <p>
+                Çoğu modern tarayıcı <code>&lt;acronym&gt;</code> ve <code>&lt;abbr&gt;</code> etiketlerini <code>title</code>
+                niteliği mevcutsa noktalı alt çizgi ile gösterir:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan Stili */
+acronym[title],
+abbr[title] {
+    text-decoration: underline dotted;
+}</code></pre>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Modern Kod Örnekleri</h2>
+            <p>
+                Teknik dokümantasyon, akademik makaleler veya sözlük sayfalarında kısaltmanın ilk geçtiği yerde hem
+                açılımı parantez içinde yazmak hem de <code>&lt;abbr&gt;</code> ve <code>&lt;dfn&gt;</code> etiketlerini
+                birleştirmek en yüksek okunabilirliği sağlar.
+            </p>
+
+            <pre><code>&lt;!-- 1. İlk geçişte tam açılım + &lt;abbr&gt; (Mobil ve klavye dostu) --&gt;
+&lt;p&gt;
+    &lt;dfn&gt;&lt;abbr title="Kuzey Atlantik Antlaşması Örgütü"&gt;NATO&lt;/abbr&gt;&lt;/dfn&gt;
+    (Kuzey Atlantik Antlaşması Örgütü), 1949 yılında kurulmuştur.
+&lt;/p&gt;
+
+&lt;!-- 2. Yazdırma (print) medyasında açılımı otomatik göstermek --&gt;
+&lt;style&gt;
+    @media print {
+        abbr[title]::after {
+            content: " (" attr(title) ")";
+        }
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Tanımlama (<code>&lt;dfn&gt;</code>) + Kısaltma (<code>&lt;abbr&gt;</code>)</h3>
+                <p>
+                    Web güvenliğinde <dfn><abbr class="modern-abbr" title="Cross-Site Scripting">XSS</abbr></dfn>
+                    (Siteler Arası Betik Çalıştırma), kullanıcı girdilerinin filtrelenmemesi sonucu ortaya çıkan kritik bir zafiyettir.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Semantik ve SEO Etkisi:</strong></p>
+                <p>
+                    Arama motorları <code>&lt;abbr title="..."&gt;</code> yapısını kısaltma ile tam kavram arasında anlamsal
+                    bağ kurmak için kullanır. Eski <code>&lt;acronym&gt;</code> etiketi ise modern HTML5 ayrıştırıcılarında
+                    standart dışı kabul edilir ve geçersiz işaretleme üretir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik (a11y) Uyarısı:</strong></p>
+                <p>
+                    Sadece <code>title</code> niteliğine güvenmek dokunmatik (mobil) ekranlarda ve klavye ile gezinen
+                    kullanıcılarda erişilebilirlik sorununa yol açar; çünkü mobil cihazlarda "hover" (üzerine gelme) olayı yoktur
+                    ve birçok ekran okuyucu varsayılan ayarlarda <code>title</code> içeriğini okumaz. Kritik kısaltmaların
+                    açılımını metinde ilk geçtiği yerde parantez içinde açıkça yazın.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern HTML5 Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Nedeni:</strong></p>
+                <p>
+                    Dilbiliminde bile neyin "akronim" (kelime gibi okunan: <em>NASA, UNESCO</em>) ve neyin "initialism / kısaltma"
+                    (harf harf okunan: <em>HTML, BBC, SQL</em>) olduğu konusunda geliştiriciler arasında büyük kafa karışıklığı
+                    yaşanıyordu. Ayrıca <em>SQL</em> (hem "S-Q-L" hem "sequel") gibi bazı kısaltmalar kişiden kişiye farklı okunur.
+                    W3C ve WHATWG, bu gereksiz ayrımı ortadan kaldırarak tüm kısaltmaları tek bir semantik etiket olan
+                    <code>&lt;abbr&gt;</code> altında birleştirdi.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Kaldırıldı)</h3>
+                    <pre><code>&lt;!-- KULLANMAYIN: HTML5'te geçersiz --&gt;
+&lt;p&gt;
+  &lt;acronym title="World Wide Web"&gt;
+    WWW
+  &lt;/acronym&gt;
+  1989'da icat edildi.
+&lt;/p&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;!-- ÖNERİLEN: Geçerli HTML5 --&gt;
+&lt;p&gt;
+  &lt;abbr title="World Wide Web"&gt;
+    WWW
+  &lt;/abbr&gt;
+  1989'da icat edildi.
+&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

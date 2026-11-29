@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;meter&gt; (Scalar Measurement / Skaler Ölçüm Göstergesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Meter Demo Stilleri */
+        .meter-row {
+            margin-bottom: 16px;
+        }
+
+        .meter-row label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .meter-row meter {
+            width: 100%;
+            height: 22px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+
+        .badge-ok { background: #dcfce7; color: #166534; }
+        .badge-warn { background: #fef3c7; color: #92400e; }
+        .badge-bad { background: #fee2e2; color: #991b1b; }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;meter&gt; (Skaler Ölçüm Göstergesi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Bilinen Aralıkta Ölçüm, min/max/low/high/optimum Renk Mantığı, &lt;progress&gt; vs &lt;meter&gt; Farkı ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;meter&gt; Etiketinin Tanımı ve Renk Bölgesi Mantığı</h2>
+            <p>
+                <code>&lt;meter&gt;</code> etiketi, alt ve üst sınırı bilinen bir aralıktaki <strong>skaler ölçümü</strong>
+                veya oransal değeri (disk doluluğu, pil seviyesi, yakıt göstergesi, şifre gücü, oy oranı, sıcaklık vb.)
+                görselleştirmek için kullanılan HTML5 etiketidir.
+            </p>
+            <p>
+                <code>&lt;meter&gt;</code> etiketini benzersiz kılan özellik, <code>low</code>, <code>high</code> ve
+                <code>optimum</code> niteliklerine göre tarayıcının çubuğu otomatik olarak üç anlamsal renge boyamasıdır:
+                <strong>Yeşil</strong> (ideal / optimum bölge), <strong>Sarı</strong> (uyarı / sınır bölgesi) ve
+                <strong>Kırmızı</strong> (kritik / uzak bölge).
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Temel Kullanım: Disk Kullanımı (Düşük Değer Daha İyi: <code>optimum="20"</code>)</h3>
+                <div class="meter-row">
+                    <label for="disk-1">
+                        <span>SSD-1 (Normal Kullanım)</span>
+                        <span class="badge badge-ok">%35 — Yeşil</span>
+                    </label>
+                    <meter id="disk-1" min="0" max="100" low="50" high="80" optimum="20" value="35">35%</meter>
+                </div>
+
+                <div class="meter-row">
+                    <label for="disk-2">
+                        <span>SSD-2 (Dolmaya Yakın)</span>
+                        <span class="badge badge-warn">%68 — Sarı</span>
+                    </label>
+                    <meter id="disk-2" min="0" max="100" low="50" high="80" optimum="20" value="68">68%</meter>
+                </div>
+
+                <div class="meter-row">
+                    <label for="disk-3">
+                        <span>SSD-3 (Kritik Seviye)</span>
+                        <span class="badge badge-bad">%92 — Kırmızı</span>
+                    </label>
+                    <meter id="disk-3" min="0" max="100" low="50" high="80" optimum="20" value="92">92%</meter>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-karsilastirma">
+            <h2>2. Önemli Nitelikler (Attributes) ve &lt;progress&gt; vs &lt;meter&gt;</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Varsayılan</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>value</code> (Zorunlu)</td>
+                        <td>—</td>
+                        <td>Mevcut sayısal ölçüm değeri. <code>min</code> ile <code>max</code> arasında olmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>min</code></td>
+                        <td><code>0</code></td>
+                        <td>Ölçüm aralığının en düşük (alt) sınırı.</td>
+                    </tr>
+                    <tr>
+                        <td><code>max</code></td>
+                        <td><code>1</code></td>
+                        <td>Ölçüm aralığının en yüksek (üst) sınırı.</td>
+                    </tr>
+                    <tr>
+                        <td><code>low</code></td>
+                        <td><code>min</code></td>
+                        <td>Düşük kabul edilen bölgenin üst eşik değeri.</td>
+                    </tr>
+                    <tr>
+                        <td><code>high</code></td>
+                        <td><code>max</code></td>
+                        <td>Yüksek kabul edilen bölgenin alt eşik değeri.</td>
+                    </tr>
+                    <tr>
+                        <td><code>optimum</code></td>
+                        <td>Aralık ortası</td>
+                        <td>İdeal (en iyi) değerin hangi bölgede (düşük, orta veya yüksek) yer aldığını belirler.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3><code>&lt;progress&gt;</code> vs <code>&lt;meter&gt;</code> Karşılaştırması</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th><code>&lt;progress&gt;</code></th>
+                        <th><code>&lt;meter&gt;</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Anlamsal Amaç</strong></td>
+                        <td>Devam eden bir görevin tamamlanma durumu.</td>
+                        <td>Bilinen sabit aralıktaki bir ölçüm veya oran.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Örnek Senaryolar</strong></td>
+                        <td>Dosya yükleme, kurulum sihirbazı, form adımları.</td>
+                        <td>Disk doluluğu, pil yüzdesi, şifre gücü, sınav notu.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Belirsiz (Indeterminate) Durum</strong></td>
+                        <td>Var (<code>value</code> verilmezse).</td>
+                        <td>Yok (<code>value</code> zorunludur).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eşik Renkleri (low/high/optimum)</strong></td>
+                        <td>Yoktur.</td>
+                        <td>Yerleşik olarak yeşil / sarı / kırmızı destekler.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Senaryosu: Canlı Şifre Gücü ve Pil Göstergesi</h2>
+            <p>
+                Aşağıdaki etkileşimli örnekte <code>optimum="100"</code> tanımlanmıştır; yani değer yükseldikçe
+                ölçüm daha iyi (yeşil) kabul edilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Etkileşimli Pil Seviyesi (<code>optimum="90"</code>)</h3>
+                <div class="meter-row">
+                    <label for="pil-gosterge">
+                        <span>Batarya Durumu:</span>
+                        <span id="pil-metin">%75</span>
+                    </label>
+                    <meter id="pil-gosterge" min="0" max="100" low="25" high="60" optimum="90" value="75">75%</meter>
+                </div>
+                <label for="pil-slider" style="display: block; font-size: 0.9em; color: #475569;">
+                    Değeri kaydırarak renk geçişlerini test edin (0-24 Kırmızı, 25-59 Sarı, 60-100 Yeşil):
+                </label>
+                <input type="range" id="pil-slider" min="0" max="100" value="75" style="width: 100%; margin-top: 6px;">
+            </div>
+
+            <pre><code>&lt;label for="pil-gosterge"&gt;Batarya Durumu:&lt;/label&gt;
+&lt;meter id="pil-gosterge" min="0" max="100"
+       low="25" high="60" optimum="90" value="75"&gt;75%&lt;/meter&gt;
+
+&lt;!-- Disk kullanımında ise düşük değer idealdir (optimum &lt; low): --&gt;
+&lt;meter min="0" max="100" low="50" high="80" optimum="20" value="92"&gt;92%&lt;/meter&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-stil">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve CSS Özelleştirme</h2>
+            <p>
+                <code>&lt;meter&gt;</code> yerel olarak <code>role="meter"</code> semantiğine sahiptir ve tüm modern
+                tarayıcılarda desteklenir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) En İyi Uygulamaları:</strong></p>
+                <ul>
+                    <li>Yalnızca renge (yeşil/sarı/kırmızı) güvenmeyin; renk körlüğü olan kullanıcılar için durumu metinle de (örn. <em>"Kritik: %92"</em>) destekleyin.</li>
+                    <li>Her <code>&lt;meter&gt;</code> elemanını mutlaka bir <code>&lt;label&gt;</code> veya <code>aria-label</code> ile eşleştirin.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong><code>optimum</code> Mantığını Doğru Kurmak:</strong></p>
+                <p>
+                    <code>optimum</code> tek bir sayı değil, hangi bölgenin (<code>min..low</code>, <code>low..high</code>
+                    veya <code>high..max</code>) "iyi" olduğunu belirleyen bir referanstır. Örneğin <code>low="30"</code> ve
+                    <code>high="70"</code> iken <code>optimum="50"</code> verirseniz orta bölge yeşil, iki uç ise sarı olur.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata: Üst Sınırı Belli Olmayan Değerler İçin <code>&lt;meter&gt;</code> Kullanmak</strong></p>
+                <p>
+                    Bir kişinin boyu, kilosu veya bir ürünün toplam satış adedi gibi <strong>kesin bir maksimum sınırı
+                    olmayan</strong> veriler için <code>&lt;meter&gt;</code> kullanılmamalıdır. Ayrıca yükleme veya
+                    indirme işlemleri için <code>&lt;meter&gt;</code> yerine <code>&lt;progress&gt;</code> seçilmelidir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color: #dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. Dosya yükleme için meter kullanmak --&gt;
+&lt;meter value="40" max="100"&gt;40%&lt;/meter&gt;
+
+&lt;!-- 2. min &lt;= low &lt;= high &lt;= max kuralını bozmak --&gt;
+&lt;meter min="0" max="100" low="80" high="40" value="50"&gt;&lt;/meter&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color: #16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. Dosya yükleme için progress --&gt;
+&lt;progress value="40" max="100"&gt;40%&lt;/progress&gt;
+
+&lt;!-- 2. Tutarlı sınırlarla meter --&gt;
+&lt;meter min="0" max="100" low="30" high="80"
+       optimum="10" value="50"&gt;50%&lt;/meter&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const pilSlider = document.getElementById('pil-slider');
+        const pilGosterge = document.getElementById('pil-gosterge');
+        const pilMetin = document.getElementById('pil-metin');
+
+        pilSlider.addEventListener('input', () => {
+            const deger = Number(pilSlider.value);
+            pilGosterge.value = deger;
+            pilGosterge.textContent = `${deger}%`;
+            pilMetin.textContent = `%${deger}`;
+        });
+    </script>
+
+</body>
+
+</html>

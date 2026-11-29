@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;strong&gt; (Strong Importance / Güçlü Önem) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .alert-card {
+            background-color: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: #9f1239;
+            padding: 12px 16px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;strong&gt; (Strong Importance / Güçlü Önem) Etiketi Kapsamlı Rehberi</h1>
+            <p>Anlamsal Önem, Aciliyet ve Uyarılar, &lt;strong&gt; vs &lt;b&gt; vs &lt;em&gt; Farkları ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;strong&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;strong&gt;</code> etiketi, içerdiği metnin <strong>güçlü bir öneme, ciddiyete veya aciliyete</strong>
+                sahip olduğunu belirten semantik bir satır içi (inline) HTML5 öğesidir.
+            </p>
+            <p>
+                Tarayıcılar bu etiketi görsel olarak <strong>kalın (bold)</strong> yazı tipiyle gösterir; ancak
+                <code>&lt;strong&gt;</code> etiketinin varlık nedeni metni kalınlaştırmak değil, metnin içerik açısından
+                kritik olduğunu tarayıcılara, arama motorlarına ve yardımcı teknolojilere bildirmektir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Kritik Uyarı ve Aciliyet</h3>
+                <div class="alert-card">
+                    <p style="margin: 0;">
+                        <strong>Uyarı:</strong> Bu işlem geri alınamaz. Devam etmeden önce mutlaka
+                        <strong>veritabanı yedeğinizi alınız</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-karsilastirma">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve &lt;strong&gt; vs &lt;b&gt; Karşılaştırması</h2>
+            <p>
+                Tarayıcılar <code>&lt;strong&gt;</code> etiketine varsayılan olarak şu CSS kuralını uygular:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;strong&gt; Stili */
+strong {
+    font-weight: bold;
+}</code></pre>
+
+            <p>
+                Web geliştiricilerin en sık karıştırdığı üç etiket olan <code>&lt;strong&gt;</code>, <code>&lt;b&gt;</code>
+                ve <code>&lt;em&gt;</code> arasındaki farklar HTML5 standardında net şekilde tanımlanmıştır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etiket</th>
+                        <th>Anlamsal Rolü (Semantik)</th>
+                        <th>Varsayılan Görünüm</th>
+                        <th>Örnek Kullanım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;strong&gt;</code></td>
+                        <td><strong>Güçlü önem, ciddiyet veya aciliyet</strong> belirtir.</td>
+                        <td>Kalın (bold)</td>
+                        <td>Uyarılar, güvenlik talimatları, kritik son tarihler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;b&gt;</code></td>
+                        <td><strong>Ekstra önem katmadan</strong> dikkati belirli bir kelimeye çeker.</td>
+                        <td>Kalın (bold)</td>
+                        <td>Makale özetindeki anahtar kelimeler, ürün adları.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;em&gt;</code></td>
+                        <td><strong>Vurgu (stress emphasis)</strong> yaparak cümlenin anlam tonunu değiştirir.</td>
+                        <td>Eğik (italic)</td>
+                        <td>"Bunu <em>sen</em> yapmalısın" (başkası değil).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                W3C HTML5 spesifikasyonuna göre <code>&lt;strong&gt;</code> üç ana bağlamda kullanılır:
+            </p>
+            <ul>
+                <li><strong>Önem (Importance):</strong> Bir başlığın veya cümlenin diğerlerinden daha kritik olan bölümünü ayırmak.</li>
+                <li><strong>Ciddiyet (Seriousness):</strong> Uyarılar, yasal sorumluluk bildirimleri ve dikkat edilmesi gereken kurallar.</li>
+                <li><strong>Aciliyet (Urgency):</strong> Kullanıcının diğer içeriklerden önce hemen görmesi gereken zaman kritik mesajlar.</li>
+            </ul>
+
+            <pre><code>&lt;!-- 1. Güvenlik ve Ciddiyet Uyarısı --&gt;
+&lt;p&gt;&lt;strong&gt;Dikkat:&lt;/strong&gt; Şifrenizi hiçbir koşulda üçüncü kişilerle paylaşmayın.&lt;/p&gt;
+
+&lt;!-- 2. Başlık içinde yalnızca kritik kısmı öne çıkarma --&gt;
+&lt;h3&gt;Bölüm 4: &lt;strong&gt;Üretim Ortamı (Production) Güvenlik Kuralları&lt;/strong&gt;&lt;/h3&gt;
+
+&lt;!-- 3. İç içe &lt;strong&gt; ile artan önem derecesi --&gt;
+&lt;p&gt;
+    &lt;strong&gt;Uyarı! &lt;strong&gt;Yüksek voltaj tehlikesi.&lt;/strong&gt; Kapak kapalıyken müdahale etmeyin.&lt;/strong&gt;
+&lt;/p&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Senaryo Çıktısı</h3>
+                <p><strong>Dikkat:</strong> Şifrenizi hiçbir koşulda üçüncü kişilerle paylaşmayın.</p>
+                <p>
+                    <strong>Kargo Bildirimi:</strong> Paketiniz bugün saat <strong>17:00'ye kadar</strong> teslim alınmazsa iade edilecektir.
+                </p>
+                <p>
+                    <strong>Not:</strong> Görsel olarak aynı görünse de bir ürün incelemesinde marka adını belirtmek için
+                    <b>Antigravity Pro</b> (<code>&lt;b&gt;</code>) kullanmak, güvenlik uyarısında ise
+                    <strong>cihazı suya daldırmayın</strong> (<code>&lt;strong&gt;</code>) kullanmak doğru semantik yaklaşımdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <p>
+                ARIA spesifikasyonunda <code>&lt;strong&gt;</code> etiketi doğrudan <code>strong</code> rolüne eşlenir.
+                Tarayıcı desteği tüm modern ve eski tarayıcılarda %100'dür.
+            </p>
+
+            <div class="note-box">
+                <p><strong>SEO ve Arama Motorları:</strong></p>
+                <p>
+                    Arama motoru botları <code>&lt;strong&gt;</code> içindeki ifadeleri sayfanın önemli noktaları olarak
+                    değerlendirir. Ancak bu etiketi anahtar kelime doldurmak (keyword stuffing) için aşırı kullanmak
+                    hem kullanıcı deneyimini hem de sayfa kalitesi sinyallerini olumsuz etkiler.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Ekran Okuyucu Davranışı:</strong></p>
+                <p>
+                    Çoğu ekran okuyucu (NVDA, JAWS, VoiceOver) varsayılan ayarlarda <code>&lt;strong&gt;</code> metnini
+                    farklı bir ses tonuyla okumayabilir; ancak kullanıcı "biçimlendirme bildirimlerini" açtığında veya
+                    özel okuma modlarında bu etiketlerin önemini algılayabilir. Bu nedenle kritik uyarılarda yalnızca kalın
+                    yazıya güvenmek yerine "Uyarı:" veya "Önemli:" gibi açık metin ifadeleri de eklenmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Görsel Amaçlı Kullanım Hatası:</strong></p>
+                <p>
+                    Bir metnin sadece "kalın görünmesini" istediğiniz için <code>&lt;strong&gt;</code> kullanmayın.
+                    Eğer anlamsal bir önem yoksa görsel kalınlık tamamen CSS <code>font-weight: 700;</code> ile verilmelidir.
+                    Ayrıca başlıklar oluşturmak için asla <code>&lt;p&gt;&lt;strong&gt;Başlık&lt;/strong&gt;&lt;/p&gt;</code>
+                    kullanmayın; bunun yerine <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> etiketlerini kullanın.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Başlık yerine strong kullanımı --&gt;
+&lt;p&gt;&lt;strong&gt;Hakkımızda&lt;/strong&gt;&lt;/p&gt;
+
+&lt;!-- Tüm paragrafı kalın yapmak için strong --&gt;
+&lt;p&gt;&lt;strong&gt;Lorem ipsum dolor sit amet,
+consectetur adipiscing elit...&lt;/strong&gt;&lt;/p&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (Best Practice):</strong>
+                    <pre><code>&lt;!-- Gerçek semantik başlık etiketi --&gt;
+&lt;h2&gt;Hakkımızda&lt;/h2&gt;
+
+&lt;!-- Görsel kalınlık için CSS sınıfı --&gt;
+&lt;p class="lead-text"&gt;Lorem ipsum dolor sit amet,
+consectetur adipiscing elit...&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

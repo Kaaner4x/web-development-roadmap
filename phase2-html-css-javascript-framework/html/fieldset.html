@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;fieldset&gt; (Field Set / Form Alanı Grubu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Fieldset Demo Stilleri */
+        .modern-fieldset {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px 20px;
+            background: #ffffff;
+            margin-bottom: 16px;
+            transition: opacity 0.2s, background-color 0.2s;
+        }
+
+        .modern-fieldset:disabled {
+            background-color: #f1f5f9;
+            opacity: 0.65;
+        }
+
+        .modern-fieldset legend {
+            font-weight: 700;
+            color: #1e293b;
+            padding: 0 8px;
+        }
+
+        .form-row {
+            margin-bottom: 12px;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .form-row input[type="text"],
+        .form-row input[type="email"] {
+            width: 100%;
+            max-width: 340px;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        .toggle-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;fieldset&gt; (Form Alanı Grubu) Etiketi Kapsamlı Rehberi</h1>
+            <p>İlgili Form Kontrollerini Semantik Gruplama, Toplu disabled Özelliği, İç İçe Gruplar ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;fieldset&gt; Etiketinin Tanımı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;fieldset&gt;</code> etiketi, bir HTML formu içinde birbiriyle mantıksal olarak ilişkili form
+                elemanlarını (<code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>,
+                <code>&lt;label&gt;</code> vb.) tek bir semantik grup altında toplamak için kullanılır.
+            </p>
+            <p>
+                Özellikle uzun kayıt formlarında (örneğin "Kişisel Bilgiler", "Teslimat Adresi", "Ödeme Yöntemi") ve
+                <strong>radyo düğmesi (radio button) veya onay kutusu (checkbox) gruplarında</strong> hem görsel düzen hem
+                de ekran okuyucu deneyimi açısından vazgeçilmezdir. Genellikle ilk alt eleman olarak grubu adlandıran
+                <code>&lt;legend&gt;</code> etiketiyle birlikte kullanılır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Temel Kullanım</h3>
+                <form onsubmit="event.preventDefault();">
+                    <fieldset class="modern-fieldset">
+                        <legend>İletişim Tercihi</legend>
+                        <label style="display: block; margin-bottom: 6px;">
+                            <input type="radio" name="iletisim" value="eposta" checked> E-posta ile bilgilendir
+                        </label>
+                        <label style="display: block; margin-bottom: 6px;">
+                            <input type="radio" name="iletisim" value="sms"> SMS ile bilgilendir
+                        </label>
+                        <label style="display: block;">
+                            <input type="radio" name="iletisim" value="yok"> Bildirim almak istemiyorum
+                        </label>
+                    </fieldset>
+                </form>
+            </div>
+
+            <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;İletişim Tercihi&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="iletisim" value="eposta" checked&gt; E-posta&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="iletisim" value="sms"&gt; SMS&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;fieldset&gt;</code> yalnızca üç özel HTML niteliğine sahiptir, ancak özellikle <code>disabled</code>
+                niteliği form yönetiminde büyük kolaylık sağlar:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Açıklama</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>disabled</code></td>
+                        <td>Grup içindeki <strong>tüm form kontrollerini tek seferde devre dışı bırakır</strong> ve form gönderilirken bu alanların sunucuya iletilmesini engeller. (İstisna: İlk <code>&lt;legend&gt;</code> içindeki kontroller devre dışı kalmaz.)</td>
+                        <td><code>&lt;fieldset disabled&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>form</code></td>
+                        <td><code>&lt;fieldset&gt;</code> fiziksel olarak bir <code>&lt;form&gt;</code> etiketinin dışında olsa bile <code>id</code> üzerinden o forma bağlanmasını sağlar.</td>
+                        <td><code>form="siparis-formu"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td>Gruba bir ad verir; JavaScript tarafında <code>form.elements['grupAdi']</code> ile erişilebilir (form gönderiminde tek başına veri göndermez).</td>
+                        <td><code>name="faturaAdresi"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>fieldset {
+    display: block;
+    margin-inline-start: 2px;
+    margin-inline-end: 2px;
+    padding-block-start: 0.35em;
+    padding-inline-start: 0.75em;
+    padding-inline-end: 0.75em;
+    padding-block-end: 0.625em;
+    min-inline-size: min-content; /* Dar ekranlarda taşma sorununa dikkat! */
+    border: 2px groove threedface;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Senaryosu: Toplu <code>disabled</code> Özelliği</h2>
+            <p>
+                Bir sipariş formunda "Fatura adresim teslimat adresimden farklı" seçeneği işaretlenmediğinde veya bir form
+                sunucuya gönderilirken (loading durumunda), onlarca <code>&lt;input&gt;</code> elemanını tek tek
+                <code>disabled</code> yapmak yerine yalnızca üstteki <code>&lt;fieldset&gt;</code> elemanına
+                <code>disabled</code> eklemek yeterlidir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Tek Checkbox ile Tüm Grubu Kilitleme / Açma</h3>
+                <form onsubmit="event.preventDefault();">
+                    <label class="toggle-bar">
+                        <input type="checkbox" id="fatura-aktif" checked>
+                        Fatura adresi bilgilerini düzenle (İşareti kaldırırsanız tüm grup kilitlenir)
+                    </label>
+
+                    <fieldset id="fatura-grubu" class="modern-fieldset">
+                        <legend>Fatura Adresi</legend>
+                        <div class="form-row">
+                            <label for="fatura-ad">Ad Soyad / Firma:</label>
+                            <input type="text" id="fatura-ad" value="Antigravity Teknoloji A.Ş.">
+                        </div>
+                        <div class="form-row">
+                            <label for="fatura-sehir">Şehir:</label>
+                            <input type="text" id="fatura-sehir" value="İstanbul">
+                        </div>
+                        <div class="form-row">
+                            <label for="fatura-eposta">E-Fatura E-posta:</label>
+                            <input type="email" id="fatura-eposta" value="muhasebe@ornek.com">
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+
+            <pre><code>&lt;label&gt;
+    &lt;input type="checkbox" id="fatura-aktif" checked&gt; Fatura adresini düzenle
+&lt;/label&gt;
+
+&lt;fieldset id="fatura-grubu"&gt;
+    &lt;legend&gt;Fatura Adresi&lt;/legend&gt;
+    &lt;input type="text" name="firma" value="Antigravity Teknoloji A.Ş."&gt;
+    &lt;input type="text" name="sehir" value="İstanbul"&gt;
+&lt;/fieldset&gt;
+
+&lt;script&gt;
+    const checkbox = document.getElementById('fatura-aktif');
+    const grup = document.getElementById('fatura-grubu');
+    checkbox.addEventListener('change', () =&gt; {
+        grup.disabled = !checkbox.checked;
+    });
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-css">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve CSS İpuçları</h2>
+            <p>
+                <code>&lt;fieldset&gt;</code> tarayıcı erişilebilirlik ağacında otomatik olarak <code>role="group"</code>
+                olarak temsil edilir. İlk alt eleman olan <code>&lt;legend&gt;</code> ise bu grubun erişilebilir adını
+                (accessible name) sağlar.
+            </p>
+
+            <div class="note-box">
+                <p><strong>İstisna Kuralı — İlk <code>&lt;legend&gt;</code> İçindeki Kontrol Kilitlenmez:</strong></p>
+                <p>
+                    HTML standardına göre <code>&lt;fieldset disabled&gt;</code> kullanıldığında, grubun ilk çocuğu olan
+                    <code>&lt;legend&gt;</code> içine yerleştirilmiş bir checkbox veya toggle düğmesi <strong>devre dışı
+                    bırakılmaz</strong>. Bu sayede grubu açıp kapatan anahtarı doğrudan <code>&lt;legend&gt;</code> içine
+                    yerleştirebilirsiniz.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>CSS Responsive Taşma Tuzağı (<code>min-inline-size: min-content</code>):</strong></p>
+                <p>
+                    Tarayıcıların varsayılan stilindeki <code>min-inline-size: min-content;</code> kuralı nedeniyle,
+                    Flexbox veya CSS Grid içinde bulunan <code>&lt;fieldset&gt;</code> elemanları uzun metinlerde
+                    beklendiği gibi daralmayabilir. Modern CSS reset dosyalarında <code>fieldset { min-width: 0; }</code>
+                    tanımlamak bu sorunu kesin olarak çözer.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata: Radio/Checkbox Gruplarını <code>&lt;div&gt;</code> ile Sarmalamak</strong></p>
+                <p>
+                    Birbiriyle ilişkili radyo düğmelerini <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>
+                    yerine sıradan bir <code>&lt;div&gt;</code> ve <code>&lt;p&gt;</code> içine koyduğunuzda, ekran
+                    okuyucu kullanıcıları "Evet / Hayır" seçeneklerine odaklandığında hangi soruya yanıt verdiklerini
+                    duyamaz.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color: #dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;div class="soru-kutusu"&gt;
+    &lt;p&gt;Sözleşmeyi onaylıyor musunuz?&lt;/p&gt;
+    &lt;label&gt;&lt;input type="radio" name="onay"&gt; Evet&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="onay"&gt; Hayır&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color: #16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Sözleşmeyi onaylıyor musunuz?&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="onay"&gt; Evet&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="onay"&gt; Hayır&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const faturaAktif = document.getElementById('fatura-aktif');
+        const faturaGrubu = document.getElementById('fatura-grubu');
+
+        faturaAktif.addEventListener('change', () => {
+            faturaGrubu.disabled = !faturaAktif.checked;
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;ins&gt; (Inserted Text / Sonradan Eklenmiş Metin) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Diff Demo Stilleri */
+        .diff-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            overflow: hidden;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.92em;
+        }
+
+        .diff-line {
+            display: block;
+            padding: 6px 14px;
+            text-decoration: none;
+        }
+
+        .diff-del {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .diff-del::before {
+            content: "- ";
+            font-weight: 700;
+        }
+
+        .diff-ins {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .diff-ins::before {
+            content: "+ ";
+            font-weight: 700;
+        }
+
+        .diff-ctx {
+            color: #475569;
+        }
+
+        .diff-ctx::before {
+            content: "  ";
+        }
+
+        .inline-ins {
+            background-color: #dcfce7;
+            color: #166534;
+            text-decoration: none;
+            border-bottom: 2px solid #22c55e;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .inline-del {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;ins&gt; (Inserted Text / Sonradan Eklenmiş Metin) Etiketi Kapsamlı Rehberi</h1>
+            <p>Belge Eklemeleri, cite &amp; datetime Nitelikleri, &lt;del&gt; ile Diff Gösterimi ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;ins&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;ins&gt;</code> etiketi, İngilizce <strong>Inserted Text (Sonradan Eklenmiş Metin)</strong> ifadesinin kısaltmasıdır.
+                Mevcut bir belgeye <strong>sonradan ilave edilen metin veya blok içerikleri</strong> anlamsal olarak işaretlemek için kullanılır.
+            </p>
+            <p>
+                <code>&lt;ins&gt;</code> şeffaf (transparent) içerik modeline sahiptir: satır içi (inline) bir paragrafın içinde
+                tek bir kelimeyi sarabileceği gibi, blok düzeyinde bir veya birden fazla <code>&lt;p&gt;</code> paragrafını da kapsayabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Belgeye Sonradan Eklenen Madde</h3>
+                <p>
+                    Ücretsiz kargo alt limiti tüm siparişler için geçerlidir.
+                    <ins class="inline-ins" datetime="2026-11-28">Ayrıca 14 gün içinde koşulsuz iade hakkı eklenmiştir.</ins>
+                </p>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-varsayilan-stiller">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer Biçimi</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cite</code></td>
+                        <td>Geçerli URL</td>
+                        <td>Eklemenin gerekçesini açıklayan belgeye, değişiklik kaydına (changelog) veya karar tutanağına bağlantı verir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>datetime</code></td>
+                        <td>ISO 8601 tarih/saat (örn. <code>2026-11-28T18:00:00+03:00</code>)</td>
+                        <td>İçeriğin belgeye eklendiği tarih ve saati standart formatta belirtir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;ins&gt; Stili */
+ins {
+    text-decoration: underline;
+}</code></pre>
+        </section>
+
+        <section id="diff-gosterimi-ve-senaryolar">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: `&lt;del&gt;` + `&lt;ins&gt;` ile Diff Gösterimi</h2>
+            <p>
+                <code>&lt;ins&gt;</code> etiketinin en güçlü kullanım alanı, <code>&lt;del&gt;</code> ile bir araya gelerek sürüm
+                karşılaştırma (diff) arayüzleri, wiki değişiklik kayıtları ve hukuki madde revizyonları oluşturmaktır:
+            </p>
+
+            <pre><code>&lt;div class="diff-box"&gt;
+    &lt;span class="diff-line diff-ctx"&gt;const timeoutMs = 3000;&lt;/span&gt;
+    &lt;del class="diff-line diff-del" datetime="2026-11-28"&gt;const retryCount = 1;&lt;/del&gt;
+    &lt;ins class="diff-line diff-ins" datetime="2026-11-28"&gt;const retryCount = 3;&lt;/ins&gt;
+    &lt;ins class="diff-line diff-ins" datetime="2026-11-28"&gt;const backoffFactor = 2;&lt;/ins&gt;
+&lt;/div&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Diff (Değişiklik Karşılaştırma) Örneği</h3>
+                <div class="diff-box">
+                    <span class="diff-line diff-ctx">const timeoutMs = 3000;</span>
+                    <del class="diff-line diff-del" datetime="2026-11-28">const retryCount = 1;</del>
+                    <ins class="diff-line diff-ins" datetime="2026-11-28">const retryCount = 3;</ins>
+                    <ins class="diff-line diff-ins" datetime="2026-11-28">const backoffFactor = 2;</ins>
+                </div>
+
+                <h3 style="margin-top: 20px;">Satır İçi (Inline) Revizyon Örneği</h3>
+                <p style="margin-bottom: 0;">
+                    Desteklenen Node.js sürümü <del class="inline-del" datetime="2026-11-28">v18 LTS</del>
+                    <ins class="inline-ins" datetime="2026-11-28">v22 LTS</ins> olarak güncellendi.
+                </p>
+            </div>
+        </section>
+
+        <section id="erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Görsel Netlik</h2>
+            <div class="warning-box">
+                <p><strong>Ekran Okuyucu ve Alt Çizgi Uyarısı:</strong></p>
+                <ul>
+                    <li><strong>Ekran Okuyucu Desteği:</strong> <code>&lt;ins&gt;</code> etiketi ARIA'da <code>role="insertion"</code> rolüne sahiptir; ancak tıpkı <code>&lt;del&gt;</code> gibi çoğu ekran okuyucu bunu varsayılan olarak duyurmaz. Kritik revizyon ekranlarında CSS <code>::before</code> / <code>::after</code> ile görsel olarak gizli <em>"[ekleme başlangıcı]"</em> ve <em>"[ekleme bitişi]"</em> metinleri eklenmelidir.</li>
+                    <li><strong>Bağlantılarla (<code>&lt;a&gt;</code>) Karışıklık Riski:</strong> Tarayıcıların varsayılan alt çizgisi (<code>underline</code>), kullanıcıların <code>&lt;ins&gt;</code> metnini tıklanabilir bir link sanmasına yol açabilir. Bu nedenle diff arayüzlerinde açık yeşil arka plan ve belirgin alt kenarlık kullanmak çok daha kullanıcı dostudur.</li>
+                </ul>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği:</strong> <code>&lt;ins&gt;</code> etiketi ile <code>cite</code> ve <code>datetime</code> nitelikleri tüm modern tarayıcılarda eksiksiz desteklenir.</p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong><code>&lt;ins&gt;</code> vs <code>&lt;u&gt;</code> vs CSS <code>text-decoration</code>:</strong></p>
+                <ol>
+                    <li><strong>Sadece Metnin Altını Çizmek İçin <code>&lt;ins&gt;</code> Kullanmak:</strong> Görsel vurgu veya stil amaçlı alt çizgi için kesinlikle <code>&lt;ins&gt;</code> kullanmayın; CSS <code>text-decoration: underline;</code> kullanın. Yazım hatası veya özel ad işaretlemesi için <code>&lt;u&gt;</code> etiketi kullanılır.</li>
+                    <li><strong>Sadece Renk İle Fark Belirtmek:</strong> Diff görünümlerinde yalnızca yeşil/kırmızı renk kullanmak renk körü kullanıcılar için yetersizdir; <code>+</code> / <code>-</code> önekleri veya açıklayıcı etiketlerle destekleyin.</li>
+                    <li><strong><code>datetime</code> Niteliğini Standart Dışı Yazmak:</strong> <code>datetime="28 Kasım 2026"</code> yerine her zaman ISO 8601 formatını (<code>2026-11-28</code>) kullanın.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

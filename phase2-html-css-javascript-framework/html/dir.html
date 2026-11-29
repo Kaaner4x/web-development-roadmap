@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;dir&gt; (Directory List / Dizin Listesi) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .modern-dir-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 8px;
+            font-family: monospace;
+        }
+
+        .modern-dir-list li {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            border-radius: 4px;
+            color: #1e293b;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;dir&gt; (Directory List / Dizin Listesi) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Eski Dosya/Dizin Listeleme Etiketi, &lt;dir&gt; Etiketi ile dir="..." Niteliğinin Farkı ve Modern &lt;ul&gt; + CSS Grid Alternatifi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;dir&gt;</code> Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;dir&gt;</code> (Directory List), HTML 2.0 ve HTML 3.2 dönemlerinde kısa dosya adlarını veya dizin
+                içeriklerini (UNIX <code>ls</code> çıktısı gibi çok sütunlu, kısa satırlı listeler halinde) görüntülemek
+                amacıyla oluşturulmuş bir kapsayıcı etikettir. İçinde yalnızca <code>&lt;li&gt;</code> öğeleri barındırırdı.
+            </p>
+            <p>
+                HTML 4.01'de kullanımdan kaldırılmış, HTML5 ile ise standarttan tamamen çıkarılmıştır. Günümüzde tüm sırasız
+                listeler ve dosya dizini görünümleri için semantik <code>&lt;ul&gt;</code> etiketi ile modern CSS düzeni
+                (Flexbox / Grid) kullanılır.
+            </p>
+
+            <div class="warning-box">
+                <p><strong>Çok Sık Karıştırılan Nokta: <code>&lt;dir&gt;</code> Etiketi vs <code>dir="..."</code> Niteliği</strong></p>
+                <p>
+                    Kullanımdan kaldırılan şey <strong><code>&lt;dir&gt;</code> HTML etiketidir</strong>. Metin yönünü
+                    (<code>dir="ltr"</code>, <code>dir="rtl"</code>, <code>dir="auto"</code>) belirleyen küresel
+                    <strong><code>dir</code> niteliği</strong> ise hâlâ geçerli, modern ve çok önemli bir HTML5 özelliğidir!
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern <code>&lt;ul&gt;</code> + CSS Grid ile Çok Sütunlu Dizin Listesi</h3>
+                <ul class="modern-dir-list" aria-label="Proje dosya dizini">
+                    <li>index.html</li>
+                    <li>styles.css</li>
+                    <li>app.js</li>
+                    <li>package.json</li>
+                    <li>README.md</li>
+                    <li>assets/</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri">
+            <h2>2. Eski Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                Tarayıcılar geriye dönük uyumluluk için <code>&lt;dir&gt;</code> etiketini neredeyse birebir
+                <code>&lt;ul&gt;</code> etiketi gibi işler ve varsayılan olarak şu stilleri uygular:
+            </p>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;dir&gt; Stili */
+dir {
+    display: block;
+    list-style-type: disc;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Eski İşlevi</th>
+                        <th>Modern Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>compact</code></td>
+                        <td>Liste öğeleri arasındaki dikey boşluğu azaltmak için kullanılan boolean nitelik.</td>
+                        <td>CSS <code>line-height</code>, <code>margin</code> ve <code>gap</code> özellikleri</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Modern Kod Örnekleri</h2>
+            <p>
+                Bir dosya gezgini, paket listesi veya kompakt çok sütunlu dizin oluşturmak istediğinizde
+                <code>&lt;ul&gt;</code> etiketini CSS <code>columns</code> veya <code>display: grid</code> ile birleştirmeniz yeterlidir:
+            </p>
+
+            <pre><code>&lt;!-- Modern Semantik Dosya Dizini Listesi --&gt;
+&lt;nav aria-label="Proje Dosyaları"&gt;
+    &lt;ul class="dizin-listesi"&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;index.html&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="app.js"&gt;app.js&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="style.css"&gt;style.css&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;style&gt;
+    .dizin-listesi {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 8px;
+    }
+&lt;/style&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>ARIA Rolü ve Erişilebilirlik:</strong></p>
+                <p>
+                    <code>&lt;ul&gt;</code> etiketi tüm ekran okuyucular tarafından doğal olarak <code>role="list"</code>
+                    olarak tanınır ve öğe sayısını (örneğin <em>"Liste, 6 öğe"</em>) kullanıcıya bildirir. Eğer CSS ile
+                    <code>list-style: none</code> uyguluyorsanız, Safari/VoiceOver uyumluluğu için listeye açıkça
+                    <code>role="list"</code> eklemek iyi bir pratiktir.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern HTML5 Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Nedeni:</strong></p>
+                <p>
+                    <code>&lt;dir&gt;</code> etiketi başlangıçta 20 karaktere kadar kısa dosya adlarını çok sütunlu göstermek
+                    için tasarlanmıştı; ancak tarayıcılar hiçbir zaman bunu çok sütunlu bir düzende işlemedi ve doğrudan
+                    <code>&lt;ul&gt;</code> gibi tek sütunlu madde işaretli liste olarak gösterdi. İşlevsel olarak
+                    <code>&lt;ul&gt;</code> ile tamamen aynı olduğu için gereksiz tekrar (redundancy) kabul edilerek
+                    HTML standardından kaldırıldı.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Kaldırıldı)</h3>
+                    <pre><code>&lt;!-- KULLANMAYIN: HTML5'te geçersiz --&gt;
+&lt;dir compact&gt;
+  &lt;li&gt;rapor.pdf&lt;/li&gt;
+  &lt;li&gt;sunum.pptx&lt;/li&gt;
+  &lt;li&gt;veriler.csv&lt;/li&gt;
+&lt;/dir&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;!-- ÖNERİLEN: Geçerli &lt;ul&gt; + CSS --&gt;
+&lt;ul class="modern-dir-list"&gt;
+  &lt;li&gt;rapor.pdf&lt;/li&gt;
+  &lt;li&gt;sunum.pptx&lt;/li&gt;
+  &lt;li&gt;veriler.csv&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;legend&gt; (Fieldset Caption / Form Grubu Başlığı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Legend Demo Stilleri */
+        .classic-fieldset {
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            padding: 14px 18px;
+            background: #ffffff;
+        }
+
+        .classic-fieldset legend {
+            background-color: #2980b9;
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .borderless-fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .borderless-fieldset legend {
+            font-size: 1.05em;
+            font-weight: 700;
+            color: #1e293b;
+            padding: 0;
+            margin-bottom: 10px;
+            width: 100%;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        .sr-announcement {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: monospace;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;legend&gt; (Form Grubu Başlığı) Etiketi Kapsamlı Rehberi</h1>
+            <p>&lt;fieldset&gt; Başlıklandırma, Ekran Okuyucu Anons Mekanizması, Modern CSS Stillendirme ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;legend&gt; Etiketinin Tanımı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;legend&gt;</code> etiketi, ebeveyni olan <code>&lt;fieldset&gt;</code> form grubu için
+                <strong>anlamsal başlık (caption)</strong> tanımlar. Bir tablonun <code>&lt;caption&gt;</code> etiketi
+                veya bir görselin <code>&lt;figcaption&gt;</code> etiketi ne ise, <code>&lt;fieldset&gt;</code> için
+                <code>&lt;legend&gt;</code> odur.
+            </p>
+            <p>
+                HTML5 standardına göre <code>&lt;legend&gt;</code> <strong>yalnızca bir <code>&lt;fieldset&gt;</code>
+                elemanının ilk alt elemanı (first child)</strong> olarak kullanılmalıdır. Tarayıcılar varsayılan olarak
+                <code>&lt;legend&gt;</code> metnini <code>&lt;fieldset&gt;</code> üst kenar çizgisinin (border) üzerine
+                ortalanmış şekilde yerleştirir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: Çerçeveli vs Modern Çerçevesiz Legend</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <fieldset class="classic-fieldset">
+                            <legend>Kargo Seçeneği</legend>
+                            <label style="display: block; margin-bottom: 6px;">
+                                <input type="radio" name="kargo" checked> Standart Kargo (Ücretsiz)
+                            </label>
+                            <label style="display: block;">
+                                <input type="radio" name="kargo"> Aynı Gün Teslimat (+49 TL)
+                            </label>
+                        </fieldset>
+                    </div>
+                    <div class="comparison-col">
+                        <fieldset class="borderless-fieldset">
+                            <legend>Ödeme Yöntemi</legend>
+                            <label style="display: block; margin-bottom: 6px;">
+                                <input type="radio" name="odeme" checked> Kredi / Banka Kartı
+                            </label>
+                            <label style="display: block;">
+                                <input type="radio" name="odeme"> Havale / EFT
+                            </label>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;legend&gt;</code> etiketi özel bir HTML5 niteliğine sahip değildir; yalnızca tüm global
+                nitelikleri (<code>id</code>, <code>class</code>, <code>style</code>, <code>lang</code>, <code>dir</code> vb.)
+                kabul eder. Eski HTML4'te kullanılan <code>align</code> niteliği <strong>kullanımdan kaldırılmıştır</strong>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Kural</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Zorunlu Ebeveyn</strong></td>
+                        <td>Yalnızca <code>&lt;fieldset&gt;</code> etiketi içinde ve ilk çocuk olarak yer almalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İçerik Modeli</strong></td>
+                        <td>Satır içi (phrasing) içerik ve isteğe bağlı olarak başlık (<code>&lt;h1&gt;</code>-<code>&lt;h6&gt;</code>) elemanları barındırabilir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>disabled</code> İstisnası</strong></td>
+                        <td>Ebeveyn <code>&lt;fieldset disabled&gt;</code> olsa bile ilk <code>&lt;legend&gt;</code> içindeki form kontrolleri aktif kalır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>legend {
+    display: block;
+    padding-inline-start: 2px;
+    padding-inline-end: 2px;
+    border: none;
+}</code></pre>
+        </section>
+
+        <section id="ekran-okuyucu-ve-gercek-dunya">
+            <h2>3. Ekran Okuyucu Anonsu ve Gerçek Dünya Kullanımı</h2>
+            <p>
+                <code>&lt;legend&gt;</code> etiketinin en kritik görevi erişilebilirliktir. Görme engelli bir kullanıcı
+                klavye ile bir <code>&lt;fieldset&gt;</code> içindeki ilk form alanına odaklandığında, ekran okuyucular
+                (NVDA, JAWS, VoiceOver) <strong>hem <code>&lt;legend&gt;</code> metnini hem de odaklanılan
+                <code>&lt;label&gt;</code> metnini birlikte anons eder</strong>.
+            </p>
+
+            <div class="demo-container">
+                <h3>Ekran Okuyucu Anons Simülasyonu</h3>
+                <p>Aşağıdaki alanlardan birine tıklayın veya <kbd>Tab</kbd> tuşuyla geçiş yapın:</p>
+                <form onsubmit="event.preventDefault();">
+                    <fieldset class="borderless-fieldset" id="sim-fieldset">
+                        <legend>Doğum Tarihi</legend>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <label>
+                                Gün:
+                                <input type="number" min="1" max="31" placeholder="15" style="width: 65px; padding: 6px;"
+                                    data-sr="Doğum Tarihi, grup. Gün, sayı girişi.">
+                            </label>
+                            <label>
+                                Ay:
+                                <input type="number" min="1" max="12" placeholder="08" style="width: 65px; padding: 6px;"
+                                    data-sr="Doğum Tarihi, grup. Ay, sayı girişi.">
+                            </label>
+                            <label>
+                                Yıl:
+                                <input type="number" min="1900" max="2026" placeholder="1995" style="width: 85px; padding: 6px;"
+                                    data-sr="Doğum Tarihi, grup. Yıl, sayı girişi.">
+                            </label>
+                        </div>
+                    </fieldset>
+                </form>
+                <div class="sr-announcement" id="sr-cikti" aria-live="polite">
+                    Ekran Okuyucu Çıktısı: (Bir alana odaklanın...)
+                </div>
+            </div>
+
+            <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Doğum Tarihi&lt;/legend&gt;
+    &lt;label for="gun"&gt;Gün&lt;/label&gt;
+    &lt;input id="gun" name="gun" type="number" min="1" max="31"&gt;
+
+    &lt;label for="ay"&gt;Ay&lt;/label&gt;
+    &lt;input id="ay" name="ay" type="number" min="1" max="12"&gt;
+
+    &lt;label for="yil"&gt;Yıl&lt;/label&gt;
+    &lt;input id="yil" name="yil" type="number" min="1900" max="2026"&gt;
+&lt;/fieldset&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-stil-ipuclari">
+            <h2>4. Erişilebilirlik (a11y) ve CSS Stillendirme İpuçları</h2>
+
+            <div class="note-box">
+                <p><strong>Kısa ve Öz Tutun:</strong></p>
+                <p>
+                    Bazı ekran okuyucular <code>&lt;legend&gt;</code> metnini gruptaki <em>her bir</em> kontrolün önünde
+                    tekrar okur. Bu nedenle <code>&lt;legend&gt;</code> metnine uzun açıklamalar veya paragraflar yazmak
+                    yerine 2-5 kelimelik net bir başlık kullanın (örneğin <em>"Teslimat Adresi"</em>). Ek açıklamalar
+                    gerekiyorsa ayrı bir <code>&lt;p&gt;</code> yazıp <code>aria-describedby</code> ile bağlayın.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>CSS Konumlandırma Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;legend&gt;</code> tarayıcı motorlarında özel bir yerleşim algoritmasına sahip olduğu için
+                    <code>display: flex</code>, <code>float</code> veya <code>position: absolute</code> ile beklenmedik
+                    görsel sonuçlar verebilir. Modern tasarımlarda <code>fieldset { border: none; padding: 0; }</code> ve
+                    <code>legend { padding: 0; width: 100%; }</code> yaklaşımı en tutarlı çapraz tarayıcı sonucunu verir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata: <code>&lt;legend&gt;</code> Etiketini <code>&lt;fieldset&gt;</code> Dışında veya İlk Çocuk Olmadan Kullanmak</strong></p>
+                <p>
+                    <code>&lt;legend&gt;</code> etiketi bir <code>&lt;div&gt;</code> içine veya <code>&lt;fieldset&gt;</code>
+                    içinde başka bir etiketin altına yerleştirildiğinde, erişilebilirlik ağacındaki grup başlığı bağlantısı
+                    kopar ve geçersiz HTML oluşur.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color: #dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;fieldset&gt;
+    &lt;div class="baslik-sarmal"&gt;
+        &lt;!-- İlk çocuk fieldset'in doğrudan
+             çocuğu değil! --&gt;
+        &lt;legend&gt;Hesap Bilgileri&lt;/legend&gt;
+    &lt;/div&gt;
+    &lt;input type="text" name="kullanici"&gt;
+&lt;/fieldset&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color: #16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;fieldset&gt;
+    &lt;!-- Doğrudan ilk çocuk --&gt;
+    &lt;legend&gt;Hesap Bilgileri&lt;/legend&gt;
+    &lt;label for="kullanici"&gt;Kullanıcı Adı&lt;/label&gt;
+    &lt;input id="kullanici" type="text" name="kullanici"&gt;
+&lt;/fieldset&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const simInputs = document.querySelectorAll('#sim-fieldset input');
+        const srCikti = document.getElementById('sr-cikti');
+
+        simInputs.forEach((input) => {
+            input.addEventListener('focus', () => {
+                srCikti.textContent = `Ekran Okuyucu Anonsu: "${input.dataset.sr}"`;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;label&gt; (Label / Form Etiketi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .clickable-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .clickable-label:hover {
+            border-color: #3498db;
+            background-color: #f0f9ff;
+        }
+
+        .demo-input {
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-top: 6px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;label&gt; (Form Etiketi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Açık (Explicit for/id) ve Örtük (Implicit) Bağlama, Genişletilmiş Tıklama Alanı ve Erişilebilirlik (a11y) Standartları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;label&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;label&gt;</code> etiketi, bir kullanıcı arayüzü form kontrolü (<code>&lt;input&gt;</code>,
+                <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;meter&gt;</code>, <code>&lt;progress&gt;</code>)
+                için <strong>anlamsal başlık (caption)</strong> tanımlar.
+            </p>
+            <p>
+                <code>&lt;label&gt;</code> kullanımının iki kritik faydası vardır:
+            </p>
+            <ul>
+                <li><strong>Erişilebilirlik:</strong> Ekran okuyucular form alanına odaklanıldığında doğrudan bağlı <code>&lt;label&gt;</code> metnini seslendirir.</li>
+                <li><strong>Geniş Tıklama/Dokunma Alanı (Hit Target):</strong> Kullanıcı etiketin metnine tıkladığında veya dokunduğunda bağlı <code>&lt;input&gt;</code> otomatik olarak odaklanır; <code>checkbox</code> ve <code>radio</code> ise doğrudan seçilir/kaldırılır.</li>
+            </ul>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Metne Tıklayarak Etkileşimi Deneyin</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Açık Bağlama (<code>for</code> + <code>id</code>):</strong>
+                        <p style="margin: 10px 0 4px;">
+                            <label for="explicit-eposta" style="font-weight:600; cursor:pointer; color:#2980b9;">E-posta Adresi (Buraya tıklayın):</label>
+                        </p>
+                        <input type="email" id="explicit-eposta" class="demo-input" placeholder="ornek@alanadi.com">
+                    </div>
+                    <div class="comparison-col">
+                        <strong>Örtük Bağlama (Sarma / Implicit):</strong>
+                        <p style="margin: 10px 0;">
+                            <label class="clickable-label">
+                                <input type="checkbox">
+                                <span>Kullanım koşullarını okudum ve kabul ediyorum</span>
+                            </label>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-baglama-yontemleri">
+            <h2>2. Önemli Nitelikler ve Bağlama Yöntemleri</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>for</code></td>
+                        <td>Form kontrolünün <code>id</code> değeri</td>
+                        <td>Etiketi aynı belgedeki etiketlenebilir bir form öğesine açıkça (explicitly) bağlar.</td>
+                    </tr>
+                    <tr>
+                        <td>Global Nitelikler</td>
+                        <td><code>id</code>, <code>class</code>, <code>style</code> vb.</td>
+                        <td>HTML5'te <code>form</code> niteliği <code>&lt;label&gt;</code> üzerinden kaldırılmıştır; form ilişkisi bağlı kontrol üzerinden belirlenir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Açık Bağlama (Explicit) vs Örtük Bağlama (Implicit)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th>Açık Bağlama (<code>for="id"</code>)</th>
+                        <th>Örtük Bağlama (<code>&lt;label&gt;&lt;input&gt;&lt;/label&gt;</code>)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>DOM Esnekliği</td>
+                        <td>Etiket ve input farklı sütun veya grid hücrelerinde olabilir.</td>
+                        <td>Input mutlaka <code>&lt;label&gt;</code> içinde bulunmak zorundadır.</td>
+                    </tr>
+                    <tr>
+                        <td>Yardımcı Teknoloji Desteği</td>
+                        <td>Tüm ekran okuyucular ve sesle kontrol (Dragon NaturallySpeaking vb.) araçlarında <strong>en yüksek uyumluluk</strong>.</td>
+                        <td>Çoğu modern araçta çalışır ancak bazı eski sesli komut sistemlerinde <code>for/id</code> kadar kararlı değildir.</td>
+                    </tr>
+                    <tr>
+                        <td>Öneri</td>
+                        <td>Genel form alanları ve kurumsal projeler için birincil tercih.</td>
+                        <td>Basit <code>checkbox</code>/<code>radio</code> bileşenlerinde bile <code>for/id</code> ile birlikte kullanılması önerilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>label {
+    cursor: default;
+    display: inline;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: En Güvenli Yöntem (Hibrit veya Açık Bağlama)</h3>
+            <pre><code>&lt;!-- Açık (Explicit) bağlama: Grid/Flex düzenlerinde idealdir --&gt;
+&lt;div class="form-satir"&gt;
+    &lt;label for="sifre"&gt;Parola&lt;/label&gt;
+    &lt;input type="password" id="sifre" name="sifre" required&gt;
+&lt;/div&gt;
+
+&lt;!-- Checkbox için hem sarma hem for/id (En yüksek uyumluluk) --&gt;
+&lt;label for="beni-hatirla"&gt;
+    &lt;input type="checkbox" id="beni-hatirla" name="hatirla"&gt;
+    Oturumumu açık tut
+&lt;/label&gt;</code></pre>
+
+            <h3>Senaryo 2: Radio Grubu ve <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code></h3>
+            <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Teslimat Yöntemi&lt;/legend&gt;
+    &lt;label for="kargo-std"&gt;
+        &lt;input type="radio" id="kargo-std" name="kargo" value="standart" checked&gt;
+        Standart Kargo (Ücretsiz)
+    &lt;/label&gt;
+    &lt;label for="kargo-hizli"&gt;
+        &lt;input type="radio" id="kargo-hizli" name="kargo" value="hizli"&gt;
+        Aynı Gün Kargo
+    &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>WCAG 2.1 / 2.2 ve Mobil Dokunma Hedefi:</strong></p>
+                <p>
+                    Küçük bir 16x16px onay kutusuna mobil ekranda parmakla dokunmak zordur. <code>&lt;label&gt;</code> etiketi
+                    tüm metni tıklanabilir hale getirerek motor engelli kullanıcılar ve mobil ziyaretçiler için hedef alanını büyütür.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong>Etiket İçine Başlık veya Etkileşimli Öğe Koymayın:</strong></p>
+                <p>
+                    <code>&lt;label&gt;</code> içine <code>&lt;h2&gt;</code>-<code>&lt;h6&gt;</code>, <code>&lt;a&gt;</code> veya
+                    <code>&lt;button&gt;</code> yerleştirmek tıklama davranışını çakıştırır ve ekran okuyucu navigasyonunu bozar.
+                    Örneğin "Kullanım Koşulları" bağlantısı varsa, bağlantıyı <code>&lt;label&gt;</code> dışına almak daha temizdir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong><code>for</code> Değerinin <code>name</code> ile Karıştırılması:</strong></p>
+                <p>
+                    <code>for</code> niteliği <strong>her zaman <code>id</code> niteliğiyle</strong> eşleşmelidir, <code>name</code>
+                    ile değil! Yanlış eşleştirme yapıldığında etikete tıklandığında hiçbir şey olmaz ve ekran okuyucu etiketi okuyamaz.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- name ile eşleşmez, id eksik --&gt;
+&lt;label for="telefon"&gt;Telefon&lt;/label&gt;
+&lt;input type="tel" name="telefon"&gt;
+
+&lt;!-- Label yerine düz span --&gt;
+&lt;span&gt;Şehir&lt;/span&gt;
+&lt;input type="text" name="sehir"&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5):</strong>
+                    <pre><code>&lt;!-- for ve id birebir aynı --&gt;
+&lt;label for="telefon"&gt;Telefon&lt;/label&gt;
+&lt;input type="tel" id="telefon" name="telefon"&gt;
+
+&lt;label for="sehir"&gt;Şehir&lt;/label&gt;
+&lt;input type="text" id="sehir" name="sehir"&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

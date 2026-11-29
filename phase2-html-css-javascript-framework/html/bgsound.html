@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;bgsound&gt; (Background Sound / Arka Plan Sesi) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            background-color: #16a085;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .demo-btn:hover {
+            background-color: #12806a;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;bgsound&gt; (Background Sound) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Internet Explorer Özel Arka Plan Sesi Etiketi, Otomatik Oynatma (Autoplay) Politikaları ve Modern &lt;audio&gt; / Web Audio API</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;bgsound&gt;</code> Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;bgsound&gt;</code> (Background Sound), Microsoft tarafından yalnızca <strong>Internet Explorer</strong>
+                için geliştirilmiş, hiçbir zaman resmi bir W3C HTML standardı olmamış özel (proprietary) ve boş (void) bir etikettir.
+                Sayfa açıldığı anda kullanıcıya hiçbir durdurma/ses kısma kontrolü sunmadan arka planda <code>.wav</code>,
+                <code>.au</code> veya <code>.mid</code> (MIDI) ses dosyalarını otomatik çalmak için kullanılırdı.
+            </p>
+            <p>
+                Modern tarayıcıların (Chrome, Firefox, Safari, Edge) hiçbiri <code>&lt;bgsound&gt;</code> etiketini desteklemez.
+                Ses çalmak için günümüzde standart HTML5 <code>&lt;audio&gt;</code> etiketi veya etkileşimli ses sentezi için
+                <strong>Web Audio API</strong> kullanılır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Kullanıcı Kontrollü Modern Ses (Web Audio API)</h3>
+                <p>Eski <code>&lt;bgsound&gt;</code> etiketinin aksine modern web'de ses mutlaka kullanıcı etkileşimiyle ve kontrol edilebilir şekilde başlar:</p>
+                <div class="audio-controls">
+                    <button type="button" class="demo-btn" id="playToneBtn">Kısa Bildirim Sesi Çal (440 Hz)</button>
+                    <span id="audioStatus" style="font-size: 0.9em; color: #64748b;">Hazır (Kullanıcı tıklaması bekleniyor)</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-tablosu">
+            <h2>2. Eski <code>&lt;bgsound&gt;</code> Nitelikleri ve Modern Karşılıkları</h2>
+            <p>
+                Internet Explorer dönemindeki <code>&lt;bgsound&gt;</code> nitelikleri ve bunların modern <code>&lt;audio&gt;</code>
+                veya JavaScript karşılıkları aşağıdaki gibidir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Eski Görevi</th>
+                        <th>Modern HTML5 / JS Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td>Çalınacak ses dosyasının URL yolu.</td>
+                        <td><code>&lt;audio src="..."&gt;</code> veya <code>&lt;source&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>loop</code></td>
+                        <td>Sesin kaç kez tekrarlanacağı (<code>infinite</code> veya sayı).</td>
+                        <td><code>&lt;audio loop&gt;</code> (boolean nitelik)</td>
+                    </tr>
+                    <tr>
+                        <td><code>volume</code></td>
+                        <td><code>-10000</code> (sessiz) ile <code>0</code> (tam ses) arası ses düzeyi.</td>
+                        <td><code>audioElement.volume = 0.5;</code> (0.0 – 1.0 arası)</td>
+                    </tr>
+                    <tr>
+                        <td><code>balance</code></td>
+                        <td><code>-10000</code> (sol) ile <code>+10000</code> (sağ) arası stereo denge.</td>
+                        <td>Web Audio API <code>StereoPannerNode</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Modern Kod Örnekleri</h2>
+            <p>
+                Modern bir web uygulamasında birden fazla tarayıcıyı desteklemek için <code>&lt;audio&gt;</code> etiketi içinde
+                birden fazla <code>&lt;source&gt;</code> formatı (MP3, OGG/Opus) ve mutlaka <code>controls</code> niteliği sunulur.
+            </p>
+
+            <pre><code>&lt;!-- Çoklu format destekli, erişilebilir modern HTML5 &lt;audio&gt; --&gt;
+&lt;figure&gt;
+    &lt;figcaption&gt;Doğa Sesleri (Arka Plan Ambıyansı):&lt;/figcaption&gt;
+    &lt;audio controls loop preload="metadata"&gt;
+        &lt;source src="yagmur.ogg" type="audio/ogg"&gt;
+        &lt;source src="yagmur.mp3" type="audio/mpeg"&gt;
+        Tarayıcınız HTML5 ses oynatıcısını desteklemiyor.
+        &lt;a href="yagmur.mp3"&gt;Ses dosyasını indir&lt;/a&gt;.
+    &lt;/audio&gt;
+&lt;/figure&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-destek">
+            <h2>4. Erişilebilirlik (a11y), Otomatik Oynatma (Autoplay) ve Tarayıcı Desteği</h2>
+            <div class="warning-box">
+                <p><strong>WCAG 2.1 Erişilebilirlik Kuralı (1.4.2 Ses Kontrolü):</strong></p>
+                <p>
+                    Bir web sayfasında 3 saniyeden uzun süre otomatik çalan herhangi bir ses, ekran okuyucu kullanan görme
+                    engelli kullanıcıların ekran okuyucuyu duymasını engeller. Bu nedenle sesi durdurma, duraklatma veya sesini
+                    bağımsız olarak kısma mekanizması sağlamak zorunludur.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Modern Tarayıcıların Autoplay Politikası:</strong></p>
+                <p>
+                    Chrome, Safari, Firefox ve Edge, kullanıcı sayfayla etkileşime (tıklama/dokunma) geçmeden sesli medyanın
+                    otomatik başlamasını (<code>autoplay</code>) engeller. Otomatik oynatma yalnızca <code>muted</code> (sessiz)
+                    durumda izin verilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern HTML5 Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Nedenleri:</strong></p>
+                <ul>
+                    <li><strong>Standart Dışı Olması:</strong> Yalnızca Internet Explorer'a özgüydü; W3C spesifikasyonuna hiç girmedi.</li>
+                    <li><strong>Kötü Kullanıcı Deneyimi (UX):</strong> Kullanıcı ofiste veya kulaklıkla bir sekmeyi açtığında aniden çalan ve kapatma düğmesi bulunmayan müzikler web tarihinin en rahatsız edici pratiklerinden biriydi.</li>
+                    <li><strong>Modern Ses Mimarisi:</strong> HTML5 <code>&lt;audio&gt;</code> ve Web Audio API, çok daha güçlü, çapraz tarayıcı uyumlu ve erişilebilir bir çözüm sunar.</li>
+                </ul>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Kaldırıldı)</h3>
+                    <pre><code>&lt;!-- KULLANMAYIN: Yalnızca eski IE --&gt;
+&lt;head&gt;
+  &lt;bgsound
+    src="muzik.mid"
+    loop="infinite"
+    volume="-500"&gt;
+&lt;/head&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;!-- ÖNERİLEN: Standart &lt;audio&gt; --&gt;
+&lt;audio controls loop preload="none"&gt;
+  &lt;source src="muzik.mp3"
+          type="audio/mpeg"&gt;
+  Tarayıcınız ses desteklemiyor.
+&lt;/audio&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('playToneBtn').addEventListener('click', function () {
+            const status = document.getElementById('audioStatus');
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, ctx.currentTime);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+                status.textContent = 'Web Audio API ile 0.35 sn ses çalındı.';
+            } catch (e) {
+                status.textContent = 'Tarayıcı ses bağlamı başlatılamadı.';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

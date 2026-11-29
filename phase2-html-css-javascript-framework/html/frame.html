@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;frame&gt; (Frame Window / Çerçeve Penceresi) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .modern-layout-mock {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .mock-nav {
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 0.9em;
+        }
+
+        .mock-main {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;frame&gt; (Çerçeve Penceresi) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Eski Çerçeve Mimarisi, URL/SEO ve Erişilebilirlik Sorunları ile Modern &lt;iframe&gt; ve CSS Layout Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;frame&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Kullanımdan Kaldırıldı (Obsolete in HTML5):</strong></p>
+                <p>
+                    <code>&lt;frame&gt;</code> etiketi (<code>&lt;frameset&gt;</code> ve <code>&lt;noframes&gt;</code>
+                    ile birlikte) HTML5 standardından tamamen kaldırılmıştır. Sayfa düzeni oluşturmak için CSS Grid/Flexbox,
+                    harici bir belgeyi gömmek için ise <code>&lt;iframe&gt;</code> kullanılmalıdır.
+                </p>
+            </div>
+            <p>
+                <code>&lt;frame&gt;</code>, bir <code>&lt;frameset&gt;</code> içinde yer alan ve içine ayrı bir HTML
+                belgesi yüklenebilen bağımsız alt pencereyi tanımlayan boş (void) bir etiketti. 1990'lı ve 2000'li
+                yılların başında sol menüyü sabit tutup sağdaki içerik alanını yenilemek için yaygın olarak kullanılırdı.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>&lt;frame&gt;</code> Yerine Modern CSS Grid Sayfa Düzeni</h3>
+                <div class="modern-layout-mock">
+                    <div class="mock-nav">
+                        <strong>&lt;nav&gt; (Sol Menü)</strong>
+                        <p>Aynı belge içinde, tek URL ile yönetilen sabit yan menü.</p>
+                    </div>
+                    <div class="mock-main">
+                        <strong>&lt;main&gt; (Ana İçerik)</strong>
+                        <p>SEO uyumlu, yer imi eklenebilir ve mobil ekranlarda otomatik alt alta dizilebilir içerik alanı.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="eski-nitelikler">
+            <h2>2. Eski Nitelikler (Attributes) Tablosu</h2>
+            <p>
+                <code>&lt;frame&gt;</code> etiketi çerçeve davranışını kontrol etmek için şu nitelikleri kullanırdı:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Açıklama</th>
+                        <th>Modern Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td>Çerçeve içine yüklenecek HTML dosyasının URL'si.</td>
+                        <td><code>&lt;iframe src="..."&gt;</code> veya sunucu/SPA yönlendirmesi</td>
+                    </tr>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td><code>&lt;a target="isim"&gt;</code> bağlantıları için hedef pencere adı.</td>
+                        <td><code>&lt;iframe name="..."&gt;</code> veya SPA Router</td>
+                    </tr>
+                    <tr>
+                        <td><code>frameborder</code></td>
+                        <td>Çerçeve kenarlığının gösterilip gösterilmeyeceği (<code>0</code>/<code>1</code>).</td>
+                        <td>CSS <code>border: none;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>scrolling</code></td>
+                        <td>Kaydırma çubuğu davranışı (<code>yes</code>, <code>no</code>, <code>auto</code>).</td>
+                        <td>CSS <code>overflow: auto;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>noresize</code></td>
+                        <td>Kullanıcının çerçeve kenarını sürükleyerek boyutlandırmasını engellerdi.</td>
+                        <td>CSS Grid / Flexbox sabit veya esnek kolon tanımları</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: <code>&lt;iframe&gt;</code> ve Modern Düzenler</h2>
+            <p>
+                Harici bir sayfa, harita veya video gömmeniz gerektiğinde HTML5'in geçerli ve güvenli etiketi olan
+                <code>&lt;iframe&gt;</code> kullanılır. Kendi sitenizin menü ve içerik alanları içinse kesinlikle
+                semantik HTML5 + CSS Grid/Flexbox tercih edilir:
+            </p>
+
+            <pre><code>&lt;!-- 1. Harici İçerik Gömmek İçin Güvenli &lt;iframe&gt; --&gt;
+&lt;iframe
+    src="https://example.com/embed"
+    title="Örnek Gömülü İçerik"
+    width="100%"
+    height="400"
+    loading="lazy"
+    sandbox="allow-scripts allow-same-origin"
+    style="border: 0;"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- 2. Menü + İçerik Düzeni İçin Semantik HTML5 + CSS Grid --&gt;
+&lt;div class="app-layout"&gt;
+    &lt;aside&gt;...&lt;/aside&gt;
+    &lt;main&gt;...&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>Güvenlik ve Performans Avantajı:</strong></p>
+                <p>
+                    Modern <code>&lt;iframe&gt;</code> etiketi <code>sandbox</code> niteliği ile gömülü sayfanın
+                    yetkilerini kısıtlamanıza, <code>loading="lazy"</code> ile de görünür olana kadar yüklemeyi
+                    ertelemenize olanak tanır.
+                </p>
+            </div>
+        </section>
+
+        <section id="seo-ve-erisebilirlik">
+            <h2>4. SEO, URL, Yazdırma ve Erişilebilirlik (a11y) Sorunları</h2>
+            <div class="warning-box">
+                <p><strong><code>&lt;frame&gt;</code> Neden Web'in En Büyük Sorunlarından Biriydi?</strong></p>
+                <ul>
+                    <li><strong>Bozuk URL ve Yer İmleri (Bookmarking):</strong> İç çerçevede farklı sayfalara gitseniz bile adres çubuğundaki URL değişmezdi; bu yüzden belirli bir alt sayfayı paylaşmak veya yer imlerine eklemek imkânsızdı.</li>
+                    <li><strong>SEO Felaketi:</strong> Arama motorları çerçeve içindeki alt sayfaları ana navigasyondan kopuk şekilde indeksler, kullanıcılar menüsüz "yetim" sayfalara düşerdi.</li>
+                    <li><strong>Erişilebilirlik Zorluğu:</strong> Ekran okuyucular ve klavye kullanıcıları birden fazla bağımsız çerçeve arasında gezinirken odak ve bağlam kaybı yaşardı.</li>
+                    <li><strong>Geri Tuşu ve Yazdırma:</strong> Tarayıcının "Geri" tuşu ve "Sayfayı Yazdır" işlevi çerçeveli sitelerde tutarsız çalışırdı.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (HTML 4 Frameset - Hatalı)</h3>
+                    <pre><code>&lt;frameset cols="220,*"&gt;
+    &lt;frame src="menu.html" name="nav"&gt;
+    &lt;frame src="icerik.html" name="main"&gt;
+&lt;/frameset&gt;</code></pre>
+                    <p><small><em>*HTML5'te geçersiz, <code>&lt;body&gt;</code> içermez, SEO ve URL dostu değildir.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (HTML5 + CSS Grid)</h3>
+                    <pre><code>&lt;body class="layout"&gt;
+    &lt;nav aria-label="Ana Menü"&gt;...&lt;/nav&gt;
+    &lt;main&gt;...&lt;/main&gt;
+&lt;/body&gt;
+&lt;!-- CSS:
+.layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+} --&gt;</code></pre>
+                    <p><small><em>*Tek belge, temiz URL'ler, tam mobil uyum ve mükemmel erişilebilirlik.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

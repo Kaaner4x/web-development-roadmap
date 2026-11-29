@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;title&gt; (Document Title / Belge Başlığı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Tarayıcı Sekmesi ve SERP Önizleme Stilleri */
+        .browser-bar {
+            background: #e2e8f0;
+            padding: 8px 12px 0;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .browser-tab {
+            background: #ffffff;
+            padding: 8px 14px;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #1e293b;
+            max-width: 260px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 -1px 3px rgba(0,0,0,0.06);
+        }
+
+        .serp-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0 0 8px 8px;
+            padding: 16px;
+        }
+
+        .serp-url {
+            font-size: 0.8em;
+            color: #475569;
+        }
+
+        .serp-title {
+            font-size: 1.15em;
+            color: #1a0dab;
+            font-weight: 500;
+            margin: 4px 0;
+        }
+
+        .serp-desc {
+            font-size: 0.9em;
+            color: #475569;
+            margin: 0;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;title&gt; (Belge Başlığı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tarayıcı Sekmeleri, Yer İmleri, Arama Motoru Sıralaması (SEO) ve WCAG 2.4.2 Erişilebilirlik Standardı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;title&gt;</code> Etiketinin Tanımı ve Göründüğü Yerler</h2>
+            <p>
+                <code>&lt;title&gt;</code> etiketi, bir HTML belgesinin <strong>resmi başlığını</strong> tanımlar.
+                Yalnızca <code>&lt;head&gt;</code> etiketi içinde yer alır ve geçerli bir HTML belgesinde <strong>zorunlu</strong> olarak
+                tam 1 adet bulunması gerekir.
+            </p>
+            <p>
+                Sayfanın gövdesinde görünmez; ancak kullanıcının web sitenizle ilk temas ettiği kritik arayüzlerde sergilenir:
+                tarayıcı sekmesi, yer imleri (bookmarks), tarayıcı geçmişi, arama motoru sonuç sayfaları (SERP) ve ekran okuyucu anonsları.
+            </p>
+
+            <div class="demo-container">
+                <h3>Görsel Simülasyon: Tarayıcı Sekmesi ve Google SERP Görünümü</h3>
+                <div class="browser-bar">
+                    <div class="browser-tab">HTML5 &lt;title&gt; Rehberi | Web Docs</div>
+                    <div style="font-size:0.8em; color:#64748b; padding-bottom:8px;">+ Yeni Sekme</div>
+                </div>
+                <div class="serp-card">
+                    <div class="serp-url">https://ornek-rehber.dev › html › title</div>
+                    <div class="serp-title">HTML5 &lt;title&gt; Etiketi Kapsamlı Rehberi | Web Docs</div>
+                    <p class="serp-desc">
+                        Belge başlığı etiketi nasıl yazılır? SEO karakter sınırı, sekme görünümü, SPA dinamik başlık güncellemesi ve erişilebilirlik kuralları.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ozellikler-ve-kurallar">
+            <h2>2. İçerik Modeli, Nitelikler ve Tarayıcı Davranışı</h2>
+            <p>
+                <code>&lt;title&gt;</code> etiketi yalnızca <strong>düz metin (text)</strong> ve HTML karakter varlıkları
+                (<code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;ndash;</code> vb.) içerebilir. İçine yazılan herhangi bir
+                HTML etiketi (örneğin <code>&lt;strong&gt;</code> veya <code>&lt;em&gt;</code>) ayrıştırılmaz, olduğu gibi metin olarak görünür.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Detay / Teknik Kural</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>İzin Verilen Nitelikler</td>
+                        <td>Yalnızca global nitelikler (<code>lang</code>, <code>dir</code>, <code>id</code> vb.). Özel bir niteliği yoktur.</td>
+                    </tr>
+                    <tr>
+                        <td>DOM / JS Erişimi</td>
+                        <td><code>document.title</code> özelliği ile okunabilir ve çalışma zamanında güncellenebilir.</td>
+                    </tr>
+                    <tr>
+                        <td>Boşluk Davranışı</td>
+                        <td>Başlık içindeki ardışık boşluklar ve satır sonları tarayıcı sekmesinde tek bir boşluğa indirgenir.</td>
+                    </tr>
+                    <tr>
+                        <td>Varsayılan CSS</td>
+                        <td><code>title { display: none; }</code> (Tarayıcılar tarafından sayfa gövdesinde gizlenir).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>A. Etkili Başlık Kalıbı (Özgül &rarr; Genel Hiyerarşisi)</h3>
+            <p>
+                Kullanıcı onlarca sekme açtığında sekme genişliği çok daralır. Bu nedenle <strong>sayfaya özgü ana bilgi en başa</strong>,
+                marka/site adı ise en sona (<code>|</code>, <code>-</code> veya <code>&ndash;</code> ayırıcıyla) yazılmalıdır.
+            </p>
+            <pre><code>&lt;!-- En İyi Pratik: Önce sayfa konusu, sonra kategori ve marka --&gt;
+&lt;title&gt;Mekanik Klavye Modelleri - Bilgisayar | TeknoMarket&lt;/title&gt;
+
+&lt;!-- Çoklu sekmede kullanıcı bildirim sayısını anında görür --&gt;
+&lt;title&gt;(3) Gelen Kutusu - Örnek Posta&lt;/title&gt;</code></pre>
+
+            <h3>B. Tek Sayfa Uygulamalarında (SPA) Dinamik Başlık Güncelleme</h3>
+            <p>
+                React, Vue veya Angular gibi SPA mimarilerinde sayfa yeniden yüklenmediği için rota (route) değiştikçe
+                <code>document.title</code> değerini programatik olarak güncellemek zorunludur:
+            </p>
+            <pre><code>// Rota değiştiğinde başlığı güncelleme örneği
+function sayfaBasliginiGuncelle(sayfaAdi) {
+    document.title = `${sayfaAdi} | Web Geliştirme Rehberi`;
+}
+
+sayfaBasliginiGuncelle("Ödeme Adımı");</code></pre>
+        </section>
+
+        <section id="seo-ve-a11y">
+            <h2>4. SEO ve Erişilebilirlik (a11y) Kuralları</h2>
+
+            <div class="note-box">
+                <p><strong>SEO İçin İdeal Uzunluk (50 - 60 Karakter / ~600px):</strong></p>
+                <p>
+                    Google ve diğer arama motorları başlıkları karakter sayısından ziyade <strong>piksel genişliğine (~580-600px)</strong>
+                    göre kırpar. Ortalama <strong>50-60 karakter</strong> aralığında tutulan, benzersiz ve anahtar kelimeyi başa yakın
+                    barındıran başlıklar kesilmeden (<code>...</code> olmadan) görüntülenir ve tıklama oranını (CTR) yükseltir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>WCAG 2.4.2 (Page Titled - Düzey A):</strong></p>
+                <p>
+                    Bir sayfa yüklendiğinde ekran okuyucuların kullanıcıya anons ettiği <strong>ilk öğe</strong> <code>&lt;title&gt;</code> içeriğidir.
+                    Özellikle çok adımlı formlarda hata oluştuğunda başlığı <code>"Hata: Ödeme Formu | SiteAdı"</code> şeklinde güncellemek,
+                    görme engelli kullanıcının durumu anında fark etmesini sağlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Tüm Sayfalarda Aynı Başlığı Kullanmak:</strong></p>
+                <p>
+                    Sitenin her sayfasında yalnızca <code>&lt;title&gt;Şirket Adı&lt;/title&gt;</code> kullanmak, hem arama motorlarında
+                    sayfaların birbirini yemesine (keyword cannibalization) hem de çoklu sekme açan kullanıcıların kaybolmasına yol açar.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color:#dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- Anahtar kelime doldurma &amp; HTML etiketi --&gt;
+&lt;title&gt;&lt;b&gt;Ucuz Ayakkabı, Spor Ayakkabı,
+Koşu Ayakkabısı, En İyi Ayakkabı&lt;/b&gt;&lt;/title&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color:#16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- Net, özgün ve kullanıcı odaklı --&gt;
+&lt;title&gt;Erkek Koşu Ayakkabıları | SporDünyası&lt;/title&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>&lt;title&gt;</code> Etiketini Boş Bırakmak veya Unutmak:</strong>
+                    Eksik bırakıldığında tarayıcı sekmede dosyanın ham URL'sini gösterir ve HTML doğrulayıcı (W3C Validator) hata verir.
+                </li>
+                <li>
+                    <strong>Marka Adını En Başa Koymak:</strong>
+                    <code>"Çok Uzun Şirket Adımız A.Ş. - İletişim"</code> biçiminde yazılan başlıklarda, dar sekmelerde tüm sekmeler
+                    <code>"Çok Uzun Şirket..."</code> şeklinde birebir aynı görünür.
+                </li>
+                <li>
+                    <strong><code>&lt;title&gt;</code> Etiketi ile <code>title=""</code> Niteliğini Karıştırmak:</strong>
+                    <code>&lt;head&gt;</code> içindeki <code>&lt;title&gt;</code> belge başlığıdır; HTML öğelerine eklenen <code>title="..."</code>
+                    niteliği ise fare üzerine gelindiğinde çıkan araç ipucudur (tooltip).
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

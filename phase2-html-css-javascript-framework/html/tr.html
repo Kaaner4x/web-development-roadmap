@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;tr&gt; (Table Row / Tablo Satırı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .styled-rows-demo {
+            background: #ffffff;
+            border-collapse: collapse;
+        }
+
+        .styled-rows-demo thead tr {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+
+        .styled-rows-demo thead th {
+            background-color: transparent;
+            color: inherit;
+        }
+
+        .styled-rows-demo tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .styled-rows-demo tbody tr:hover {
+            background-color: #e0f2fe;
+            transition: background-color 0.15s ease;
+        }
+
+        .styled-rows-demo tbody tr.status-warning {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+        }
+
+        .styled-rows-demo tbody tr.status-critical {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+        }
+
+        .align-demo td {
+            height: 60px;
+        }
+
+        .row-top {
+            vertical-align: top;
+        }
+
+        .row-middle {
+            vertical-align: middle;
+        }
+
+        .row-bottom {
+            vertical-align: bottom;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;tr&gt; (Table Row / Tablo Satırı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Satır Yapısı, Dikey Hizalama, Zebra Striping, Durum Vurgulama ve CSS Kısıtlamaları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;tr&gt;</code> Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;tr&gt;</code> (Table Row / Tablo Satırı) etiketi, bir tablodaki yatay bir hücre satırını tanımlar.
+                Bir <code>&lt;tr&gt;</code> elemanı yalnızca <code>&lt;th&gt;</code> (başlık hücresi) ve/veya
+                <code>&lt;td&gt;</code> (veri hücresi) elemanlarını (ayrıca şablon destekli <code>&lt;script&gt;</code> /
+                <code>&lt;template&gt;</code>) doğrudan çocuk olarak barındırabilir.
+            </p>
+            <p>
+                <code>&lt;tr&gt;</code> etiketi <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>,
+                <code>&lt;tfoot&gt;</code> veya doğrudan <code>&lt;table&gt;</code> içinde yer alabilir; ancak modern HTML5
+                uygulamalarında mutlaka ilgili bölüm etiketi içinde kullanılması önerilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Satır Bazlı Dikey Hizalama (<code>vertical-align</code>)</h3>
+                <table class="align-demo" style="background: #ffffff; margin: 10px 0 0;">
+                    <thead>
+                        <tr>
+                            <th scope="col">Satır Sınıfı</th>
+                            <th scope="col">Kısa Metin</th>
+                            <th scope="col">Çok Satırlı İçerik</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-top">
+                            <td><code>vertical-align: top</code></td>
+                            <td>Üstten hizalı</td>
+                            <td>Bu hücrede daha fazla metin bulunduğu için satır yüksekliği genişler ve diğer hücreler yukarı yaslanır.</td>
+                        </tr>
+                        <tr class="row-middle">
+                            <td><code>vertical-align: middle</code></td>
+                            <td>Ortalanmış (Varsayılan)</td>
+                            <td>Tarayıcıların varsayılan satır dikey hizalaması ortadır; kısa metin dikey eksende merkeze oturur.</td>
+                        </tr>
+                        <tr class="row-bottom">
+                            <td><code>vertical-align: bottom</code></td>
+                            <td>Alttan hizalı</td>
+                            <td>Satırdaki tüm hücre içerikleri hücrenin alt kenarına hizalanır.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                HTML5'te <code>&lt;tr&gt;</code> etiketine ait eski biçimlendirme niteliklerinin tamamı kaldırılmıştır.
+                Satır hizalaması, arka plan rengi ve kenarlıklar tamamen CSS ile yönetilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Durum</th>
+                        <th>Açıklama / Modern Alternatif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Global Nitelikler (<code>class</code>, <code>id</code>, <code>data-*</code>, <code>aria-*</code>)</td>
+                        <td>Geçerli (HTML5)</td>
+                        <td>Satır durumu (ör. <code>data-status="pending"</code>), CSS seçicileri ve DOM erişimi için kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>align</code>, <code>bgcolor</code>, <code>valign</code>, <code>char</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td>Yerine CSS <code>text-align</code>, <code>background-color</code> ve <code>vertical-align</code> kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;tr&gt; Stili */
+tr {
+    display: table-row;
+    vertical-align: inherit;
+    border-color: inherit;
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Önemli CSS Kısıtlamaları (<code>display: table-row</code>):</strong></p>
+                <p>
+                    <code>&lt;tr&gt;</code> elemanına verilen <code>margin</code> ve <code>padding</code> kuralları
+                    <strong>hiçbir etki yaratmaz</strong>. Satırlar arası boşluk için tabloda <code>border-collapse: separate; border-spacing: 0 8px;</code>
+                    kullanılır. Ayrıca <code>tr</code> üzerindeki <code>border</code> kuralı yalnızca tabloda
+                    <code>border-collapse: collapse;</code> aktifken görünür.
+                </p>
+            </div>
+        </section>
+
+        <section id="satir-stillendirme-senaryolari">
+            <h2>3. Gerçek Dünya Senaryoları: Zebra Striping, Hover ve Durum Satırları</h2>
+            <p>
+                Yönetim panellerinde ve izleme ekranlarında <code>&lt;tr&gt;</code> üzerinde <code>:nth-child(even)</code>
+                ile zebra şeritleri, <code>:hover</code> ile aktif satır takibi ve anlamsal durum sınıflarıyla uyarı/hata
+                vurguları oluşturmak okunabilirliği ciddi ölçüde artırır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Sunucu Durum Tablosu (Zebra + Hover + Durum Vurgusu)</h3>
+                <table class="styled-rows-demo">
+                    <thead>
+                        <tr>
+                            <th scope="col">Sunucu</th>
+                            <th scope="col">Bölge</th>
+                            <th scope="col">CPU</th>
+                            <th scope="col">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>web-prod-01</td>
+                            <td>eu-central-1</td>
+                            <td>%34</td>
+                            <td>Sağlıklı</td>
+                        </tr>
+                        <tr>
+                            <td>web-prod-02</td>
+                            <td>eu-central-1</td>
+                            <td>%41</td>
+                            <td>Sağlıklı</td>
+                        </tr>
+                        <tr class="status-warning">
+                            <td>worker-03</td>
+                            <td>eu-west-1</td>
+                            <td>%82</td>
+                            <td>Yüksek Yük (Uyarı)</td>
+                        </tr>
+                        <tr class="status-critical">
+                            <td>db-replica-02</td>
+                            <td>us-east-1</td>
+                            <td>%97</td>
+                            <td>Kritik Eşik</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code>/* Zebra şeritleri yalnızca tbody satırlarına uygulanmalıdır */
+.styled-rows-demo tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Fare ile üzerine gelinen satırı vurgulama */
+.styled-rows-demo tbody tr:hover {
+    background-color: #e0f2fe;
+}
+
+/* Duruma özel satır vurgusu (border-collapse: collapse gerektirir) */
+.styled-rows-demo tbody tr.status-critical {
+    background-color: #fef2f2;
+    border-left: 4px solid #ef4444;
+}</code></pre>
+        </section>
+
+        <section id="semantik-erisilebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Etkileşimli Satırlar</h2>
+            <div class="note-box">
+                <p><strong>Örtük ARIA Rolü ve Tıklanabilir Satırlar:</strong></p>
+                <p>
+                    <code>&lt;tr&gt;</code> etiketinin örtük ARIA rolü <code>row</code>'dur. Bir satırın tamamını tıklanabilir
+                    yapmak istediğinizde <code>&lt;tr onclick="..."&gt;</code> kullanmak klavye kullanıcıları ve ekran okuyucular
+                    için erişilebilirlik sorununa yol açar. Bunun yerine ilk sütundaki başlık metnini gerçek bir
+                    <code>&lt;a href="..."&gt;</code> veya <code>&lt;button&gt;</code> yapın ve gerekirse CSS veya JS ile tıklama alanını genişletin.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Sadece Renkle Bilgi Vermeyin:</strong> Kritik veya uyarı satırlarında yalnızca arka plan rengini değiştirmek renk körü kullanıcılar için yetersizdir; mutlaka "Uyarı", "Kritik" gibi metin etiketi veya ikon eşliği sağlayın.</li>
+                <li><strong>Satır Seçimi (<code>aria-selected</code>):</strong> Etkileşimli veri tablolarında (<code>role="grid"</code>) seçili satırları belirtmek için <code>aria-selected="true"</code> veya satır başına bir onay kutusu (<code>&lt;input type="checkbox"&gt;</code>) kullanın.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Geçersiz HTML:</strong> <code>&lt;tr&gt;</code> elemanını bir <code>&lt;a&gt;</code> etiketi içine sarmak HTML5 standardına aykırıdır. Tarayıcılar <code>&lt;a&gt;</code> etiketini tablonun dışına fırlatır ve tıklama davranışı tamamen bozulur.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- 1. tr'yi link içine sarmak (Geçersiz!) --&gt;
+&lt;a href="/detay/1"&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Sipariş #1&lt;/td&gt;
+    &lt;td&gt;450 TL&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/a&gt;
+
+&lt;!-- 2. tr içine doğrudan metin yazmak --&gt;
+&lt;tr&gt;Sipariş #2&lt;/tr&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım (Best Practice)</h3>
+                    <pre><code>&lt;!-- Linki hücre içine koymak --&gt;
+&lt;tr&gt;
+  &lt;td&gt;&lt;a href="/detay/1"&gt;Sipariş #1&lt;/a&gt;&lt;/td&gt;
+  &lt;td&gt;450 TL&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;!-- Her içerik td veya th içinde olmalı --&gt;
+&lt;tr&gt;
+  &lt;td&gt;Sipariş #2&lt;/td&gt;
+  &lt;td&gt;320 TL&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>tr</code> Üzerinde <code>border-radius</code> Denemek:</strong> <code>border-collapse: collapse</code> modunda <code>tr</code> köşeleri yuvarlanmaz; yuvarlatılmış satır köşeleri için <code>border-collapse: separate</code> kullanıp <code>tr td:first-child</code> ve <code>tr td:last-child</code> hücrelerine <code>border-radius</code> verilmelidir.</li>
+                <li><strong>Eşit Olmayan Hücre Sayıları:</strong> <code>colspan</code> veya <code>rowspan</code> olmadan bazı satırlara eksik hücre koymak tablo ızgarasının sağ tarafında çirkin boşluklar bırakır.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

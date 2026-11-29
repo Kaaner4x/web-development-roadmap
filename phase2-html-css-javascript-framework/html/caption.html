@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;caption&gt; (Table Caption / Tablo Başlığı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .styled-caption-table {
+            background-color: #ffffff;
+            margin: 10px 0 0;
+        }
+
+        .styled-caption-table caption {
+            font-weight: 700;
+            font-size: 1.05em;
+            color: #1e293b;
+            padding: 8px 12px;
+            background-color: #e0f2fe;
+            border: 1px solid #bae6fd;
+            border-bottom: none;
+            text-align: left;
+        }
+
+        .caption-top-demo caption {
+            caption-side: top;
+            font-weight: 600;
+            color: #2980b9;
+            padding-bottom: 8px;
+        }
+
+        .caption-bottom-demo caption {
+            caption-side: bottom;
+            font-style: italic;
+            font-size: 0.9em;
+            color: #64748b;
+            padding-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;caption&gt; (Table Caption / Tablo Başlığı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tabloların Semantik Başlığı, Erişilebilir Ad (Accessible Name) ve CSS caption-side Yönetimi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;caption&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;caption&gt;</code> etiketi, bir HTML <code>&lt;table&gt;</code> elemanına doğrudan bağlı olan
+                <strong>resmî başlığı veya kısa özetini</strong> tanımlar. Bir kitabın tablosunun üstünde veya altında
+                yer alan "Tablo 1.2: Yıllık Enflasyon Oranları" etiketinin HTML5'teki semantik karşılığıdır.
+            </p>
+            <p>
+                HTML5 standardına göre her <code>&lt;table&gt;</code> içinde <strong>en fazla bir adet</strong>
+                <code>&lt;caption&gt;</code> bulunabilir ve bu etiket mutlaka <strong><code>&lt;table&gt;</code>
+                etiketinin ilk çocuk elemanı</strong> olarak yazılmalıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Temel &lt;caption&gt; Kullanımı</h3>
+                <table class="styled-caption-table">
+                    <caption>Tablo 1: Frontend Çatıları Haftalık İndirme Karşılaştırması</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Kütüphane / Çatı</th>
+                            <th scope="col">İlk Çıkış Yılı</th>
+                            <th scope="col">Lisans</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>React</td>
+                            <td>2013</td>
+                            <td>MIT</td>
+                        </tr>
+                        <tr>
+                            <td>Vue.js</td>
+                            <td>2014</td>
+                            <td>MIT</td>
+                        </tr>
+                        <tr>
+                            <td>Svelte</td>
+                            <td>2016</td>
+                            <td>MIT</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-caption-side">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve CSS <code>caption-side</code> Özelliği</h2>
+            <p>
+                <code>&lt;caption&gt;</code> etiketinin kendine özgü modern bir HTML niteliği yoktur; yalnızca global
+                nitelikleri (<code>id</code>, <code>class</code>, <code>lang</code> vb.) kabul eder. HTML4'te başlığın
+                konumunu ayarlamak için kullanılan <code>align="top|bottom|left|right"</code> niteliği <strong>kaldırılmıştır</strong>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Nitelik</th>
+                        <th>Durum / Değerler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>align</code> (HTML niteliği)</td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td>Bunun yerine CSS <code>caption-side</code> ve <code>text-align</code> kullanılmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>caption-side: top;</code> (CSS)</td>
+                        <td>Varsayılan</td>
+                        <td>Başlığı tablonun üstüne yerleştirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>caption-side: bottom;</code> (CSS)</td>
+                        <td>Standart CSS</td>
+                        <td>Başlığı tablonun altına yerleştirir (akademik/basılı yayın stili).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>caption {
+    display: table-caption;
+    text-align: center;       /* Varsayılan olarak ortalanır */
+    caption-side: top;        /* Tablonun üst kenarında görünür */
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: <code>caption-side: top</code> vs <code>caption-side: bottom</code></h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <table class="caption-top-demo" style="margin: 0;">
+                            <caption>Üst Başlık (caption-side: top)</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Ay</th>
+                                    <th scope="col">Gelir</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ocak</td>
+                                    <td>45.000 TL</td>
+                                </tr>
+                                <tr>
+                                    <td>Şubat</td>
+                                    <td>52.000 TL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="comparison-col">
+                        <table class="caption-bottom-demo" style="margin: 0;">
+                            <caption>Alt Başlık (caption-side: bottom)</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Ay</th>
+                                    <th scope="col">Gelir</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ocak</td>
+                                    <td>45.000 TL</td>
+                                </tr>
+                                <tr>
+                                    <td>Şubat</td>
+                                    <td>52.000 TL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                <code>&lt;caption&gt;</code> içine yalnızca düz metin değil; <code>&lt;strong&gt;</code>, <code>&lt;span&gt;</code>,
+                <code>&lt;p&gt;</code> gibi akış içeriği (flow content) elemanları da yerleştirilebilir. Bu sayede karmaşık
+                tablolar için hem başlık hem de birim/kaynak açıklaması tek bir semantik blokta sunulabilir.
+            </p>
+
+            <pre><code>&lt;table&gt;
+    &lt;caption&gt;
+        &lt;strong&gt;2026 Enerji Tüketim Raporu&lt;/strong&gt;
+        &lt;p&gt;Tüm değerler megavat-saat (MWh) cinsinden hesaplanmıştır.&lt;/p&gt;
+    &lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope="col"&gt;Tesis&lt;/th&gt;
+            &lt;th scope="col"&gt;Güneş&lt;/th&gt;
+            &lt;th scope="col"&gt;Rüzgar&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;İzmir Santrali&lt;/th&gt;
+            &lt;td&gt;420&lt;/td&gt;
+            &lt;td&gt;680&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>&lt;caption&gt; vs &lt;figure&gt; + &lt;figcaption&gt;:</strong></p>
+                <p>
+                    Eğer bir tablo <code>&lt;figure&gt;</code> içinde tek başına yer alıyorsa başlık olarak
+                    <code>&lt;figcaption&gt;</code> kullanılabilir. Ancak tablonun kendi başına erişilebilir bir ada sahip
+                    olması gerektiği tüm standart veri tablolarında doğrudan <code>&lt;caption&gt;</code> kullanmak en temiz
+                    ve en geniş ekran okuyucu desteğine sahip yaklaşımdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <p>
+                Görme engelli kullanıcılar bir web sayfasındaki tablolar arasında hızlıca geçiş yaparken ekran okuyucuların
+                "Tablo Listesi" menüsünü kullanır. <code>&lt;caption&gt;</code> etiketi, tablonun <strong>Erişilebilir Adını
+                (Accessible Name)</strong> belirler.
+            </p>
+            <ul>
+                <li><code>&lt;caption&gt;</code> varsa ekran okuyucu kullanıcıya: <em>"2026 Enerji Tüketim Raporu, tablo, 3 sütun, 2 satır"</em> şeklinde net bağlam verir.</li>
+                <li><code>&lt;caption&gt;</code> yoksa kullanıcı yalnızca <em>"Tablo, 3 sütun, 2 satır"</em> duyar ve tablonun ne hakkında olduğunu anlamak için hücreleri tek tek gezmek zorunda kalır.</li>
+            </ul>
+
+            <div class="warning-box">
+                <p><strong>Başlığı Görsel Olarak Gizlemek İsterseniz:</strong></p>
+                <p>
+                    Tasarım gereği tablo başlığının ekranda görünmemesi gerekiyorsa <code>display: none;</code> veya
+                    <code>visibility: hidden;</code> kullanmayın — bunlar başlığı ekran okuyuculardan da gizler! Bunun yerine
+                    <code>.sr-only</code> (visually-hidden) CSS tekniğini uygulayın.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>&lt;caption&gt; Yerine Tablo Dışına Başlık veya İlk Satıra <code>colspan</code> Koymak</strong></p>
+                <p>
+                    Tablonun hemen üstüne sıradan bir <code>&lt;p&gt;</code> yazmak veya ilk satırda tüm sütunları
+                    <code>colspan</code> ile birleştirip başlık gibi göstermek, tablo ile başlık arasındaki programatik
+                    bağlantıyı koparır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Yanlış: Yanlış Sıra ve Sahte Başlık</h3>
+                    <pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th colspan="3"&gt;Fiyat Listesi&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;!-- HATALI: caption ilk çocuk değil! --&gt;
+  &lt;caption&gt;Fiyat Listesi&lt;/caption&gt;
+  &lt;tbody&gt;...&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru: İlk Çocuk Olarak &lt;caption&gt;</h3>
+                    <pre><code>&lt;table&gt;
+  &lt;caption&gt;Fiyat Listesi&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Ürün&lt;/th&gt;
+      &lt;th scope="col"&gt;KDV&lt;/th&gt;
+      &lt;th scope="col"&gt;Toplam&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;...&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

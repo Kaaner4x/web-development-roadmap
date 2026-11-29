@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;nextid&gt; (Next Identifier / Sonraki Kimlik) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .badge-deprecated {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .timeline-list {
+            border-left: 3px solid #3498db;
+            padding-left: 18px;
+            margin: 15px 0;
+        }
+
+        .timeline-list li {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;nextid&gt; (Next Identifier / Sonraki Kimlik) Etiketi <span class="badge-deprecated">Kullanımdan Kaldırıldı</span></h1>
+            <p>World Wide Web'in İlk Tarayıcı-Editörü (NeXT WorldWideWeb) Döneminden Kalan Otomatik Çapa Kimliği Sayacı ve HTML 1.0/2.0 Tarihçesi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-tarihce">
+            <h2>1. `&lt;nextid&gt;` Etiketinin Tanımı ve Web Tarihindeki Yeri</h2>
+            <p>
+                <code>&lt;nextid&gt;</code>, World Wide Web'in mucidi <strong>Tim Berners-Lee</strong> tarafından 1990-1991 yıllarında
+                CERN'de geliştirilen ilk web tarayıcısı ve WYSIWYG editörü <strong>WorldWideWeb (sonraki adıyla Nexus)</strong>
+                için tasarlanmış tarihî bir <code>&lt;head&gt;</code> meta etiketidir.
+            </p>
+            <p>
+                NeXTSTEP işletim sistemi üzerinde çalışan bu ilk editörde, kullanıcı belgeye yeni bir çapa/bağlantı hedefi
+                (<code>&lt;a name="z12"&gt;</code>) eklediğinde editörün <strong>bir sonraki benzersiz kimliği (ID)</strong>
+                çakışma olmadan üretebilmesi için <code>&lt;head&gt;</code> içinde bir sayaç tutması gerekiyordu.
+                <code>&lt;nextid n="z13"&gt;</code> tam olarak bu sayacı saklıyordu.
+            </p>
+
+            <div class="demo-container">
+                <h3>Web Tarihinde `&lt;nextid&gt;` Zaman Çizelgesi</h3>
+                <ul class="timeline-list">
+                    <li><strong>1990-1991 (CERN / NeXT):</strong> Tim Berners-Lee'nin ilk HTML belgelerinde (hatta dünyanın ilk web sayfası olan <code>info.cern.ch</code> arşivlerinde) editör sayacı olarak kullanıldı.</li>
+                    <li><strong>1995 (HTML 2.0 - RFC 1866):</strong> Şartnamede yer aldı ancak insan eliyle yazılmaması gerektiği belirtilerek <em>eski/önerilmeyen</em> olarak not düşüldü.</li>
+                    <li><strong>1997 (HTML 3.2 &amp; HTML 4.0):</strong> Standarttan tamamen çıkarıldı (obsolete).</li>
+                    <li><strong>Modern HTML5:</strong> Yalnızca eski sayfalar için geçersiz (non-conforming) bir tarihî kalıntı olarak bilinir; tarayıcılar üzerinde hiçbir işlevi yoktur.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-davranis">
+            <h2>2. Nitelikler ve Tarayıcı Davranışı</h2>
+            <p>
+                <code>&lt;nextid&gt;</code> yalnızca belge başlığı (<code>&lt;head&gt;</code>) içinde yer alan, kapanış etiketi olmayan
+                (boş/void) bir etiketti ve kullanıcıya hiçbir görsel çıktı sunmazdı:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Nitelik</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>n</code> (HTML 2.0)</td>
+                        <td>Editörün üreteceği bir sonraki benzersiz bağlantı kimliğini tutardı (ör. <code>n="z42"</code> veya <code>n="42"</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTML 1.0 Sözdizimi</strong></td>
+                        <td>İlk NeXT sürümlerinde <code>&lt;NEXTID 42&gt;</code> veya <code>&lt;NEXTID N=z42&gt;</code> şeklinde değersiz/kısa nitelik olarak da görülebiliyordu.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tarayıcı Etkisi</strong></td>
+                        <td>Modern tarayıcılar <code>&lt;nextid&gt;</code> etiketini <strong>tamamen yok sayar</strong>; herhangi bir DOM API'si veya görsel stili yoktur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DOM Arayüzü</strong></td>
+                        <td><code>HTMLUnknownElement</code> olarak işlenir (özel bir DOM sınıfı yoktur).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="tarihsel-ornek">
+            <h2>3. Tarihsel HTML 1.0/2.0 Belgesi Örneği</h2>
+            <p>
+                1991-1993 yıllarında NeXT WorldWideWeb editörü tarafından üretilen tipik bir HTML belgesinde
+                <code>&lt;nextid&gt;</code> şu şekilde görünürdü:
+            </p>
+
+            <pre><code>&lt;!-- 1992 CERN ARŞİVİ TARZINDA TARİHSEL BELGE --&gt;
+&lt;head&gt;
+    &lt;title&gt;World Wide Web Projesi&lt;/title&gt;
+    &lt;nextid n="z24"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;WorldWideWeb&lt;/h1&gt;
+    &lt;p&gt;
+        Detaylar için &lt;a name="z23" href="summary.html"&gt;proje özetine&lt;/a&gt; bakınız.
+    &lt;/p&gt;
+&lt;/body&gt;</code></pre>
+
+            <h3>Modern HTML5'te Kimlik (ID) ve Meta Veri Yönetimi</h3>
+            <p>
+                Günümüzde insan tarafından okunabilir, anlamlı <code>id</code> nitelikleri (slug'lar) kullanılır ve
+                belgeye özgü meta veriler gerektiğinde standart <code>&lt;meta name="..." content="..."&gt;</code> etiketiyle tanımlanır:
+            </p>
+            <pre><code>&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="generator" content="Modern CMS 2.0"&gt;
+    &lt;title&gt;World Wide Web Projesi&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;section id="proje-ozeti"&gt;
+        &lt;h1&gt;WorldWideWeb&lt;/h1&gt;
+        &lt;p&gt;Detaylar için &lt;a href="#proje-ozeti"&gt;proje özetine&lt;/a&gt; bakınız.&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/body&gt;</code></pre>
+        </section>
+
+        <section id="semantik-seo-a11y">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO Etkisi</h2>
+            <div class="note-box">
+                <p><strong>Semantik ve Erişilebilirlik Notu:</strong></p>
+                <p>
+                    <code>&lt;nextid&gt;</code> yalnızca tek bir masaüstü yazılımının (NeXT editörünün) iç durumunu kaydetmek için
+                    tasarlandığından hiçbir semantik, erişilebilirlik veya SEO değerine sahip değildir. Modern HTML'de
+                    <code>&lt;section id="iletisim"&gt;</code> gibi açıklayıcı <code>id</code> değerleri hem ekran okuyucuların
+                    sayfa içi atlama bağlantılarını (skip links) destekler hem de okunabilir URL fragment'ları (<code>#iletisim</code>) üretir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>HTML Doğrulama Uyarısı:</strong></p>
+                <p>
+                    W3C Nu HTML Checker, bir HTML5 belgesinde <code>&lt;nextid&gt;</code> tespit ettiğinde bunu
+                    <em>"The nextid element is obsolete"</em> hatasıyla reddeder.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Gerekçesi:</strong></p>
+                <p>
+                    Bir web standardının (HTML), yalnızca tek bir işletim sistemindeki tek bir editörün (NeXT WorldWideWeb)
+                    otomatik sayı sayacına bağımlı olması web'in platformdan bağımsız doğasına aykırıydı.
+                    Ayrıca geliştiriciler <code>z1</code>, <code>z2</code> gibi anlamsız sayaçlar yerine okunabilir <code>id</code>
+                    değerlerini (veya gerekirse JavaScript <code>crypto.randomUUID()</code> ile benzersiz kimlik üretimini) tercih etti.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #b91c1c;">Tarihsel HTML 1.0/2.0 Yaklaşımı</h3>
+                    <pre><code>&lt;head&gt;
+  &lt;nextid n="z14"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a name="z13"&gt;Bölüm Başlığı&lt;/a&gt;
+&lt;/body&gt;</code></pre>
+                    <small><em>*1990'lara özgü, tarayıcılarca yok sayılan geçersiz etiket.</em></small>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #15803d;">Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;head&gt;
+  &lt;meta name="generator" content="Editör Adı"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2 id="bolum-basligi"&gt;Bölüm Başlığı&lt;/h2&gt;
+&lt;/body&gt;</code></pre>
+                    <small><em>*Okunabilir <code>id</code>, standart <code>&lt;meta&gt;</code> ve tam W3C uyumluluğu.</em></small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;wbr&gt; (Word Break Opportunity / İsteğe Bağlı Satır Kırma Noktası) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .narrow-box {
+            width: 240px;
+            border: 2px solid #94a3b8;
+            background-color: #ffffff;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9em;
+            overflow: visible;
+        }
+
+        .narrow-box-safe {
+            border-color: #22c55e;
+        }
+
+        .narrow-box-overflow {
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;wbr&gt; (Word Break Opportunity / İsteğe Bağlı Satır Kırma Noktası) Etiketi Kapsamlı Rehberi</h1>
+            <p>Uzun URL, Dosya Yolu ve Kelimelerde Kontrollü Satır Kırma, &lt;wbr&gt; vs &lt;br&gt; vs &amp;shy; Farkları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;wbr&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;wbr&gt;</code> etiketi, İngilizce <strong>Word Break Opportunity (İsteğe Bağlı Satır Kırma Fırsatı)</strong>
+                ifadesinin kısaltmasıdır. Kapanış etiketi olmayan <strong>boş (void)</strong> bir HTML5 etiketidir.
+            </p>
+            <p>
+                Tarayıcıya <em>"Eğer bu satır kapsayıcı kutuya sığmazsa, metni tam bu noktadan alt satıra kırabilirsin;
+                ancak sığıyorsa hiçbir şey yapma"</em> talimatını verir. Özellikle içinde boşluk bulunmayan <strong>uzun URL'ler</strong>,
+                <strong>dosya yolları</strong>, <strong>API uç noktaları</strong> ve <strong>uzun birleşik kelimeler</strong>
+                için hayat kurtarıcıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: 240px Dar Kutuda Uzun URL</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>&lt;wbr&gt; Olmadan (Taşma Sorunu):</strong>
+                        <div class="narrow-box narrow-box-overflow">
+                            https://api.ornekdomain.com/v2/kullanicilar/profil/ayarlar/bildirimler
+                        </div>
+                        <small><em>*Boşluk olmadığı için URL kutunun dışına taşar.</em></small>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>&lt;wbr&gt; İle (Kontrollü Kırılma):</strong>
+                        <div class="narrow-box narrow-box-safe">
+                            https://<wbr>api.ornekdomain.com<wbr>/v2<wbr>/kullanicilar<wbr>/profil<wbr>/ayarlar<wbr>/bildirimler
+                        </div>
+                        <small><em>*URL tam "/" işaretlerinin başından temiz şekilde alt satıra geçer.</em></small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="karsilastirma-ve-ozellikler">
+            <h2>2. &lt;wbr&gt; vs &lt;br&gt; vs &amp;shy; (Soft Hyphen) Karşılaştırması</h2>
+            <p>
+                <code>&lt;wbr&gt;</code> etiketi kendi başına görsel bir karakter üretmez ve yalnızca ihtiyaç duyulduğunda
+                devreye girer. Diğer satır kırma araçlarıyla farkı şu şekildedir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yöntem</th>
+                        <th>Satır Kırma Davranışı</th>
+                        <th>Tire (-) Ekler mi?</th>
+                        <th>En Uygun Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;wbr&gt;</code></td>
+                        <td><strong>İsteğe bağlı</strong> (yalnızca satır sığmazsa kırar)</td>
+                        <td>Hayır</td>
+                        <td>URL'ler, dosya yolları, kod tanımlayıcıları (<code>camelCase</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;br&gt;</code></td>
+                        <td><strong>Zorunlu</strong> (ekran genişliğinden bağımsız her zaman kırar)</td>
+                        <td>Hayır</td>
+                        <td>Adres satırları, şiir dizeleri.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;shy;</code></td>
+                        <td><strong>İsteğe bağlı</strong> (sığmazsa heceden böler)</td>
+                        <td><strong>Evet</strong> (kırıldığında görünür tire <code>-</code> koyar)</td>
+                        <td>Uzun Türkçe veya Almanca düz metin kelimelerini hecelemek.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Modern responsive tasarımlarda <code>&lt;wbr&gt;</code> en çok şu üç durumda kullanılır:
+            </p>
+            <ul>
+                <li><strong>Uzun URL ve API Uç Noktaları:</strong> Bölme çizgilerinin (<code>/</code>) hemen önüne yerleştirilerek okunaklı kırılma sağlanır.</li>
+                <li><strong>Uzun Programlama İsimleri (camelCase / snake_case):</strong> Dar tablo hücrelerinde veya mobil ekranlarda metod adlarını anlamlı parçalardan bölmek için kullanılır.</li>
+                <li><strong>Uzun Türkçe Kelimeler ve E-posta Adresleri:</strong> <code>@</code> veya <code>.</code> işaretlerinden sonra satır kırılmasına izin verir.</li>
+            </ul>
+
+            <pre><code>&lt;!-- 1. Uzun URL içinde "/" önlerine &lt;wbr&gt; yerleştirme --&gt;
+&lt;p&gt;
+    Dokümantasyon:
+    https://developer.mozilla.org&lt;wbr&gt;/en-US&lt;wbr&gt;/docs&lt;wbr&gt;/Web&lt;wbr&gt;/HTML&lt;wbr&gt;/Element&lt;wbr&gt;/wbr
+&lt;/p&gt;
+
+&lt;!-- 2. Uzun camelCase fonksiyon adı --&gt;
+&lt;code&gt;get&lt;wbr&gt;User&lt;wbr&gt;Authentication&lt;wbr&gt;Refresh&lt;wbr&gt;Token()&lt;/code&gt;
+
+&lt;!-- 3. Uzun Türkçe kelime (tire istemiyorsanız &lt;wbr&gt;, tire istiyorsanız &amp;shy;) --&gt;
+&lt;p&gt;Muvaffakiyetsizleştiricileştiriveremeyebileceklerimizdenmişsinizcesine&lt;/p&gt;
+&lt;p&gt;Muvaffakiyetsiz&amp;shy;leştirici&amp;shy;leştirivere&amp;shy;meyebilecek&amp;shy;lerimizdenmiş&amp;shy;sinizcesine&lt;/p&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Senaryo Çıktısı (Dar 240px Kutu)</h3>
+                <div class="narrow-box narrow-box-safe" style="margin-bottom: 12px;">
+                    <code>get<wbr>User<wbr>Authentication<wbr>Refresh<wbr>Token()</code>
+                </div>
+                <div class="narrow-box narrow-box-safe">
+                    Muvaffakiyetsiz&shy;leştirici&shy;leştirivere&shy;meyebilecek&shy;lerimizdenmiş&shy;sinizcesine
+                </div>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;wbr&gt;</code> etiketi yalnızca görsel yerleşim ipucu verir; kopyala-yapıştır işlemlerinde
+                metne gizli bir karakter veya boşluk <strong>eklemez</strong>. Kullanıcı <code>&lt;wbr&gt;</code> içeren
+                bir URL'yi seçip kopyaladığında, URL eksiksiz ve tek parça olarak panoya kopyalanır!
+            </p>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği ve Kopyalama Avantajı:</strong></p>
+                <p>
+                    Chrome, Firefox, Safari ve Edge dahil tüm modern tarayıcılarda tam olarak desteklenir.
+                    Zero-Width Space (<code>&amp;#8203;</code>) karakterinin aksine, <code>&lt;wbr&gt;</code>
+                    kopyalanan metnin içine görünmez Unicode karakterleri sızdırmaz; bu da özellikle URL ve kod
+                    kopyalarken hata oluşmasını önler.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>CSS <code>white-space: nowrap</code> Etkileşimi:</strong></p>
+                <p>
+                    Eğer üst kapsayıcıda <code>white-space: nowrap;</code> kuralı aktifse, tarayıcı <code>&lt;wbr&gt;</code>
+                    etiketlerini yok sayar ve satırı kırmaz.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kapanış Etiketi Yazmak veya Tire Gereken Yerde &lt;wbr&gt; Kullanmak:</strong></p>
+                <p>
+                    <code>&lt;wbr&gt;</code> bir void (boş) etikettir; <code>&lt;/wbr&gt;</code> şeklinde kapatılmaz.
+                    Ayrıca düz Türkçe kelimeleri satır sonunda bölerken tire (<code>-</code>) görünmesi gerekiyorsa
+                    <code>&lt;wbr&gt;</code> yerine <code>&amp;shy;</code> veya CSS <code>hyphens: auto;</code>
+                    kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Kapanış etiketi geçersizdir --&gt;
+https://site.com&lt;wbr&gt;&lt;/wbr&gt;/sayfa
+
+&lt;!-- Uzun URL'yi zorla br ile bölmek --&gt;
+https://site.com/&lt;br&gt;kategori/&lt;br&gt;urun</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (Best Practice):</strong>
+                    <pre><code>&lt;!-- Tek başına void etiket --&gt;
+https://site.com&lt;wbr&gt;/sayfa
+
+&lt;!-- Geniş ekranda tek satır, dar ekranda kırılan URL --&gt;
+https://site.com&lt;wbr&gt;/kategori&lt;wbr&gt;/urun</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

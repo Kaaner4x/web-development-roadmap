@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;hgroup&gt; (Heading Group / Başlık Grubu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Hgroup Demo Stilleri */
+        .demo-editorial {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px 24px;
+        }
+
+        .demo-editorial hgroup {
+            border-left: 4px solid #3498db;
+            padding-left: 16px;
+        }
+
+        .demo-editorial .kicker {
+            margin: 0 0 4px;
+            font-size: 0.78em;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #16a085;
+        }
+
+        .demo-editorial h3 {
+            margin: 0;
+            font-size: 1.5em;
+            color: #2c3e50;
+            line-height: 1.25;
+        }
+
+        .demo-editorial .subtitle {
+            margin: 6px 0 0;
+            font-size: 1em;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;hgroup&gt; (Başlık Grubu) Etiketi Kapsamlı Rehberi</h1>
+            <p>Modern HTML Living Standard Tanımı, Üst Başlık (Kicker) ve Alt Başlık (Tagline) Gruplaması, Eski Çoklu Başlık Farkı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;hgroup&gt; Etiketinin Tanımı ve Modern HTML Living Standard Rolü</h2>
+            <p>
+                <code>&lt;hgroup&gt;</code> (Heading Group) etiketi, <strong>tek bir ana başlığı</strong> (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>) kendisine eşlik eden ikincil içeriklerle — örneğin bir <strong>alt başlık (subtitle)</strong>, <strong>slogan (tagline)</strong>, <strong>alternatif başlık</strong> veya <strong>üst başlık/kategori etiketi (kicker / eyebrow)</strong> — anlamsal olarak gruplamak için kullanılır.
+            </p>
+            <p>
+                <code>&lt;hgroup&gt;</code> ilginç bir tarihe sahiptir: İlk HTML5 taslağında birden fazla başlığı (ör. <code>&lt;h1&gt;</code> + <code>&lt;h2&gt;</code>) sarmak için önerilmiş, ancak tarayıcılar ve ekran okuyucular bunu doğru desteklemediği için W3C HTML5.1'de kaldırılmıştı. <strong>Modern WHATWG HTML Living Standard (2022 güncellemesi)</strong> ile etiket yeniden tasarlandı: Artık içinde <strong>yalnızca bir başlık elemanı ve sıfır veya daha fazla <code>&lt;p&gt;</code> elemanı</strong> barındırır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Dergi/Haber Tarzı Üst Başlık (Kicker) + Başlık + Alt Başlık</h3>
+                <div class="demo-editorial">
+                    <hgroup>
+                        <p class="kicker">Web Standartları · Derin Bakış</p>
+                        <h3>Modern Semantik HTML Mimarisi</h3>
+                        <p class="subtitle">Ekran okuyucular, arama motorları ve sürdürülebilir CSS için temiz belge yapısı</p>
+                    </hgroup>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. İzin Verilen İçerik Modeli ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;hgroup&gt;</code> etiketi yalnızca global HTML niteliklerini destekler. Modern spesifikasyona göre içerik modeli oldukça net ve kısıtlıdır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kural</th>
+                        <th>Modern HTML Living Standard</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Başlık Sayısı</strong></td>
+                        <td>Tam olarak <strong>1 adet</strong> <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td>
+                        <td>Grubun anlamsal başlık düzeyini belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yardımcı Elemanlar</strong></td>
+                        <td>0 veya daha fazla <code>&lt;p&gt;</code> (başlıktan önce ve/veya sonra)</td>
+                        <td>Üst başlık (kicker) için başlıktan önce, alt başlık/slogan için başlıktan sonra <code>&lt;p&gt;</code> konur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yasaklanan Öğeler</strong></td>
+                        <td>Birden fazla <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;div&gt;</code></td>
+                        <td>Meta veriler (yazar, tarih, butonlar) <code>&lt;hgroup&gt;</code> değil <code>&lt;header&gt;</code> içinde olmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;hgroup&gt; Stili */
+hgroup {
+    display: block;
+}</code></pre>
+            <p>
+                <code>&lt;hgroup&gt;</code> kendi başına hiçbir görsel stil (kenarlık, dolgu veya yazı tipi değişikliği) uygulamaz; ancak CSS seçicileriyle (örneğin <code>hgroup p</code>) alt başlıkları hedeflemeyi son derece temiz hale getirir.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: &lt;header&gt; İçinde &lt;hgroup&gt; Kullanımı (En Yaygın Desen)</h3>
+            <p>
+                <code>&lt;header&gt;</code> bir makalenin veya sayfanın tüm giriş alanını (başlık grubu, yazar bilgisi, yayın tarihi, kapak görseli) kapsarken; <code>&lt;hgroup&gt;</code> yalnızca başlık ve alt başlık çiftini birbirine bağlar:
+            </p>
+            <pre><code>&lt;article&gt;
+    &lt;header&gt;
+        &lt;hgroup&gt;
+            &lt;p class="eyebrow"&gt;Performans Rehberi&lt;/p&gt;
+            &lt;h1&gt;Core Web Vitals Optimizasyonu&lt;/h1&gt;
+            &lt;p&gt;LCP, INP ve CLS metriklerini iyileştirmenin pratik yolları&lt;/p&gt;
+        &lt;/hgroup&gt;
+        &lt;p class="meta"&gt;Yazar: Emre Şahin · &lt;time datetime="2026-11-28"&gt;28 Kasım 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;Makale gövdesi burada başlar...&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+
+            <h3>Senaryo B: Kitap / Film Başlığı ve Alt Başlığı</h3>
+            <pre><code>&lt;hgroup&gt;
+    &lt;h2&gt;Frankenstein&lt;/h2&gt;
+    &lt;p&gt;ya da Modern Prometheus&lt;/p&gt;
+&lt;/hgroup&gt;</code></pre>
+
+            <h3>Senaryo C: Temiz CSS Hedefleme</h3>
+            <pre><code>/* Alt başlığı ve üst başlığı ek sınıfa gerek kalmadan biçimlendirme */
+hgroup :is(h1, h2, h3) {
+    margin-bottom: 0.25rem;
+}
+
+hgroup p {
+    margin-top: 0;
+    color: #64748b;
+    font-size: 1.05rem;
+}</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>ARIA Rolü ve Ekran Okuyucu Davranışı:</strong></p>
+                <p>
+                    HTML-AAM (Accessibility API Mappings) standardına göre <code>&lt;hgroup&gt;</code> örtük olarak <code>role="group"</code> rolüne eşlenir. İçindeki başlık normal bir başlık (<code>heading</code>), <code>&lt;p&gt;</code> ise normal bir paragraf olarak okunur. Böylece alt başlık için yanlışlıkla <code>&lt;h2&gt;</code> kullanıldığında oluşan <strong>"sahte alt bölüm başlığı"</strong> kirliliği önlenir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik İpucu:</strong></p>
+                <p>
+                    Ekran okuyucu kullanıcıları başlıklar arasında gezinirken (örneğin <kbd>H</kbd> tuşuyla) yalnızca <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> öğelerine atlar; <code>&lt;hgroup&gt;</code> içindeki <code>&lt;p&gt;</code> metni başlık listesinde ayrı bir başlık gibi görünmez. Bu nedenle başlığın ana anlamını her zaman başlık etiketinin kendisine yazın; <code>&lt;p&gt;</code> kısmını tamamlayıcı bilgi olarak kullanın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Tarayıcı Desteği:</strong> Tüm modern tarayıcılar (Chrome, Firefox, Safari, Edge) <code>&lt;hgroup&gt;</code> etiketini blok eleman olarak sorunsuz destekler.</li>
+                <li><strong>SEO:</strong> Temiz bir başlık hiyerarşisi (<code>h1</code> -> <code>h2</code> -> <code>h3</code>) korunur; alt başlıkların gereksiz yere <code>h2</code> işgal etmesi engellenir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Eski Alışkanlıklara Dikkat!</strong> 2010'ların başındaki kaynaklarda görülen <code>&lt;hgroup&gt;</code> içine <code>&lt;h1&gt;</code> ve <code>&lt;h2&gt;</code> koyma yöntemi <strong>artık geçersizdir</strong> ve modern HTML doğrulayıcılarında hata verir.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #dc2626;">Yanlış Kullanım (Eski / Geçersiz)</h3>
+                    <pre><code>&lt;!-- Birden fazla başlık kullanmak --&gt;
+&lt;hgroup&gt;
+    &lt;h1&gt;Antigravity Blog&lt;/h1&gt;
+    &lt;h2&gt;Modern Web Geliştirme Notları&lt;/h2&gt;
+&lt;/hgroup&gt;
+
+&lt;!-- Başlık dışı içerikleri doldurmak --&gt;
+&lt;hgroup&gt;
+    &lt;h1&gt;Ürün Adı&lt;/h1&gt;
+    &lt;button&gt;Sepete Ekle&lt;/button&gt;
+&lt;/hgroup&gt;</code></pre>
+                    <p><small>Alt başlık için <code>&lt;h2&gt;</code> kullanmak belge anahattını bozar. Buton veya navigasyon gibi öğeler <code>&lt;hgroup&gt;</code> içine konamaz.</small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #16a34a;">Doğru Kullanım (Modern Standart)</h3>
+                    <pre><code>&lt;!-- Tek başlık + alt başlık için &lt;p&gt; --&gt;
+&lt;hgroup&gt;
+    &lt;h1&gt;Antigravity Blog&lt;/h1&gt;
+    &lt;p&gt;Modern Web Geliştirme Notları&lt;/p&gt;
+&lt;/hgroup&gt;
+
+&lt;!-- Diğer öğeler için &lt;header&gt; --&gt;
+&lt;header&gt;
+    &lt;h1&gt;Ürün Adı&lt;/h1&gt;
+    &lt;button&gt;Sepete Ekle&lt;/button&gt;
+&lt;/header&gt;</code></pre>
+                    <p><small>Alt başlık <code>&lt;p&gt;</code> ile yazılır; buton veya meta bilgiler <code>&lt;hgroup&gt;</code> dışında, <code>&lt;header&gt;</code> içinde konumlandırılır.</small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

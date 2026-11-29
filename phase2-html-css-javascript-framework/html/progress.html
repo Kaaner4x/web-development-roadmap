@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;progress&gt; (Progress Indicator / Görev İlerleme Çubuğu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Progress Özel Demo Stilleri */
+        .progress-group {
+            margin-bottom: 16px;
+        }
+
+        .progress-group label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .styled-progress {
+            width: 100%;
+            height: 16px;
+            appearance: none;
+            -webkit-appearance: none;
+            border: none;
+            border-radius: 999px;
+            overflow: hidden;
+            background-color: #e2e8f0;
+        }
+
+        .styled-progress::-webkit-progress-bar {
+            background-color: #e2e8f0;
+            border-radius: 999px;
+        }
+
+        .styled-progress::-webkit-progress-value {
+            background: linear-gradient(90deg, #3498db, #22c55e);
+            border-radius: 999px;
+            transition: width 0.2s ease;
+        }
+
+        .styled-progress::-moz-progress-bar {
+            background: linear-gradient(90deg, #3498db, #22c55e);
+            border-radius: 999px;
+        }
+
+        .demo-btn {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .demo-btn:hover {
+            background-color: #1f6391;
+        }
+
+        .demo-btn.secondary {
+            background-color: #64748b;
+        }
+
+        .demo-btn.secondary:hover {
+            background-color: #475569;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;progress&gt; (Görev İlerleme Çubuğu) Etiketi Kapsamlı Rehberi</h1>
+            <p>Belirli (Determinate) ve Belirsiz (Indeterminate) Durumlar, CSS Özelleştirme, Canlı Yükleme Simülasyonu ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;progress&gt; Etiketinin Tanımı ve İki Temel Durumu</h2>
+            <p>
+                <code>&lt;progress&gt;</code> etiketi, devam eden bir görevin (dosya yükleme, yazılım kurulumu, çok adımlı
+                form tamamlama, veri işleme vb.) <strong>tamamlanma ilerlemesini</strong> göstermek için kullanılan
+                semantik HTML5 etiketidir.
+            </p>
+            <p>
+                <code>&lt;progress&gt;</code> iki farklı durumda çalışabilir:
+            </p>
+            <ul>
+                <li><strong>Belirli (Determinate) Durum:</strong> <code>value</code> niteliği verildiğinde çubuk, <code>value / max</code> oranında dolar.</li>
+                <li><strong>Belirsiz (Indeterminate) Durum:</strong> <code>value</code> niteliği <strong>hiç yazılmadığında</strong>, görevin sürdüğü ancak kalan sürenin bilinmediği animasyonlu bir bekleme çubuğu gösterilir.</li>
+            </ul>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: Belirli vs Belirsiz Durum</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <div class="progress-group">
+                            <label for="belirli-prog">
+                                <span>Dosya İndiriliyor:</span>
+                                <span>%68</span>
+                            </label>
+                            <progress id="belirli-prog" value="68" max="100" style="width: 100%; height: 20px;">68%</progress>
+                        </div>
+                        <small style="color: #64748b;"><code>value="68" max="100"</code> tanımlı.</small>
+                    </div>
+                    <div class="comparison-col">
+                        <div class="progress-group">
+                            <label for="belirsiz-prog">
+                                <span>Sunucuya Bağlanılıyor...</span>
+                                <span>Bekleniyor</span>
+                            </label>
+                            <progress id="belirsiz-prog" style="width: 100%; height: 20px;">Yükleniyor...</progress>
+                        </div>
+                        <small style="color: #64748b;"><code>value</code> niteliği yok (indeterminate).</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Varsayılan</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>max</code></td>
+                        <td><code>1</code></td>
+                        <td>Görevin tamamlanması için gereken toplam işi (üst sınır) belirtir. <code>0</code>'dan büyük bir sayı olmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>value</code></td>
+                        <td><em>Yok (belirsiz)</em></td>
+                        <td>Görevin şu ana kadar tamamlanan miktarını belirtir. <code>0</code> ile <code>max</code> arasında olmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili ve CSS Pseudo-Elemanları</h3>
+            <p>
+                <code>&lt;progress&gt;</code> çubuğunu modern tasarımlara uyarlamak için <code>appearance: none;</code>
+                kuralı ile tarayıcıya özgü pseudo-elemanlar kullanılır:
+            </p>
+            <pre><code>progress {
+    appearance: none;              /* Varsayılan işletim sistemi görünümünü sıfırla */
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* Chrome, Edge, Safari için arka plan ve dolgu */
+progress::-webkit-progress-bar { background-color: #e2e8f0; }
+progress::-webkit-progress-value { background-color: #3498db; }
+
+/* Firefox için dolgu (arka plan doğrudan progress üzerinde tanımlanır) */
+progress::-moz-progress-bar { background-color: #3498db; }
+
+/* Belirsiz durumu CSS ile hedefleme */
+progress:indeterminate { opacity: 0.85; }</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Senaryosu: Canlı Dosya Yükleme Simülasyonu</h2>
+            <p>
+                JavaScript ile <code>progress.value</code> güncellenirken kullanıcıya yüzdelik durum metni de göstermek
+                en iyi kullanıcı deneyimini (UX) sunar. Ayrıca JavaScript'te <code>progress.position</code> özelliği
+                0 ile 1 arasında (belirsiz durumda <code>-1</code>) salt okunur oran döndürür.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Etkileşimli Yükleme Çubuğu</h3>
+                <div class="progress-group">
+                    <label for="yukleme-cubugu">
+                        <span id="yukleme-durum">Hazır (yedekleme.zip)</span>
+                        <span id="yukleme-yuzde">0%</span>
+                    </label>
+                    <progress id="yukleme-cubugu" class="styled-progress" value="0" max="100">0%</progress>
+                </div>
+                <button type="button" id="baslat-btn" class="demo-btn">Yüklemeyi Başlat</button>
+                <button type="button" id="belirsiz-btn" class="demo-btn secondary">Belirsiz Moda Geç</button>
+                <button type="button" id="sifirla-btn" class="demo-btn secondary">Sıfırla</button>
+            </div>
+
+            <pre><code>&lt;label for="yukleme-cubugu"&gt;Dosya Yükleme:&lt;/label&gt;
+&lt;progress id="yukleme-cubugu" value="0" max="100"&gt;0%&lt;/progress&gt;
+
+&lt;script&gt;
+    const bar = document.getElementById('yukleme-cubugu');
+    // Belirli değer atama:
+    bar.value = 75;
+    // Belirsiz (indeterminate) moda geçirme:
+    bar.removeAttribute('value');
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-semantik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;progress&gt;</code> yerel olarak <code>role="progressbar"</code> rolüne sahiptir ve tarayıcı
+                <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> değerlerini otomatik
+                olarak erişilebilirlik ağacına aktarır.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) İpuçları:</strong></p>
+                <ul>
+                    <li>Her <code>&lt;progress&gt;</code> elemanını <code>&lt;label&gt;</code> veya <code>aria-label</code> ile adlandırın; aksi halde ekran okuyucu yalnızca <em>"%68 ilerleme çubuğu"</em> der ve neyin yüklendiğini belirtmez.</li>
+                    <li>Etiketlerin içine yedek metin (örneğin <code>&lt;progress value="68" max="100"&gt;68%&lt;/progress&gt;</code>) koymak, eski tarayıcılarda metinsel bilgi gösterilmesini sağlar.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Ne Zaman <code>&lt;progress&gt;</code>, Ne Zaman <code>&lt;meter&gt;</code>?</strong></p>
+                <p>
+                    <code>&lt;progress&gt;</code> yalnızca <strong>zaman içinde tamamlanmaya doğru ilerleyen bir görev</strong>
+                    (indirme, kurulum, adım sayısı) içindir. Disk doluluğu, pil seviyesi, şifre gücü veya sınav puanı gibi
+                    sabit bir aralıktaki ölçümler için kesinlikle <code>&lt;meter&gt;</code> etiketi kullanılmalıdır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata: <code>&lt;progress&gt;</code> Etiketini Statik Ölçüm veya Başarı Göstergesi Olarak Kullanmak</strong></p>
+                <p>
+                    CV sitelerinde "HTML %90" veya sunucu panellerinde "CPU Kullanımı %45" göstermek için
+                    <code>&lt;progress&gt;</code> kullanmak semantik olarak yanlıştır; bunlar tamamlanan bir görev değil,
+                    skaler bir ölçümdür. Ayrıca <code>&lt;progress&gt;</code> içine başka bir <code>&lt;progress&gt;</code>
+                    yerleştirilemez.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color: #dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. Disk doluluğu bir görev değildir --&gt;
+&lt;progress value="85" max="100"&gt;&lt;/progress&gt;
+
+&lt;!-- 2. Negatif veya max'tan büyük değer --&gt;
+&lt;progress value="120" max="100"&gt;&lt;/progress&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color: #16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. Disk doluluğu için &lt;meter&gt; kullanın --&gt;
+&lt;meter value="85" min="0" max="100" high="80"&gt;85%&lt;/meter&gt;
+
+&lt;!-- 2. Aktif görev için &lt;progress&gt; --&gt;
+&lt;label for="p"&gt;Yedekleme:&lt;/label&gt;
+&lt;progress id="p" value="45" max="100"&gt;45%&lt;/progress&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const bar = document.getElementById('yukleme-cubugu');
+        const durum = document.getElementById('yukleme-durum');
+        const yuzde = document.getElementById('yukleme-yuzde');
+        const baslatBtn = document.getElementById('baslat-btn');
+        const belirsizBtn = document.getElementById('belirsiz-btn');
+        const sifirlaBtn = document.getElementById('sifirla-btn');
+
+        let timer = null;
+
+        baslatBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            let mevcut = bar.hasAttribute('value') ? Number(bar.value) : 0;
+            if (mevcut >= 100) mevcut = 0;
+            bar.value = mevcut;
+            durum.textContent = 'Yükleniyor (yedekleme.zip)...';
+
+            timer = setInterval(() => {
+                mevcut += 5;
+                bar.value = mevcut;
+                yuzde.textContent = `${mevcut}%`;
+                if (mevcut >= 100) {
+                    clearInterval(timer);
+                    durum.textContent = 'Yükleme tamamlandı!';
+                }
+            }, 150);
+        });
+
+        belirsizBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            bar.removeAttribute('value');
+            durum.textContent = 'Sunucu yanıtı bekleniyor (indeterminate)...';
+            yuzde.textContent = 'Belirsiz';
+        });
+
+        sifirlaBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            bar.value = 0;
+            durum.textContent = 'Hazır (yedekleme.zip)';
+            yuzde.textContent = '0%';
+        });
+    </script>
+
+</body>
+
+</html>

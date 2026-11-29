@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;strike&gt; (Strikethrough / Üstü Çizili Metin) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .old-price {
+            color: #64748b;
+            margin-right: 8px;
+        }
+
+        .new-price {
+            color: #16a34a;
+            font-weight: 700;
+            font-size: 1.15em;
+        }
+
+        .css-strike {
+            text-decoration: line-through;
+            text-decoration-color: #ef4444;
+            text-decoration-thickness: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;strike&gt; (Üstü Çizili Metin) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Eski Üstü Çizili Metin Etiketi ile Modern Semantik &lt;s&gt;, &lt;del&gt; ve CSS text-decoration Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;strike&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Kullanımdan Kaldırıldı (Deprecated in HTML 4, Obsolete in HTML5):</strong></p>
+                <p>
+                    <code>&lt;strike&gt;</code> etiketi HTML 4'te kullanımdan kaldırılmış, HTML5'te ise tamamen
+                    standart dışı bırakılmıştır. Bunun yerine metnin amacına göre semantik <code>&lt;del&gt;</code>,
+                    semantik <code>&lt;s&gt;</code> veya saf görsel etki için CSS <code>text-decoration: line-through;</code>
+                    kullanılmalıdır.
+                </p>
+            </div>
+            <p>
+                <code>&lt;strike&gt;</code>, içine aldığı metnin ortasından yatay bir çizgi geçirerek üstü çizili
+                (strikethrough) görünüm oluşturan saf sunumsal bir etiketti. Metnin neden üstünün çizildiğine dair
+                hiçbir semantik bilgi taşımazdı.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern Üstü Çizili Kullanım Türleri</h3>
+                <p><strong>1. İndirimli Fiyat (<code>&lt;s&gt;</code>):</strong> <s class="old-price">1.200 TL</s> <span class="new-price">899 TL</span></p>
+                <p><strong>2. Belge Düzenlemesi (<code>&lt;del&gt;</code> + <code>&lt;ins&gt;</code>):</strong> Toplantı saati <del datetime="2026-11-28">14:00</del> <ins>15:30</ins> olarak güncellendi.</p>
+                <p><strong>3. Dekoratif CSS Çizgisi:</strong> <span class="css-strike">Özel kırmızı kalın çizgi efekti</span></p>
+            </div>
+        </section>
+
+        <section id="modern-karsiliklar">
+            <h2>2. <code>&lt;s&gt;</code> vs. <code>&lt;del&gt;</code> vs. CSS <code>text-decoration</code></h2>
+            <p>
+                <code>&lt;strike&gt;</code> yerine hangi modern yöntemi seçeceğiniz, metnin <strong>anlamına</strong> bağlıdır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Modern Yöntem</th>
+                        <th>Semantik Rolü</th>
+                        <th>Kullanım Örneği</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;s&gt;</code></td>
+                        <td>Artık doğru, güncel veya geçerli olmayan bilgi.</td>
+                        <td>Eski ürün fiyatları, süresi dolmuş kampanyalar, tükenen stoklar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;del&gt;</code></td>
+                        <td>Belgeden kasıtlı olarak silinmiş metin (revizyon geçmişi).</td>
+                        <td>Sözleşme değişiklikleri, wiki/doküman diff kayıtları (<code>cite</code> ve <code>datetime</code> niteliklerini destekler).</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-decoration: line-through;</code></td>
+                        <td>Yalnızca görsel/estetik efekt (semantik anlam yok).</td>
+                        <td>Tamamlanmış yapılacaklar listesi (to-do) öğelerinin görsel stili.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Aşağıda e-ticaret fiyat gösterimi ve belge revizyon takibi için doğru HTML5 kod kalıpları yer almaktadır:
+            </p>
+
+            <pre><code>&lt;!-- 1. E-Ticaret Eski Fiyat Gösterimi (&lt;s&gt;) --&gt;
+&lt;p&gt;
+    &lt;span class="sr-only"&gt;Eski fiyat:&lt;/span&gt;
+    &lt;s&gt;1.200 TL&lt;/s&gt;
+    &lt;strong&gt;899 TL&lt;/strong&gt;
+&lt;/p&gt;
+
+&lt;!-- 2. Belge Revizyon Kaydı (&lt;del&gt; ve &lt;ins&gt;) --&gt;
+&lt;p&gt;
+    Teslim tarihi
+    &lt;del datetime="2026-11-28"&gt;10 Aralık&lt;/del&gt;
+    &lt;ins datetime="2026-11-28"&gt;15 Aralık&lt;/ins&gt;
+    olarak değiştirildi.
+&lt;/p&gt;
+
+&lt;!-- 3. CSS ile Özelleştirilmiş Çizgi --&gt;
+&lt;style&gt;
+    .task-done {
+        text-decoration: line-through;
+        text-decoration-color: #94a3b8;
+        text-decoration-thickness: 2px;
+        color: #64748b;
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) İpucu:</strong></p>
+                <p>
+                    Çoğu ekran okuyucu varsayılan ayarlarda <code>&lt;s&gt;</code> ve <code>&lt;del&gt;</code>
+                    etiketlerini sesli olarak vurgulamaz. Özellikle eski/yeni fiyat gösterimlerinde görme engelli
+                    kullanıcıların iki fiyatı karıştırmaması için görsel olarak gizli (<code>.sr-only</code>)
+                    <em>"Eski fiyat:"</em> ve <em>"Yeni fiyat:"</em> etiketleri eklemek en iyi pratiktir.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-ve-destek">
+            <h2>4. Tarayıcı Varsayılan Stili ve Semantik Avantajlar</h2>
+            <p>
+                Tarayıcılar hem <code>&lt;s&gt;</code> hem de <code>&lt;del&gt;</code> etiketine varsayılan olarak
+                <code>text-decoration: line-through;</code> uygular. Ancak <code>&lt;strike&gt;</code> yerine bu
+                etiketleri kullanmak:
+            </p>
+            <ul>
+                <li>Arama motorlarına ve yapay zeka indeksleyicilerine fiyat değişimi veya metin güncellemesi hakkında net bağlam sunar.</li>
+                <li><code>&lt;del&gt;</code> etiketindeki <code>datetime</code> ve <code>cite</code> nitelikleriyle makine tarafından okunabilir değişiklik kaydı oluşturur.</li>
+                <li>W3C HTML5 doğrulamasından sıfır hatayla geçer.</li>
+            </ul>
+
+            <div class="warning-box">
+                <p><strong>Sık Yapılan Hata:</strong></p>
+                <p>
+                    Eski fiyatlar için <code>&lt;del&gt;</code> kullanmak teknik olarak yaygın olsa da, W3C HTML5
+                    spesifikasyonu eski/geçersiz fiyatlar için <code>&lt;s&gt;</code> etiketini, metin düzenleme
+                    silmeleri için ise <code>&lt;del&gt;</code> etiketini önerir.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (HTML 3.2 - Hatalı)</h3>
+                    <pre><code>&lt;p&gt;
+    Fiyat: &lt;strike&gt;500 TL&lt;/strike&gt; 350 TL
+&lt;/p&gt;</code></pre>
+                    <p><small><em>*Saf sunumsal etiket; HTML5'te geçersizdir.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (HTML5 Semantik)</h3>
+                    <pre><code>&lt;p&gt;
+    Fiyat: &lt;s&gt;500 TL&lt;/s&gt; &lt;strong&gt;350 TL&lt;/strong&gt;
+&lt;/p&gt;</code></pre>
+                    <p><small><em>*Semantik olarak doğru, erişilebilir ve HTML5 uyumludur.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;u&gt; (Unarticulated Annotation / Metinsel Olmayan Açıklama) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        u.spelling-error {
+            text-decoration: underline wavy #dc2626;
+            text-underline-offset: 3px;
+        }
+
+        u.proper-noun {
+            text-decoration: underline dotted #0284c7;
+            text-underline-offset: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;u&gt; (Unarticulated Annotation / Metinsel Olmayan Açıklama) Etiketi Kapsamlı Rehberi</h1>
+            <p>HTML4'ten HTML5'e Semantik Dönüşüm, Yazım Hataları İşaretleme, Bağlantılarla Karışma Riski ve CSS Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;u&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;u&gt;</code> etiketi, eski HTML4 sürümünde yalnızca görsel "altı çizili (underline)" metin
+                oluşturmak için kullanılıyordu ve bir dönem kullanımdan kaldırılması tartışılmıştı. Ancak <strong>HTML5</strong>
+                standardında yeniden tanımlanarak <strong>Unarticulated Annotation (Metinsel Olmayan Açıklama)</strong>
+                anlamını kazandı.
+            </p>
+            <p>
+                Modern HTML5'te <code>&lt;u&gt;</code>, metin üzerinde açıkça yazılmayan bir işaretleme veya açıklama
+                bulunduğunu belirtir: örneğin bir metin düzenleyicide <strong>yazım hatası (spelling error)</strong> olan
+                kelimeleri vurgulamak veya Çince metinlerde <strong>özel isimleri (proper name mark)</strong> işaretlemek
+                en yaygın iki meşru kullanım alanıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Yazım Hatası ve Özel İsim İşaretlemesi</h3>
+                <p>
+                    Metin editöründe hatalı yazılmış kelimeler kırmızı dalgalı çizgiyle gösterilir:
+                    "Bugün hava çok <u class="spelling-error">güzeldiğ</u> ve sahilde <u class="spelling-error">yürüdükc</u>."
+                </p>
+                <p>
+                    Çince metinlerde özel isim işareti (Proper Name Mark):
+                    <u class="proper-noun" lang="zh">北京</u> (Pekin) şehri tarihi yapılarıyla ünlüdür.
+                </p>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-karsilastirma">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve Benzer Etiketlerle Karşılaştırma</h2>
+            <p>
+                Tarayıcılar <code>&lt;u&gt;</code> etiketine varsayılan olarak düz bir alt çizgi uygular:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;u&gt; Stili */
+u {
+    text-decoration: underline;
+}</code></pre>
+
+            <p>
+                Metni vurgulamak veya düzenlemek için <code>&lt;u&gt;</code> yerine çoğu zaman daha doğru semantik
+                etiketler mevcuttur:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Amaç</th>
+                        <th>Doğru Etiket / Yöntem</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Yazım hatası / Çince özel isim</strong></td>
+                        <td><code>&lt;u&gt;</code></td>
+                        <td>Metinsel olmayan açıklama; CSS ile dalgalı çizgi önerilir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Belgeye sonradan eklenen metin</strong></td>
+                        <td><code>&lt;ins&gt;</code></td>
+                        <td>Düzenleme geçmişinde yeni eklenen içeriği belirtir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vurgu (Emphasis)</strong></td>
+                        <td><code>&lt;em&gt;</code> veya <code>&lt;strong&gt;</code></td>
+                        <td>Cümlede anlam vurgusu veya önem belirtir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arama sonucu / Dikkat çekme</strong></td>
+                        <td><code>&lt;mark&gt;</code></td>
+                        <td>İlgili bölümü fosforlu kalem mantığıyla işaretler.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sadece görsel alt çizgi</strong></td>
+                        <td>CSS <code>text-decoration: underline;</code></td>
+                        <td>Anlamsal işaretleme gerektirmeyen saf tasarım ihtiyacı.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                <code>&lt;u&gt;</code> etiketini varsayılan düz alt çizgi yerine CSS <code>text-decoration-style: wavy;</code>
+                gibi belirgin stillerle özelleştirmek, kullanıcıların bunu bir bağlantı (link) sanmasını engeller:
+            </p>
+
+            <pre><code>&lt;!-- CSS ile dalgalı kırmızı yazım hatası stili --&gt;
+&lt;style&gt;
+    u.yazim-hatasi {
+        text-decoration: underline wavy #dc2626;
+        text-underline-offset: 3px;
+    }
+&lt;/style&gt;
+
+&lt;!-- HTML kullanımı --&gt;
+&lt;p&gt;
+    Kullanıcı notu: "Toplantı saat &lt;u class="yazim-hatasi"&gt;onbşete&lt;/u&gt; başlayacaktır."
+&lt;/p&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: Varsayılan &lt;u&gt; vs Stillendirilmiş &lt;u&gt;</h3>
+                <p>
+                    <strong>Varsayılan düz çizgi (link sanılabilir):</strong>
+                    Bu cümlede <u>yalnış</u> yazılmış bir kelime var.
+                </p>
+                <p>
+                    <strong>Dalgalı kırmızı çizgi (açık ve anlaşılır):</strong>
+                    Bu cümlede <u class="spelling-error">yalnış</u> yazılmış bir kelime var.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Linklerle Karışma Riski ve Erişilebilirlik (a11y)</h2>
+            <p>
+                <code>&lt;u&gt;</code> etiketi ARIA standardında genel (generic) role sahiptir; bu nedenle ekran okuyucular
+                varsayılan olarak altının çizili olduğunu kullanıcıya bildirmez.
+            </p>
+
+            <div class="warning-box">
+                <p><strong>UX ve Kullanılabilirlik Uyarısı: Linklerle Karışma Riski!</strong></p>
+                <p>
+                    Web'in ilk günlerinden beri <strong>altı çizili metin = tıklanabilir bağlantı (<code>&lt;a&gt;</code>)</strong>
+                    algısı kullanıcıların zihnine kazınmıştır. Düz altı çizili bir <code>&lt;u&gt;</code> öğesi,
+                    kullanıcıların tıklamaya çalışıp hiçbir şey olmayınca sayfanın bozuk olduğunu düşünmesine neden olur.
+                    Bu yüzden <code>&lt;u&gt;</code> kullanırken daima farklı bir çizgi stili (<code>wavy</code>,
+                    <code>dotted</code>) veya renk tercih edin.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik İpucu:</strong></p>
+                <p>
+                    Eğer bir yazım hatası denetleyicisi geliştiriyorsanız, yalnızca <code>&lt;u&gt;</code> etiketine
+                    güvenmek yerine <code>aria-invalid="spelling"</code> veya ekran okuyucular için açıklayıcı
+                    <code>aria-label</code> desteği eklemeniz gerekir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Alt Başlık veya Vurgu İçin &lt;u&gt; Kullanmak:</strong></p>
+                <p>
+                    Kitap isimlerini, başlıkları veya önemli cümleleri vurgulamak için <code>&lt;u&gt;</code> kullanmak
+                    modern HTML5 standartlarına aykırıdır. Kitap/eser adları için <code>&lt;cite&gt;</code>, başlık
+                    alt çizgisi için CSS <code>border-bottom</code>, vurgu için <code>&lt;em&gt;</code> kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Başlık süsleme için u --&gt;
+&lt;h2&gt;&lt;u&gt;Hizmetlerimiz&lt;/u&gt;&lt;/h2&gt;
+
+&lt;!-- Kitap adı için u --&gt;
+&lt;p&gt;En sevdiğim kitap &lt;u&gt;Suç ve Ceza&lt;/u&gt;.&lt;/p&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (Best Practice):</strong>
+                    <pre><code>&lt;!-- CSS border-bottom ile başlık çizgisi --&gt;
+&lt;h2 class="section-title"&gt;Hizmetlerimiz&lt;/h2&gt;
+
+&lt;!-- Eser adı için cite etiketi --&gt;
+&lt;p&gt;En sevdiğim kitap &lt;cite&gt;Suç ve Ceza&lt;/cite&gt;.&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

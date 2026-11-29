@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;custom-element&gt; (Custom Elements / Web Components Özel Elementler) Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Tanımlanmadan önceki FOUC önleme */
+        live-counter:not(:defined) {
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;custom-element&gt; (Web Components Özel Elementler) Kapsamlı Rehberi</h1>
+            <p><code>customElements.define()</code>, Yaşam Döngüsü Metotları (Lifecycle Callbacks), Tire (-) Kuralı ve Framework Bağımsız Bileşenler</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. Custom Elements Tanımı, Amacı ve Tire (-) Kuralı</h2>
+            <p>
+                <strong>Custom Elements (Özel Elementler)</strong>, geliştiricilerin kendi yeniden kullanılabilir HTML etiketlerini
+                (örneğin <code>&lt;user-card&gt;</code>, <code>&lt;live-counter&gt;</code>) tanımlamasına olanak tanıyan standart
+                Web Components API'sidir. React, Vue veya Angular gibi herhangi bir framework olmadan saf tarayıcı API'siyle çalışır
+                ve tüm framework'lerin içinde de yerel HTML etiketi gibi kullanılabilir.
+            </p>
+            <p>
+                <strong>Zorunlu Tire (<code>-</code>) Kuralı:</strong> Her özel element adı <strong>küçük harfle başlamalı ve en az bir tire (<code>-</code>) içermelidir</strong>.
+                Bu kural, W3C'nin gelecekte ekleyeceği tek kelimelik resmi HTML etiketleriyle (<code>&lt;dialog&gt;</code>, <code>&lt;search&gt;</code> vb.)
+                isim çakışmasını kesin olarak önlemek için konmuştur.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>&lt;live-counter&gt;</code> Özel Elementi</h3>
+                <p>Aşağıdaki bileşenler saf <code>HTMLElement</code> sınıfından türetilip <code>customElements.define()</code> ile kaydedilmiştir:</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <live-counter label="Sepet Adedi" value="1"></live-counter>
+                    <live-counter label="Beğeni Sayısı" value="42"></live-counter>
+                </div>
+            </div>
+        </section>
+
+        <section id="yasam-dongusu">
+            <h2>2. Yaşam Döngüsü Metotları (Lifecycle Callbacks) ve Temel API</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metot / Özellik</th>
+                        <th>Ne Zaman Çalışır?</th>
+                        <th>Tipik Kullanım Amacı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>constructor()</code></td>
+                        <td>Öğe örneği oluşturulduğunda (<code>super()</code> zorunludur).</td>
+                        <td>Shadow DOM oluşturma (<code>attachShadow</code>), başlangıç state tanımlama.</td>
+                    </tr>
+                    <tr>
+                        <td><code>connectedCallback()</code></td>
+                        <td>Öğe doküman DOM'una eklendiğinde.</td>
+                        <td>Event listener bağlama, veri çekme (fetch), ilk render işlemi.</td>
+                    </tr>
+                    <tr>
+                        <td><code>disconnectedCallback()</code></td>
+                        <td>Öğe DOM'dan kaldırıldığında.</td>
+                        <td>Bellek sızıntısını (memory leak) önlemek için timer ve event listener temizleme.</td>
+                    </tr>
+                    <tr>
+                        <td><code>static observedAttributes</code></td>
+                        <td>Sınıf tanımında dizi olarak belirtilir.</td>
+                        <td>Değişiklikleri izlenecek HTML niteliklerinin listesini belirler (örn: <code>['value', 'label']</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>attributeChangedCallback(name, oldVal, newVal)</code></td>
+                        <td>İzlenen bir nitelik eklendiğinde, değiştiğinde veya silindiğinde.</td>
+                        <td>Arayüzü yeni niteliğe göre reaktif olarak güncelleme.</td>
+                    </tr>
+                    <tr>
+                        <td><code>adoptedCallback()</code></td>
+                        <td>Öğe <code>document.adoptNode()</code> ile başka bir belgeye taşındığında.</td>
+                        <td>İframe/belge geçişlerinde bağlam güncelleme.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryosu ve Kod Örneği</h2>
+            <p>
+                Aşağıdaki kod, yukarıdaki canlı demoda çalışan <code>&lt;live-counter&gt;</code> özel elementinin tam uygulamasıdır:
+            </p>
+
+            <pre><code>class LiveCounter extends HTMLElement {
+    static observedAttributes = ['value', 'label'];
+
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+    }
+
+    connectedCallback() {
+        this.render();
+    }
+
+    attributeChangedCallback() {
+        this.render();
+    }
+
+    render() {
+        const label = this.getAttribute('label') || 'Sayaç';
+        const val = Number(this.getAttribute('value') || 0);
+        this.shadowRoot.innerHTML = `
+            &lt;style&gt;
+                .box { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px;
+                       border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+                button { background: #2980b9; color: #fff; border: 0; border-radius: 4px;
+                         width: 28px; height: 28px; cursor: pointer; font-weight: bold; }
+            &lt;/style&gt;
+            &lt;div class="box"&gt;
+                &lt;span&gt;${label}: &lt;strong&gt;${val}&lt;/strong&gt;&lt;/span&gt;
+                &lt;button id="inc" type="button"&gt;+&lt;/button&gt;
+            &lt;/div&gt;
+        `;
+        this.shadowRoot.getElementById('inc').onclick = () =&gt; {
+            this.setAttribute('value', String(val + 1));
+        };
+    }
+}
+
+customElements.define('live-counter', LiveCounter);</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Erişilebilirlik (a11y), <code>ElementInternals</code> ve Tarayıcı Desteği</h2>
+
+            <div class="note-box">
+                <p><strong>Yerel Form ve ARIA Entegrasyonu (<code>attachInternals()</code>):</strong></p>
+                <p>
+                    Özel elementler varsayılan olarak nötr (<code>&lt;span&gt;</code> benzeri) bir role sahiptir.
+                    Modern <code>this.attachInternals()</code> API'si sayesinde özel elementinize varsayılan ARIA rolleri
+                    (<code>internals.role = 'slider'</code>) tanımlayabilir ve <code>static formAssociated = true</code> ile
+                    doğrudan <code>&lt;form&gt;</code> doğrulama ve gönderim sürecine katılmasını sağlayabilirsiniz.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği Notu (Autonomous vs. Customized Built-in):</strong></p>
+                <p>
+                    Bağımsız özel elementler (<code>extends HTMLElement</code>) tüm modern tarayıcılarda %98+ desteklidir.
+                    Ancak mevcut etiketleri genişleten <em>Customized Built-in Elements</em> (<code>&lt;button is="my-btn"&gt;</code>)
+                    Safari (WebKit) tarafından bilinçli olarak desteklenmemektedir; bu nedenle her zaman bağımsız özel elementler tercih edilmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> <code>constructor()</code> içinde nitelik okumak veya DOM çocuklarını değiştirmek (<code>this.innerHTML = ...</code>) hata fırlatır! DOM işlemleri daima <code>connectedCallback()</code> içinde yapılmalıdır.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım</h3>
+                    <pre><code>// YANLIŞ: Tire yok! SyntaxError fırlatır
+customElements.define('counter', MyCounter);
+
+// YANLIŞ: Self-closing etiket kullanmak
+&lt;live-counter /&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım</h3>
+                    <pre><code>// DOĞRU: En az bir tire içerir
+customElements.define('live-counter', LiveCounter);
+
+// DOĞRU: Her zaman açık kapanış etiketi kullan
+&lt;live-counter&gt;&lt;/live-counter&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        class LiveCounter extends HTMLElement {
+            static observedAttributes = ['value', 'label'];
+
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            connectedCallback() {
+                this.render();
+            }
+
+            attributeChangedCallback() {
+                this.render();
+            }
+
+            render() {
+                const label = this.getAttribute('label') || 'Sayaç';
+                const val = Number(this.getAttribute('value') || 0);
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        .box {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 10px;
+                            padding: 10px 14px;
+                            border: 1px solid #cbd5e1;
+                            border-radius: 8px;
+                            background: #ffffff;
+                            font-family: inherit;
+                        }
+                        button {
+                            background: #2980b9;
+                            color: #ffffff;
+                            border: 0;
+                            border-radius: 4px;
+                            width: 28px;
+                            height: 28px;
+                            cursor: pointer;
+                            font-weight: bold;
+                            font-size: 1rem;
+                        }
+                        button:hover { background: #1f6694; }
+                    </style>
+                    <div class="box">
+                        <span>${label}: <strong>${val}</strong></span>
+                        <button id="dec" type="button" aria-label="Azalt">−</button>
+                        <button id="inc" type="button" aria-label="Artır">+</button>
+                    </div>
+                `;
+                this.shadowRoot.getElementById('inc').onclick = () => {
+                    this.setAttribute('value', String(val + 1));
+                };
+                this.shadowRoot.getElementById('dec').onclick = () => {
+                    this.setAttribute('value', String(Math.max(0, val - 1)));
+                };
+            }
+        }
+        customElements.define('live-counter', LiveCounter);
+    </script>
+
+</body>
+
+</html>

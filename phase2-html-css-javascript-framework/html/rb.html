@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;rb&gt; (Ruby Base / Ruby Taban Metni) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .badge-deprecated {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .ruby-showcase {
+            font-size: 1.8em;
+            text-align: center;
+            padding: 18px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            letter-spacing: 0.05em;
+        }
+
+        .ruby-showcase rt {
+            font-size: 0.55em;
+            color: #2563eb;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;rb&gt; (Ruby Base / Ruby Taban Metni) Etiketi <span class="badge-deprecated">Kullanımdan Kaldırıldı</span></h1>
+            <p>Doğu Asya Tipografisinde Ruby Taban Metni İşaretlemesi, WHATWG Living Standard Kararı ve Modern &lt;ruby&gt; Doğrudan Metin Kullanımı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;rb&gt;` Etiketinin Tanımı ve Amacı</h2>
+            <p>
+                <code>&lt;rb&gt;</code> (Ruby Base), Japonca (Furigana), Çince (Pinyin / Bopomofo) ve Korece gibi Doğu Asya dillerinde
+                bir karakterin okunuşunu veya açıklamasını üstüne/yanına yazmaya yarayan <code>&lt;ruby&gt;</code> notasyonunun
+                <strong>taban metin (base text)</strong> parçasını açıkça sarmalamak için tanımlanmış bir etiketti.
+            </p>
+            <p>
+                W3C'nin eski XHTML Ruby Annotation ve HTML5.1/5.2 taslaklarında yer almasına rağmen, <strong>WHATWG HTML Living Standard</strong>
+                <code>&lt;rb&gt;</code> etiketini <strong>gereksiz ve kullanımdan kaldırılmış (deprecated / obsolete)</strong> olarak işaretlemiştir.
+                Modern HTML'de taban metinler <code>&lt;rb&gt;</code> içine alınmadan doğrudan <code>&lt;ruby&gt;</code> içine yazılır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: `&lt;rb&gt;` Olmadan Modern `&lt;ruby&gt;` Kullanımı</h3>
+                <p>Tarayıcınız aşağıdaki Japonca "Tokyo" ve "Kanji" örneklerini modern standartla doğrudan işler:</p>
+                <div class="ruby-showcase">
+                    <ruby>
+                        東<rp>(</rp><rt>とう</rt><rp>)</rp>
+                        京<rp>(</rp><rt>きょう</rt><rp>)</rp>
+                    </ruby>
+                    &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                    <ruby>
+                        漢<rp>(</rp><rt>かん</rt><rp>)</rp>
+                        字<rp>(</rp><rt>じ</rt><rp>)</rp>
+                    </ruby>
+                </div>
+                <p style="font-size: 0.88em; color: #64748b; text-align: center; margin-bottom: 0; margin-top: 10px;">
+                    Taban karakterler (東, 京, 漢, 字) herhangi bir <code>&lt;rb&gt;</code> etiketi olmadan doğrudan <code>&lt;ruby&gt;</code> içine yerleştirilmiştir.
+                </p>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri">
+            <h2>2. Nitelikler ve Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h2>
+            <p>
+                <code>&lt;rb&gt;</code> etiketine özgü hiçbir nitelik yoktur; yalnızca küresel (global) HTML niteliklerini kabul ederdi.
+                CSS Ruby Layout spesifikasyonunda aşağıdaki varsayılan görünüme sahipti:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Değer / Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Özel Nitelikler</strong></td>
+                        <td>Yoktur (yalnızca global nitelikler: <code>id</code>, <code>class</code>, <code>lang</code> vb.).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Varsayılan CSS <code>display</code></strong></td>
+                        <td><code>ruby-base</code> (desteklemeyen tarayıcılarda <code>inline</code> gibi davranır).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kapanış Etiketi</strong></td>
+                        <td>Eski taslaklarda ardından başka bir <code>&lt;rb&gt;</code>, <code>&lt;rt&gt;</code>, <code>&lt;rtc&gt;</code> veya <code>&lt;rp&gt;</code> gelirse kapanış etiketi (<code>&lt;/rb&gt;</code>) isteğe bağlıydı.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WHATWG HTML Durumu</strong></td>
+                        <td><strong>Deprecated / Obsolete</strong> — W3C Validator hata/uyarı üretir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* CSS Ruby Layout Varsayılan Kuralı (Tarihsel) */
+rb {
+    display: ruby-base;
+    white-space: nowrap;
+}</code></pre>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Tarihsel Kullanım ve Modern Kod Örnekleri</h2>
+            <p>
+                Eski yaklaşımda geliştiriciler her bir karakter grubunu <code>&lt;rb&gt;</code> içine alıp sonradan eşleşen
+                <code>&lt;rt&gt;</code> etiketlerini sıralayabiliyordu:
+            </p>
+
+            <pre><code>&lt;!-- ESKİ KULLANIM (Kullanımdan Kaldırıldı) --&gt;
+&lt;ruby&gt;
+    &lt;rb&gt;漢&lt;/rb&gt;&lt;rb&gt;字&lt;/rb&gt;
+    &lt;rt&gt;かん&lt;/rt&gt;&lt;rt&gt;じ&lt;/rt&gt;
+&lt;/ruby&gt;</code></pre>
+
+            <h3>Modern HTML5 Standardı: Doğrudan Metin + `&lt;rt&gt;` + `&lt;rp&gt;`</h3>
+            <p>
+                Günümüzde her taban metin parçasının hemen ardından ilgili <code>&lt;rt&gt;</code> (ruby text) ve eski tarayıcılar için
+                parantez yedekleri olan <code>&lt;rp&gt;</code> (ruby parenthesis) etiketleri yazılır:
+            </p>
+            <pre><code>&lt;!-- MODERN VE GEÇERLİ HTML5 KULLANIMI --&gt;
+&lt;ruby&gt;
+    漢&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;かん&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+    字&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;じ&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;
+
+&lt;!-- Tüm kelimeye tek bir okunuş eklemek için --&gt;
+&lt;ruby&gt;
+    明日&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;あした&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="warning-box">
+                <p><strong>Tarayıcı Tutarsızlığı Sorunu:</strong></p>
+                <p>
+                    <code>&lt;rb&gt;</code> etiketinin ardışık gruplanmış kullanımı (<code>&lt;rb&gt;A&lt;/rb&gt;&lt;rb&gt;B&lt;/rb&gt;&lt;rt&gt;1&lt;/rt&gt;&lt;rt&gt;2&lt;/rt&gt;</code>)
+                    yalnızca Firefox'ta tam olarak beklendiği gibi hizalanıyordu; Chrome, Edge ve Safari bu yapıyı her zaman doğru
+                    eşleştiremediği için hizalama bozuklukları oluşuyordu.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) İpucu:</strong></p>
+                <p>
+                    Ekran okuyucular ve metin kopyalama araçları, taban metnin hemen ardından gelen <code>&lt;rt&gt;</code> yapısını
+                    çok daha tutarlı biçimde okur. Ayrıca <code>&lt;ruby lang="ja"&gt;</code> gibi doğru <code>lang</code> niteliği
+                    eklemek ekran okuyucunun doğru telaffuz motorunu seçmesini sağlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Neden Kullanımdan Kaldırıldı?</strong></p>
+                <p>
+                    HTML ayrıştırıcısı zaten <code>&lt;ruby&gt;</code> içindeki <code>&lt;rt&gt;</code> ve <code>&lt;rp&gt;</code>
+                    dışındaki tüm metin düğümlerini otomatik olarak <em>ruby taban metni</em> olarak algılar. Ekstra bir <code>&lt;rb&gt;</code>
+                    etiketi kodu gereksiz yere uzattığı ve tarayıcılar arasında (özellikle Chromium/WebKit) tutarlı destek görmediği için
+                    WHATWG standardından çıkarıldı. Eğer taban metni CSS ile ayrıca stillendirmeniz gerekirse <code>&lt;span&gt;</code>
+                    kullanabilirsiniz.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #b91c1c;">Eski `&lt;rb&gt;` Kullanımı</h3>
+                    <pre><code>&lt;ruby&gt;
+  &lt;rb&gt;日本&lt;/rb&gt;
+  &lt;rt&gt;にほん&lt;/rt&gt;
+&lt;/ruby&gt;</code></pre>
+                    <small><em>*Gereksiz sarmalayıcı, HTML5 doğrulamasında geçersiz.</em></small>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #15803d;">Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;ruby&gt;
+  日本&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;にほん&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;</code></pre>
+                    <small><em>*Tüm tarayıcılarda %100 uyumlu, sade ve standart.</em></small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

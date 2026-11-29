@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;html&gt; (Root Element / Kök Element) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .dom-tree {
+            font-family: monospace;
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 6px;
+            line-height: 1.5;
+            font-size: 0.9em;
+        }
+
+        .dom-tree .node-root {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .dom-tree .node-child {
+            color: #4ade80;
+        }
+
+        .dom-tree .node-leaf {
+            color: #fbbf24;
+        }
+
+        .dir-box {
+            border: 1px dashed #94a3b8;
+            padding: 12px;
+            border-radius: 4px;
+            background: #f8fafc;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;html&gt; (Root Element / Kök Element) Etiketi Kapsamlı Rehberi</h1>
+            <p>DOM Ağacının Zirvesi, <code>lang</code> ve <code>dir</code> Nitelikleri, XHTML/HTML5 Farkları ve <code>:root</code> CSS İlişkisi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;html&gt;</code> Etiketinin Tanımı, Amacı ve DOM Yapısı</h2>
+            <p>
+                <code>&lt;html&gt;</code> etiketi, bir HTML belgesinin <strong>kök (root) elementidir</strong>.
+                <code>&lt;!DOCTYPE html&gt;</code> bildiriminden hemen sonra gelir ve belgedeki diğer tüm HTML öğelerinin
+                (doğrudan çocukları olan <code>&lt;head&gt;</code> ve <code>&lt;body&gt;</code> dahil) en üst kapsayıcısıdır.
+            </p>
+            <p>
+                JavaScript tarafında bu kök öğeye <code>document.documentElement</code> özelliği ile erişilir. CSS tarafında ise
+                <code>:root</code> sözde sınıfı (pseudo-class) bir HTML belgesinde doğrudan <code>&lt;html&gt;</code> etiketini hedefler
+                ve CSS değişkenlerinin (Custom Properties) ile <code>rem</code> yazı tipi birimlerinin temel referans noktasını oluşturur.
+            </p>
+
+            <div class="demo-container">
+                <h3>Görsel DOM Ağacı: <code>&lt;html&gt;</code> Kök Kapsayıcısı</h3>
+                <div class="dom-tree" role="img" aria-label="HTML belge ağacı: DOCTYPE ardından kök html elementi ve altında head ile body dalları">
+<span style="color:#94a3b8">&lt;!DOCTYPE html&gt;</span>  <span style="color:#64748b">← Standart mod bildirimi (DOM düğümü değil, belge tipi tanımı)</span>
+<span class="node-root">&lt;html lang="tr" dir="ltr"&gt;</span>  <span style="color:#64748b">← Kök Element (document.documentElement / CSS :root)</span>
+ ├── <span class="node-child">&lt;head&gt;</span>
+ │    ├── <span class="node-leaf">&lt;meta charset="UTF-8"&gt;</span>
+ │    └── <span class="node-leaf">&lt;title&gt;Sayfa Başlığı&lt;/title&gt;</span>
+ └── <span class="node-child">&lt;body&gt;</span>
+      ├── <span class="node-leaf">&lt;header&gt;...&lt;/header&gt;</span>
+      └── <span class="node-leaf">&lt;main&gt;...&lt;/main&gt;</span>
+<span class="node-root">&lt;/html&gt;</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;html&gt;</code> etiketi tüm global HTML niteliklerini destekler; ancak uluslararasılaştırma (i18n),
+                erişilebilirlik ve XML uyumluluğu açısından aşağıdaki nitelikler kritik rol oynar:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer Örneği</th>
+                        <th>Açıklama ve Kullanım Durumu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>lang</code></td>
+                        <td><code>"tr"</code>, <code>"en-US"</code>, <code>"de-DE"</code></td>
+                        <td>Belgenin birincil dilini <strong>BCP 47</strong> standardına göre belirtir. Ekran okuyucular, çeviri araçları ve arama motorları için zorunlu kabul edilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>dir</code></td>
+                        <td><code>"ltr"</code>, <code>"rtl"</code>, <code>"auto"</code></td>
+                        <td>Belgenin metin ve yerleşim yönünü belirler. Soldan sağa diller (Türkçe, İngilizce) için <code>ltr</code>, sağdan sola diller (Arapça, İbranice) için <code>rtl</code> kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>xmlns</code></td>
+                        <td><code>"http://www.w3.org/1999/xhtml"</code></td>
+                        <td>XML tabanlı XHTML belgelerinde ad alanı (namespace) tanımlar. Modern <code>text/html</code> HTML5 belgelerinde isteğe bağlıdır ve genellikle yazılmaz.</td>
+                    </tr>
+                    <tr>
+                        <td><code>class</code> / <code>data-*</code></td>
+                        <td><code>class="dark"</code>, <code>data-theme="dark"</code></td>
+                        <td>Tema değiştirme (Dark/Light Mode) veya JS destek tespiti için kök seviyede durum tutmakta yaygın olarak kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>manifest</code></td>
+                        <td><em>[Kullanımdan Kaldırıldı]</em></td>
+                        <td>Eski HTML5 Application Cache (AppCache) özelliği için kullanılırdı. Yerini modern <strong>Service Workers</strong> ve Web App Manifest (<code>&lt;link rel="manifest"&gt;</code>) almıştır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;html&gt; Stili */
+html {
+    display: block;
+    font-size: 16px; /* 1rem = 16px referansı (kullanıcı tarayıcı ayarına göre değişir) */
+}
+
+html:focus {
+    outline: none;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>A. Metin Yönü (<code>dir</code>) Karşılaştırması: LTR vs RTL</h3>
+            <p>
+                Çok dilli uygulamalarda <code>&lt;html lang="ar" dir="rtl"&gt;</code> tanımlandığında yalnızca metin hizalaması değil,
+                CSS Flexbox/Grid akışı, kaydırma çubuğu tarafı ve mantıksal özellikler (<code>margin-inline-start</code> vb.) otomatik olarak tersine döner.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>dir="ltr"</code> ve <code>dir="rtl"</code> Davranışı</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong><code>lang="tr" dir="ltr"</code> (Soldan Sağa):</strong>
+                        <div class="dir-box" lang="tr" dir="ltr">
+                            <strong>Merhaba Dünya!</strong><br>
+                            HTML5 kök elementi metin yönünü belirler. (1, 2, 3)
+                        </div>
+                    </div>
+                    <div class="comparison-col">
+                        <strong><code>lang="ar" dir="rtl"</code> (Sağdan Sola):</strong>
+                        <div class="dir-box" lang="ar" dir="rtl">
+                            <strong>مرحبا بالعالم!</strong><br>
+                            عنصر HTML الجذري يحدد اتجاه النص. (1, 2, 3)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>B. HTML5 vs XHTML Yapısı ve <code>:root</code> Tema Yönetimi</h3>
+            <pre><code>&lt;!-- Modern HTML5 Kök Yapısı (Önerilen) --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="tr" dir="ltr" data-theme="light"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Modern HTML5 Belgesi&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- Eski XHTML 1.0 Strict Yapısı (Artık önerilmez) --&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml" xml:lang="tr" lang="tr"&gt;</code></pre>
+
+            <pre><code>/* CSS :root (html) Üzerinden Tema ve Tipografi Yönetimi */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1e293b;
+    scroll-behavior: smooth; /* Sayfa içi #anchor geçişlerini yumuşatır */
+}
+
+html[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+}</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+
+            <div class="note-box">
+                <p><strong>WCAG 3.1.1 (Sayfa Dili - Düzey A):</strong></p>
+                <p>
+                    <code>&lt;html lang="tr"&gt;</code> tanımlanmadığında NVDA, JAWS veya VoiceOver gibi ekran okuyucular,
+                    kullanıcının işletim sistemi dilini (örneğin İngilizce) kullanarak Türkçe metni yanlış telaffuz eder.
+                    Ayrıca CSS <code>hyphens: auto;</code> (otomatik heceleme) ve <code>&lt;q&gt;</code> tırnak işaretleri de
+                    doğrudan <code>lang</code> niteliğine göre çalışır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong><code>&lt;!DOCTYPE html&gt;</code> ve Quirks Mode Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;html&gt;</code> etiketinin hemen üstünde <code>&lt;!DOCTYPE html&gt;</code> bulunmazsa (veya ondan önce
+                    boşluk/yorum harici bir karakter gelirse), tarayıcı <strong>Quirks Mode (Uyumluluk Kipi)</strong> moduna geçer.
+                    Bu modda CSS kutu modeli (box-model) ve yükseklik hesaplamaları 1990'lardaki eski tarayıcılar gibi bozuk çalışır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kaçınılması Gereken Kök Element Hataları:</strong></p>
+                <p>Kök elementteki küçük bir hata tüm belgenin erişilebilirliğini, tipografisini ve tarayıcı yorumlamasını etkiler.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color:#dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- lang eksik, DOCTYPE yok,
+     html içine doğrudan div konmuş --&gt;
+&lt;html&gt;
+  &lt;div&gt;Merhaba&lt;/div&gt;
+  &lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color:#16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="tr"&gt;
+  &lt;head&gt;...&lt;/head&gt;
+  &lt;body&gt;
+    &lt;div&gt;Merhaba&lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>lang</code> Niteliğini Unutmak veya Yanlış Kod Yazmak:</strong>
+                    Türkçe için <code>lang="turkish"</code> değil, ISO 639-1 kodu olan <code>lang="tr"</code> kullanılmalıdır.
+                </li>
+                <li>
+                    <strong><code>html { font-size: 10px; }</code> ile Kullanıcı Tercihini Ezmek:</strong>
+                    Sabit piksel değeri vermek, görme zorluğu nedeniyle tarayıcı yazı boyutunu büyüten kullanıcıların ayarını geçersiz kılar.
+                    Bunun yerine <code>font-size: 100%;</code> veya varsayılanı korumak erişilebilirlik açısından en doğrusudur.
+                </li>
+                <li>
+                    <strong><code>&lt;html&gt;</code> İçine <code>&lt;head&gt;</code> ve <code>&lt;body&gt;</code> Dışında Eleman Koymak:</strong>
+                    Geçerli bir HTML belgesinde <code>&lt;html&gt;</code> etiketinin yalnızca iki doğrudan çocuğu olmalıdır: önce <code>&lt;head&gt;</code>, ardından <code>&lt;body&gt;</code>.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Tüm Etiketler Kapsamlı Rehber Dizini (Aktif, Deneysel &amp; Eski)</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 36px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .top-links a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .top-links a:hover {
+            text-decoration: underline;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0 28px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 240px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-exp {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-dep {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #1e293b;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: #3498db;
+            background: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .card code {
+            background: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.92em;
+            font-weight: 600;
+        }
+
+        .card small {
+            display: block;
+            color: #64748b;
+            margin-top: 4px;
+            font-size: 0.82em;
+        }
+
+        .card.deprecated {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .card.experimental {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .stats {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top-links">
+            <a href="../css/index.html">CSS Rehberlerine Git &rarr;</a>
+        </div>
+        <h1>HTML5 Tüm Etiketler Kapsamlı Rehber Dizini</h1>
+        <p>Aktif HTML5 standart elementleri, yabancı ad alanı elementleri (&lt;svg&gt;, &lt;math&gt;), özel elementler, deneysel öneriler ve kullanımdan kaldırılmış eski HTML etiketlerinin tamamı.</p>
+    </header>
+
+    <main>
+        <div class="stats">
+            <strong>Toplam 145 Rehber Dosyası</strong> (mevcut 7 temel rehber + 138 yeni rehber) — Aşağıdaki kutudan etiket adına göre anında filtreleyebilirsiniz.
+        </div>
+
+        <search class="search-bar">
+            <input type="search" id="tagFilter" placeholder="Etiket ara (ör. form, dialog, marquee, svg, meta)..." aria-label="HTML etiketi ara">
+        </search>
+
+        <section>
+            <h2>1. Kök ve Belge Üstverisi (Root &amp; Metadata) <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="html.html"><code>&lt;html&gt;</code><small>Kök element</small></a>
+                <a class="card" href="head.html"><code>&lt;head&gt;</code><small>Belge üstverisi</small></a>
+                <a class="card" href="title.html"><code>&lt;title&gt;</code><small>Belge başlığı</small></a>
+                <a class="card" href="base.html"><code>&lt;base&gt;</code><small>Temel URL ve hedef</small></a>
+                <a class="card" href="link-tag.html"><code>&lt;link&gt;</code><small>Harici kaynak bağlantısı</small></a>
+                <a class="card" href="meta.html"><code>&lt;meta&gt;</code><small>Üstveri etiketleri</small></a>
+                <a class="card" href="style.html"><code>&lt;style&gt;</code><small>Belge içi CSS</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Bölümleme ve Semantik Yapı <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="body.html"><code>&lt;body&gt;</code><small>Belge gövdesi</small></a>
+                <a class="card" href="header.html"><code>&lt;header&gt;</code><small>Üst bilgi bölümü</small></a>
+                <a class="card" href="footer.html"><code>&lt;footer&gt;</code><small>Alt bilgi bölümü</small></a>
+                <a class="card" href="main.html"><code>&lt;main&gt;</code><small>Ana içerik</small></a>
+                <a class="card" href="nav.html"><code>&lt;nav&gt;</code><small>Gezinme bağlantıları</small></a>
+                <a class="card" href="section.html"><code>&lt;section&gt;</code><small>Tematik bölüm</small></a>
+                <a class="card" href="article.html"><code>&lt;article&gt;</code><small>Bağımsız içerik</small></a>
+                <a class="card" href="aside.html"><code>&lt;aside&gt;</code><small>Yan içerik</small></a>
+                <a class="card" href="heading.html"><code>&lt;h1&gt;–&lt;h6&gt;</code><small>Başlık seviyeleri</small></a>
+                <a class="card" href="hgroup.html"><code>&lt;hgroup&gt;</code><small>Başlık grubu</small></a>
+                <a class="card" href="address.html"><code>&lt;address&gt;</code><small>İletişim bilgileri</small></a>
+                <a class="card" href="search.html"><code>&lt;search&gt;</code><small>Arama / filtre bölümü</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Metin İçeriği ve Listeler <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="paragraph.html"><code>&lt;p&gt;</code><small>Paragraf</small></a>
+                <a class="card" href="hr.html"><code>&lt;hr&gt;</code><small>Tematik ayırıcı çizgi</small></a>
+                <a class="card" href="pre.html"><code>&lt;pre&gt;</code><small>Önceden biçimlendirilmiş metin</small></a>
+                <a class="card" href="blockquote.html"><code>&lt;blockquote&gt;</code><small>Blok alıntı</small></a>
+                <a class="card" href="div.html"><code>&lt;div&gt;</code><small>Genel blok kapsayıcı</small></a>
+                <a class="card" href="ol.html"><code>&lt;ol&gt;</code><small>Sıralı liste</small></a>
+                <a class="card" href="ul.html"><code>&lt;ul&gt;</code><small>Sırasız liste</small></a>
+                <a class="card" href="li.html"><code>&lt;li&gt;</code><small>Liste öğesi</small></a>
+                <a class="card" href="menu.html"><code>&lt;menu&gt;</code><small>Etkileşimli komut listesi</small></a>
+                <a class="card" href="dl.html"><code>&lt;dl&gt;</code><small>Tanım listesi</small></a>
+                <a class="card" href="dt.html"><code>&lt;dt&gt;</code><small>Tanım terimi</small></a>
+                <a class="card" href="dd.html"><code>&lt;dd&gt;</code><small>Tanım açıklaması</small></a>
+                <a class="card" href="figure.html"><code>&lt;figure&gt;</code><small>Bağımsız medya/kod bloğu</small></a>
+                <a class="card" href="figcaption.html"><code>&lt;figcaption&gt;</code><small>Figure açıklaması</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Satır İçi Metin Anlambilimi ve Düzenlemeler <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="link.html"><code>&lt;a&gt;</code><small>Bağlantı (Anchor)</small></a>
+                <a class="card" href="abbr.html"><code>&lt;abbr&gt;</code><small>Kısaltma</small></a>
+                <a class="card" href="b.html"><code>&lt;b&gt;</code><small>Dikkat çekici kalın metin</small></a>
+                <a class="card" href="bdi.html"><code>&lt;bdi&gt;</code><small>Yön izolasyonu</small></a>
+                <a class="card" href="bdo.html"><code>&lt;bdo&gt;</code><small>Metin yönü geçersiz kılma</small></a>
+                <a class="card" href="br.html"><code>&lt;br&gt;</code><small>Satır sonu</small></a>
+                <a class="card" href="cite.html"><code>&lt;cite&gt;</code><small>Eser başlığı referansı</small></a>
+                <a class="card" href="code.html"><code>&lt;code&gt;</code><small>Satır içi kod</small></a>
+                <a class="card" href="data.html"><code>&lt;data&gt;</code><small>Makine okunabilir veri</small></a>
+                <a class="card" href="dfn.html"><code>&lt;dfn&gt;</code><small>Tanımlanan terim</small></a>
+                <a class="card" href="em.html"><code>&lt;em&gt;</code><small>Vurgulu metin</small></a>
+                <a class="card" href="i.html"><code>&lt;i&gt;</code><small>Alternatif ses / terim</small></a>
+                <a class="card" href="kbd.html"><code>&lt;kbd&gt;</code><small>Klavye girdisi</small></a>
+                <a class="card" href="mark.html"><code>&lt;mark&gt;</code><small>İşaretli vurgu</small></a>
+                <a class="card" href="q.html"><code>&lt;q&gt;</code><small>Satır içi kısa alıntı</small></a>
+                <a class="card" href="ruby.html"><code>&lt;ruby&gt;</code><small>Ruby telaffuz açıklaması</small></a>
+                <a class="card" href="rt.html"><code>&lt;rt&gt;</code><small>Ruby telaffuz metni</small></a>
+                <a class="card" href="rp.html"><code>&lt;rp&gt;</code><small>Ruby yedek parantez</small></a>
+                <a class="card" href="s.html"><code>&lt;s&gt;</code><small>Geçersiz/üstü çizili metin</small></a>
+                <a class="card" href="samp.html"><code>&lt;samp&gt;</code><small>Program çıktısı</small></a>
+                <a class="card" href="small.html"><code>&lt;small&gt;</code><small>Yan not / telif metni</small></a>
+                <a class="card" href="span.html"><code>&lt;span&gt;</code><small>Satır içi kapsayıcı</small></a>
+                <a class="card" href="strong.html"><code>&lt;strong&gt;</code><small>Güçlü önem</small></a>
+                <a class="card" href="sub.html"><code>&lt;sub&gt;</code><small>Alt simge</small></a>
+                <a class="card" href="sup.html"><code>&lt;sup&gt;</code><small>Üst simge</small></a>
+                <a class="card" href="time.html"><code>&lt;time&gt;</code><small>Tarih ve saat</small></a>
+                <a class="card" href="u.html"><code>&lt;u&gt;</code><small>Metinsel olmayan açıklama</small></a>
+                <a class="card" href="var.html"><code>&lt;var&gt;</code><small>Değişken</small></a>
+                <a class="card" href="wbr.html"><code>&lt;wbr&gt;</code><small>İsteğe bağlı satır kırma</small></a>
+                <a class="card" href="del.html"><code>&lt;del&gt;</code><small>Silinen metin</small></a>
+                <a class="card" href="ins.html"><code>&lt;ins&gt;</code><small>Eklenen metin</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Görsel, Medya, Gömülü İçerik ve Betikler <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="image.html"><code>&lt;img&gt;</code><small>Görsel</small></a>
+                <a class="card" href="map.html"><code>&lt;map&gt;</code><small>Görsel haritası</small></a>
+                <a class="card" href="area.html"><code>&lt;area&gt;</code><small>Harita tıklama alanı</small></a>
+                <a class="card" href="audio.html"><code>&lt;audio&gt;</code><small>Ses oynatıcı</small></a>
+                <a class="card" href="video.html"><code>&lt;video&gt;</code><small>Video oynatıcı</small></a>
+                <a class="card" href="track.html"><code>&lt;track&gt;</code><small>Altyazı / zamanlı metin</small></a>
+                <a class="card" href="picture.html"><code>&lt;picture&gt;</code><small>Duyarlı görsel kapsayıcı</small></a>
+                <a class="card" href="source.html"><code>&lt;source&gt;</code><small>Alternatif medya kaynağı</small></a>
+                <a class="card" href="iframe.html"><code>&lt;iframe&gt;</code><small>Gömülü çerçeve</small></a>
+                <a class="card" href="embed.html"><code>&lt;embed&gt;</code><small>Harici içerik gömme</small></a>
+                <a class="card" href="object.html"><code>&lt;object&gt;</code><small>Harici nesne / PDF</small></a>
+                <a class="card" href="canvas.html"><code>&lt;canvas&gt;</code><small>2D/WebGL çizim tuvali</small></a>
+                <a class="card" href="script.html"><code>&lt;script&gt;</code><small>JavaScript betiği</small></a>
+                <a class="card" href="noscript.html"><code>&lt;noscript&gt;</code><small>JS kapalıyken yedek</small></a>
+                <a class="card" href="svg.html"><code>&lt;svg&gt;</code><small>Vektör grafik (SVG)</small></a>
+                <a class="card" href="math.html"><code>&lt;math&gt;</code><small>Matematik formülleri (MathML)</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Tablolar <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="table.html"><code>&lt;table&gt;</code><small>Veri tablosu</small></a>
+                <a class="card" href="caption.html"><code>&lt;caption&gt;</code><small>Tablo başlığı</small></a>
+                <a class="card" href="colgroup.html"><code>&lt;colgroup&gt;</code><small>Sütun grubu</small></a>
+                <a class="card" href="col.html"><code>&lt;col&gt;</code><small>Tekil sütun</small></a>
+                <a class="card" href="thead.html"><code>&lt;thead&gt;</code><small>Tablo üst başlığı</small></a>
+                <a class="card" href="tbody.html"><code>&lt;tbody&gt;</code><small>Tablo gövdesi</small></a>
+                <a class="card" href="tfoot.html"><code>&lt;tfoot&gt;</code><small>Tablo alt toplamı</small></a>
+                <a class="card" href="tr.html"><code>&lt;tr&gt;</code><small>Tablo satırı</small></a>
+                <a class="card" href="th.html"><code>&lt;th&gt;</code><small>Başlık hücresi</small></a>
+                <a class="card" href="td.html"><code>&lt;td&gt;</code><small>Veri hücresi</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Formlar <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="form.html"><code>&lt;form&gt;</code><small>Form kapsayıcısı</small></a>
+                <a class="card" href="input.html"><code>&lt;input&gt;</code><small>Çok amaçlı veri girişi</small></a>
+                <a class="card" href="label.html"><code>&lt;label&gt;</code><small>Form etiketi</small></a>
+                <a class="card" href="button.html"><code>&lt;button&gt;</code><small>Düğme</small></a>
+                <a class="card" href="select.html"><code>&lt;select&gt;</code><small>Açılır seçim listesi</small></a>
+                <a class="card" href="optgroup.html"><code>&lt;optgroup&gt;</code><small>Seçenek grubu</small></a>
+                <a class="card" href="option.html"><code>&lt;option&gt;</code><small>Seçenek</small></a>
+                <a class="card" href="textarea.html"><code>&lt;textarea&gt;</code><small>Çok satırlı metin alanı</small></a>
+                <a class="card" href="datalist.html"><code>&lt;datalist&gt;</code><small>Otomatik öneri listesi</small></a>
+                <a class="card" href="fieldset.html"><code>&lt;fieldset&gt;</code><small>Form alanı grubu</small></a>
+                <a class="card" href="legend.html"><code>&lt;legend&gt;</code><small>Fieldset başlığı</small></a>
+                <a class="card" href="output.html"><code>&lt;output&gt;</code><small>Hesaplama çıktısı</small></a>
+                <a class="card" href="progress.html"><code>&lt;progress&gt;</code><small>İlerleme çubuğu</small></a>
+                <a class="card" href="meter.html"><code>&lt;meter&gt;</code><small>Skaler ölçüm göstergesi</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Etkileşimli Elementler ve Web Bileşenleri <span class="badge badge-active">Aktif</span></h2>
+            <div class="grid">
+                <a class="card" href="details.html"><code>&lt;details&gt;</code><small>Açılır-kapanır akordeon</small></a>
+                <a class="card" href="summary.html"><code>&lt;summary&gt;</code><small>Details başlığı</small></a>
+                <a class="card" href="dialog.html"><code>&lt;dialog&gt;</code><small>Yerleşik modal pencere</small></a>
+                <a class="card" href="slot.html"><code>&lt;slot&gt;</code><small>Shadow DOM yuvası</small></a>
+                <a class="card" href="template.html"><code>&lt;template&gt;</code><small>Atıl HTML şablonu</small></a>
+                <a class="card" href="custom-elements.html"><code>&lt;custom-element&gt;</code><small>Özel Elementler API</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Deneysel ve Yeni Önerilen Elementler <span class="badge badge-exp">Deneysel</span></h2>
+            <div class="grid">
+                <a class="card experimental" href="selectedcontent.html"><code>&lt;selectedcontent&gt;</code><small>Özelleştirilebilir select</small></a>
+                <a class="card experimental" href="fencedframe.html"><code>&lt;fencedframe&gt;</code><small>Gizlilik odaklı izole çerçeve</small></a>
+                <a class="card experimental" href="permission.html"><code>&lt;permission&gt;</code><small>Sayfa içi izin butonu</small></a>
+                <a class="card experimental" href="model.html"><code>&lt;model&gt;</code><small>Doğrudan 3B model gömme</small></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Kullanımdan Kaldırılan Eski Elementler <span class="badge badge-dep">Deprecated / Obsolete</span></h2>
+            <div class="grid">
+                <a class="card deprecated" href="acronym.html"><code>&lt;acronym&gt;</code><small>Yerine &lt;abbr&gt;</small></a>
+                <a class="card deprecated" href="applet.html"><code>&lt;applet&gt;</code><small>Eski Java Applet</small></a>
+                <a class="card deprecated" href="basefont.html"><code>&lt;basefont&gt;</code><small>Yerine CSS font</small></a>
+                <a class="card deprecated" href="bgsound.html"><code>&lt;bgsound&gt;</code><small>Yerine &lt;audio&gt;</small></a>
+                <a class="card deprecated" href="big.html"><code>&lt;big&gt;</code><small>Yerine CSS font-size</small></a>
+                <a class="card deprecated" href="blink.html"><code>&lt;blink&gt;</code><small>Yanıp sönen metin</small></a>
+                <a class="card deprecated" href="center.html"><code>&lt;center&gt;</code><small>Yerine CSS hizalama</small></a>
+                <a class="card deprecated" href="dir.html"><code>&lt;dir&gt;</code><small>Yerine &lt;ul&gt;</small></a>
+                <a class="card deprecated" href="font.html"><code>&lt;font&gt;</code><small>Yerine CSS tipografi</small></a>
+                <a class="card deprecated" href="frame.html"><code>&lt;frame&gt;</code><small>Yerine &lt;iframe&gt;</small></a>
+                <a class="card deprecated" href="frameset.html"><code>&lt;frameset&gt;</code><small>Yerine CSS Grid/Flex</small></a>
+                <a class="card deprecated" href="image-deprecated.html"><code>&lt;image&gt;</code><small>Yerine &lt;img&gt;</small></a>
+                <a class="card deprecated" href="isindex.html"><code>&lt;isindex&gt;</code><small>Yerine &lt;form&gt;+&lt;input&gt;</small></a>
+                <a class="card deprecated" href="keygen.html"><code>&lt;keygen&gt;</code><small>Yerine Web Crypto API</small></a>
+                <a class="card deprecated" href="listing.html"><code>&lt;listing&gt;</code><small>Yerine &lt;pre&gt;&lt;code&gt;</small></a>
+                <a class="card deprecated" href="marquee.html"><code>&lt;marquee&gt;</code><small>Yerine CSS @keyframes</small></a>
+                <a class="card deprecated" href="menuitem.html"><code>&lt;menuitem&gt;</code><small>Kaldırılan bağlam menüsü</small></a>
+                <a class="card deprecated" href="multicol.html"><code>&lt;multicol&gt;</code><small>Yerine CSS columns</small></a>
+                <a class="card deprecated" href="nextid.html"><code>&lt;nextid&gt;</code><small>Tarihi NeXT etiketi</small></a>
+                <a class="card deprecated" href="nobr.html"><code>&lt;nobr&gt;</code><small>Yerine white-space: nowrap</small></a>
+                <a class="card deprecated" href="noembed.html"><code>&lt;noembed&gt;</code><small>Yerine &lt;object&gt; yedeği</small></a>
+                <a class="card deprecated" href="noframes.html"><code>&lt;noframes&gt;</code><small>Frameset yedeği</small></a>
+                <a class="card deprecated" href="param.html"><code>&lt;param&gt;</code><small>Eski object parametresi</small></a>
+                <a class="card deprecated" href="plaintext.html"><code>&lt;plaintext&gt;</code><small>Yerine &lt;pre&gt;</small></a>
+                <a class="card deprecated" href="portal.html"><code>&lt;portal&gt;</code><small>Yerine View Transitions</small></a>
+                <a class="card deprecated" href="rb.html"><code>&lt;rb&gt;</code><small>Eski ruby tabanı</small></a>
+                <a class="card deprecated" href="rtc.html"><code>&lt;rtc&gt;</code><small>Eski ruby kapsayıcısı</small></a>
+                <a class="card deprecated" href="spacer.html"><code>&lt;spacer&gt;</code><small>Yerine CSS margin/gap</small></a>
+                <a class="card deprecated" href="strike.html"><code>&lt;strike&gt;</code><small>Yerine &lt;s&gt; / &lt;del&gt;</small></a>
+                <a class="card deprecated" href="tt.html"><code>&lt;tt&gt;</code><small>Yerine &lt;code&gt; / monospace</small></a>
+                <a class="card deprecated" href="xmp.html"><code>&lt;xmp&gt;</code><small>Yerine &lt;pre&gt;&lt;code&gt;</small></a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const input = document.getElementById('tagFilter');
+        const cards = document.querySelectorAll('.card');
+        input.addEventListener('input', () => {
+            const q = input.value.trim().toLowerCase();
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.classList.toggle('hidden', q !== '' && !text.includes(q));
+            });
+        });
+    </script>
+</body>
+
+</html>

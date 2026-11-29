@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;aside&gt; (Aside / Yan İçerik) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Aside Demo Stilleri */
+        .demo-page-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .demo-main-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .demo-sidebar-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #3498db;
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 0.92em;
+        }
+
+        .demo-pullquote {
+            background: #f0fdf4;
+            border-left: 4px solid #16a085;
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-style: italic;
+            color: #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;aside&gt; (Yan İçerik) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tamamlayıcı İçerik Mimarisi, Complementary Landmark Rolü, Makale İçi ve Sayfa Düzeyi Kullanım Farkları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;aside&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;aside&gt;</code> etiketi, dokümanın ana içeriğiyle <strong>dolaylı olarak ilişkili (tangentially related)</strong> olan, ana akıştan çıkarıldığında bile asıl içeriğin anlamını bozmayan tamamlayıcı içerik bölümlerini temsil eder.
+            </p>
+            <p>
+                Görsel olarak çoğu zaman bir kenar çubuğu (sidebar) veya bilgi kutusu (callout box) şeklinde tasarlansa da <code>&lt;aside&gt;</code> bir konum/yerleşim etiketi değil, <strong>anlamsal (semantik)</strong> bir etikettir. Sayfanın sağında, solunda veya makale paragraflarının tam ortasında yer alabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Makale İçi Bilgi Kutusu ve Sayfa Düzeyi Kenar Çubuğu</h3>
+                <div class="demo-page-layout">
+                    <article class="demo-main-box">
+                        <h4 style="margin-top: 0; color: #2c3e50;">Web Erişilebilirliği ve Landmarklar</h4>
+                        <p style="margin-bottom: 10px;">
+                            Landmark bölgeleri, ekran okuyucu kullanıcılarının tek bir kısayol tuşuyla sayfanın ana bölümleri arasında atlamasını sağlar.
+                        </p>
+                        <aside class="demo-pullquote" aria-label="Öne çıkan bilgi">
+                            "İyi etiketlenmiş bir sayfa, klavye ve ekran okuyucu kullanıcıları için harita işlevi görür."
+                        </aside>
+                        <p style="margin-bottom: 0;">
+                            Yukarıdaki alıntı kutusu makalenin içine yerleştirilmiş bir <code>&lt;aside&gt;</code> örneğidir.
+                        </p>
+                    </article>
+
+                    <aside class="demo-sidebar-box" aria-label="İlgili Makaleler">
+                        <h4 style="margin-top: 0; color: #2980b9;">İlgili Rehberler</h4>
+                        <ul style="padding-left: 18px; margin: 0;">
+                            <li>&lt;article&gt; Rehberi</li>
+                            <li>&lt;section&gt; Kullanımı</li>
+                            <li>ARIA Landmark Kuralları</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;aside&gt;</code> yalnızca global HTML niteliklerini alır. Özellikle birden fazla <code>&lt;aside&gt;</code> içeren sayfalarda erişilebilirlik nitelikleri kritik önem taşır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Görevi</th>
+                        <th>Ne Zaman Zorunlu/Önerilir?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>aria-label</code></td>
+                        <td>Yan içerik bölgesine görünmeyen açıklayıcı ad verir.</td>
+                        <td>Sayfada birden fazla <code>&lt;aside&gt;</code> olduğunda veya içinde görünür başlık bulunmadığında.</td>
+                    </tr>
+                    <tr>
+                        <td><code>aria-labelledby</code></td>
+                        <td>İçerideki bir başlığın <code>id</code> değerini bölge adı olarak bağlar.</td>
+                        <td><code>&lt;aside&gt;</code> içinde zaten <code>&lt;h2 id="ilgili"&gt;</code> gibi görünür bir başlık varsa (en iyi pratik).</td>
+                    </tr>
+                    <tr>
+                        <td><code>id</code> / <code>class</code></td>
+                        <td>CSS yerleşimi ve sayfa içi hedefler</td>
+                        <td>Grid/Flexbox düzeninde kenar çubuğunu konumlandırmak için kullanılır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;aside&gt; Stili */
+aside {
+    display: block;
+}</code></pre>
+            <p>
+                Tarayıcılar <code>&lt;aside&gt;</code> etiketini otomatik olarak sağa veya sola yaslamaz! Yan sütun görünümü tamamen CSS Grid veya Flexbox ile verilir.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: Makale İçi vs Makale Dışı</h2>
+            <p>
+                <code>&lt;aside&gt;</code> etiketinin anlamsal kapsamı, DOM ağacında nerede bulunduğuna göre değişir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Konum</th>
+                        <th>Anlamsal İlişki</th>
+                        <th>Örnek İçerikler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong><code>&lt;article&gt;</code> içinde</strong></td>
+                        <td>Sadece o makaleyle dolaylı olarak ilgilidir.</td>
+                        <td>Terimler sözlüğü (glossary), önemli alıntı (pull-quote), yazar kısa biyografisi, makaleye özel not kutusu.</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>&lt;article&gt;</code> dışında (sayfa düzeyi)</strong></td>
+                        <td>Tüm web sitesi veya sayfa geneliyle ilgilidir.</td>
+                        <td>Kenar çubuğu (sidebar), popüler yazılar listesi, bülten kayıt kutusu, reklam alanları, ikincil navigasyon.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Kod Örneği: Her İki Kapsamın Birlikte Kullanımı</h3>
+            <pre><code>&lt;div class="page-grid"&gt;
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h1&gt;HTTP/3 ve QUIC Protokolü&lt;/h1&gt;
+            &lt;p&gt;HTTP/3, TCP yerine UDP tabanlı QUIC protokolünü kullanır...&lt;/p&gt;
+
+            &lt;!-- Makale içi aside: Makaledeki bir terimi açıklar --&gt;
+            &lt;aside aria-labelledby="quic-sozluk"&gt;
+                &lt;h2 id="quic-sozluk"&gt;Kısa Sözlük: QUIC Nedir?&lt;/h2&gt;
+                &lt;p&gt;Google tarafından geliştirilen, düşük gecikmeli çoklu akış taşıma protokolüdür.&lt;/p&gt;
+            &lt;/aside&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+
+    &lt;!-- Sayfa düzeyi aside: Genel site kenar çubuğu --&gt;
+    &lt;aside aria-labelledby="populer-baslik"&gt;
+        &lt;h2 id="populer-baslik"&gt;Haftanın Popüler Yazıları&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="/dns-rehberi"&gt;DNS Nasıl Çalışır?&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/tls-1-3"&gt;TLS 1.3 El Sıkışma Süreci&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <div class="note-box">
+                <p><strong>Örtük ARIA Landmark Rolü: <code>role="complementary"</code></strong></p>
+                <p>
+                    <code>&lt;aside&gt;</code> etiketi, tarayıcıların erişilebilirlik ağacında otomatik olarak <strong><code>complementary</code> (tamamlayıcı)</strong> landmark rolüne eşlenir. Bu sayede ekran okuyucu kullanıcıları "Tamamlayıcı bölgeler" listesinde doğrudan kenar çubuklarına atlayabilir veya onları kolayca pas geçebilir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>İç İçe Yerleşimde Landmark Davranışı:</strong></p>
+                <p>
+                    Bir <code>&lt;aside&gt;</code> elemanı <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;nav&gt;</code> veya <code>&lt;section&gt;</code> içine yerleştirildiğinde ve erişilebilir bir adı (<code>aria-label</code> / <code>aria-labelledby</code>) yoksa, modern ARIA-in-HTML kurallarına göre <strong>genel bir kapsayıcıya (<code>generic</code>)</strong> düşebilir. Önemli bir yan bilgi kutusunun landmark olarak kalmasını istiyorsanız mutlaka <code>aria-labelledby</code> veya <code>aria-label</code> ekleyin.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>SEO Etkisi:</strong> Arama motorları <code>&lt;aside&gt;</code> içindeki bağlantı ve reklam metinlerini ana içerikten (<code>&lt;main&gt;</code> / <code>&lt;article&gt;</code>) daha düşük ağırlıkla değerlendirerek sayfanın asıl konusunu daha net anlar.</li>
+                <li><strong>Tarayıcı Desteği:</strong> Tüm modern tarayıcılarda %100 desteklenir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> Parantez içi açıklamaları veya makalenin anlaşılması için <em>zorunlu</em> olan ana adımları <code>&lt;aside&gt;</code> içine koymak yanlıştır. Ana metinden çıkarıldığında anlam bozuluyorsa o içerik <code>&lt;aside&gt;</code> değildir.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #dc2626;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- Görsel olarak sağda diye ana formu aside yapmak --&gt;
+&lt;aside&gt;
+    &lt;h1&gt;Ödeme Bilgileri&lt;/h1&gt;
+    &lt;form&gt;...&lt;/form&gt;
+&lt;/aside&gt;
+
+&lt;!-- Etiketsiz birden fazla aside --&gt;
+&lt;aside&gt;...&lt;/aside&gt;
+&lt;aside&gt;...&lt;/aside&gt;</code></pre>
+                    <p><small>Ödeme sayfasının asıl amacı olan form <code>&lt;main&gt;</code> içinde olmalıdır. Ayrıca etiketsiz birden fazla <code>&lt;aside&gt;</code> ekran okuyucuda ayırt edilemez.</small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #16a34a;">Doğru Kullanım</h3>
+                    <pre><code>&lt;main&gt;
+    &lt;h1&gt;Ödeme Bilgileri&lt;/h1&gt;
+    &lt;form&gt;...&lt;/form&gt;
+&lt;/main&gt;
+
+&lt;aside aria-label="Sepet Özeti"&gt;...&lt;/aside&gt;
+&lt;aside aria-label="Kampanyalar"&gt;...&lt;/aside&gt;</code></pre>
+                    <p><small>Ana görev <code>&lt;main&gt;</code> içinde kalır; yardımcı paneller benzersiz <code>aria-label</code> değerleriyle tanımlanır.</small></p>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>&lt;aside&gt;</code> Etiketini <code>&lt;main&gt;</code> İçine Körlemesine Koymak:</strong> Tüm siteyi ilgilendiren genel kenar çubukları <code>&lt;main&gt;</code> dışında (kardeş eleman olarak) yer almalıdır. Yalnızca o sayfanın ana içeriğine özgü tamamlayıcı bilgiler <code>&lt;main&gt;</code> içinde olabilir.</li>
+                <li><strong>Sadece "Sağ Sütun" Anlamında Kullanmak:</strong> Eğer sağ sütundaki içerik ana akışın devamıysa <code>&lt;div&gt;</code> veya <code>&lt;section&gt;</code> kullanın; <code>&lt;aside&gt;</code> konum değil anlam bildirir.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

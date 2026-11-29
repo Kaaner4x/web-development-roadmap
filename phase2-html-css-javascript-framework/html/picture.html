@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;picture&gt; (Responsive Image Container / Duyarlı Görsel Kapsayıcı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .picture-demo-frame {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.8em;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;picture&gt; (Duyarlı Görsel Kapsayıcı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Art Direction (Sanat Yönetimi), Yeni Nesil Formatlar (AVIF / WebP), Koyu Tema Desteği ve Güvenli Fallback Mimarisi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;picture&gt;` Etiketinin Tanımı ve Temel Amacı</h2>
+            <p>
+                <code>&lt;picture&gt;</code> etiketi, sıfır veya daha fazla <code>&lt;source&gt;</code> öğesi ile
+                <strong>zorunlu bir adet <code>&lt;img&gt;</code></strong> öğesini içine alan bir görsel kapsayıcıdır.
+                Tarayıcıya cihazın ekran boyutuna, piksel yoğunluğuna (Retina/HiDPI), tercih edilen renk temasına veya
+                desteklediği görsel formatlarına (AVIF, WebP vb.) göre <strong>en uygun tek bir görseli seçip indirme</strong> olanağı tanır.
+            </p>
+            <p>
+                Tarayıcı, <code>&lt;picture&gt;</code> içindeki <code>&lt;source&gt;</code> etiketlerini <strong>yukarıdan aşağıya sırayla</strong>
+                değerlendirir. Koşulları eşleşen <em>ilk</em> <code>&lt;source&gt;</code> kaynağını yükler ve diğerlerini tamamen yok sayar.
+                Hiçbir <code>&lt;source&gt;</code> eşleşmezse veya tarayıcı <code>&lt;picture&gt;</code> desteğine sahip değilse, en sondaki
+                <code>&lt;img&gt;</code> etiketi yedek (fallback) olarak devreye girer.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Ekran Genişliğine Göre Art Direction</h3>
+                <p>
+                    Tarayıcı penceresini <strong>700px</strong> altına daraltıp genişleterek <code>&lt;picture&gt;</code> etiketinin
+                    farklı en-boy oranına sahip görseller arasında anında nasıl geçiş yaptığını gözlemleyin:
+                </p>
+                <picture>
+                    <source media="(min-width: 700px)" srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 220'%3E%3Crect width='800' height='220' fill='%230ea5e9'/%3E%3Ctext x='400' y='95' font-family='sans-serif' font-size='32' font-weight='bold' fill='white' text-anchor='middle'%3EMasa%C3%BCst%C3%BC Geni%C5%9F Banner (800x220)%3C/text%3E%3Ctext x='400' y='140' font-family='sans-serif' font-size='18' fill='%23e0f2fe' text-anchor='middle'%3Emedia=&quot;(min-width: 700px)&quot; e%C5%9Fle%C5%9Fti%3C/text%3E%3C/svg%3E">
+                    <img class="picture-demo-frame" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'%3E%3Crect width='400' height='260' fill='%2310b981'/%3E%3Ctext x='200' y='115' font-family='sans-serif' font-size='24' font-weight='bold' fill='white' text-anchor='middle'%3EMobil Kare/Dikey K%C4%B1rpma%3C/text%3E%3Ctext x='200' y='155' font-family='sans-serif' font-size='16' fill='%23d1fae5' text-anchor='middle'%3EVarsay%C4%B1lan &lt;img&gt; (400x260) y%C3%BCklendi%3C/text%3E%3C/svg%3E" alt="Ekran genişliğine göre değişen duyarlı örnek görsel" width="800" height="220">
+                </picture>
+            </div>
+        </section>
+
+        <section id="yapisi-ve-stiller">
+            <h2>2. İç Yapısı, Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;picture&gt;</code> etiketinin kendisine özgü (element-specific) bir HTML niteliği yoktur; yalnızca
+                <code>id</code>, <code>class</code>, <code>style</code> gibi <strong>Global Nitelikleri (Global Attributes)</strong> kabul eder.
+                Tüm görsel seçim kuralları içindeki <code>&lt;source&gt;</code> ve <code>&lt;img&gt;</code> öğeleri üzerinden tanımlanır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İç Öğe</th>
+                        <th>Zorunluluk</th>
+                        <th>Görevi ve Sorumluluğu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;source&gt;</code></td>
+                        <td>İsteğe bağlı (0 veya daha fazla)</td>
+                        <td><code>srcset</code>, <code>sizes</code>, <code>media</code> ve <code>type</code> nitelikleriyle alternatif görsel adaylarını tanımlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;img&gt;</code></td>
+                        <td><strong>Zorunlu (1 adet, en sonda)</strong></td>
+                        <td>Görselin gerçekten çizildiği (render) elemandır. <code>alt</code>, <code>width</code>, <code>height</code>, <code>loading</code>, <code>decoding</code> ve CSS stilleri bu öğeye verilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tarayıcı Varsayılan Davranışı */
+picture {
+    display: contents; /* veya inline; kendi başına görsel bir kutu oluşturmaz */
+}
+
+/* CSS stilleri &lt;picture&gt; yerine doğrudan içindeki &lt;img&gt; etiketine uygulanmalıdır */
+picture img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}</code></pre>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları</h2>
+
+            <h3>Senaryo A: Modern Görsel Formatları (AVIF &rarr; WebP &rarr; JPEG)</h3>
+            <p>
+                AVIF ve WebP formatları, geleneksel JPEG/PNG dosyalarına göre %30 ile %60 arasında daha küçük dosya boyutu sunar.
+                <code>&lt;picture&gt;</code> ile tarayıcıya en modern formattan en eskiye doğru güvenli bir kademeli geçiş (progressive enhancement) sunabilirsiniz:
+            </p>
+            <pre><code>&lt;picture&gt;
+    &lt;!-- 1. Tercih: En yüksek sıkıştırma (AVIF) --&gt;
+    &lt;source srcset="hero.avif" type="image/avif"&gt;
+    &lt;!-- 2. Tercih: Geniş modern destek (WebP) --&gt;
+    &lt;source srcset="hero.webp" type="image/webp"&gt;
+    &lt;!-- 3. Yedek: Tüm tarayıcılar için garantili JPEG --&gt;
+    &lt;img src="hero.jpg" alt="Dağ zirvesinde gün doğumu" width="1200" height="630" loading="eager"&gt;
+&lt;/picture&gt;</code></pre>
+
+            <h3>Senaryo B: Art Direction (Farklı Ekranlara Farklı Kırpma)</h3>
+            <p>
+                Masaüstünde geniş yatay bir manzara fotoğrafı harika görünürken, mobil ekranda aynı fotoğraf küçülünce ana özne seçilemez hale gelir.
+                Art direction ile mobil kullanıcılara konuya yakınlaştırılmış dikey bir kırpma sunulabilir:
+            </p>
+            <pre><code>&lt;picture&gt;
+    &lt;source media="(min-width: 1024px)" srcset="urun-genis-16x9.webp" type="image/webp"&gt;
+    &lt;source media="(min-width: 640px)" srcset="urun-tablet-4x3.webp" type="image/webp"&gt;
+    &lt;img src="urun-mobil-kare.jpg" alt="Akıllı saat yan profil görünümü" width="600" height="600" loading="lazy"&gt;
+&lt;/picture&gt;</code></pre>
+
+            <h3>Senaryo C: Koyu / Açık Tema (prefers-color-scheme) Uyumu</h3>
+            <p>
+                <code>media</code> niteliği yalnızca ekran genişliği için değil, tüm CSS medya sorguları (media queries) için geçerlidir:
+            </p>
+            <pre><code>&lt;picture&gt;
+    &lt;source media="(prefers-color-scheme: dark)" srcset="mimari-diyagram-dark.svg"&gt;
+    &lt;img src="mimari-diyagram-light.svg" alt="Sistem mimarisi akış şeması" width="800" height="450"&gt;
+&lt;/picture&gt;</code></pre>
+        </section>
+
+        <section id="a11y-seo-destek">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Performans</h2>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik ve SEO Notu:</strong></p>
+                <p>
+                    <code>&lt;picture&gt;</code> etiketi erişilebilirlik ağacında (Accessibility Tree) kendi başına bir rol taşımaz;
+                    ekran okuyucular ve arama motorları doğrudan içindeki <code>&lt;img&gt;</code> öğesinin <code>alt</code> metnini okur.
+                    Ayrıca Google Core Web Vitals metriklerinden <strong>LCP (Largest Contentful Paint)</strong> süresini iyileştirmek için
+                    ekranın üst kısmındaki hero görsellerinde <code>AVIF/WebP</code> + <code>fetchpriority="high"</code> birlikte kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Ne Zaman `&lt;picture&gt;` Yerine Sadece `&lt;img srcset&gt;` Kullanılmalı?</strong></p>
+                <p>
+                    Eğer aynı fotoğrafın sadece <em>farklı çözünürlüklerini</em> (ör. 400w, 800w, 1200w) sunuyorsanız ve format değişikliği ya da
+                    farklı kırpma (art direction) yapmıyorsanız <code>&lt;picture&gt;</code> yerine tek başına
+                    <code>&lt;img srcset="..." sizes="..."&gt;</code> kullanmak daha sade ve etkilidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Hata: `&lt;img&gt;` Etiketini Unutmak veya En Başa Koymak</strong></p>
+                <p>
+                    <code>&lt;picture&gt;</code> tek başına hiçbir görsel göstermez. İçinde <code>&lt;img&gt;</code> yoksa ekranda hiçbir şey çizilmez!
+                    Ayrıca <code>&lt;source&gt;</code> etiketleri daima <code>&lt;img&gt;</code> öncesinde yer almalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Hatalı Sıra ve Eksik img):</strong>
+                    <pre><code>&lt;!-- HATA: &lt;img&gt; yok ve sıralama yanlış --&gt;
+&lt;picture style="border-radius: 8px;"&gt;
+    &lt;source srcset="foto.jpg" type="image/jpeg"&gt;
+    &lt;source srcset="foto.avif" type="image/avif"&gt;
+&lt;/picture&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (Öncelik Sırası + img):</strong>
+                    <pre><code>&lt;!-- DOĞRU: Önce modern format, en sonda &lt;img&gt; --&gt;
+&lt;picture&gt;
+    &lt;source srcset="foto.avif" type="image/avif"&gt;
+    &lt;source srcset="foto.webp" type="image/webp"&gt;
+    &lt;img src="foto.jpg" alt="Ürün görseli"
+         width="800" height="600"
+         style="border-radius: 8px;"&gt;
+&lt;/picture&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>&lt;source&gt;</code> Sıralamasını Ters Yapmak:</strong>
+                    <code>image/jpeg</code> kaynağını <code>image/avif</code> kaynağının üstüne koyarsanız, tüm tarayıcılar JPEG desteklediği için
+                    ilk satırda eşleşir ve AVIF hiç kullanılmaz.
+                </li>
+                <li>
+                    <strong><code>width</code> ve <code>height</code> Niteliklerini İhmal Etmek:</strong>
+                    <code>&lt;img&gt;</code> üzerinde (ve farklı oranlı <code>&lt;source&gt;</code> etiketlerinde) boyut belirtmemek sayfa yüklenirken
+                    <strong>CLS (Cumulative Layout Shift)</strong> yani düzen kaymasına yol açar.
+                </li>
+                <li>
+                    <strong>CSS Stillerini <code>&lt;picture&gt;</code> Üzerine Yazmak:</strong>
+                    <code>object-fit</code>, <code>border-radius</code>, <code>aspect-ratio</code> gibi kurallar <code>&lt;picture&gt;</code> yerine
+                    içindeki <code>&lt;img&gt;</code> öğesine uygulanmalıdır.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

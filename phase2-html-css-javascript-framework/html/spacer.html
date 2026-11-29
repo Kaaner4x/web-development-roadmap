@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;spacer&gt; (Whitespace Spacer / Boşluk Ekleme) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .gap-demo-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .gap-demo-card {
+            flex: 1 1 180px;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+            font-weight: 600;
+            color: #0f766e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;spacer&gt; (Boşluk Ekleme) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Netscape 3 Dönemi Boşluk Etiketi, Şeffaf 1x1 GIF Hilesi ve Modern CSS margin, padding ile gap Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;spacer&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Standart Dışı ve Tamamen Kaldırıldı (Non-Standard &amp; Obsolete):</strong></p>
+                <p>
+                    <code>&lt;spacer&gt;</code> etiketi yalnızca Netscape Navigator 3 ve 4 tarafından desteklenmiş,
+                    hiçbir zaman W3C HTML standardına girmemiştir. Modern tarayıcıların tamamı bu etiketi
+                    <strong>tamamen yok sayar</strong>. Öğeler arası boşluk için CSS <code>margin</code>,
+                    <code>padding</code> ve <code>gap</code> özellikleri kullanılır.
+                </p>
+            </div>
+            <p>
+                1996 yılında CSS henüz yaygın değilken geliştiriciler sayfada boşluk bırakmak için 1x1 piksellik
+                şeffaf GIF resimleri (spacer.gif) kullanıyordu. Netscape bu garip hileye çözüm olarak yatay, dikey
+                veya dikdörtgen boş alan ekleyen <code>&lt;spacer&gt;</code> etiketini icat etti; ancak kısa süre
+                sonra CSS Kutu Modeli (Box Model) standartlaşarak bu ihtiyacı kökten çözdü.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern CSS <code>gap</code> ve <code>padding</code> ile Temiz Boşluk Yönetimi</h3>
+                <div class="gap-demo-row">
+                    <div class="gap-demo-card">Kart 1<br><small>padding: 16px</small></div>
+                    <div class="gap-demo-card">Kart 2<br><small>gap: 20px</small></div>
+                    <div class="gap-demo-card">Kart 3<br><small>Sıfır ekstra HTML!</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="eski-nitelikler">
+            <h2>2. Eski Nitelikler (Attributes) ve CSS Karşılıkları</h2>
+            <p>
+                Netscape'in <code>&lt;spacer&gt;</code> etiketinde kullandığı nitelikler ve günümüzdeki standart CSS karşılıkları:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Eski Değerler</th>
+                        <th>Açıklama</th>
+                        <th>Modern CSS Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>type="horizontal"</code> + <code>size</code></td>
+                        <td><code>size="40"</code></td>
+                        <td>Satır içi yatay boşluk eklerdi (paragraf girintisi vb.).</td>
+                        <td><code>text-indent: 2.5rem;</code> veya <code>margin-inline</code> / <code>gap</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>type="vertical"</code> + <code>size</code></td>
+                        <td><code>size="30"</code></td>
+                        <td>Bloklar arasında dikey boşluk bırakırdı.</td>
+                        <td><code>margin-block</code> / <code>row-gap</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>type="block"</code> + <code>width</code>/<code>height</code></td>
+                        <td><code>width="100" height="50"</code></td>
+                        <td>Belirtilen boyutlarda boş bir dikdörtgen alan açardı.</td>
+                        <td>CSS Grid / Flexbox yerleşimi ve <code>padding</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: CSS Kutu Modeli ve <code>gap</code></h2>
+            <p>
+                Modern CSS'te öğeler arasına boşluk koymak için HTML'e fazladan boş etiket eklemeye gerek yoktur.
+                Tüm boşluklar kapsayıcıda <code>gap</code> veya öğelerde <code>margin</code>/<code>padding</code>
+                ile tanımlanır:
+            </p>
+
+            <pre><code>&lt;!-- Boşluk için fazladan HTML etiketi yok --&gt;
+&lt;section class="card-grid"&gt;
+    &lt;article class="card"&gt;İçerik 1&lt;/article&gt;
+    &lt;article class="card"&gt;İçerik 2&lt;/article&gt;
+    &lt;article class="card"&gt;İçerik 3&lt;/article&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+    .card-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;          /* Kartlar arası tutarlı boşluk */
+        margin-block: 2rem;    /* Bölüm üst/alt dış boşluğu */
+    }
+
+    .card {
+        padding: 1.5rem;       /* Kart içi dolgu boşluğu */
+        flex: 1 1 220px;
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu: Paragraf Girintisi İçin <code>text-indent</code></strong></p>
+                <p>
+                    Eskiden paragraf başında boşluk bırakmak için <code>&lt;spacer type="horizontal" size="30"&gt;</code>
+                    veya birden fazla <code>&amp;nbsp;</code> yazılırdı. Modern CSS'te tek satırlık
+                    <code>p { text-indent: 2em; }</code> kuralı bu işi kusursuz yapar.
+                </p>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <ul>
+                <li><strong>Tarayıcı Desteği:</strong> Chrome, Firefox, Safari ve Edge'in hiçbir sürümünde desteklenmez; tarayıcı tarafından tamamen yok sayılır.</li>
+                <li><strong>Temiz DOM Ağacı:</strong> Görsel boşluk için boş <code>&lt;br&gt;&lt;br&gt;</code>, boş <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code> veya boş <code>&lt;div class="spacer"&gt;</code> eklemekten kaçının. Ekran okuyucular fazladan boş paragrafları "boş" olarak okuyabilir ve DOM ağacı gereksiz şişer.</li>
+            </ul>
+
+            <div class="warning-box">
+                <p><strong>Modern Anti-Pattern Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;spacer&gt;</code> kalkmış olsa da, boşluk vermek için arka arkaya <code>&lt;br&gt;&lt;br&gt;&lt;br&gt;</code>
+                    yazmak aynı eski hatanın günümüzdeki versiyonudur. Dikey boşluk için her zaman CSS <code>margin</code>
+                    veya <code>gap</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Netscape 3 - Hatalı)</h3>
+                    <pre><code>&lt;p&gt;Birinci paragraf&lt;/p&gt;
+&lt;spacer type="vertical" size="32"&gt;
+&lt;p&gt;İkinci paragraf&lt;/p&gt;</code></pre>
+                    <p><small><em>*Modern tarayıcılarda tamamen etkisizdir ve geçersiz HTML'dir.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (HTML5 + CSS)</h3>
+                    <pre><code>&lt;p class="spaced-p"&gt;Birinci paragraf&lt;/p&gt;
+&lt;p&gt;İkinci paragraf&lt;/p&gt;
+&lt;!-- CSS: .spaced-p { margin-bottom: 2rem; } --&gt;</code></pre>
+                    <p><small><em>*Temiz HTML, responsive ölçeklenebilir CSS boşluk yönetimi.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

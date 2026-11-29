@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;b&gt; (Bring Attention To / Dikkat Çekici Metin) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;b&gt; Özel Demo Stilleri */
+        .lead-sentence {
+            color: #1e293b;
+        }
+
+        .keyword-tag {
+            color: #0f766e;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;b&gt; (Bring Attention To / Dikkat Çekici Metin) Etiketi Kapsamlı Rehberi</h1>
+            <p>Ekstra Önem Katmadan Görsel Ayrıştırma, &lt;b&gt; vs &lt;strong&gt; Farkı ve Semantik HTML5 Kuralları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;b&gt; Etiketinin Tanımı, Amacı ve HTML5 Dönüşümü</h2>
+            <p>
+                Eski HTML sürümlerinde yalnızca <strong>Boldface (Kalın Yazı)</strong> anlamına gelen <code>&lt;b&gt;</code>
+                etiketi, HTML5 standardıyla birlikte yeniden tanımlanarak <strong>Bring Attention To (Dikkat Çekme)</strong>
+                rolünü üstlenmiştir.
+            </p>
+            <p>
+                <code>&lt;b&gt;</code> etiketi, okuyucunun dikkatini metnin belirli bir bölümüne çekmek için kullanılır;
+                ancak bu metne <strong>ekstra bir önem, aciliyet veya vurgu yüklemez</strong>. Yani metin kalın (bold) görünür
+                fakat anlamı "bu çok kritik bir uyarıdır" değil, "gözün hızlıca taraması gereken bir anahtar kelime veya ürün adıdır"
+                şeklindedir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Ekstra Önem Olmadan Dikkat Çekici Metin</h3>
+                <div class="product-card">
+                    <p>
+                        <b class="lead-sentence">Yeni nesil mekanik klavye serisi satışa sunuldu.</b>
+                        İncelemede öne çıkan <b class="keyword-tag">ergonomik bilek desteği</b>,
+                        <b class="keyword-tag">düşük gecikmeli kablosuz bağlantı</b> ve
+                        <b class="keyword-tag">değiştirilebilir anahtarlar</b> günlük yazım konforunu artırıyor.
+                    </p>
+                </div>
+                <small><em>*Giriş cümlesi ve anahtar özellikler metni hızlı taranabilir kılmak için &lt;b&gt; ile işaretlenmiştir.</em></small>
+            </div>
+        </section>
+
+        <section id="b-vs-strong-ve-tarayici-stili">
+            <h2>2. &lt;b&gt; vs &lt;strong&gt; Karşılaştırması ve Tarayıcı Varsayılan Stili</h2>
+            <p>
+                Tarayıcılarda hem <code>&lt;b&gt;</code> hem de <code>&lt;strong&gt;</code> varsayılan olarak
+                <code>font-weight: bold;</code> (veya <code>bolder</code>) şeklinde görünür. Ancak anlamsal olarak tamamen
+                farklı amaçlara hizmet ederler:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>&lt;b&gt;</code> (Bring Attention To)</th>
+                        <th><code>&lt;strong&gt;</code> (Strong Importance)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Anlamsal Rol</strong></td>
+                        <td>Ekstra önem veya aciliyet içermez; yalnızca görsel/stilistik dikkat çeker.</td>
+                        <td>Metnin yüksek öneme, ciddiyete veya aciliyete sahip olduğunu belirtir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tipik Kullanım</strong></td>
+                        <td>Makale özetindeki anahtar kelimeler, ürün adları, haberin ilk giriş cümlesi, aksiyon menü adları.</td>
+                        <td>Güvenlik uyarıları, hata mesajları, kritik talimatlar, yasal sorumluluk bildirimleri.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARIA Rolü</strong></td>
+                        <td><code>generic</code> (özel bir erişilebilirlik rolü yoktur).</td>
+                        <td><code>strong</code> (yardımcı teknolojilere önem bildirir).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Başka Etiket Varsa?</strong></td>
+                        <td>Yalnızca daha uygun bir semantik etiket (<code>&lt;h1&gt;-&lt;h6&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;mark&gt;</code>) yoksa kullanılmalıdır.</td>
+                        <td>Kritik vurgu gereken her yerde doğrudan tercih edilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;b&gt; Stili */
+b {
+    font-weight: bolder;
+}</code></pre>
+            <p>
+                <code>&lt;b&gt;</code> etiketine özgü özel bir HTML niteliği yoktur; yalnızca global nitelikleri
+                (<code>class</code>, <code>id</code>, <code>lang</code>, <code>title</code> vb.) kabul eder.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                WHATWG HTML standardına göre <code>&lt;b&gt;</code> etiketinin en doğru kullanıldığı dört gerçek dünya senaryosu:
+            </p>
+
+            <div class="demo-container">
+                <p>
+                    <strong>1. Ürün İncelemesi:</strong>
+                    Bu sezon denediğimiz <b>AeroBook Pro 14</b> modeli, önceki nesil <b>AeroBook Air</b> ile kıyaslandığında
+                    pil ömründe belirgin bir iyileşme sunuyor.
+                </p>
+                <p>
+                    <strong>2. Etkileşimli Metin / Oyun Yönlendirmesi:</strong>
+                    Eski haritayı inceledikten sonra <b>kuzey kapısından</b> geçebilir veya <b>taş köprüye</b> doğru yürüyebilirsiniz.
+                </p>
+            </div>
+
+            <pre><code>&lt;!-- 1. Ürün adlarını metin içinde öne çıkarma --&gt;
+&lt;p&gt;
+    Bu sezon denediğimiz &lt;b class="product"&gt;AeroBook Pro 14&lt;/b&gt; modeli,
+    önceki nesil &lt;b class="product"&gt;AeroBook Air&lt;/b&gt; ile kıyaslandığında daha uzun pil ömrü sunuyor.
+&lt;/p&gt;
+
+&lt;!-- 2. Bir makalenin özetindeki anahtar kelimeler --&gt;
+&lt;p&gt;
+    Bu çalışma, &lt;b class="term"&gt;yapay sinir ağları&lt;/b&gt; kullanılarak
+    &lt;b class="term"&gt;tıbbi görüntü sınıflandırma&lt;/b&gt; doğruluğunu artırmayı incelemektedir.
+&lt;/p&gt;
+
+&lt;!-- 3. Kritik uyarıda &lt;b&gt; değil &lt;strong&gt; kullanımı --&gt;
+&lt;p&gt;
+    &lt;strong&gt;Dikkat:&lt;/strong&gt; Bu işlem geri alınamaz ve tüm veritabanı kayıtlarını kalıcı olarak siler.
+&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+
+            <div class="note-box">
+                <p><strong>Karar Ağacı: Hangi Etiketi Seçmeliyim?</strong></p>
+                <ul>
+                    <li><strong>Başlık mı?</strong> &rarr; <code>&lt;h1&gt;</code> - <code>&lt;h6&gt;</code> kullanın.</li>
+                    <li><strong>Ciddi uyarı veya yüksek önem mi?</strong> &rarr; <code>&lt;strong&gt;</code> kullanın.</li>
+                    <li><strong>Cümlenin anlamını değiştiren sesli vurgu mu?</strong> &rarr; <code>&lt;em&gt;</code> kullanın.</li>
+                    <li><strong>Arama sonucu veya alıntıda fosforlu işaretleme mi?</strong> &rarr; <code>&lt;mark&gt;</code> kullanın.</li>
+                    <li><strong>Sadece dekoratif kalın yazı mı?</strong> &rarr; CSS <code>font-weight: 700;</code> kullanın.</li>
+                    <li><strong>Ekstra önem olmadan okuyucunun gözünü çeken anahtar kelime / ürün adı mı?</strong> &rarr; <code>&lt;b&gt;</code> kullanın.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>SEO ve Ekran Okuyucu Notu:</strong></p>
+                <p>
+                    Google ve modern arama motorları <code>&lt;b&gt;</code> ile <code>&lt;strong&gt;</code> arasında büyük bir
+                    sıralama farkı gözetmese de, semantik doğruluk erişilebilirlik araçları, okuyucu modları (Reader Mode) ve
+                    kod bakım kolaylığı açısından kritik öneme sahiptir. <code>&lt;b&gt;</code> etiketine anlamlı bir
+                    <code>class</code> (ör. <code>class="lead"</code> veya <code>class="keyword"</code>) eklemek, ileride
+                    görünümünü CSS ile zahmetsizce değiştirebilmenizi sağlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>&lt;b&gt; Etiketini Başlık veya Saf Stil Aracı Olarak Kullanmayın!</strong></p>
+                <p>
+                    Bir paragrafın tamamını kalın göstermek ya da bölüm başlığı oluşturmak için <code>&lt;b&gt;</code> kullanmak
+                    belgenin başlık hiyerarşisini (outline) bozar ve ekran okuyucu kullanıcılarının sayfada gezinmesini zorlaştırır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #ef4444; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Başlık yerine &lt;b&gt; kullanmak --&gt;
+&lt;p&gt;&lt;b&gt;Ödeme Koşulları&lt;/b&gt;&lt;/p&gt;
+
+&lt;!-- 2. Kritik uyarıda &lt;b&gt; kullanmak --&gt;
+&lt;p&gt;&lt;b&gt;UYARI:&lt;/b&gt; Yüksek voltaj tehlikesi!&lt;/p&gt;
+
+&lt;!-- 3. Sadece kalın stil için tüm kartı sarmak --&gt;
+&lt;b&gt;Fiyat: 499 TL&lt;/b&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #22c55e; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Uygun başlık seviyesi --&gt;
+&lt;h3&gt;Ödeme Koşulları&lt;/h3&gt;
+
+&lt;!-- 2. Önemli uyarıda &lt;strong&gt; --&gt;
+&lt;p&gt;&lt;strong&gt;UYARI:&lt;/strong&gt; Yüksek voltaj tehlikesi!&lt;/p&gt;
+
+&lt;!-- 3. Saf görsel kalınlık için CSS --&gt;
+&lt;span class="price"&gt;Fiyat: 499 TL&lt;/span&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;dd&gt; (Description Details / Tanım Açıklaması) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* DD Demo Stilleri */
+        .reset-dl {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 8px 16px;
+            margin: 0;
+        }
+
+        .reset-dl dt {
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .reset-dl dd {
+            margin: 0; /* Varsayılan 40px girinti sıfırlandı */
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;dd&gt; (Description Details) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tanım Açıklaması, Varsayılan 40px Girinti (Margin) Yönetimi, Zengin İçerik Desteği ve Modern CSS Reset Teknikleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;dd&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;dd&gt;</code> (Description Details) etiketi, bir açıklama listesi (<code>&lt;dl&gt;</code>) içinde
+                kendisinden hemen önce gelen <code>&lt;dt&gt;</code> teriminin <strong>açıklamasını, tanımını veya değerini</strong> sunar.
+            </p>
+            <p>
+                <code>&lt;dt&gt;</code> etiketinden farklı olarak <code>&lt;dd&gt;</code> son derece esnek bir içerik modeline sahiptir:
+                içerisinde düz metnin yanı sıra <strong>paragraflar (<code>&lt;p&gt;</code>), listeler (<code>&lt;ul&gt;</code>),
+                kod blokları (<code>&lt;pre&gt;</code>), görseller ve hatta iç içe başka bir <code>&lt;dl&gt;</code></strong> barındırabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: Varsayılan Girinti vs. CSS Sıfırlamalı İki Sütunlu Düzen</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Tarayıcı Varsayılanı (40px sol margin):</strong>
+                        <dl>
+                            <dt><strong>Protokol</strong></dt>
+                            <dd>HTTPS (TLS 1.3)</dd>
+                            <dt><strong>Port</strong></dt>
+                            <dd>443</dd>
+                        </dl>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>CSS Reset + Grid (<code>margin: 0;</code>):</strong>
+                        <dl class="reset-dl" style="margin-top: 12px;">
+                            <dt>Protokol</dt>
+                            <dd>HTTPS (TLS 1.3)</dd>
+                            <dt>Port</dt>
+                            <dd>443</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-girinti">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve Girinti (Margin) Yönetimi</h2>
+            <p>
+                <code>&lt;dd&gt;</code> etiketinin en karakteristik görsel davranışı, tüm modern tarayıcıların ona
+                varsayılan olarak <strong>40 piksel başlangıç kenar boşluğu (girinti)</strong> atamasıdır:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;dd&gt; Stili */
+dd {
+    display: block;
+    margin-inline-start: 40px; /* LTR dillerde soldan, RTL dillerde sağdan 40px boşluk */
+}</code></pre>
+
+            <h3>Stil Yönetimi İçin Yaygın CSS Yaklaşımları</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tasarım İhtiyacı</th>
+                        <th>Önerilen CSS Kuralı</th>
+                        <th>Etkisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Modern Kart / Grid Düzeni</td>
+                        <td><code>dd { margin: 0; }</code></td>
+                        <td>40px girintiyi kaldırır; <code>&lt;dt&gt;</code> ve <code>&lt;dd&gt;</code>'nin hizalı veya yan yana durmasını sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td>Kompakt Sözlük Görünümü</td>
+                        <td><code>dd { margin-inline-start: 16px; margin-bottom: 12px; }</code></td>
+                        <td>Mobilde aşırı sağa kaymayı önler, gruplar arasına nefes alma alanı ekler.</td>
+                    </tr>
+                    <tr>
+                        <td>Çoklu <code>&lt;dd&gt;</code> Arasında Ayıraç</td>
+                        <td><code>dd + dd { margin-top: 4px; }</code></td>
+                        <td>Aynı terime ait birden fazla değer arasına temiz boşluk ekler.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Tek Terim İçin Birden Fazla &lt;dd&gt; ve Zengin İçerik</h3>
+            <p>
+                Bir terimin birden fazla bağımsız değeri (örneğin bir filmin oyuncuları veya bir kelimenin farklı anlamları) varsa,
+                bunları tek <code>&lt;dd&gt;</code> içine virgülle yazmak yerine ayrı <code>&lt;dd&gt;</code> elemanlarıyla işaretlemek daha semantiktir.
+            </p>
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;Yönetmen&lt;/dt&gt;
+    &lt;dd&gt;Christopher Nolan&lt;/dd&gt;
+
+    &lt;dt&gt;Başroller&lt;/dt&gt;
+    &lt;dd&gt;Matthew McConaughey&lt;/dd&gt;
+    &lt;dd&gt;Anne Hathaway&lt;/dd&gt;
+    &lt;dd&gt;Jessica Chastain&lt;/dd&gt;
+
+    &lt;dt&gt;Özet&lt;/dt&gt;
+    &lt;dd&gt;
+        &lt;p&gt;Dünya'nın yaşanmaz hale gelmeye başlamasıyla bir grup kaşif, insanlık için yeni bir yuva aramak üzere solucan deliğinden geçer.&lt;/p&gt;
+    &lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+            <h3>Senaryo 2: Yatay Anahtar-Değer Satırları (CSS Grid ile)</h3>
+            <pre><code>.spec-dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 24px;
+}
+
+.spec-dl dt {
+    font-weight: 600;
+    color: #475569;
+}
+
+.spec-dl dd {
+    margin: 0; /* Kritik: Varsayılan 40px girintiyi sıfırla */
+}</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>ARIA Rolü (<code>definition</code>):</strong></p>
+                <p>
+                    <code>&lt;dd&gt;</code> etiketi örtük olarak <code>definition</code> ARIA rolüne sahiptir.
+                    Yardımcı teknolojiler, bu elemanın kendisinden önceki <code>&lt;dt&gt;</code> terimini açıkladığını bilir.
+                    Bu nedenle <code>&lt;dd&gt;</code> öğesini görsel olarak CSS ile farklı bir sıraya (<code>order</code>) taşımak,
+                    ekran okuyucu okuma sırasıyla görsel sırayı çeliştirebilir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>CSS Reset Dosyalarına Dikkat!</strong></p>
+                <p>
+                    Bootstrap, Tailwind (Preflight) veya Normalize.css gibi kütüphaneler projeye eklendiğinde <code>dd</code> üzerindeki
+                    varsayılan <code>margin-inline-start: 40px;</code> değerini sıfırlayabilir. Tarayıcı varsayılanına güvenmek yerine
+                    <code>dd</code> boşluklarını her zaman kendi CSS kurallarınızla açıkça tanımlayın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>İçerik Modeli:</strong> Her türlü akış içeriğini (<code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;figure&gt;</code> vb.) barındırabilir.</li>
+                <li><strong>Tarayıcı Desteği:</strong> Tüm masaüstü ve mobil tarayıcılarda %100 desteklenir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>En Yaygın Hata: &lt;dt&gt; Olmadan Sadece Girinti Vermek İçin &lt;dd&gt; Kullanmak</strong></p>
+                <p>
+                    Bazı eski sayfalarda metni 40px içeri itmek için <code>&lt;dl&gt;&lt;dd&gt;Metin&lt;/dd&gt;&lt;/dl&gt;</code>
+                    kullanıldığı görülür. Terimi (<code>&lt;dt&gt;</code>) olmayan bir açıklama anlamsızdır ve W3C standardına aykırıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Hatalı Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Terimsiz dd ve sadece girinti amaçlı kullanım --&gt;
+&lt;dl&gt;
+    &lt;dd&gt;Bu metin sadece sağa kaydırılmak istendi.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5 + CSS):</strong>
+                    <pre><code>&lt;!-- Görsel girinti için CSS kullanılır --&gt;
+&lt;p style="margin-inline-start: 40px;"&gt;
+    Bu metin CSS ile güvenle sağa kaydırıldı.
+&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>&lt;dd&gt;</code>'yi <code>&lt;dt&gt;</code>'den Önce Yazmak:</strong> Bir grup içinde önce <code>&lt;dt&gt;</code>, ardından <code>&lt;dd&gt;</code> gelmelidir; ters sıralama geçersizdir.</li>
+                <li><strong><code>&lt;dd&gt;</code> İçinde <code>&lt;dt&gt;</code> Açmak:</strong> Yeni bir terim başlatmak için mevcut <code>&lt;dd&gt;</code> kapatılmalı ve <code>&lt;dl&gt;</code> düzeyinde yeni <code>&lt;dt&gt;</code> açılmalıdır.</li>
+                <li><strong>Mobil Ekranlarda 40px Girintiyi Unutmak:</strong> Dar ekranlarda (320px–375px) varsayılan 40px sol boşluk, uzun açıklamaların ve kod bloklarının gereksiz yere sıkışmasına yol açar.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;optgroup&gt; (Option Group / Seçenek Grubu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .demo-select {
+            width: 100%;
+            max-width: 420px;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.95em;
+            background-color: #ffffff;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;optgroup&gt; (Seçenek Grubu) Etiketi Kapsamlı Rehberi</h1>
+            <p>&lt;select&gt; İçinde Mantıksal Kategorizasyon, Zorunlu label Niteliği, Toplu disabled Yönetimi ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;optgroup&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;optgroup&gt;</code> (Option Group) etiketi, bir <code>&lt;select&gt;</code> açılır listesi içindeki
+                ilgili <code>&lt;option&gt;</code> öğelerini <strong>mantıksal gruplara (kategorilere)</strong> ayırmak için kullanılır.
+            </p>
+            <p>
+                Uzun seçenek listelerinde kullanıcıların aradığı öğeyi gözle tarayarak bulması zordur. <code>&lt;optgroup&gt;</code>,
+                seçilemeyen kalın bir grup başlığı oluşturur ve altındaki seçenekleri hafifçe girintileyerek görsel hiyerarşi kurar.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Kategorize Edilmiş Eğitim Listesi</h3>
+                <label for="egitim-sec" style="font-weight:600; display:block;">Kayıt Olmak İstediğiniz Program:</label>
+                <select id="egitim-sec" name="egitim" class="demo-select">
+                    <option value="">-- Bir program seçiniz --</option>
+                    <optgroup label="Frontend Geliştirme">
+                        <option value="html-css">Modern HTML5 &amp; CSS3</option>
+                        <option value="js">İleri Seviye JavaScript</option>
+                        <option value="react">React &amp; TypeScript</option>
+                    </optgroup>
+                    <optgroup label="Backend Geliştirme">
+                        <option value="node">Node.js &amp; Express</option>
+                        <option value="python">Python &amp; FastAPI</option>
+                    </optgroup>
+                    <optgroup label="Yakında Açılacaklar (Kontenjan Kapalı)" disabled>
+                        <option value="rust">Rust Sistem Programlama</option>
+                        <option value="go">Go Mikroservisler</option>
+                    </optgroup>
+                </select>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-varsayilan-stiller">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;optgroup&gt;</code> etiketinin yalnızca iki özel niteliği vardır:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Zorunluluk</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>label</code></td>
+                        <td><strong>Zorunlu</strong></td>
+                        <td>Tarayıcının açılır listede grup başlığı olarak göstereceği metin. Belirtilmezse grup başlığı görünmez ve HTML geçersiz olur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>disabled</code></td>
+                        <td>İsteğe bağlı (Boolean)</td>
+                        <td>Eklendiğinde bu grup altındaki <strong>tüm <code>&lt;option&gt;</code> öğeleri tek seferde devre dışı bırakılır</strong> ve seçilemez.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>optgroup {
+    font-weight: bolder;
+    display: block;
+}</code></pre>
+            <p>
+                Not: Açılır listenin (popup) görünümü büyük ölçüde işletim sistemi tarafından çizildiği için <code>&lt;optgroup&gt;</code>
+                üzerinde uygulanabilen CSS özellikleri (renk, yazı tipi ağırlığı, arka plan) tarayıcıdan tarayıcıya kısıtlıdır.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Saat Dilimi veya Bölgeye Göre Şehir Seçimi</h3>
+            <pre><code>&lt;label for="saat-dilimi"&gt;Saat Diliminiz:&lt;/label&gt;
+&lt;select id="saat-dilimi" name="timezone"&gt;
+    &lt;optgroup label="Avrupa"&gt;
+        &lt;option value="Europe/Istanbul" selected&gt;İstanbul (UTC+03:00)&lt;/option&gt;
+        &lt;option value="Europe/Berlin"&gt;Berlin (UTC+01:00)&lt;/option&gt;
+        &lt;option value="Europe/London"&gt;Londra (UTC+00:00)&lt;/option&gt;
+    &lt;/optgroup&gt;
+    &lt;optgroup label="Amerika"&gt;
+        &lt;option value="America/New_York"&gt;New York (UTC-05:00)&lt;/option&gt;
+        &lt;option value="America/Los_Angeles"&gt;Los Angeles (UTC-08:00)&lt;/option&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+
+            <h3>Senaryo 2: Stokta Olmayan Ürün Grubunu Tek Seferde Kapatmak</h3>
+            <pre><code>&lt;select id="kargo-firmasi" name="kargo"&gt;
+    &lt;optgroup label="Aktif Kargo Firmaları"&gt;
+        &lt;option value="yurtici"&gt;Yurtiçi Kargo&lt;/option&gt;
+        &lt;option value="aras"&gt;Aras Kargo&lt;/option&gt;
+    &lt;/optgroup&gt;
+    &lt;optgroup label="Geçici Olarak Hizmet Dışı" disabled&gt;
+        &lt;option value="ekspres"&gt;Aynı Gün Hava Kargo&lt;/option&gt;
+        &lt;option value="kurye"&gt;Gece Kuryesi&lt;/option&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Ekran Okuyucu Duyurusu:</strong></p>
+                <p>
+                    Ekran okuyucular (NVDA, JAWS, VoiceOver), kullanıcı bir <code>&lt;optgroup&gt;</code> içindeki seçeneğe
+                    geldiğinde grup başlığını bağlam olarak seslendirir (örneğin: <em>"Frontend Geliştirme grubu, Modern HTML5 &amp; CSS3"</em>).
+                    Bu nedenle grup etiketleri kısa, net ve anlamlı olmalıdır.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p><strong>Grup Başlıkları Seçilemez:</strong></p>
+                <p>
+                    <code>&lt;optgroup&gt;</code> kendi başına bir değer taşımaz ve seçilemez. Kullanıcının hem ana kategoriyi
+                    hem de alt öğeleri seçebilmesi gerekiyorsa, ana kategori için grubun içine ayrı bir <code>&lt;option&gt;</code> eklenmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>İç İçe <code>&lt;optgroup&gt;</code> Yasaktır!</strong></p>
+                <p>
+                    HTML5 standardı <code>&lt;optgroup&gt;</code> etiketlerinin iç içe yerleştirilmesine (nested optgroup) izin vermez.
+                    Yalnızca tek seviye gruplama desteklenir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- İç içe optgroup geçersizdir --&gt;
+&lt;select&gt;
+    &lt;optgroup label="Avrupa"&gt;
+        &lt;optgroup label="Türkiye"&gt;
+            &lt;option&gt;Ankara&lt;/option&gt;
+        &lt;/optgroup&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5):</strong>
+                    <pre><code>&lt;!-- Tek seviye açık etiketleme --&gt;
+&lt;select name="sehir"&gt;
+    &lt;optgroup label="Avrupa - Türkiye"&gt;
+        &lt;option value="ank"&gt;Ankara&lt;/option&gt;
+        &lt;option value="ist"&gt;İstanbul&lt;/option&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>label</code> Niteliğini Unutmak:</strong> <code>&lt;optgroup&gt;</code> içine düz metin yazmak geçersizdir; başlık yalnızca <code>label="..."</code> niteliğiyle verilir.</li>
+                <li><strong><code>&lt;datalist&gt;</code> İçinde Kullanmak:</strong> <code>&lt;optgroup&gt;</code> yalnızca <code>&lt;select&gt;</code> içinde geçerlidir, <code>&lt;datalist&gt;</code> ile kullanılamaz.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

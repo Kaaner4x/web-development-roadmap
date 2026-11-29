@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;menuitem&gt; (Context Menu Item / Bağlam Menüsü Öğesi) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .demo-btn {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .demo-btn:hover {
+            background-color: #1f6694;
+        }
+
+        .popover-menu {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            min-width: 190px;
+        }
+
+        .popover-menu menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .popover-menu button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #1e293b;
+            font-size: 0.92em;
+        }
+
+        .popover-menu button:hover {
+            background: #f1f5f9;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;menuitem&gt; (Bağlam Menüsü Öğesi) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>HTML5.1 Yerel Sağ Tık Menüsü Denemesi, Firefox Desteğinin Kaldırılması ve Modern Popover API + ARIA Menu Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;menuitem&gt;</code> Etiketinin Tanımı, Amacı ve Kısa Yaşam Öyküsü</h2>
+            <p>
+                <code>&lt;menuitem&gt;</code>, HTML5.1 spesifikasyonunda önerilen ve kullanıcı bir öğeye sağ tıkladığında
+                açılan yerel tarayıcı bağlam menüsüne (context menu) özel komutlar, onay kutuları veya radyo seçenekleri
+                eklemek için <code>&lt;menu type="context"&gt;</code> içinde kullanılan bir etiketti.
+            </p>
+            <p>
+                Ancak <strong>yalnızca Mozilla Firefox</strong> tarafından deneysel olarak uygulandı; Chrome, Safari ve
+                Edge bu özelliği hiç benimsemedi. 2017'de HTML Living Standard'dan çıkarıldı ve Firefox 85 ile birlikte
+                desteği tamamen kaldırıldı. Günümüzde özel açılır/bağlam menüleri için <strong>HTML Popover API</strong>,
+                <code>&lt;menu&gt;</code> + <code>&lt;button&gt;</code> ve JavaScript <code>contextmenu</code> olayı kullanılır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern HTML Popover API + <code>&lt;menu&gt;</code> ile Eylem Menüsü</h3>
+                <p>Aşağıdaki düğmeye tıklayarak tarayıcının yerel Popover API'siyle açılan modern bir komut menüsü deneyebilirsiniz:</p>
+                <button type="button" class="demo-btn" popovertarget="islem-menusu">İşlem Menüsünü Aç ▾</button>
+                <span id="menuStatus" style="margin-left: 12px; font-size: 0.9em; color: #64748b;"></span>
+
+                <div id="islem-menusu" popover class="popover-menu" role="menu">
+                    <menu>
+                        <li><button type="button" role="menuitem" data-action="Kopyalandı">Bağlantıyı Kopyala</button></li>
+                        <li><button type="button" role="menuitem" data-action="Yenilendi">Bileşeni Yenile</button></li>
+                        <li><button type="button" role="menuitem" data-action="Dışa Aktarıldı">PDF Olarak Dışa Aktar</button></li>
+                    </menu>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-tablosu">
+            <h2>2. Eski <code>&lt;menuitem&gt;</code> Nitelikleri (Tarihsel Referans)</h2>
+            <p>
+                HTML5.1 taslağında <code>&lt;menuitem&gt;</code> etiketi için tanımlanan başlıca nitelikler şunlardı:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Eski İşlevi</th>
+                        <th>Modern Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>type</code></td>
+                        <td>Komut türü: <code>command</code>, <code>checkbox</code> veya <code>radio</code>.</td>
+                        <td><code>&lt;button&gt;</code> veya <code>role="menuitemcheckbox"</code> / <code>role="menuitemradio"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>label</code></td>
+                        <td>Menüde kullanıcıya görünen etiket metni.</td>
+                        <td><code>&lt;button&gt;Metin&lt;/button&gt;</code> içeriği</td>
+                    </tr>
+                    <tr>
+                        <td><code>icon</code></td>
+                        <td>Menü öğesinin yanında gösterilecek ikon URL'si.</td>
+                        <td>Satır içi <code>&lt;svg&gt;</code> veya CSS ikonu</td>
+                    </tr>
+                    <tr>
+                        <td><code>checked</code> / <code>radiogroup</code></td>
+                        <td>Seçili durumu ve radyo grubunu belirtirdi.</td>
+                        <td><code>aria-checked="true|false"</code> ve JS durum yönetimi</td>
+                    </tr>
+                    <tr>
+                        <td><code>disabled</code></td>
+                        <td>Menü komutunu devre dışı bırakırdı.</td>
+                        <td><code>&lt;button disabled&gt;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Modern Kod Örnekleri</h2>
+            <p>
+                Modern web uygulamalarında hem sağ tık bağlam menüleri hem de araç çubuğu açılır menüleri, standart
+                <code>popover</code> niteliği, semantik <code>&lt;menu&gt;</code> ve WAI-ARIA rolleriyle oluşturulur:
+            </p>
+
+            <pre><code>&lt;!-- Modern Popover API + Semantik &lt;menu&gt; ve ARIA --&gt;
+&lt;button type="button" popovertarget="baglam-menusu"&gt;Seçenekler&lt;/button&gt;
+
+&lt;div id="baglam-menusu" popover role="menu"&gt;
+    &lt;menu&gt;
+        &lt;li&gt;&lt;button type="button" role="menuitem"&gt;Düzenle&lt;/button&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button type="button" role="menuitem"&gt;Paylaş&lt;/button&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button type="button" role="menuitem"&gt;Sil&lt;/button&gt;&lt;/li&gt;
+    &lt;/menu&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-destek">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği: %0 (Tamamen Kaldırıldı)</strong></p>
+                <p>
+                    <code>&lt;menuitem&gt;</code> etiketi ve buna bağlı <code>contextmenu</code> niteliği artık hiçbir
+                    modern tarayıcıda çalışmaz. Buna karşılık <strong><code>&lt;menu&gt;</code></strong> etiketi (araç çubuğu
+                    listesi olarak, <code>&lt;ul&gt;</code>'nin semantik bir alternatifi şeklinde) HTML5'te hâlâ geçerlidir!
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) İpuçları:</strong></p>
+                <p>
+                    Özel bir bağlam menüsü veya açılır menü yaparken <kbd>Esc</kbd> tuşuyla kapanma, ok tuşlarıyla öğeler
+                    arasında gezinme, <code>role="menu"</code> / <code>role="menuitem"</code> rolleri ve açılışta odağın
+                    (focus) yönetilmesi kritik önem taşır. Yerel <strong>Popover API</strong>, <kbd>Esc</kbd> ile kapanma
+                    ve dışarı tıklayınca kapanma (light dismiss) davranışlarını sıfır JavaScript ile otomatik sağlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern HTML5/JS Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Nedenleri:</strong></p>
+                <ul>
+                    <li><strong>Tarayıcı Uzlaşısının Sağlanamaması:</strong> Chrome (Blink) ve Safari (WebKit) ekipleri, web sayfalarının işletim sisteminin yerel sağ tık menüsünü değiştirmesinin güvenlik ve tasarım tutarlılığı açısından sorunlu olduğunu savunarak özelliği hiç geliştirmedi.</li>
+                    <li><strong>Sınırlı Özelleştirme:</strong> Geliştiriciler ikon, kısayol rozeti, arama kutusu ve marka teması içeren zengin menüler istediğinden HTML/CSS tabanlı özel menüleri tercih etti.</li>
+                </ul>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Kaldırıldı)</h3>
+                    <pre><code>&lt;!-- KULLANMAYIN: Hiçbir tarayıcıda çalışmaz --&gt;
+&lt;div contextmenu="ozel-menu"&gt;Sağ tıkla&lt;/div&gt;
+&lt;menu type="context" id="ozel-menu"&gt;
+  &lt;menuitem label="Yenile"
+            onclick="location.reload()"&gt;
+  &lt;/menuitem&gt;
+&lt;/menu&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Popover + JS Alternatifi</h3>
+                    <pre><code>&lt;!-- ÖNERİLEN: Popover API + &lt;menu&gt; --&gt;
+&lt;button popovertarget="ozel-menu"&gt;
+  Menüyü Aç
+&lt;/button&gt;
+&lt;div id="ozel-menu" popover role="menu"&gt;
+  &lt;menu&gt;
+    &lt;li&gt;&lt;button role="menuitem"&gt;
+      Yenile
+    &lt;/button&gt;&lt;/li&gt;
+  &lt;/menu&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const menu = document.getElementById('islem-menusu');
+            const status = document.getElementById('menuStatus');
+            menu.querySelectorAll('button[data-action]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    status.textContent = 'Seçilen işlem: ' + btn.getAttribute('data-action');
+                    if (typeof menu.hidePopover === 'function') {
+                        menu.hidePopover();
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

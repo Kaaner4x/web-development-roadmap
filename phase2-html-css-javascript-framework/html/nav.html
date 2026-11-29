@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;nav&gt; (Navigation / Gezinme) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        body > header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;nav&gt; Rehberine Özel Demo Stilleri */
+        .demo-primary-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            padding: 0;
+            margin: 0 0 16px;
+            flex-wrap: wrap;
+        }
+
+        .demo-primary-nav a {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .demo-primary-nav a[aria-current="page"] {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .demo-breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            padding: 8px 12px;
+            margin: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .demo-breadcrumb li + li::before {
+            content: "/";
+            margin-right: 8px;
+            color: #94a3b8;
+        }
+
+        .demo-breadcrumb a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;nav&gt; (Navigation / Gezinme) Etiketi Kapsamlı Rehberi</h1>
+            <p>Birincil Gezinme Blokları, Birden Fazla &lt;nav&gt; İçin aria-label Ayrımı, Breadcrumb ve aria-current="page"</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;nav&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;nav&gt;</code> etiketi, geçerli belge içindeki diğer bölümlere veya başka sayfalara yönlendiren
+                <strong>ana gezinme (navigation) bağlantı bloklarını</strong> temsil eder. Üst menüler, içindekiler
+                tablosu (Table of Contents), içerik haritası (Breadcrumb) ve sayfalama (Pagination) en yaygın kullanım
+                alanlarıdır.
+            </p>
+            <p>
+                Önemli kural: Sayfadaki <strong>her bağlantı grubu</strong> <code>&lt;nav&gt;</code> içine konulmamalıdır.
+                Yalnızca kullanıcıların site veya sayfa içinde yön bulmasını sağlayan <strong>büyük ve önemli</strong>
+                gezinme blokları <code>&lt;nav&gt;</code> ile işaretlenmelidir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Ana Menü (<code>aria-current="page"</code>) ve Breadcrumb</h3>
+                <nav class="demo-primary-nav" aria-label="Örnek ana gezinme">
+                    <ul>
+                        <li><a href="#tanim-ve-amac">Ana Sayfa</a></li>
+                        <li><a href="#gercek-dunya-senaryolari" aria-current="page">HTML Rehberi</a></li>
+                        <li><a href="#semantik-ve-a11y">Erişilebilirlik</a></li>
+                        <li><a href="#sik-yapilan-hatalar">Hatalar</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="demo-breadcrumb" aria-label="İçerik haritası">
+                    <ol>
+                        <li><a href="#tanim-ve-amac">Anasayfa</a></li>
+                        <li><a href="#tanim-ve-amac">HTML5</a></li>
+                        <li aria-current="page"><strong>&lt;nav&gt; Etiketi</strong></li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-aria">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve Önemli Erişilebilirlik Nitelikleri</h2>
+            <p>
+                Tarayıcılar <code>&lt;nav&gt;</code> etiketine varsayılan olarak blok görünümü uygular:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;nav&gt; Stili */
+nav {
+    display: block;
+}</code></pre>
+
+            <h3>Birden Fazla &lt;nav&gt; Kullanımında Ayırt Edici Nitelikler</h3>
+            <p>
+                Bir sayfada birden fazla <code>&lt;nav&gt;</code> bulunduğunda (örneğin üst menü, breadcrumb ve sayfalama),
+                ekran okuyucuların bunları birbirinden ayırt edebilmesi için her birine <strong>benzersiz bir erişilebilir ad</strong>
+                verilmelidir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Kullanım Yeri</th>
+                        <th>Amaç ve Ekran Okuyucu Anonsu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>aria-label</code></td>
+                        <td><code>&lt;nav aria-label="Ana menü"&gt;</code></td>
+                        <td>Görünür başlık olmadığında bölgeyi adlandırır. Ekran okuyucu <em>"Ana menü, gezinme"</em> şeklinde okur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>aria-labelledby</code></td>
+                        <td><code>&lt;nav aria-labelledby="toc-baslik"&gt;</code></td>
+                        <td><code>&lt;nav&gt;</code> içinde zaten görünür bir başlık (ör. <code>&lt;h2 id="toc-baslik"&gt;İçindekiler&lt;/h2&gt;</code>) varsa onu etiket olarak bağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>aria-current="page"</code></td>
+                        <td>Aktif <code>&lt;a&gt;</code> etiketi üzerinde</td>
+                        <td>Kullanıcının şu an bulunduğu sayfayı yalnızca renkle değil, semantik olarak da belirtir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Aynı Sayfada Birden Fazla <code>&lt;nav&gt;</code> Ayrımı</h3>
+            <pre><code>&lt;!-- 1. Üst Ana Menü --&gt;
+&lt;nav aria-label="Ana gezinme"&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Ana Sayfa&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/kurslar" aria-current="page"&gt;Kurslar&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;!-- 2. Sayfa İçi İçindekiler (Görünür başlık ile aria-labelledby) --&gt;
+&lt;nav aria-labelledby="icindekiler-baslik"&gt;
+    &lt;h2 id="icindekiler-baslik"&gt;Bu Sayfada&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;a href="#kurulum"&gt;Kurulum&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#yapilandirma"&gt;Yapılandırma&lt;/a&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- 3. Sayfalama (Pagination) --&gt;
+&lt;nav aria-label="Sayfalama"&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="?sayfa=1"&gt;1&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="?sayfa=2" aria-current="page"&gt;2&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="?sayfa=3"&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+        </section>
+
+        <section id="semantik-ve-a11y">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO / Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;nav&gt;</code> etiketi her zaman örtük olarak <code>role="navigation"</code> landmark rolüne
+                sahiptir. Ekran okuyucu kullanıcıları bu sayede tek tuşla menüye ulaşabilir veya uzun bir menüyü
+                doğrudan atlayabilir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik Altın Kuralı — <code>aria-label</code> İçinde "Navigasyon" Kelimesini Tekrarlamayın:</strong></p>
+                <p>
+                    Ekran okuyucular <code>&lt;nav&gt;</code> etiketinin rolünü zaten <em>"gezinme"</em> (navigation)
+                    olarak anons eder. Bu yüzden <code>aria-label="Ana gezinme navigasyonu"</code> yerine kısaca
+                    <code>aria-label="Ana"</code> veya <code>aria-label="Birincil"</code> yazmak tekrarı önler.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Liste (<code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code>) Kullanımı Neden Önemlidir?</strong></p>
+                <p>
+                    <code>&lt;nav&gt;</code> içinde bağlantıları <code>&lt;ul&gt;</code> (sırasız menü) veya
+                    <code>&lt;ol&gt;</code> (breadcrumb gibi sıralı adımlar) içinde sunmak, ekran okuyucuların kullanıcıya
+                    <em>"Liste, 4 öğe"</em> bilgisini vermesini sağlar. (Not: Safari'de <code>list-style: none</code>
+                    verildiğinde liste semantiği kaybolabilse de modern VoiceOver sürümleri <code>&lt;nav&gt;</code> içindeki
+                    listeleri destekler.)
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> Birden fazla <code>&lt;nav&gt;</code> kullanıp hiçbirine <code>aria-label</code> vermemek veya sosyal medya ikonları / tekil "Daha fazla oku" bağlantıları gibi küçük link gruplarını <code>&lt;nav&gt;</code> içine almak landmark listesini kirletir.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- Etiketsiz birden fazla nav ve
+     gereksiz sosyal medya nav'ı --&gt;
+&lt;nav&gt;&lt;a href="/"&gt;Anasayfa&lt;/a&gt;&lt;/nav&gt;
+&lt;nav&gt;
+    &lt;a href="https://x.com"&gt;X&lt;/a&gt;
+    &lt;a href="https://github.com"&gt;GitHub&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Modern Kullanım</h3>
+                    <pre><code>&lt;!-- Ana menü etiketli nav içinde --&gt;
+&lt;nav aria-label="Ana"&gt;
+    &lt;ul&gt;&lt;li&gt;&lt;a href="/"&gt;Anasayfa&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/nav&gt;
+&lt;!-- Sosyal linkler normal liste --&gt;
+&lt;ul class="social-links"&gt;
+    &lt;li&gt;&lt;a href="https://github.com"&gt;GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>&lt;footer&gt;</code> İçindeki Her Linki <code>&lt;nav&gt;</code> Yapmak:</strong>
+                    W3C spesifikasyonu, <code>&lt;footer&gt;</code> içindeki standart telif hakkı ve gizlilik bağlantıları
+                    için <code>&lt;footer&gt;</code> etiketinin tek başına yeterli olduğunu, bunları <code>&lt;nav&gt;</code>
+                    ile sarmaya gerek olmadığını vurgular.
+                </li>
+                <li>
+                    <strong>Aktif Sayfayı Yalnızca CSS Sınıfıyla Göstermek:</strong>
+                    Sadece <code>class="active"</code> eklemek görme engelli kullanıcıya bilgi vermez; mutlaka
+                    <code>aria-current="page"</code> ile desteklenmelidir.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;cite&gt; (Citation / Eser Başlığı Referansı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;cite&gt; Özel Demo Stilleri */
+        .quote-card {
+            margin: 0;
+            background: #ffffff;
+            border-left: 4px solid #3498db;
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .quote-card blockquote {
+            margin: 0 0 10px 0;
+            font-size: 1.05em;
+            color: #1e293b;
+        }
+
+        .quote-card figcaption {
+            font-size: 0.92em;
+            color: #475569;
+        }
+
+        .quote-card cite {
+            color: #0f766e;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;cite&gt; (Citation / Eser Başlığı Referansı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Yaratıcı Eser Başlıkları, "Kişi Adı Değil Eser Adı" Kuralı, &lt;blockquote&gt; + &lt;figure&gt; Entegrasyonu ve Semantik Kurallar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;cite&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;cite&gt;</code> etiketi, İngilizce <strong>Citation (Alıntı / Atıf)</strong> kelimesinden gelir ve
+                alıntı yapılan veya atıfta bulunulan bir <strong>yaratıcı eserin başlığını</strong> işaretlemek için kullanılır.
+            </p>
+            <p>
+                Kitaplar, filmler, akademik makaleler, tablolar, şarkılar, TV dizileri, oyunlar, yazılımlar, web siteleri,
+                tiyatro oyunları ve yasal kararlar <code>&lt;cite&gt;</code> ile işaretlenebilecek yaratıcı eserlere örnektir.
+                Ancak HTML5 (WHATWG) standardına göre <strong>bir kişinin adı tek başına <code>&lt;cite&gt;</code> içine alınmamalıdır</strong>.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Metin İçi Eser Referansı ve Blok Alıntı</h3>
+                <p>
+                    Türk edebiyatının en önemli eserlerinden biri olan <cite>Saatleri Ayarlama Enstitüsü</cite>,
+                    Ahmet Hamdi Tanpınar tarafından 1961 yılında yayımlanmıştır.
+                </p>
+                <figure class="quote-card">
+                    <blockquote>
+                        "Sözcükler yalnızca düşünceleri aktarmakla kalmaz, düşüncelerin sınırlarını da çizer."
+                    </blockquote>
+                    <figcaption>
+                        — George Orwell, <cite>1984</cite>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Etiket vs Nitelik Farkı ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                HTML'de hem <code>&lt;cite&gt;</code> <strong>etiketi</strong> hem de <code>&lt;blockquote&gt;</code> /
+                <code>&lt;q&gt;</code> üzerinde kullanılan <code>cite</code> <strong>niteliği</strong> vardır. İkisinin görevi farklıdır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yapı</th>
+                        <th>Kullanım Yeri</th>
+                        <th>İçeriği Ne Olmalıdır?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;cite&gt;...&lt;/cite&gt;</code> etiketi</td>
+                        <td>Metin akışı veya <code>&lt;figcaption&gt;</code> içinde</td>
+                        <td>İnsanların okuyacağı eser başlığı (ör. <em>Sefiller</em>, <em>MDN Web Docs</em>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>cite="https://..."</code> niteliği</td>
+                        <td><code>&lt;blockquote&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code></td>
+                        <td>Alıntının veya değişikliğin kaynağını gösteren geçerli bir URL (tarayıcıda görünmez, makineler içindir).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;cite&gt; Stili */
+cite {
+    font-style: italic;
+}</code></pre>
+            <p>
+                <code>&lt;cite&gt;</code> etiketine özgü özel bir nitelik yoktur; tüm global nitelikleri kabul eder.
+                Varsayılan italik görünümü tasarımınıza uymuyorsa CSS ile <code>font-style: normal;</code> yaparak
+                semantik anlamı bozmadan stilini değiştirebilirsiniz.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: &lt;figure&gt;, &lt;blockquote&gt; ve &lt;cite&gt; Altın Üçlüsü</h3>
+            <p>
+                HTML5'te bir alıntının kaynağını (yazar + eser) göstermenin en doğru yolu, <code>&lt;blockquote&gt;</code>
+                etiketini <code>&lt;figure&gt;</code> içine alıp kaynağı <code>&lt;figcaption&gt;</code> içinde belirtmektir.
+                Eser adı <code>&lt;cite&gt;</code> ile sarılır, istenirse kaynağa giden bir bağlantı (<code>&lt;a&gt;</code>) da eklenebilir:
+            </p>
+            <pre><code>&lt;figure&gt;
+    &lt;blockquote cite="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-cite-element"&gt;
+        &lt;p&gt;cite elemanı bir eserin (örneğin bir kitabın, makalenin, filmin veya web sitesinin) başlığını temsil eder.&lt;/p&gt;
+    &lt;/blockquote&gt;
+    &lt;figcaption&gt;
+        — WHATWG, &lt;cite&gt;&lt;a href="https://html.spec.whatwg.org/"&gt;HTML Living Standard&lt;/a&gt;&lt;/cite&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+            <h3>Senaryo B: Satır İçi Alıntı (&lt;q&gt;) ve Akademik / Blog Kaynakçaları</h3>
+            <div class="demo-container">
+                <p>
+                    Tasarım prensiplerini anlatırken Don Norman'ın <cite>Gündelik Şeylerin Tasarımı</cite> kitabındaki
+                    <q>İyi tasarım görünmezdir; kötü tasarım ise kullanıcıya kendini sürekli hissettirir</q> yaklaşımı sıkça
+                    hatırlatılır.
+                </p>
+            </div>
+            <pre><code>&lt;p&gt;
+    Don Norman'ın &lt;cite&gt;Gündelik Şeylerin Tasarımı&lt;/cite&gt; kitabındaki
+    &lt;q&gt;İyi tasarım görünmezdir&lt;/q&gt; yaklaşımı kullanıcı deneyiminin temelini özetler.
+&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. "Kişi Adı Değil Eser Adı" Kuralı, Erişilebilirlik ve SEO</h2>
+
+            <div class="warning-box">
+                <p><strong>WHATWG Standardı: Kişi Adları Neden &lt;cite&gt; İçine Alınmaz?</strong></p>
+                <p>
+                    Eski HTML4 döneminde yazar adları da <code>&lt;cite&gt;</code> içine yazılabiliyordu. Ancak modern HTML5
+                    (WHATWG Living Standard) bu belirsizliği netleştirdi: <strong>Bir insan bir "eser" değildir.</strong>
+                    Eğer yazar adını göstermek istiyorsanız yazar adını düz metin (veya <code>&lt;span&gt;</code>) olarak yazıp
+                    yalnızca eserin başlığını <code>&lt;cite&gt;</code> içine almalısınız.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) ve SEO Katkısı:</strong></p>
+                <ul>
+                    <li><strong>Semantik Netlik:</strong> <code>&lt;i&gt;</code> veya <code>&lt;em&gt;</code> yerine <code>&lt;cite&gt;</code> kullanmak, italik metnin vurgu değil bir kaynak/eser adı olduğunu tarayıcılara ve botlara bildirir.</li>
+                    <li><strong>Akademik ve İçerik Odaklı SEO:</strong> Referans gösterilen kitap, araştırma veya yayınların <code>&lt;cite&gt;</code> ile işaretlenmesi içerik yapısının ve güvenilirlik sinyallerinin daha temiz ayrıştırılmasını sağlar.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Alıntının Kendisini veya Yalnızca Yazar Adını &lt;cite&gt; İçine Koymayın!</strong></p>
+                <p>
+                    <code>&lt;cite&gt;</code> alıntılanan cümleyi değil, alıntının <strong>alındığı eserin başlığını</strong>
+                    sarmak içindir. Ayrıca <code>&lt;blockquote&gt;</code> içine doğrudan kaynak satırı koymak yerine
+                    <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> yapısı tercih edilmelidir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #ef4444; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Kişi adını &lt;cite&gt; içine almak --&gt;
+&lt;p&gt;En sevdiğim yazar &lt;cite&gt;Yaşar Kemal&lt;/cite&gt;'dir.&lt;/p&gt;
+
+&lt;!-- 2. Alıntı metninin kendisini &lt;cite&gt; ile sarmak --&gt;
+&lt;cite&gt;"Düşünüyorum, öyleyse varım."&lt;/cite&gt;
+
+&lt;!-- 3. Sadece italik yazı için kullanmak --&gt;
+&lt;p&gt;Bu kelime &lt;cite&gt;önemli&lt;/cite&gt; görünüyor.&lt;/p&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #22c55e; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Yalnızca eser adını &lt;cite&gt; içine almak --&gt;
+&lt;p&gt;Yaşar Kemal'in &lt;cite&gt;İnce Memed&lt;/cite&gt; romanı.&lt;/p&gt;
+
+&lt;!-- 2. Alıntı için &lt;q&gt;, eser için &lt;cite&gt; --&gt;
+&lt;q&gt;Düşünüyorum, öyleyse varım.&lt;/q&gt; — &lt;cite&gt;Yöntem Üzerine Konuşma&lt;/cite&gt;
+
+&lt;!-- 3. Vurgu için &lt;em&gt; kullanmak --&gt;
+&lt;p&gt;Bu kelime &lt;em&gt;önemli&lt;/em&gt; görünüyor.&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

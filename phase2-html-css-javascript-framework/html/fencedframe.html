@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;fencedframe&gt; (Fenced Frame / İzole Gömülü Çerçeve) Etiketi Kapsamlı Rehberi [Deneysel]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .arch-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            flex-wrap: wrap;
+        }
+
+        .arch-box {
+            flex: 1;
+            min-width: 200px;
+            border: 2px solid #3498db;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .arch-wall {
+            background: #fef2f2;
+            border: 2px dashed #ef4444;
+            color: #b91c1c;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;fencedframe&gt; (Fenced Frame) Etiketi Kapsamlı Rehberi [Deneysel]</h1>
+            <p>Privacy Sandbox İzole Gömülü Çerçevesi, <code>FencedFrameConfig</code>, Çapraz Site Takibini Engelleme ve <code>&lt;iframe&gt;</code> Karşılaştırması</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;fencedframe&gt; Etiketinin Tanımı ve Amacı [Deneysel]</h2>
+
+            <div class="warning-box">
+                <p><strong>Deneysel Özellik Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;fencedframe&gt;</code>, Chrome'un <strong>Privacy Sandbox</strong> girişimi kapsamında geliştirilen
+                    deneysel bir HTML öğesidir. Yalnızca Chromium tabanlı tarayıcılarda (özellikle Protected Audience ve Shared Storage
+                    API'leriyle birlikte) desteklenir; Firefox ve Safari'de standartlaşmamıştır.
+                </p>
+            </div>
+
+            <p>
+                <code>&lt;fencedframe&gt;</code>, tıpkı <code>&lt;iframe&gt;</code> gibi bir sayfa içine başka bir web sayfası gömmeye yarar;
+                ancak temel farkı <strong>çift yönlü katı iletişim yalıtımı (fencing)</strong> uygulamasıdır. Gömülen sayfa ile onu
+                barındıran üst sayfa (embedder) birbirleriyle <code>postMessage()</code>, <code>window.parent</code> veya URL
+                parametreleri üzerinden veri paylaşamaz.
+            </p>
+
+            <div class="demo-container">
+                <h3>Görsel Şema: Üst Sayfa ve <code>&lt;fencedframe&gt;</code> Arasındaki İzolasyon Duvarı</h3>
+                <div class="arch-diagram">
+                    <div class="arch-box">
+                        <strong>Ana Sayfa (Embedder)</strong>
+                        <p style="font-size: 0.85em; margin: 6px 0 0;">Çerçeve içindeki URL'yi veya içeriği okuyamaz.</p>
+                    </div>
+                    <div class="arch-wall">
+                        İletişim Engelli<br>
+                        <small style="font-weight: 400;">postMessage YOK • DOM erişimi YOK</small>
+                    </div>
+                    <div class="arch-box" style="border-color: #16a085;">
+                        <strong>&lt;fencedframe&gt; İçeriği</strong>
+                        <p style="font-size: 0.85em; margin: 6px 0 0;">Üst sayfanın kimliğini veya bağlamını okuyamaz.</p>
+                    </div>
+                </div>
+                <p id="ff-support-status" style="margin-top: 12px; margin-bottom: 0; font-size: 0.9em; font-weight: 600;"></p>
+            </div>
+        </section>
+
+        <section id="iframe-karsilastirma">
+            <h2>2. <code>&lt;fencedframe&gt;</code> vs. <code>&lt;iframe&gt;</code> Karşılaştırması</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>&lt;iframe&gt;</code></th>
+                        <th><code>&lt;fencedframe&gt;</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kaynak Belirleme</td>
+                        <td><code>src="https://..."</code> HTML niteliği ile.</td>
+                        <td>Yalnızca JS üzerinden <code>FencedFrameConfig</code> nesnesi (<code>frame.config = ...</code>) ile.</td>
+                    </tr>
+                    <tr>
+                        <td><code>postMessage()</code> İletişimi</td>
+                        <td>İki yönlü iletişim mümkündür.</td>
+                        <td>Tamamen engellenmiştir (gizlilik sızıntısını önlemek için).</td>
+                    </tr>
+                    <tr>
+                        <td><code>window.parent</code> / <code>window.top</code></td>
+                        <td>Üst pencereye referans verir.</td>
+                        <td>Kendi penceresini döndürür; üst sayfadan habersizdir.</td>
+                    </tr>
+                    <tr>
+                        <td>HTTP Başlığı Zorunluluğu</td>
+                        <td>İsteğe bağlı (<code>X-Frame-Options</code> / CSP).</td>
+                        <td>Gömülen sunucu <code>Supports-Loading-Mode: fenced-frame</code> başlığı dönmek zorundadır.</td>
+                    </tr>
+                    <tr>
+                        <td>Temel Kullanım Alanı</td>
+                        <td>Genel amaçlı gömülü içerik, haritalar, videolar.</td>
+                        <td>Üçüncü taraf çerezsiz reklam gösterimi, gizlilik odaklı öneri ve ödeme bileşenleri.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryosu ve Kod Örneği</h2>
+            <p>
+                <code>&lt;fencedframe&gt;</code> doğrudan bir <code>src</code> niteliği almaz. Bunun yerine Privacy Sandbox API'lerinden
+                (örneğin <code>navigator.runAdAuction()</code> veya <code>sharedStorage.selectURL()</code>) dönen opak bir
+                <code>FencedFrameConfig</code> nesnesi JS ile <code>config</code> özelliğine atanır:
+            </p>
+
+            <pre><code>&lt;fencedframe id="gizli-reklam" width="300" height="250"&gt;&lt;/fencedframe&gt;
+
+&lt;script&gt;
+async function loadFencedContent() {
+    if (!('HTMLFencedFrameElement' in window)) {
+        console.warn('Bu tarayıcı &lt;fencedframe&gt; desteklemiyor.');
+        return;
+    }
+
+    // Örnek: Shared Storage veya Protected Audience API'den dönen opak config
+    const config = await window.sharedStorage.selectURL('ab-test', [
+        { url: 'https://ornek.com/varyant-a.html' },
+        { url: 'https://ornek.com/varyant-b.html' }
+    ], { resolveToConfig: true });
+
+    const frame = document.getElementById('gizli-reklam');
+    frame.config = config; // Ana sayfa hangi varyantın seçildiğini göremez!
+}
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Gizlilik Mimarisi, Erişilebilirlik ve Tarayıcı Desteği</h2>
+
+            <div class="note-box">
+                <p><strong>Gizlilik İlkesi (Cross-Site Veri Birleştirmeyi Önleme):</strong></p>
+                <p>
+                    Üçüncü taraf çerezler olmadan kullanıcıya ilgili bir içerik (örneğin bir reklam veya A/B test varyantı)
+                    gösterilirken, üst sayfanın <em>"hangi içeriğin seçildiğini öğrenip kullanıcı profilini çıkarması"</em>
+                    engellenmek istenir. <code>&lt;fencedframe&gt;</code>, bu bilgi sızıntısı kanallarını tarayıcı düzeyinde kapatır.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> Normal bir gömülü video, harita veya iletişim formu için <code>&lt;fencedframe&gt;</code> kullanılmaya çalışılmamalıdır; genel gömme işleri için doğru standart hâlâ <code>&lt;iframe&gt;</code> etiketidir.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım</h3>
+                    <pre><code>&lt;!-- YANLIŞ: src niteliği desteklenmez --&gt;
+&lt;fencedframe src="https://example.com"&gt;&lt;/fencedframe&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- DOĞRU: Opak FencedFrameConfig ataması --&gt;
+&lt;fencedframe id="slot" width="320" height="250"&gt;&lt;/fencedframe&gt;
+&lt;!-- JS: slot.config = fencedFrameConfig; --&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const statusEl = document.getElementById('ff-support-status');
+        if ('HTMLFencedFrameElement' in window) {
+            statusEl.textContent = 'Tarayıcı Durumu: Bu tarayıcı HTMLFencedFrameElement API\'sini destekliyor.';
+            statusEl.style.color = '#15803d';
+        } else {
+            statusEl.textContent = 'Tarayıcı Durumu: Bu tarayıcı şu an <fencedframe> öğesini desteklemiyor (veya flag kapalı).';
+            statusEl.style.color = '#c2410c';
+        }
+    </script>
+
+</body>
+
+</html>

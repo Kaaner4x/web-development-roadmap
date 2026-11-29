@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;dl&gt; (Description List / Tanım ve Açıklama Listesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* DL Demo Stilleri */
+        .kv-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 0;
+        }
+
+        .kv-item {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px 16px;
+        }
+
+        .kv-item dt {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .kv-item dd {
+            margin: 4px 0 0 0;
+            font-size: 1.05em;
+            font-weight: 700;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;dl&gt; (Description List) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tanım ve Açıklama Listeleri, Anahtar-Değer (Key-Value) Çiftleri, &lt;div&gt; ile Gruplama ve Modern CSS Grid Tasarımı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;dl&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;dl&gt;</code> (Description List — eski adıyla Definition List) etiketi,
+                <strong>terimler (<code>&lt;dt&gt;</code>) ile bu terimlere ait açıklamalar veya değerler (<code>&lt;dd&gt;</code>) arasındaki ilişkisel listeleri</strong>
+                temsil eder.
+            </p>
+            <p>
+                HTML4'te ağırlıklı olarak sözlük tanımları için düşünülse de HTML5 ile kapsamı genişletilmiştir:
+                artık sözlükler, teknik ürün özellikleri (metadata), sık sorulan sorular (SSS/FAQ), iletişim bilgileri ve
+                her türlü <strong>anahtar-değer (key-value)</strong> veri grubu için en doğru semantik etikettir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Ürün Özellik Kartı (Anahtar-Değer &lt;dl&gt; + &lt;div&gt; Gruplaması)</h3>
+                <dl class="kv-list">
+                    <div class="kv-item">
+                        <dt>Model Adı</dt>
+                        <dd>Antigravity Pro 16</dd>
+                    </div>
+                    <div class="kv-item">
+                        <dt>Ekran Boyutu</dt>
+                        <dd>16.2 inç Liquid OLED</dd>
+                    </div>
+                    <div class="kv-item">
+                        <dt>Depolama</dt>
+                        <dd>1 TB NVMe SSD</dd>
+                    </div>
+                    <div class="kv-item">
+                        <dt>Garanti Süresi</dt>
+                        <dd>24 Ay Resmi Distribütör</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="icerik-modeli-ve-stiller">
+            <h2>2. İzin Verilen Alt Elemanlar ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;dl&gt;</code> etiketi yalnızca belirli alt elemanları doğrudan çocuk (direct child) olarak kabul eder.
+                İçine doğrudan <code>&lt;p&gt;</code>, <code>&lt;h3&gt;</code> veya <code>&lt;li&gt;</code> koymak geçersiz HTML'dir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doğrudan Çocuk Eleman</th>
+                        <th>Rolü</th>
+                        <th>Kullanım Notu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;dt&gt;</code></td>
+                        <td>Terim / Anahtar (Description Term)</td>
+                        <td>Bir veya birden fazla <code>&lt;dd&gt;</code> ile eşleşebilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;dd&gt;</code></td>
+                        <td>Açıklama / Değer (Description Details)</td>
+                        <td>Kendinden önceki <code>&lt;dt&gt;</code> grubunu açıklar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;div&gt;</code></td>
+                        <td>Grup Kapsayıcı (HTML5.2+)</td>
+                        <td>Her bir <code>&lt;dt&gt;</code> + <code>&lt;dd&gt;</code> çiftini CSS Grid/Flexbox veya mikroveri için gruplar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;script&gt;</code> / <code>&lt;template&gt;</code></td>
+                        <td>Destekleyici Elemanlar</td>
+                        <td>Dinamik liste oluşturma senaryolarında geçerlidir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;dl&gt; Stili */
+dl {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Klasik Sözlük / Kavram Listesi</h3>
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Web sayfalarının yapısını tanımlayan işaretleme dilidir.&lt;/dd&gt;
+
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;HTML belgelerinin görsel stilini ve düzenini belirleyen dildir.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+            <h3>Senaryo 2: &lt;div&gt; ile Gruplanmış Anahtar-Değer Çiftleri</h3>
+            <p>
+                CSS ile her satıra alt çizgi, kart kenarlığı veya iki sütunlu ızgara uygulamak istediğinizde,
+                <code>&lt;dt&gt;</code> ve <code>&lt;dd&gt;</code> çiftlerini <code>&lt;div&gt;</code> içine almak büyük esneklik sağlar.
+                <strong>Önemli kural:</strong> Bir <code>&lt;dl&gt;</code> içinde <code>&lt;div&gt;</code> kullanıyorsanız,
+                tüm terim-açıklama gruplarını <code>&lt;div&gt;</code> ile sarmalı, karışık (bazısı çıplak, bazısı div içinde) kullanmamalısınız.
+            </p>
+            <pre><code>&lt;dl class="metadata-list"&gt;
+    &lt;div&gt;
+        &lt;dt&gt;Yazar&lt;/dt&gt;
+        &lt;dd&gt;Ayşe Demir&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;dt&gt;Yayın Tarihi&lt;/dt&gt;
+        &lt;dd&gt;&lt;time datetime="2026-11-28"&gt;28 Kasım 2026&lt;/time&gt;&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;dt&gt;Etiketler&lt;/dt&gt;
+        &lt;dd&gt;HTML5&lt;/dd&gt;
+        &lt;dd&gt;Erişilebilirlik&lt;/dd&gt;
+    &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO / Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>&lt;ul&gt; / &lt;table&gt; Yerine Ne Zaman &lt;dl&gt; Seçilmeli?</strong></p>
+                <p>
+                    Eğer veriniz tek boyutlu bir öğe listesi ise <code>&lt;ul&gt;</code> veya <code>&lt;ol&gt;</code>,
+                    çok satırlı ve çok sütunlu karşılaştırmalı tablo verisi ise <code>&lt;table&gt;</code> kullanın.
+                    Buna karşın elinizde <strong>"Başlık → Değer"</strong> veya <strong>"Terim → Tanım"</strong> ilişkisi varsa
+                    en temiz semantik çözüm <code>&lt;dl&gt;</code> etiketidir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Ekran Okuyucu Farklılıkları:</strong></p>
+                <p>
+                    Bazı ekran okuyucular <code>&lt;dl&gt;</code> listesini <em>"tanım listesi, X öğe"</em> şeklinde anons ederken,
+                    bazıları normal liste gibi okuyabilir. <code>&lt;div&gt;</code> gruplaması modern tarayıcılarda ve ekran okuyucularda
+                    (NVDA, VoiceOver, JAWS) <code>&lt;dt&gt;</code> ile <code>&lt;dd&gt;</code> arasındaki semantik bağı bozmaz.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Tarayıcı Desteği:</strong> <code>&lt;dl&gt;</code> HTML'in ilk sürümlerinden beri tüm tarayıcılarda %100 desteklenir.</li>
+                <li><strong>SEO Katkısı:</strong> Sık Sorulan Sorular (SSS) ve ürün özellik tablolarında yapılandırılmış anahtar-değer ilişkisi sunarak arama motorlarının içeriği anlamlandırmasını kolaylaştırır.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Geçersiz İç İçe Kullanım: &lt;dl&gt; İçinde &lt;li&gt; veya Çıplak &lt;p&gt; Kullanmak</strong></p>
+                <p>
+                    <code>&lt;dl&gt;</code> bir sırasız liste değildir; bu nedenle içine <code>&lt;li&gt;</code> konulamaz.
+                    Aynı şekilde doğrudan <code>&lt;dl&gt;</code> içine yerleştirilen başlık (<code>&lt;h2&gt;</code>) veya paragraf (<code>&lt;p&gt;</code>)
+                    HTML doğrulayıcılarından (W3C Validator) hata alır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Hatalı Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;dl&gt;
+    &lt;h3&gt;Teknik Özellikler&lt;/h3&gt;
+    &lt;li&gt;Ağırlık: 1.4 kg&lt;/li&gt;
+    &lt;div&gt;
+        &lt;dt&gt;Renk&lt;/dt&gt;
+    &lt;/div&gt;
+    &lt;dd&gt;Uzay Grisi&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5 Standardı):</strong>
+                    <pre><code>&lt;h3&gt;Teknik Özellikler&lt;/h3&gt;
+&lt;dl&gt;
+    &lt;div&gt;
+        &lt;dt&gt;Ağırlık&lt;/dt&gt;
+        &lt;dd&gt;1.4 kg&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;dt&gt;Renk&lt;/dt&gt;
+        &lt;dd&gt;Uzay Grisi&lt;/dd&gt;
+    &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong>&lt;div&gt; ile &lt;dt&gt;/&lt;dd&gt; Çiftini Bölmek:</strong> <code>&lt;dt&gt;</code>'yi bir <code>&lt;div&gt;</code> içine koyup <code>&lt;dd&gt;</code>'yi dışarıda bırakmak semantik eşleşmeyi koparır.</li>
+                <li><strong>Görsel Girinti İçin &lt;dl&gt; Kullanmak:</strong> Sadece metni sağa kaydırmak amacıyla <code>&lt;dt&gt;</code> olmadan tek başına <code>&lt;dl&gt;&lt;dd&gt;...&lt;/dd&gt;&lt;/dl&gt;</code> yazmak büyük bir semantik hatadır.</li>
+                <li><strong>Diyaloglar İçin &lt;dl&gt; Kullanmak:</strong> HTML5 spesifikasyonu, tiyatro veya sohbet diyalogları için <code>&lt;dl&gt;</code> yerine <code>&lt;p&gt;</code> veya <code>&lt;ol&gt;</code>/<code>&lt;ul&gt;</code> kullanılmasını önerir.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

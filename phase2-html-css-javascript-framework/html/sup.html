@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;sup&gt; (Superscript / Üst Simge) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .formula-pill {
+            font-size: 1.2em;
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 10px 16px;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 6px 10px 6px 0;
+        }
+
+        .footnote-ref {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+
+        .line-height-fix sup {
+            line-height: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;sup&gt; (Superscript / Üst Simge) Etiketi Kapsamlı Rehberi</h1>
+            <p>Matematiksel Üsler, Dipnot Referansları, Sıra Sayıları, Ölçü Birimleri ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;sup&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;sup&gt;</code> etiketi, İngilizce <strong>Superscript (Üst Simge)</strong> ifadesinin kısaltmasıdır.
+                İçerdiği metni normal satır hizasının <strong>yukarısında</strong> ve daha <strong>küçük bir yazı tipi boyutuyla</strong>
+                gösteren satır içi (inline) bir HTML5 etiketidir.
+            </p>
+            <p>
+                Üst simge konumu metnin anlamını doğrudan değiştirdiğinde kullanılır: üslü sayılar, alan/hacim birimleri
+                (m<sup>2</sup>, cm<sup>3</sup>), akademik dipnot numaraları ve İngilizce/Fransızca gibi dillerdeki
+                sıra sayıları (1<sup>st</sup>, 2<sup>nd</sup>, 3<sup>rd</sup>) başlıca kullanım alanlarıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Üsler, Birimler ve Sıra Sayıları</h3>
+                <div>
+                    <span class="formula-pill">E = mc<sup>2</sup></span>
+                    <span class="formula-pill">a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></span>
+                    <span class="formula-pill">120 m<sup>2</sup></span>
+                    <span class="formula-pill">21<sup>st</sup> Century</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve Tipografik Özellikler</h2>
+            <p>
+                Tarayıcılar <code>&lt;sup&gt;</code> etiketine varsayılan olarak şu CSS kurallarını uygular:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;sup&gt; Stili */
+sup {
+    vertical-align: super;
+    font-size: smaller;
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Etiket Tipi</strong></td>
+                        <td>Inline (Satır İçi)</td>
+                        <td>Cümle akışı içinde satır kırmadan yer alır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Özel Nitelikler</strong></td>
+                        <td>Yok</td>
+                        <td>Tüm küresel nitelikleri (<code>id</code>, <code>class</code>, <code>aria-*</code>) destekler.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Satır Yüksekliği</strong></td>
+                        <td>Üst satırı itebilir</td>
+                        <td>CSS'te <code>sup { line-height: 0; }</code> ile satır aralıkları eşit tutulabilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                <code>&lt;sup&gt;</code> etiketi modern içerik sitelerinde, dokümantasyonlarda ve bilimsel makalelerde
+                sıkça şu üç senaryoda kullanılır:
+            </p>
+            <ul>
+                <li><strong>Matematiksel Üsler ve Ölçü Birimleri:</strong> 2<sup>10</sup> = 1024, 150 m<sup>2</sup>, 50 cm<sup>3</sup>.</li>
+                <li><strong>Etkileşimli Dipnot Referansları:</strong> <code>&lt;sup&gt;&lt;a href="#dipnot-1"&gt;[1]&lt;/a&gt;&lt;/sup&gt;</code> yapısı ile akademik kaynakça bağlantıları.</li>
+                <li><strong>Sıra Sayıları ve Kısaltmalar:</strong> İngilizce 4<sup>th</sup>, Fransızca M<sup>me</sup> gibi geleneksel tipografik kısaltmalar.</li>
+            </ul>
+
+            <pre><code>&lt;!-- 1. Matematiksel Üs ve Bilimsel Gösterim --&gt;
+&lt;p&gt;Işık hızı yaklaşık 3 &amp;times; 10&lt;sup&gt;8&lt;/sup&gt; m/s değerindedir.&lt;/p&gt;
+
+&lt;!-- 2. Erişilebilir Dipnot Bağlantısı --&gt;
+&lt;p&gt;
+    HTML5 standardı 2014 yılında W3C önerisi haline gelmiştir&lt;sup&gt;&lt;a href="#fn-1" aria-label="Dipnot 1"&gt;[1]&lt;/a&gt;&lt;/sup&gt;.
+&lt;/p&gt;
+
+&lt;!-- 3. Ticari Marka / Ölçü Birimi --&gt;
+&lt;p&gt;Dairenin net kullanım alanı 95 m&lt;sup&gt;2&lt;/sup&gt; olarak ölçülmüştür.&lt;/p&gt;</code></pre>
+
+            <div class="demo-container line-height-fix">
+                <h3>Canlı Senaryo Çıktısı</h3>
+                <p>Işık hızı yaklaşık 3 &times; 10<sup>8</sup> m/s değerindedir.</p>
+                <p>
+                    HTML5 standardı 2014 yılında W3C önerisi haline gelmiştir<sup><a class="footnote-ref" href="#semantik-erisebilirlik" aria-label="Dipnot 1">[1]</a></sup>.
+                </p>
+                <p>Dairenin net kullanım alanı 95 m<sup>2</sup> olarak ölçülmüştür.</p>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <p>
+                ARIA 1.2 standardında <code>&lt;sup&gt;</code> etiketi <code>superscript</code> rolüne sahiptir ve tüm
+                tarayıcılarda eksiksiz desteklenir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Dipnot Bağlantılarında Erişilebilirlik İpucu:</strong></p>
+                <p>
+                    <code>&lt;sup&gt;</code> içine yerleştirilen dipnot linkleri (örneğin yalnızca <code>1</code> veya
+                    <code>[1]</code>) ekran okuyucu kullanıcıları için bağlamdan kopuk olabilir. Bağlantıya
+                    <code>aria-label="Dipnot 1"</code> eklemek ve hedef alanını mobilde kolay tıklanabilir tutmak
+                    (padding ile) kullanıcı deneyimini ciddi oranda iyileştirir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Türkçe Sıra Sayılarında Dikkat:</strong></p>
+                <p>
+                    Türkçe yazım kurallarında sıra sayıları üst simgeyle değil, nokta ile (<code>1.</code>, <code>2.</code>)
+                    veya kesme işaretiyle (<code>1'inci</code>) yazılır. <code>&lt;sup&gt;</code> ile sıra sayısı
+                    yazımı İngilizce (<code>1&lt;sup&gt;st&lt;/sup&gt;</code>) gibi dillerin tipografik geleneğidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Görsel Hizalama İçin &lt;sup&gt; Kullanmak:</strong></p>
+                <p>
+                    Fiyat etiketlerindeki para birimini veya kuruşu yukarı taşımak (örneğin <code>99&lt;sup&gt;,90 TL&lt;/sup&gt;</code>)
+                    ekran okuyucuların fiyatı "99 üzeri 90" gibi yanlış yorumlamasına yol açabilir. Bu tür görsel fiyat
+                    tasarımlarında <code>&lt;span&gt;</code> ve CSS <code>vertical-align: top;</code> kullanın.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Fiyat tasarımında yanlış sup kullanımı --&gt;
+&lt;p&gt;199&lt;sup&gt;,90 TL&lt;/sup&gt;&lt;/p&gt;
+
+&lt;!-- Zorunlu alan yıldızı için anlamsız sup --&gt;
+&lt;label&gt;E-posta&lt;sup&gt;*&lt;/sup&gt;&lt;/label&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (Best Practice):</strong>
+                    <pre><code>&lt;!-- Fiyat tasarımı için span + CSS --&gt;
+&lt;p&gt;199&lt;span class="cents"&gt;,90 TL&lt;/span&gt;&lt;/p&gt;
+
+&lt;!-- Gerçek üs ifadesi için sup --&gt;
+&lt;p&gt;Alan: 25 m&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;q&gt; (Inline Quotation / Satır İçi Kısa Alıntı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;q&gt; Özel Demo Stilleri */
+        .styled-q q {
+            color: #0f766e;
+            font-style: italic;
+        }
+
+        .fr-quote {
+            quotes: "« " " »" "‹ " " ›";
+        }
+
+        .de-quote {
+            quotes: "„" "“" "‚" "‘";
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;q&gt; (Inline Quotation / Satır İçi Kısa Alıntı) Etiketi Kapsamlı Rehberi</h1>
+            <p>Otomatik Dil Duyarlı Tırnak İşaretleri, İç İçe Alıntılar, cite Niteliği ve &lt;blockquote&gt; Farkı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;q&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;q&gt;</code> etiketi, İngilizce <strong>Quotation (Alıntı)</strong> kelimesinin kısaltmasıdır.
+                Bir paragrafın akışını bozmadan, satır içinde yer alan <strong>kısa alıntıları</strong> işaretlemek için kullanılır.
+            </p>
+            <p>
+                Modern tarayıcılar <code>&lt;q&gt;</code> etiketinin başına ve sonuna <strong>otomatik olarak tırnak işareti</strong>
+                ekler. Bu nedenle etiketin içine elle tırnak işareti (<code>"..."</code>) yazılmamalıdır; aksi halde çift tırnak
+                görüntüsü oluşur.
+            </p>
+
+            <div class="demo-container styled-q">
+                <h3>Canlı Örnek: Satır İçi Alıntı ve İç İçe Alıntı</h3>
+                <p>
+                    Mustafa Kemal Atatürk'ün de belirttiği gibi, <q>Hayatta en hakiki mürşit ilimdir.</q>
+                </p>
+                <p>
+                    Eğitmen derste şunları söyledi: <q>MDN dokümantasyonu <q>kısa alıntılar için q etiketini kullanın</q> diye öneriyor.</q>
+                </p>
+                <small><em>*Dış alıntıda çift tırnak, iç alıntıda otomatik olarak tek tırnak kullanıldığına dikkat edin.</em></small>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Önemli Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;q&gt;</code> etiketinin Global Niteliklere ek olarak kendisine özgü tek bir niteliği vardır: <code>cite</code>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer Tipi</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cite</code></td>
+                        <td>Geçerli URL</td>
+                        <td>Alıntının yapıldığı kaynak belgenin veya web sayfasının adresini belirtir. Tarayıcı tarafından görsel olarak tıklanabilir yapılmaz; makine/arama motoru okunabilirliği sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>lang</code></td>
+                        <td>BCP 47 Dil Kodu</td>
+                        <td>Alıntının dilini belirtir. Tarayıcı, dil koduna göre uygun tırnak işaretlerini (ör. Fransızca <code>« »</code>, Almanca <code>„ “</code>) otomatik seçer.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;q&gt; Stili */
+q {
+    display: inline;
+}
+
+q::before {
+    content: open-quote;
+}
+
+q::after {
+    content: close-quote;
+}</code></pre>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve CSS <code>quotes</code> Özelliği</h2>
+            <p>
+                <code>&lt;q&gt;</code> etiketini <code>cite</code> niteliği ve görünür bir <code>&lt;cite&gt;</code> etiketiyle
+                birlikte kullanmak hem insanlar hem de makineler için tam referans sağlar. Ayrıca CSS <code>quotes</code>
+                özelliğiyle tırnak işaretlerini dile veya marka tipografisine göre özelleştirebilirsiniz.
+            </p>
+
+            <pre><code>&lt;!-- Kaynak URL (cite niteliği) + İnsanların okuyacağı kaynak adı (&lt;cite&gt;) --&gt;
+&lt;p&gt;
+    &lt;cite&gt;W3C HTML Standardı&lt;/cite&gt; şu ifadeye yer verir:
+    &lt;q cite="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-q-element"&gt;
+        q öğesi başka bir kaynaktan alıntılanan satır içi içeriği temsil eder.
+    &lt;/q&gt;
+&lt;/p&gt;
+
+&lt;!-- CSS ile dile özgü tırnak işaretleri --&gt;
+&lt;p lang="fr"&gt;Fransızca stil: &lt;q class="fr-quote"&gt;Bonjour le monde&lt;/q&gt;&lt;/p&gt;
+&lt;p lang="de"&gt;Almanca stil: &lt;q class="de-quote"&gt;Hallo Welt&lt;/q&gt;&lt;/p&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Dile Özgü Otomatik Tırnak İşaretleri</h3>
+                <ul>
+                    <li><strong>Türkçe / Varsayılan:</strong> <q>Bilgi güçtür.</q></li>
+                    <li><strong>Fransızca (Guillemets):</strong> <q class="fr-quote" lang="fr">Je pense, donc je suis.</q></li>
+                    <li><strong>Almanca (Alt-Üst Tırnak):</strong> <q class="de-quote" lang="de">Übung macht den Meister.</q></li>
+                </ul>
+            </div>
+
+            <h3>&lt;q&gt; ve &lt;blockquote&gt; Karşılaştırması</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>&lt;q&gt;</code></th>
+                        <th><code>&lt;blockquote&gt;</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Düzen Tipi</td>
+                        <td>Satır içi (<code>inline</code>)</td>
+                        <td>Blok seviyesi (<code>block</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>Kullanım Amacı</td>
+                        <td>Paragraf içi kısa alıntılar (bir cümle veya ifade).</td>
+                        <td>Birden fazla cümle veya paragraftan oluşan uzun blok alıntılar.</td>
+                    </tr>
+                    <tr>
+                        <td>Otomatik Tırnak</td>
+                        <td>Evet, tarayıcı otomatik ekler.</td>
+                        <td>Hayır, tarayıcı varsayılan olarak soldan/sağdan girinti (margin) verir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="erisebilirlik-ve-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <div class="note-box">
+                <p><strong>Kaynak Görünürlüğü İpucu:</strong></p>
+                <p>
+                    <code>cite</code> niteliğindeki URL kullanıcıya ekranda gösterilmez. Okuyucunun da kaynağa ulaşmasını
+                    istiyorsanız, alıntının hemen yanına <code>&lt;a href="..."&gt;</code> içeren bir <code>&lt;cite&gt;</code>
+                    etiketi ekleyin.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Kopyala-Yapıştır ve Ekran Okuyucu Davranışı:</strong></p>
+                <p>
+                    <code>::before</code> ve <code>::after</code> ile üretilen otomatik tırnak işaretleri DOM metninin parçası
+                    olmadığı için, kullanıcı metni fareyle seçip kopyaladığında tırnak işaretleri panoya kopyalanmaz. Ayrıca bazı
+                    ekran okuyucular varsayılan noktalama ayarında tırnakları seslendirmeyebilir. Tüm modern tarayıcılarda
+                    <code>&lt;q&gt;</code> ve CSS <code>quotes</code> tam olarak desteklenir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>İroni / Kinaye Tırnakları veya Çift Tırnak Ekleme Hatası!</strong></p>
+                <p>
+                    Bir kelimeyi ironi amacıyla tırnak içine almak ("sözde" anlamında) alıntı değildir; bu durumlarda normal
+                    klavye tırnakları kullanın, <code>&lt;q&gt;</code> kullanmayın. Ayrıca <code>&lt;q&gt;</code> içine elle
+                    tırnak eklemek çift tırnak (<code>""metin""</code>) hatasına yol açar.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Yanlış Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Elle tırnak eklemek (çift tırnak çıkar!) --&gt;
+&lt;p&gt;Einstein &lt;q&gt;"Hayal gücü bilgiden önemlidir."&lt;/q&gt; dedi.&lt;/p&gt;
+
+&lt;!-- Alıntı olmayan kinaye için &lt;q&gt; --&gt;
+&lt;p&gt;Bu &lt;q&gt;hızlı&lt;/q&gt; çözüm 3 saat sürdü.&lt;/p&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5 Standardı):</strong>
+                    <pre><code>&lt;!-- Tırnakları tarayıcıya bırakın --&gt;
+&lt;p&gt;Einstein &lt;q&gt;Hayal gücü bilgiden önemlidir.&lt;/q&gt; dedi.&lt;/p&gt;
+
+&lt;!-- Kinaye için normal metin tırnağı --&gt;
+&lt;p&gt;Bu "hızlı" çözüm 3 saat sürdü.&lt;/p&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

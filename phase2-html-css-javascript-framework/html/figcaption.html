@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;figcaption&gt; (Figure Caption / Şekil Başlığı ve Açıklaması) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Figcaption Demo Stilleri */
+        .cap-demo-fig {
+            margin: 0;
+        }
+
+        .cap-top {
+            font-weight: 700;
+            font-size: 0.92em;
+            color: #0f172a;
+            background: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .cap-bottom {
+            font-size: 0.88em;
+            color: #475569;
+            font-style: italic;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .mock-chart {
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 16px;
+            border-radius: 0 0 6px 6px;
+            font-family: monospace;
+            font-size: 0.88em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;figcaption&gt; (Figure Caption) Etiketi Kapsamlı Rehberi</h1>
+            <p>&lt;figure&gt; Başlığı ve Açıklaması, Başta veya Sonda Konumlandırma Kuralları, alt vs. figcaption Farkı ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;figcaption&gt; Etiketinin Tanımı, Amacı ve Konumlandırma Kuralı</h2>
+            <p>
+                <code>&lt;figcaption&gt;</code> (Figure Caption) etiketi, kendisini kapsayan üst <code>&lt;figure&gt;</code>
+                elemanının içeriğini özetleyen, açıklayan veya kaynak gösteren <strong>başlık / altyazı (caption)</strong> elemanıdır.
+            </p>
+            <p>
+                HTML5 spesifikasyonuna göre <code>&lt;figcaption&gt;</code> için katı ama sade bir yerleşim kuralı vardır:
+                <strong>Yalnızca bir <code>&lt;figure&gt;</code> elemanının ilk çocuğu (en başta) veya son çocuğu (en sonda) olabilir</strong>;
+                ve bir <code>&lt;figure&gt;</code> içinde en fazla bir tane bulunabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: Başta vs. Sonda Konumlandırma</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>En Başta (Kod veya Tablo Başlığı İçin İdeal):</strong>
+                        <figure class="cap-demo-fig" style="margin-top: 10px;">
+                            <figcaption class="cap-top">Örnek 1: Terminal Çıktısı</figcaption>
+                            <div class="mock-chart">$ npm run build<br>✓ 42 modül 1.2s içinde derlendi.</div>
+                        </figure>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>En Sonda (Görsel ve Alıntılar İçin İdeal):</strong>
+                        <figure class="cap-demo-fig" style="margin-top: 10px;">
+                            <blockquote style="margin: 0; padding: 12px; background: #f1f5f9; border-left: 4px solid #3498db; border-radius: 4px;">
+                                "Basitlik, güvenilirliğin ön koşuludur."
+                            </blockquote>
+                            <figcaption class="cap-bottom">— Edsger W. Dijkstra</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kurallar-ve-varsayilan-stiller">
+            <h2>2. Yerleşim Kuralları, alt vs. figcaption Farkı ve Varsayılan Stiller</h2>
+            <p>
+                <code>&lt;figcaption&gt;</code> yalnızca global HTML niteliklerini alır ve tarayıcı varsayılan stili sadedir:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;figcaption&gt; Stili */
+figcaption {
+    display: block;
+}</code></pre>
+
+            <h3>Görsellerde <code>alt</code> Niteliği ile <code>&lt;figcaption&gt;</code> Arasındaki Fark</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th><code>&lt;img alt="..."&gt;</code></th>
+                        <th><code>&lt;figcaption&gt;...&lt;/figcaption&gt;</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Görünürlük</strong></td>
+                        <td>Görsel yüklendiğinde ekranda görünmez; yalnızca görsel kırık olduğunda veya ekran okuyucuda aktiftir.</td>
+                        <td>Tüm kullanıcılar için sayfada her zaman görünür.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Temel Amacı</strong></td>
+                        <td>Görseli göremeyen kullanıcı için görselin <em>ne olduğunu</em> birebir betimler.</td>
+                        <td>Görsele <em>bağlam, yorum, tarih, fotoğrafçı veya şekil numarası</em> ekler.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İçerik Zenginliği</strong></td>
+                        <td>Yalnızca düz metin alabilir; HTML etiketi içeremez.</td>
+                        <td>Bağlantılar (<code>&lt;a&gt;</code>), vurgular (<code>&lt;em&gt;</code>, <code>&lt;strong&gt;</code>), <code>&lt;cite&gt;</code>, hatta paragraflar içerebilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Zengin HTML İçerikli Fotoğraf Açıklaması ve Lisans Bilgisi</h3>
+            <p>
+                <code>&lt;figcaption&gt;</code> içine telif hakkı bağlantısı, kaynak adı veya çok satırlı açıklama koyabilirsiniz:
+            </p>
+            <pre><code>&lt;figure&gt;
+    &lt;img src="kapadokya-balon.jpg" alt="Gün doğumunda Kapadokya vadisi üzerinde süzülen renkli sıcak hava balonları"&gt;
+    &lt;figcaption&gt;
+        &lt;strong&gt;Şekil 3:&lt;/strong&gt; Göreme Vadisi'nde sabah uçuşu.
+        Fotoğraf: &lt;a href="https://example.com/fotografci"&gt;Deniz Kaya&lt;/a&gt; (CC BY 4.0).
+    &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+            <h3>Senaryo 2: Veri Tablosunu &lt;figure&gt; + &lt;figcaption&gt; ile Başlıklandırma</h3>
+            <p>
+                Eğer bir <code>&lt;table&gt;</code> tek başına bir <code>&lt;figure&gt;</code> içindeyse, tablo içi <code>&lt;caption&gt;</code>
+                yerine <code>&lt;figcaption&gt;</code> kullanmak hem kod tekrarını önler hem de ekran okuyucularda çift anonsu engeller.
+            </p>
+            <pre><code>&lt;figure&gt;
+    &lt;figcaption&gt;Tablo 1: 2026 Çeyreklik Performans Özeti&lt;/figcaption&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Çeyrek&lt;/th&gt;&lt;th&gt;Büyüme&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Q1&lt;/td&gt;&lt;td&gt;%14&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Q2&lt;/td&gt;&lt;td&gt;%19&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/figure&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO / Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Ekran Okuyucu Davranışı:</strong></p>
+                <p>
+                    <code>&lt;figcaption&gt;</code>, üst <code>&lt;figure&gt;</code> elemanının erişilebilir etiketini (accessible name) sağlar.
+                    Bu sayede görme engelli bir kullanıcı şekiller arasında gezinirken her <code>&lt;figure&gt;</code> bloğunun başlığını anında duyar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Aynı Metni Hem <code>alt</code> Hem <code>&lt;figcaption&gt;</code> İçine Kopyalamayın!</strong></p>
+                <p>
+                    Ekran okuyucu kullanıcıları önce <code>&lt;img&gt;</code> üzerindeki <code>alt</code> metnini, hemen ardından da
+                    <code>&lt;figcaption&gt;</code> metnini dinler. İkisine birebir aynı cümleyi yazmak kullanıcıya aynı bilgiyi iki kez dinletir.
+                    <code>alt</code> metni görseli betimlemeli, <code>&lt;figcaption&gt;</code> ise ek bağlam veya yorum sunmalıdır.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Tarayıcı Desteği:</strong> HTML5 ile gelmiştir; tüm modern tarayıcılarda %100 desteklenir.</li>
+                <li><strong>İçerik Modeli:</strong> Akış içeriği (flow content) kabul eder; yani içinde <code>&lt;p&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;cite&gt;</code>, <code>&lt;small&gt;</code> gibi etiketler güvenle kullanılabilir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>&lt;figcaption&gt; Etiketini &lt;figure&gt; Dışında veya Ortada Konumlandırmak</strong></p>
+                <p>
+                    <code>&lt;figcaption&gt;</code> asla bir <code>&lt;div&gt;</code> veya <code>&lt;section&gt;</code> içinde tek başına kullanılamaz.
+                    Ayrıca iki görselin <em>tam ortasına</em> yerleştirilmesi de geçersiz HTML üretir; mutlaka ilk veya son çocuk olmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Hatalı Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- 1) figure dışında kullanım --&gt;
+&lt;div class="photo-card"&gt;
+    &lt;img src="dag.jpg" alt="Karlı dağ"&gt;
+    &lt;figcaption&gt;Uludağ zirvesi&lt;/figcaption&gt;
+&lt;/div&gt;
+
+&lt;!-- 2) figure içinde ortada kullanım --&gt;
+&lt;figure&gt;
+    &lt;img src="a.jpg" alt="A"&gt;
+    &lt;figcaption&gt;Karşılaştırma&lt;/figcaption&gt;
+    &lt;img src="b.jpg" alt="B"&gt;
+&lt;/figure&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5 Standardı):</strong>
+                    <pre><code>&lt;!-- 1) figure içinde son çocuk --&gt;
+&lt;figure class="photo-card"&gt;
+    &lt;img src="dag.jpg" alt="Karlı dağ zirvesi"&gt;
+    &lt;figcaption&gt;Uludağ zirvesi, Ocak 2026&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;!-- 2) İki görselin sonunda ortak figcaption --&gt;
+&lt;figure&gt;
+    &lt;img src="a.jpg" alt="Eski sürüm"&gt;
+    &lt;img src="b.jpg" alt="Yeni sürüm"&gt;
+    &lt;figcaption&gt;Sürüm karşılaştırması&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong>Bir <code>&lt;figure&gt;</code> İçinde İki <code>&lt;figcaption&gt;</code> Kullanmak:</strong> Hem üste hem alta ayrı <code>&lt;figcaption&gt;</code> koymak geçersizdir; en fazla bir tane olabilir.</li>
+                <li><strong><code>&lt;figcaption&gt;</code> İçinde <code>&lt;figure&gt;</code> Yerleştirmek:</strong> Kapsayıcı ile başlık ilişkisini tersine çeviren iç içe hatalı yapıdır.</li>
+                <li><strong>CSS ile Görsel Sırayı Karıştırmak:</strong> Erişilebilirlik tutarlılığı için <code>&lt;figcaption&gt;</code>'ı DOM'da görsel olarak görüneceği yere (üstte görünecekse ilk çocuk, altta görünecekse son çocuk) koymak en doğrusudur.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

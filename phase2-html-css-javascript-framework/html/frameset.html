@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;frameset&gt; (Frame Set / Çerçeve Grubu) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .app-shell-demo {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar content"
+                "footer footer";
+            grid-template-columns: 180px 1fr;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .app-shell-demo > div {
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .shell-header { grid-area: header; background: #dbeafe; color: #1e40af; }
+        .shell-sidebar { grid-area: sidebar; background: #fef3c7; color: #92400e; }
+        .shell-content { grid-area: content; background: #dcfce7; color: #166534; }
+        .shell-footer { grid-area: footer; background: #e2e8f0; color: #334155; }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;frameset&gt; (Çerçeve Grubu) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Sayfayı Satır ve Sütun Çerçevelerine Bölme Tarihçesi ile Modern CSS Grid, Flexbox ve Bileşen Mimarisi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;frameset&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Kullanımdan Kaldırıldı (Obsolete in HTML5):</strong></p>
+                <p>
+                    <code>&lt;frameset&gt;</code> etiketi HTML5 standardından tamamen çıkarılmıştır. Modern web
+                    uygulamalarında çok panelli sayfa düzenleri (üst başlık, sol kenar çubuğu, ana içerik, alt bilgi)
+                    CSS Grid, Flexbox ve yeniden kullanılabilir şablon/bileşen mimarileriyle oluşturulur.
+                </p>
+            </div>
+            <p>
+                <code>&lt;frameset&gt;</code>, HTML 4 "Frameset" belge türünde <code>&lt;body&gt;</code> etiketinin
+                <strong>yerine geçen</strong> kök kapsayıcıydı. Tarayıcı penceresini <code>rows</code> (satırlar) ve
+                <code>cols</code> (sütunlar) nitelikleriyle birden fazla dikdörtgen alana böler ve her alana bir
+                <code>&lt;frame&gt;</code> belgesi yerleştirirdi.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>&lt;frameset&gt;</code> Yerine CSS Grid Uygulama Kabuğu (App Shell)</h3>
+                <div class="app-shell-demo">
+                    <div class="shell-header">&lt;header&gt; (Üst Bar - 60px)</div>
+                    <div class="shell-sidebar">&lt;aside&gt; (Sol Menü - 180px)</div>
+                    <div class="shell-content">&lt;main&gt; (Ana İçerik - 1fr)</div>
+                    <div class="shell-footer">&lt;footer&gt; (Alt Bilgi - auto)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="eski-nitelikler">
+            <h2>2. Eski Nitelikler (Attributes) ve CSS Grid Karşılıkları</h2>
+            <p>
+                <code>&lt;frameset&gt;</code> yalnızca satır ve sütun bölme oranlarını tanımlayan iki temel niteliğe sahipti:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Eski Değer Örneği</th>
+                        <th>Anlamı</th>
+                        <th>Modern CSS Grid Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cols</code></td>
+                        <td><code>cols="25%, 75%"</code> veya <code>"200, *"</code></td>
+                        <td>Pencereyi dikey sütunlara bölerdi (<code>*</code> kalan alanı alırdı).</td>
+                        <td><code>grid-template-columns: 200px 1fr;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>rows</code></td>
+                        <td><code>rows="80, *, 50"</code></td>
+                        <td>Pencereyi yatay satırlara bölerdi.</td>
+                        <td><code>grid-template-rows: 80px 1fr 50px;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: Modern Bileşen + CSS Grid</h2>
+            <p>
+                Eskiden geliştiriciler <code>&lt;frameset&gt;</code> kullanma sebebi, menü ve üst başlık HTML'ini
+                her sayfada kopyalayıp yapıştırmaktan kurtulmaktı. Günümüzde bu problem hem düzen (CSS Grid) hem de
+                kod tekrarı (şablon motorları / bileşenler) açısından çok daha temiz çözülür:
+            </p>
+
+            <pre><code>&lt;!-- Modern HTML5 Semantik Uygulama Kabuğu --&gt;
+&lt;body class="app-shell"&gt;
+    &lt;header class="site-header"&gt;Logo ve Üst Menü&lt;/header&gt;
+    &lt;aside class="sidebar"&gt;Kenar Çubuğu Navigasyonu&lt;/aside&gt;
+    &lt;main class="content"&gt;Ana Sayfa İçeriği&lt;/main&gt;
+    &lt;footer class="site-footer"&gt;Telif Hakkı Bilgisi&lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;style&gt;
+    .app-shell {
+        display: grid;
+        min-height: 100vh;
+        grid-template-areas:
+            "header header"
+            "sidebar content"
+            "footer footer";
+        grid-template-columns: 240px 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    /* Mobilde tek sütuna düşen duyarlı düzen */
+    @media (max-width: 768px) {
+        .app-shell {
+            grid-template-areas: "header" "sidebar" "content" "footer";
+            grid-template-columns: 1fr;
+        }
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>Ortak Menü ve Başlıkları Tekrar Yazmamak İçin Modern Çözümler:</strong></p>
+                <p>
+                    Sunucu taraflı şablonlar (Jinja, Blade, EJS), statik site üreticileri (Astro, Eleventy) veya
+                    modern ön yüz kütüphaneleri (React, Vue, Svelte, Web Components) sayesinde ortak <code>&lt;header&gt;</code>
+                    ve <code>&lt;nav&gt;</code> bileşenleri tek dosyada tutulur; <code>&lt;frameset&gt;</code> hilesine
+                    hiç ihtiyaç kalmaz.
+                </p>
+            </div>
+        </section>
+
+        <section id="erisebilirlik-ve-mobil">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Mobil Uyumluluk</h2>
+            <div class="warning-box">
+                <p><strong>Neden Mobil Çağda Tamamen İşlevsizdir?</strong></p>
+                <p>
+                    <code>&lt;frameset&gt;</code> pikseller veya sabit yüzdelerle ekranı katı bölmelere ayırır;
+                    CSS medya sorgularıyla sütunları alt alta indiremez. Küçük mobil ekranlarda her çerçeve kendi
+                    içinde sıkışır ve çift kaydırma çubuğu (scroll trap) oluşturarak siteyi kullanılamaz hâle getirir.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Landmark (İşaretçi) Eksikliği:</strong> Modern HTML5'te <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> ve <code>&lt;footer&gt;</code> ekran okuyuculara doğrudan sayfa bölgelerini bildirir.</li>
+                <li><strong>SEO ve Paylaşım:</strong> Tekil HTML belgeleri her içerik için benzersiz URL, doğru <code>&lt;title&gt;</code> ve meta açıklamalar sunar.</li>
+            </ul>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (HTML 4 Frameset)</h3>
+                    <pre><code>&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Eski Site&lt;/title&gt;&lt;/head&gt;
+&lt;frameset rows="80,*"&gt;
+    &lt;frame src="ust.html"&gt;
+    &lt;frameset cols="200,*"&gt;
+        &lt;frame src="menu.html"&gt;
+        &lt;frame src="ana.html"&gt;
+    &lt;/frameset&gt;
+&lt;/frameset&gt;
+&lt;/html&gt;</code></pre>
+                    <p><small><em>*<code>&lt;body&gt;</code> etiketi yok; mobil uyumsuz ve HTML5'te geçersiz.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (HTML5 + CSS Grid)</h3>
+                    <pre><code>&lt;html lang="tr"&gt;
+&lt;head&gt;&lt;title&gt;Modern Site&lt;/title&gt;&lt;/head&gt;
+&lt;body class="app-shell"&gt;
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+    &lt;main&gt;...&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    <p><small><em>*Standartlara tam uyumlu, erişilebilir, SEO ve mobil dostu yapı.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

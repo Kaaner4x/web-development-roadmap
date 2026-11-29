@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;model&gt; (3D Model / Doğrudan 3B Model Gömme) Etiketi Kapsamlı Rehberi [Deneysel]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* 3B CSS Küp Simülasyonu (Fallback Konsept Demosu) */
+        .cube-scene {
+            width: 140px;
+            height: 140px;
+            perspective: 500px;
+            margin: 20px auto;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spinCube 8s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 2px solid #2980b9;
+            background: rgba(52, 152, 219, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1e3a8a;
+            font-size: 0.9em;
+        }
+
+        .front  { transform: rotateY(0deg) translateZ(70px); }
+        .back   { transform: rotateY(180deg) translateZ(70px); }
+        .right  { transform: rotateY(90deg) translateZ(70px); }
+        .left   { transform: rotateY(-90deg) translateZ(70px); }
+        .top    { transform: rotateX(90deg) translateZ(70px); }
+        .bottom { transform: rotateX(-90deg) translateZ(70px); }
+
+        @keyframes spinCube {
+            from { transform: rotateX(-20deg) rotateY(0deg); }
+            to   { transform: rotateX(-20deg) rotateY(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;model&gt; (3D Model) Etiketi Kapsamlı Rehberi [Deneysel]</h1>
+            <p>Web Sayfasına Doğrudan 3B (3D) İçerik Gömme Önerisi (W3C Immersive Web), USDZ / glTF ve Bugünün <code>&lt;model-viewer&gt;</code> / WebGL Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;model&gt; Etiketinin Tanımı ve Amacı [Deneysel]</h2>
+
+            <div class="warning-box">
+                <p><strong>Deneysel Standart Önerisi Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;model&gt;</code>, Apple (WebKit) tarafından önerilen ve <strong>W3C Immersive Web Working Group</strong>
+                    kapsamında geliştirilen deneysel bir HTML öğesidir. Şu an yalnızca visionOS Safari ve belirli deneysel WebKit
+                    derlemelerinde sınırlı desteğe sahiptir; Chrome ve Firefox'ta henüz standart olarak etkin değildir.
+                </p>
+            </div>
+
+            <p>
+                Tıpkı <code>&lt;img&gt;</code> etiketinin 2B görselleri ve <code>&lt;video&gt;</code> etiketinin videoları
+                JavaScript'e gerek kalmadan sayfaya gömmesi gibi, <code>&lt;model&gt;</code> etiketi de <strong>3B (3D) modelleri</strong>
+                (<code>.usdz</code>, <code>.glb</code>, <code>.gltf</code>) doğrudan HTML bildirimiyle, donanım hızlandırmalı ve
+                AR/VR (mekânsal bilişim) uyumlu biçimde sunmayı hedefler.
+            </p>
+
+            <div class="demo-container">
+                <h3>Konsept Gösterimi ve Tarayıcı Destek Kontrolü</h3>
+                <div class="cube-scene" aria-hidden="true">
+                    <div class="cube">
+                        <div class="cube-face front">3B ÖN</div>
+                        <div class="cube-face back">3B ARKA</div>
+                        <div class="cube-face right">SAĞ</div>
+                        <div class="cube-face left">SOL</div>
+                        <div class="cube-face top">ÜST</div>
+                        <div class="cube-face bottom">ALT</div>
+                    </div>
+                </div>
+                <p id="model-support-status" style="text-align: center; font-size: 0.9em; font-weight: 600; margin-bottom: 0;"></p>
+            </div>
+        </section>
+
+        <section id="onerilen-nitelikler">
+            <h2>2. Önerilen Nitelikler ve Format Desteği</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik / Alt Öğe</th>
+                        <th>Tür</th>
+                        <th>Önerilen Davranış</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;source src="..." type="..."&gt;</code></td>
+                        <td>Alt Element</td>
+                        <td><code>&lt;picture&gt;</code>/<code>&lt;video&gt;</code> gibi birden fazla 3B formatı (<code>model/vnd.usdz+zip</code>, <code>model/gltf-binary</code>) sunar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>interactive</code></td>
+                        <td>Boolean Niteliği</td>
+                        <td>Kullanıcının 3B modeli fare, dokunma veya mekânsal hareketlerle döndürüp yakınlaştırmasına izin verir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>autoplay</code> / <code>loop</code></td>
+                        <td>Boolean Nitelikleri</td>
+                        <td>Model içinde gömülü 3B animasyon varsa otomatik oynatılmasını ve döngüye girmesini sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>alt</code> (veya fallback <code>&lt;img&gt;</code>)</td>
+                        <td>Erişilebilirlik</td>
+                        <td>Desteklemeyen tarayıcılar ve ekran okuyucular için yedek 2B görsel veya açıklama sunar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Önerilen <code>&lt;model&gt;</code> Söz Dizimi vs. Bugünün Üretim Alternatifleri</h2>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Gelecekteki Yerel <code>&lt;model&gt;</code> Önerisi</h3>
+                    <pre><code>&lt;model interactive autoplay&gt;
+    &lt;source src="koltuk.usdz"
+            type="model/vnd.usdz+zip"&gt;
+    &lt;source src="koltuk.glb"
+            type="model/gltf-binary"&gt;
+    &lt;!-- Desteklemeyen tarayıcılar için --&gt;
+    &lt;img src="koltuk-onizleme.jpg"
+         alt="Modern gri koltuk 3B önizleme"&gt;
+&lt;/model&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Bugün Üretimde Kullanılan: <code>&lt;model-viewer&gt;</code></h3>
+                    <pre><code>&lt;!-- Google'ın Web Component çözümü --&gt;
+&lt;script type="module"
+  src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"&gt;
+&lt;/script&gt;
+
+&lt;model-viewer
+    src="koltuk.glb"
+    ios-src="koltuk.usdz"
+    alt="Modern gri koltuk"
+    camera-controls
+    auto-rotate
+    ar&gt;
+&lt;/model-viewer&gt;</code></pre>
+                </div>
+            </div>
+
+            <h3>Mevcut 3B Web Alternatifleri</h3>
+            <ul>
+                <li><strong><code>&lt;model-viewer&gt;</code> (Google):</strong> E-ticaret ve ürün önizlemeleri için en pratik Web Component çözümü; dahili AR (WebXR / Scene Viewer / Quick Look) destekler.</li>
+                <li><strong>Three.js / Babylon.js (WebGL &amp; WebGPU):</strong> Tam kontrollü 3B sahneler, oyunlar, ışıklandırma ve özel shader gerektiren projeler için endüstri standardıdır.</li>
+                <li><strong>Spline / Rive:</strong> Tasarım odaklı etkileşimli 3B web gömmeleri için kullanılır.</li>
+            </ul>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Performans, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+
+            <div class="note-box">
+                <p><strong>Neden Yerel Bir <code>&lt;model&gt;</code> Etiketi Öneriliyor?</strong></p>
+                <p>
+                    WebGL/Three.js tabanlı çözümler yüzlerce kilobayt JavaScript yükler ve her sayfa için ayrı bir GPU bağlamı
+                    (context) açar. Yerel <code>&lt;model&gt;</code> etiketi, 3B çizimi doğrudan tarayıcı motoruna devrederek
+                    pil ömrünü korumayı, çapraz kaynak güvenliğini artırmayı ve mekânsal cihazlarda (XR) gerçek derinlik
+                    sunmayı amaçlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> Henüz tüm tarayıcılarda standartlaşmamış olan <code>&lt;model&gt;</code> etiketini yedek (fallback) içerik olmadan canlı bir e-ticaret sayfasına koymak, kullanıcıların %95'inden fazlasının boş bir alan görmesine neden olur.</p>
+            </div>
+
+            <ol>
+                <li><strong>Sıkıştırılmamış Dev 3B Dosyalar Yüklemek:</strong> İster <code>&lt;model&gt;</code> ister <code>&lt;model-viewer&gt;</code> kullanın, <code>.glb</code> dosyalarını Draco veya Meshopt ile sıkıştırmamak sayfa açılış hızını (LCP) ciddi biçimde düşürür.</li>
+                <li><strong>Poster / Yedek Görsel Eklememek:</strong> 3B model yüklenirken kullanıcıya hemen gösterilecek hafif bir <code>poster</code> veya fallback <code>&lt;img&gt;</code> mutlaka tanımlanmalıdır.</li>
+            </ol>
+        </section>
+    </main>
+
+    <script>
+        const statusEl = document.getElementById('model-support-status');
+        if ('HTMLModelElement' in window) {
+            statusEl.textContent = 'Tarayıcı Durumu: Bu tarayıcı deneysel HTMLModelElement (<model>) desteğine sahip.';
+            statusEl.style.color = '#15803d';
+        } else {
+            statusEl.textContent = 'Tarayıcı Durumu: Yerel <model> desteklenmiyor — yukarıda CSS 3D konsept simülasyonu gösteriliyor.';
+            statusEl.style.color = '#c2410c';
+        }
+    </script>
+
+</body>
+
+</html>

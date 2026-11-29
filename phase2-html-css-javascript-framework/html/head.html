@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;head&gt; (Document Metadata Container / Belge Üstveri Konteyneri) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .order-pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .order-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #3498db;
+            padding: 10px 14px;
+            border-radius: 4px;
+        }
+
+        .step-badge {
+            background: #2980b9;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85em;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;head&gt; (Belge Üstveri Konteyneri) Etiketi Kapsamlı Rehberi</h1>
+            <p>Makine Tarafından Okunabilir Üstveriler, İzin Verilen Etiketler, İdeal Yükleme Sırası ve Performans Optimizasyonu</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;head&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <p>
+                <code>&lt;head&gt;</code> etiketi, HTML belgesi hakkında <strong>makine tarafından okunabilir üstverileri (metadata)</strong>
+                barındıran konteynerdir. <code>&lt;html&gt;</code> kök etiketinin ilk çocuğudur ve <code>&lt;body&gt;</code> etiketinden önce gelir.
+            </p>
+            <p>
+                <code>&lt;head&gt;</code> içindeki içerik sayfanın görünür gövdesinde (viewport) render edilmez. Bunun yerine tarayıcıya,
+                arama motorlarına ve sosyal medya botlarına sayfanın karakter kodlamasını, başlığını, stil dosyalarını, betiklerini ve
+                ön yükleme ipuçlarını bildirir. JavaScript'te bu öğeye <code>document.head</code> ile erişilebilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Önerilen <code>&lt;head&gt;</code> Yükleme Sırası (Performans Hattı)</h3>
+                <div class="order-pipeline">
+                    <div class="order-step">
+                        <span class="step-badge">1</span>
+                        <div><strong>Karakter Seti &amp; Viewport:</strong> <code>&lt;meta charset="UTF-8"&gt;</code> (ilk 1024 baytta olmalı) ve <code>&lt;meta name="viewport"&gt;</code>.</div>
+                    </div>
+                    <div class="order-step">
+                        <span class="step-badge">2</span>
+                        <div><strong>Başlık &amp; Kaynak İpuçları:</strong> <code>&lt;title&gt;</code> ve kritik <code>&lt;link rel="preconnect"&gt;</code> / <code>preload</code> bağlantıları.</div>
+                    </div>
+                    <div class="order-step">
+                        <span class="step-badge">3</span>
+                        <div><strong>Stiller &amp; Kritik CSS:</strong> <code>&lt;style&gt;</code> (Critical CSS) ve <code>&lt;link rel="stylesheet"&gt;</code> dosyaları.</div>
+                    </div>
+                    <div class="order-step">
+                        <span class="step-badge">4</span>
+                        <div><strong>Betikler (Engellemeyen):</strong> <code>&lt;script src="..." defer&gt;</code> veya <code>type="module"</code> (HTML ayrıştırmasını bloklamaz).</div>
+                    </div>
+                    <div class="order-step">
+                        <span class="step-badge">5</span>
+                        <div><strong>SEO, Sosyal Medya &amp; İkonlar:</strong> <code>description</code>, <code>canonical</code>, Open Graph, <code>favicon</code> ve <code>manifest</code>.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="izin-verilen-etiketler">
+            <h2>2. <code>&lt;head&gt;</code> İçinde İzin Verilen Etiketler ve Tarayıcı Davranışı</h2>
+            <p>
+                HTML5 standardına göre <code>&lt;head&gt;</code> etiketi yalnızca <strong>Metadata Content</strong> kategorisindeki
+                aşağıdaki 8 etiketi barındırabilir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etiket</th>
+                        <th>Zorunluluk / Adet</th>
+                        <th>Görevi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;title&gt;</code></td>
+                        <td>Zorunlu (Tam 1 adet)</td>
+                        <td>Tarayıcı sekmesinde ve arama sonuçlarında görünen belge başlığını belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;meta&gt;</code></td>
+                        <td>Sınırsız</td>
+                        <td>Karakter kodlaması, viewport, SEO açıklaması, Open Graph ve HTTP üstbilgi eşdeğerlerini tanımlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;link&gt;</code></td>
+                        <td>Sınırsız</td>
+                        <td>Harici CSS, favicon, font preload, preconnect, canonical URL ve web manifest bağlantıları kurar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;style&gt;</code></td>
+                        <td>Sınırsız</td>
+                        <td>Belge içi (internal) CSS kurallarını tanımlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;base&gt;</code></td>
+                        <td>En fazla 1 adet</td>
+                        <td>Belgedeki tüm göreceli URL'ler için temel adresi (<code>href</code>) ve varsayılan pencereyi (<code>target</code>) belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;script&gt;</code></td>
+                        <td>Sınırsız</td>
+                        <td>Harici veya satır içi JavaScript betikleri ile JSON-LD yapısal verilerini yükler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;noscript&gt;</code></td>
+                        <td>Sınırsız</td>
+                        <td>JavaScript kapalıyken uygulanacak alternatif <code>&lt;link&gt;</code>, <code>&lt;style&gt;</code> veya <code>&lt;meta&gt;</code> etiketlerini içerir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;template&gt;</code></td>
+                        <td>Sınırsız</td>
+                        <td>Sayfa yüklenirken render edilmeyen, JS ile sonradan klonlanacak HTML şablonlarını tutar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;head&gt; Stili */
+head {
+    display: none;
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Üretim (Production) <code>&lt;head&gt;</code> Şablonu</h2>
+            <p>
+                Modern bir web uygulamasında hem hızlı ilk boyama (First Contentful Paint) hem de kusursuz SEO sağlayan
+                örnek bir <code>&lt;head&gt;</code> mimarisi şu şekildedir:
+            </p>
+
+            <pre><code>&lt;head&gt;
+    &lt;!-- 1. Karakter kodlaması her zaman en üstte --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;!-- 2. Başlık ve kritik ağ ön bağlantıları --&gt;
+    &lt;title&gt;Ürün Kataloğu | Örnek Mağaza&lt;/title&gt;
+    &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+    &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+
+    &lt;!-- 3. Stil dosyaları --&gt;
+    &lt;link rel="stylesheet" href="/assets/main.css"&gt;
+
+    &lt;!-- 4. Render engellemeyen JS betiği --&gt;
+    &lt;script src="/assets/app.js" defer&gt;&lt;/script&gt;
+
+    &lt;!-- 5. SEO, Canonical, Sosyal Medya ve İkonlar --&gt;
+    &lt;meta name="description" content="En güncel ürünler ve kampanyalar."&gt;
+    &lt;link rel="canonical" href="https://ornek.com/urunler"&gt;
+    &lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;
+    &lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+    &lt;meta property="og:title" content="Ürün Kataloğu | Örnek Mağaza"&gt;
+&lt;/head&gt;</code></pre>
+        </section>
+
+        <section id="performans-ve-seo">
+            <h2>4. Kritik İşleme Yolu (Critical Rendering Path), Erişilebilirlik ve SEO</h2>
+
+            <div class="note-box">
+                <p><strong>Render-Blocking (İşlemeyi Engelleyen) Kaynakları Yönetin:</strong></p>
+                <p>
+                    <code>&lt;head&gt;</code> içine konulan normal bir <code>&lt;script src="..."&gt;</code> etiketi, dosya indirilip
+                    çalıştırılana kadar HTML ayrıştırıcısını tamamen durdurur. Modern projelerde <code>defer</code> niteliğini veya
+                    <code>type="module"</code> (varsayılan olarak defer davranır) kullanmak sayfa açılış hızını ciddi ölçüde artırır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Preload Scanner ve Sıralama Önemi:</strong></p>
+                <p>
+                    Tarayıcılar HTML'i satır satır okurken arka planda bir <em>Preload Scanner</em> çalıştırarak CSS, font ve script
+                    dosyalarını önceden keşfeder. <code>&lt;meta charset&gt;</code> ilk 1024 bayt içinde yer almazsa tarayıcı belgeyi
+                    yeniden ayrıştırmak zorunda kalabilir; ağır inline script blokları ise CSS keşfini geciktirebilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong><code>&lt;head&gt;</code> İçine Görsel Eleman Koymak DOM'u Bozar!</strong></p>
+                <p>
+                    <code>&lt;head&gt;</code> içine yanlışlıkla <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;img&gt;</code>
+                    veya düz metin koyarsanız, HTML5 ayrıştırıcısı <code>&lt;/head&gt;</code> etiketini o noktada <strong>otomatik olarak kapatır</strong>
+                    ve <code>&lt;body&gt;</code> başlatır. Arkasından gelen <code>&lt;meta&gt;</code> ve <code>&lt;title&gt;</code> etiketleri
+                    <code>&lt;body&gt;</code> içine düşer ve arama motorları tarafından yok sayılabilir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color:#dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;img src="pixel.gif"&gt; &lt;!-- head kapanır! --&gt;
+  &lt;title&gt;Sayfa Başlığı&lt;/title&gt;
+  &lt;meta name="description" content="..."&gt;
+&lt;/head&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color:#16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Sayfa Başlığı&lt;/title&gt;
+  &lt;meta name="description" content="..."&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;img src="pixel.gif" alt=""&gt;
+&lt;/body&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>&lt;head&gt;</code> ile <code>&lt;header&gt;</code> Etiketlerini Karıştırmak:</strong>
+                    <code>&lt;head&gt;</code> belgenin görünmez üstverilerini tutar; <code>&lt;header&gt;</code> ise <code>&lt;body&gt;</code>
+                    içindeki görünür sayfa/bölüm üst başlığı (logo, navigasyon menüsü) için kullanılır.
+                </li>
+                <li>
+                    <strong><code>&lt;noscript&gt;</code> İçine <code>&lt;img&gt;</code> Koymak (Head İçinde):</strong>
+                    <code>&lt;head&gt;</code> içindeki bir <code>&lt;noscript&gt;</code> bloğu yalnızca <code>&lt;link&gt;</code>,
+                    <code>&lt;style&gt;</code> ve <code>&lt;meta&gt;</code> içerebilir; izleme pikselleri (<code>&lt;img&gt;</code>) <code>&lt;body&gt;</code> içinde olmalıdır.
+                </li>
+                <li>
+                    <strong>Eski <code>profile</code> Niteliğini Kullanmak:</strong>
+                    HTML4'te yer alan <code>&lt;head profile="..."&gt;</code> niteliği HTML5 ile kullanımdan kaldırılmıştır.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

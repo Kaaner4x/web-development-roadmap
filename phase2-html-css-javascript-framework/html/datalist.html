@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;datalist&gt; (Data List / Otomatik Tamamlama Öneri Listesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Datalist Demo Stilleri */
+        .demo-field {
+            margin-bottom: 16px;
+        }
+
+        .demo-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+
+        .demo-input {
+            width: 100%;
+            max-width: 360px;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+
+        .demo-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .range-wrapper {
+            max-width: 360px;
+        }
+
+        .range-wrapper input[type="range"] {
+            width: 100%;
+        }
+
+        @media (max-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;datalist&gt; (Otomatik Tamamlama Öneri Listesi) Etiketi Kapsamlı Rehberi</h1>
+            <p>list Niteliği ile &lt;input&gt; Bağlantısı, &lt;select&gt; Farkı, Farklı Input Tipleri ve Sıfır-JS Otomatik Tamamlama</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;datalist&gt; Etiketinin Tanımı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;datalist&gt;</code> etiketi, bir <code>&lt;input&gt;</code> alanı için önceden tanımlanmış
+                <strong>otomatik tamamlama (autocomplete) öneri listesi</strong> sunar. Tek satır JavaScript yazmadan
+                yerel (native) bir arama ve öneri kutusu (combobox) oluşturmanızı sağlar.
+            </p>
+            <p>
+                <code>&lt;datalist&gt;</code> ekranda kendi başına görünmez. Bir <code>&lt;input&gt;</code> elemanının
+                <code>list</code> niteliğine, <code>&lt;datalist&gt;</code> elemanının <code>id</code> değeri verildiğinde
+                iki eleman birbirine bağlanır. Kullanıcı listeden seçim yapabileceği gibi <strong>listede olmayan serbest
+                bir değer de yazabilir</strong>.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Temel Kullanım</h3>
+                <div class="demo-field">
+                    <label for="tarayici-secim">Favori Tarayıcınız (yazmaya başlayın veya tıklayın):</label>
+                    <input type="text" id="tarayici-secim" name="tarayici" list="tarayicilar" class="demo-input"
+                        placeholder="Örn: Firefox, Chrome...">
+                    <datalist id="tarayicilar">
+                        <option value="Google Chrome"></option>
+                        <option value="Mozilla Firefox"></option>
+                        <option value="Apple Safari"></option>
+                        <option value="Microsoft Edge"></option>
+                        <option value="Brave"></option>
+                        <option value="Opera"></option>
+                    </datalist>
+                </div>
+            </div>
+
+            <pre><code>&lt;label for="tarayici-secim"&gt;Favori Tarayıcınız:&lt;/label&gt;
+&lt;input type="text" id="tarayici-secim" name="tarayici" list="tarayicilar"&gt;
+
+&lt;datalist id="tarayicilar"&gt;
+    &lt;option value="Google Chrome"&gt;&lt;/option&gt;
+    &lt;option value="Mozilla Firefox"&gt;&lt;/option&gt;
+    &lt;option value="Apple Safari"&gt;&lt;/option&gt;
+    &lt;option value="Microsoft Edge"&gt;&lt;/option&gt;
+&lt;/datalist&gt;</code></pre>
+        </section>
+
+        <section id="nitelikler-ve-select-farki">
+            <h2>2. Önemli Nitelikler ve &lt;select&gt; ile Karşılaştırma</h2>
+            <p>
+                <code>&lt;datalist&gt;</code> yalnızca global HTML niteliklerini (en kritik olanı <code>id</code>) alır;
+                asıl eşleştirme <code>&lt;input list="..."&gt;</code> ve içindeki <code>&lt;option&gt;</code> elemanlarıyla yapılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>&lt;datalist&gt;</code> + <code>&lt;input&gt;</code></th>
+                        <th><code>&lt;select&gt;</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Serbest Metin Girişi</strong></td>
+                        <td>İzin verir. Öneriler yalnızca yardımcıdır.</td>
+                        <td>İzin vermez. Yalnızca listedeki seçeneklerden biri seçilebilir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yerel Filtreleme (Arama)</strong></td>
+                        <td>Kullanıcı yazdıkça tarayıcı önerileri otomatik filtreler.</td>
+                        <td>Yalnızca ilk harfe göre atlama yapar; metin içi arama sunmaz.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Görünürlük</strong></td>
+                        <td><code>&lt;datalist&gt;</code> varsayılan olarak <code>display: none;</code> durumundadır.</td>
+                        <td>Doğrudan açılır liste kontrolü olarak sayfada görünür.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Desteklenen Tipler</strong></td>
+                        <td><code>text</code>, <code>search</code>, <code>url</code>, <code>email</code>, <code>tel</code>, <code>range</code>, <code>color</code>, <code>date</code>, <code>time</code></td>
+                        <td>Yalnızca tekli veya çoklu (<code>multiple</code>) seçim listesi.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>datalist {
+    display: none; /* Ekranda görünmez; yalnızca bağlı input odaklandığında tarayıcı UI'ında açılır */
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları</h2>
+            <p>
+                <code>&lt;datalist&gt;</code> yalnızca metin kutularıyla sınırlı değildir. <code>type="range"</code> için
+                kademe çizgileri (tick marks), <code>type="color"</code> için marka renk paleti veya
+                <code>&lt;option value="..." label="..."&gt;</code> ile açıklamalı öneriler oluşturabilirsiniz.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Farklı Input Tipleriyle &lt;datalist&gt;</h3>
+
+                <div class="demo-field">
+                    <label for="sehir-kodu">Plaka / Şehir Arama (<code>value</code> + <code>label</code>):</label>
+                    <input type="search" id="sehir-kodu" list="sehir-listesi" class="demo-input"
+                        placeholder="06, 34 veya şehir adı yazın...">
+                    <datalist id="sehir-listesi">
+                        <option value="06" label="Ankara"></option>
+                        <option value="34" label="İstanbul"></option>
+                        <option value="35" label="İzmir"></option>
+                        <option value="07" label="Antalya"></option>
+                        <option value="16" label="Bursa"></option>
+                    </datalist>
+                </div>
+
+                <div class="demo-field range-wrapper">
+                    <label for="ses-duzeyi">Ses Seviyesi Kademeleri (<code>type="range"</code>):</label>
+                    <input type="range" id="ses-duzeyi" min="0" max="100" step="10" value="50" list="ses-kademeleri">
+                    <datalist id="ses-kademeleri">
+                        <option value="0" label="0%"></option>
+                        <option value="25"></option>
+                        <option value="50" label="50%"></option>
+                        <option value="75"></option>
+                        <option value="100" label="100%"></option>
+                    </datalist>
+                </div>
+
+                <div class="demo-field">
+                    <label for="marka-rengi">Marka Renk Paleti (<code>type="color"</code>):</label>
+                    <input type="color" id="marka-rengi" value="#3498db" list="marka-renkleri">
+                    <datalist id="marka-renkleri">
+                        <option value="#3498db"></option>
+                        <option value="#2ecc71"></option>
+                        <option value="#e74c3c"></option>
+                        <option value="#f39c12"></option>
+                        <option value="#2c3e50"></option>
+                    </datalist>
+                </div>
+            </div>
+
+            <pre><code>&lt;!-- Açıklamalı öneri listesi --&gt;
+&lt;input type="search" id="sehir-kodu" list="sehir-listesi"&gt;
+&lt;datalist id="sehir-listesi"&gt;
+    &lt;option value="06" label="Ankara"&gt;&lt;/option&gt;
+    &lt;option value="34" label="İstanbul"&gt;&lt;/option&gt;
+    &lt;option value="35" label="İzmir"&gt;&lt;/option&gt;
+&lt;/datalist&gt;
+
+&lt;!-- Marka renk paleti --&gt;
+&lt;input type="color" id="marka-rengi" value="#3498db" list="marka-renkleri"&gt;
+&lt;datalist id="marka-renkleri"&gt;
+    &lt;option value="#3498db"&gt;&lt;/option&gt;
+    &lt;option value="#2ecc71"&gt;&lt;/option&gt;
+    &lt;option value="#e74c3c"&gt;&lt;/option&gt;
+&lt;/datalist&gt;</code></pre>
+        </section>
+
+        <section id="erisebilirlik-ve-destek">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;datalist&gt;</code> ile eşleştirilen bir <code>&lt;input&gt;</code> tarayıcı tarafından otomatik
+                olarak <code>combobox</code> rolüne sahipmiş gibi erişilebilirlik ağacına sunulur ve klavye ok tuşlarıyla
+                (<kbd>↑</kbd> / <kbd>↓</kbd> / <kbd>Enter</kbd>) gezilebilir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Tek Bir <code>&lt;datalist&gt;</code> Birden Fazla Input ile Paylaşılabilir:</strong></p>
+                <p>
+                    Aynı sayfadaki birden fazla <code>&lt;input&gt;</code> alanı aynı <code>list="id"</code> değerini
+                    referans gösterebilir. Örneğin "Kalkış Şehri" ve "Varış Şehri" alanları tek bir şehir
+                    <code>&lt;datalist&gt;</code> elemanını paylaşarak DOM boyutunu küçültür.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Stil ve Tarayıcı Farklılıkları Uyarısı:</strong></p>
+                <p>
+                    <code>&lt;datalist&gt;</code> açılır menüsü işletim sistemi / tarayıcı tarafından yerel olarak çizildiği
+                    için <strong>CSS ile özelleştirilemez</strong>. Ayrıca Chrome, Firefox ve Safari <code>label</code>
+                    niteliğini ve arama algoritmasını hafifçe farklı gösterebilir. Özel tasarımlı veya sunucudan dinamik
+                    çekilen karmaşık otomatik tamamlama bileşenleri için ARIA <code>role="combobox"</code> tabanlı bir
+                    JavaScript çözümü tercih edilmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata: <code>&lt;datalist&gt;</code> ile Katı Veri Doğrulama Beklemek</strong></p>
+                <p>
+                    <code>&lt;datalist&gt;</code> kullanıcıyı yalnızca listedeki değerlerden birini seçmeye zorlamaz.
+                    Kullanıcı istediği herhangi bir metni yazıp formu gönderebilir. Kesinlikle belirli değerler gerekiyorsa
+                    <code>&lt;select&gt;</code> kullanın veya hem istemci hem sunucu tarafında doğrulama yapın.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong style="color: #dc2626;">Yanlış Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. id yerine name ile bağlamaya çalışmak --&gt;
+&lt;input list="ulkeler"&gt;
+&lt;datalist name="ulkeler"&gt;
+    &lt;option&gt;Türkiye&lt;/option&gt;
+&lt;/datalist&gt;
+
+&lt;!-- 2. Option etiketinde value kullanmamak
+     (bazı tarayıcılarda tutarsız çalışır) --&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong style="color: #16a34a;">Doğru Kullanım:</strong>
+                    <pre><code>&lt;!-- 1. list niteliği datalist id'si ile eşleşmeli --&gt;
+&lt;input type="text" list="ulkeler" name="ulke"&gt;
+&lt;datalist id="ulkeler"&gt;
+    &lt;option value="Türkiye"&gt;&lt;/option&gt;
+    &lt;option value="Almanya"&gt;&lt;/option&gt;
+&lt;/datalist&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

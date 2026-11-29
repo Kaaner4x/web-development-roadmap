@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;dt&gt; (Description Term / Tanım Terimi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* DT Demo Stilleri */
+        .glossary-demo dt {
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 12px;
+        }
+
+        .glossary-demo dt:first-child {
+            margin-top: 0;
+        }
+
+        .glossary-demo dt + dt {
+            margin-top: 2px;
+            color: #0369a1;
+        }
+
+        .glossary-demo dd {
+            margin: 4px 0 10px 20px;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;dt&gt; (Description Term) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tanım Terimi, Bire-Çok ve Çoka-Bir Eşleşmeler, İçerik Kısıtlamaları ve &lt;dfn&gt; Etiketi ile İlişkisi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;dt&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;dt&gt;</code> (Description Term) etiketi, bir açıklama listesi (<code>&lt;dl&gt;</code>) içerisinde
+                <strong>tanımlanan terimi, anahtarı (key) veya soruyu</strong> belirtir.
+            </p>
+            <p>
+                Her <code>&lt;dt&gt;</code> elemanı yalnızca bir <code>&lt;dl&gt;</code>'nin doğrudan çocuğu olarak veya
+                <code>&lt;dl&gt;</code> içindeki gruplama amaçlı bir <code>&lt;div&gt;</code>'in çocuğu olarak kullanılabilir.
+                Tek başına bağımsız bir başlık gibi kullanılmamalıdır; arkasından mutlaka bir veya daha fazla <code>&lt;dd&gt;</code> gelmelidir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Tek ve Çoklu Terim Eşleşmeleri</h3>
+                <dl class="glossary-demo">
+                    <dt>API</dt>
+                    <dt>Uygulama Programlama Arayüzü</dt>
+                    <dd>İki yazılım bileşeninin belirli kurallar ve protokoller aracılığıyla iletişim kurmasını sağlayan arayüzdür.</dd>
+
+                    <dt>HTTP Durum Kodları</dt>
+                    <dd><code>200 OK</code> — İstek başarıyla tamamlandı.</dd>
+                    <dd><code>404 Not Found</code> — İstenen kaynak sunucuda bulunamadı.</dd>
+                </dl>
+            </div>
+        </section>
+
+        <section id="eslesme-turleri-ve-stiller">
+            <h2>2. Terim-Açıklama Eşleşme Modelleri ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;dt&gt;</code> ve <code>&lt;dd&gt;</code> ilişkisi yalnızca bire-bir olmak zorunda değildir.
+                HTML5 dört farklı ilişki modelini tam olarak destekler:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İlişki Modeli</th>
+                        <th>Yapı</th>
+                        <th>Kullanım Örneği</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Bire-Bir (1:1)</strong></td>
+                        <td>1 <code>&lt;dt&gt;</code> → 1 <code>&lt;dd&gt;</code></td>
+                        <td>Tek bir terim ve tek bir tanım (Ad: Emir).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bire-Çok (1:N)</strong></td>
+                        <td>1 <code>&lt;dt&gt;</code> → Çoklu <code>&lt;dd&gt;</code></td>
+                        <td>Tek bir terimin birden fazla anlamı veya bir kitabın birden fazla yazarı.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Çoka-Bir (N:1)</strong></td>
+                        <td>Çoklu <code>&lt;dt&gt;</code> → 1 <code>&lt;dd&gt;</code></td>
+                        <td>Eş anlamlı kelimeler veya farklı yazımlar (ör. <code>Color</code> / <code>Colour</code>) için tek açıklama.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Çoka-Çok (N:M)</strong></td>
+                        <td>Çoklu <code>&lt;dt&gt;</code> → Çoklu <code>&lt;dd&gt;</code></td>
+                        <td>Birden fazla eş anlamlı terimin birden fazla açıklamaya sahip olması.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;dt&gt; Stili */
+dt {
+    display: block; /* Varsayılan olarak kalın (bold) DEĞİLDİR! */
+}</code></pre>
+            <p>
+                Dikkat: Pek çok geliştirici <code>&lt;dt&gt;</code> etiketinin varsayılan olarak kalın (bold) geldiğini sanır.
+                Oysa tarayıcılar <code>&lt;dt&gt;</code>'ye yalnızca <code>display: block;</code> verir; görsel ayrım için
+                CSS ile <code>font-weight: 600;</code> eklemek yaygın bir pratiktir.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Eş Anlamlı Terimler (Çoka-Bir Eşleşme)</h3>
+            <p>
+                Birden fazla terim aynı açıklamayı paylaşıyorsa, <code>&lt;dt&gt;</code> etiketlerini art arda sıralayıp
+                ardından ortak <code>&lt;dd&gt;</code> etiketini yazabilirsiniz.
+            </p>
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;Firefox&lt;/dt&gt;
+    &lt;dt&gt;Mozilla Firefox&lt;/dt&gt;
+    &lt;dt&gt;Fx&lt;/dt&gt;
+    &lt;dd&gt;Mozilla Vakfı tarafından geliştirilen ücretsiz ve açık kaynaklı web tarayıcısı.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+            <h3>Senaryo 2: &lt;dt&gt; İçinde &lt;dfn&gt; Kullanarak İlk Tanımı İşaretleme</h3>
+            <p>
+                <code>&lt;dt&gt;</code> tek başına terimin "tanımının yapıldığı yer" olduğunu garanti etmez (örneğin bir ürün özelliği anahtarı da olabilir).
+                Eğer sözlük gibi gerçek bir kavram tanımı yapıyorsanız, terimi <code>&lt;dfn&gt;</code> ile sarmak semantik kesinlik sağlar.
+            </p>
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;&lt;dfn id="dom-tanimi"&gt;DOM (Document Object Model)&lt;/dfn&gt;&lt;/dt&gt;
+    &lt;dd&gt;HTML ve XML belgelerini programların erişebileceği ağaç yapısında temsil eden arayüzdür.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve İçerik Kısıtlamaları</h2>
+            <div class="note-box">
+                <p><strong>ARIA Rolü (<code>term</code>):</strong></p>
+                <p>
+                    <code>&lt;dt&gt;</code> etiketi örtük olarak <code>term</code> ARIA rolüne sahiptir.
+                    Ekran okuyucular, <code>&lt;dt&gt;</code> ve ardından gelen <code>&lt;dd&gt;</code> öğelerini birbiriyle
+                    ilişkili terim-açıklama çifti olarak algılar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>İçerik Kısıtlaması (Content Model):</strong></p>
+                <p>
+                    <code>&lt;dt&gt;</code> içine akış içeriği (flow content) konabilir; ancak <strong><code>&lt;header&gt;</code>,
+                    <code>&lt;footer&gt;</code>, bölümleme elemanları (<code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>,
+                    <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>) ve başlık etiketleri (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>)</strong>
+                    kesinlikle konulamaz!
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Tarayıcı Desteği:</strong> Tüm tarayıcılarda %100 desteklenir.</li>
+                <li><strong>Kapanış Etiketi:</strong> HTML5 kurallarına göre bir <code>&lt;dt&gt;</code> hemen ardından başka bir <code>&lt;dt&gt;</code> veya <code>&lt;dd&gt;</code> geliyorsa kapanış etiketi (<code>&lt;/dt&gt;</code>) teknik olarak atlanabilir; ancak okunabilirlik ve bakım kolaylığı için her zaman açıkça kapatılması önerilir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>&lt;dt&gt; İçine Başlık Etiketi (&lt;h3&gt;, &lt;h4&gt;) Koymak</strong></p>
+                <p>
+                    Terimi daha büyük ve kalın göstermek için <code>&lt;dt&gt;&lt;h3&gt;Soru&lt;/h3&gt;&lt;/dt&gt;</code> yazmak
+                    HTML5 spesifikasyonunu ihlal eder ve belge ana hat (document outline) hiyerarşisini bozar.
+                    Bunun yerine <code>&lt;dt&gt;</code> etiketine doğrudan CSS ile <code>font-size</code> ve <code>font-weight</code> verilmelidir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Hatalı Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;dl&gt;
+    &lt;dt&gt;&lt;h3&gt;Kargo Ücretsiz mi?&lt;/h3&gt;&lt;/dt&gt;
+    &lt;dd&gt;500 TL üzeri siparişlerde ücretsizdir.&lt;/dd&gt;
+
+    &lt;!-- Açıklaması olmayan yetim dt --&gt;
+    &lt;dt&gt;İade Süresi&lt;/dt&gt;
+&lt;/dl&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5 Standardı):</strong>
+                    <pre><code>&lt;dl class="faq-list"&gt;
+    &lt;dt class="faq-question"&gt;Kargo Ücretsiz mi?&lt;/dt&gt;
+    &lt;dd&gt;500 TL üzeri siparişlerde ücretsizdir.&lt;/dd&gt;
+
+    &lt;dt class="faq-question"&gt;İade Süresi&lt;/dt&gt;
+    &lt;dd&gt;Teslimattan itibaren 14 gündür.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong><code>&lt;dl&gt;</code> Dışında <code>&lt;dt&gt;</code> Kullanmak:</strong> <code>&lt;dt&gt;</code> etiketi yalnızca <code>&lt;dl&gt;</code> (veya içindeki gruplayıcı <code>&lt;div&gt;</code>) içinde anlamlı ve geçerlidir.</li>
+                <li><strong>Açıklamasız (Yetim) <code>&lt;dt&gt;</code> Bırakmak:</strong> Her <code>&lt;dt&gt;</code> grubu en az bir <code>&lt;dd&gt;</code> ile eşleştirilmelidir.</li>
+                <li><strong>Birden Fazla Terimi Virgülle Tek <code>&lt;dt&gt;</code> İçine Sıkıştırmak:</strong> Ayrı kavramları veya eş anlamlıları tek metinde birleştirmek yerine ayrı <code>&lt;dt&gt;</code> etiketleriyle işaretlemek daha temiz ve makinece okunabilirdir.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;address&gt; (Contact Address / İletişim Bilgisi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Address Demo Stilleri */
+        .demo-contact-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .demo-contact-card address {
+            font-style: normal;
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        .demo-contact-card a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        .demo-contact-card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;address&gt; (İletişim Bilgisi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Yazar ve Kurum İletişim Bilgileri, En Yakın &lt;article&gt; / &lt;body&gt; Kapsam Kuralı ve Sık Yapılan Yanlışlar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;address&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;address&gt;</code> etiketi, yalnızca fiziksel posta adresini değil; bir kişi, yazar, editör veya kurum için <strong>her türlü iletişim bilgisini</strong> (e-posta, telefon numarası, web sitesi, sosyal medya hesabı, coğrafi koordinat veya fiziksel adres) belirtmek için kullanılır.
+            </p>
+            <p>
+                En kritik kural şudur: <code>&lt;address&gt;</code> etiketinin kapsamı, HTML ağacındaki <strong>en yakın <code>&lt;article&gt;</code> atasına</strong>; eğer bir <code>&lt;article&gt;</code> içinde değilse doğrudan <strong><code>&lt;body&gt;</code> (tüm doküman)</strong> elemanına aittir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Varsayılan İtalik Stil vs Modern CSS ile Biçimlendirilmiş İletişim Kartı</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Varsayılan Tarayıcı Görünümü:</strong>
+                        <address style="margin-top: 10px;">
+                            Yazar: Ayşe Yılmaz<br>
+                            E-posta: <a href="mailto:ayse@ornek.com">ayse@ornek.com</a><br>
+                            Telefon: <a href="tel:+902125550199">+90 212 555 01 99</a>
+                        </address>
+                    </div>
+                    <div class="demo-contact-card">
+                        <strong>CSS <code>font-style: normal;</code> ile Modern Kart:</strong>
+                        <address style="margin-top: 10px;">
+                            <strong>Antigravity Yazılım A.Ş.</strong><br>
+                            E-posta: <a href="mailto:iletisim@ornek.com">iletisim@ornek.com</a><br>
+                            Tel: <a href="tel:+903125550142">+90 312 555 01 42</a><br>
+                            Ofis: Teknokent Cad. No: 12, Çankaya / Ankara
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve İçerik Kısıtlamaları</h2>
+            <p>
+                <code>&lt;address&gt;</code> etiketinin kendine özgü yerel bir niteliği yoktur; yalnızca global nitelikleri alır. Ancak HTML spesifikasyonu, içinde hangi etiketlerin bulunamayacağına dair katı kurallar koyar:
+            </p>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;address&gt; Stili */
+address {
+    display: block;
+    font-style: italic; /* Tarayıcılar varsayılan olarak italik gösterir */
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kural</th>
+                        <th>İzin Verilen / Yasaklanan Öğeler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>İzin Verilen İçerik</strong></td>
+                        <td>Metin, <code>&lt;a&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;strong&gt;</code> vb. akış içeriği</td>
+                        <td><code>mailto:</code>, <code>tel:</code> ve profil linkleri <code>&lt;a&gt;</code> ile verilmelidir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yasaklanan Öğeler</strong></td>
+                        <td>Başlıklar (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>), bölümleme (<code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>), <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code> ve iç içe <code>&lt;address&gt;</code></td>
+                        <td>HTML doğrulayıcıları (W3C Validator) bu etiketlerin <code>&lt;address&gt;</code> içine konmasını hata olarak bildirir.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: Kapsam İlişkisi</h2>
+            <p>
+                <code>&lt;address&gt;</code> etiketi sıklıkla bir <code>&lt;footer&gt;</code> içine yerleştirilir; ancak kapsamını belirleyen şey <code>&lt;footer&gt;</code> değil, en yakın <code>&lt;article&gt;</code> veya <code>&lt;body&gt;</code> atasıdır.
+            </p>
+
+            <h3>Senaryo A: Makale Yazarının İletişim Bilgileri (&lt;article&gt; Kapsamı)</h3>
+            <pre><code>&lt;article&gt;
+    &lt;h1&gt;JavaScript Event Loop Nasıl Çalışır?&lt;/h1&gt;
+    &lt;p&gt;Tarayıcılarda asenkron görev kuyrukları...&lt;/p&gt;
+
+    &lt;footer&gt;
+        &lt;address&gt;
+            Yazar: &lt;a rel="author" href="/yazarlar/kerem-oz"&gt;Kerem Öz&lt;/a&gt; ·
+            &lt;a href="mailto:kerem@ornek.com"&gt;kerem@ornek.com&lt;/a&gt;
+        &lt;/address&gt;
+        &lt;p&gt;Yayın tarihi: &lt;time datetime="2026-11-28"&gt;28 Kasım 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+
+            <h3>Senaryo B: Site Geneli İletişim Bilgileri (&lt;body&gt; Kapsamı)</h3>
+            <pre><code>&lt;footer&gt;
+    &lt;h2&gt;Bize Ulaşın&lt;/h2&gt;
+    &lt;address&gt;
+        Destek Hattı: &lt;a href="tel:+908505550100"&gt;0850 555 01 00&lt;/a&gt;&lt;br&gt;
+        E-posta: &lt;a href="mailto:destek@ornek.com"&gt;destek@ornek.com&lt;/a&gt;&lt;br&gt;
+        Merkez Ofis: Büyükdere Cad. No: 45, Şişli, İstanbul
+    &lt;/address&gt;
+    &lt;p&gt;&lt;small&gt;&amp;copy; 2026 Örnek Teknoloji. Tüm hakları saklıdır.&lt;/small&gt;&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+        </section>
+
+        <section id="semantik-a11y-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <div class="note-box">
+                <p><strong>ARIA Rolü ve Erişilebilirlik:</strong></p>
+                <p>
+                    <code>&lt;address&gt;</code> etiketinin örtük ARIA rolü <code>group</code> (eski tarayıcılarda <code>generic</code>) olarak eşlenir; kendi başına bir landmark değildir. Ancak <code>&lt;a href="mailto:..."&gt;</code> ve <code>&lt;a href="tel:..."&gt;</code> bağlantılarıyla birlikte kullanıldığında mobil cihazlarda tek dokunuşla arama veya e-posta gönderme deneyimi sunar.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>İtalik Okunabilirlik Uyarısı:</strong></p>
+                <p>
+                    Tarayıcıların varsayılan <code>font-style: italic;</code> stili, özellikle uzun adres bloklarında ve küçük puntolarda okunabilirliği düşürür. Tasarımınızda gerektiğinde <code>address { font-style: normal; }</code> ile sıfırlamanız semantik anlamı hiçbir şekilde bozmaz.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>SEO ve Yerel Arama:</strong> Arama motorları ve veri çıkarıcılar (crawlers), site sahibinin iletişim bilgilerini ve makale yazarını (<code>rel="author"</code>) tespit ederken <code>&lt;address&gt;</code> bloğunu güvenilir bir kaynak olarak okur.</li>
+                <li><strong>Tarayıcı Desteği:</strong> HTML 2.0'dan bu yana var olan en eski ve evrensel olarak desteklenen etiketlerden biridir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Yanlış Kullanımlar)</h2>
+            <div class="danger-box">
+                <p><strong>En Büyük Yanılgı:</strong> <code>&lt;address&gt;</code> etiketi "sayfadaki herhangi bir fiziksel posta adresi" için DEĞİLDİR! Örneğin bir müşterinin kargo adresini, bir konser mekanının adresini veya bir otel listesindeki adresleri <code>&lt;address&gt;</code> ile işaretlemek spesifikasyona aykırıdır.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #dc2626;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Kargo/mekan adresi için kullanmak --&gt;
+&lt;p&gt;Teslimat Adresi:&lt;/p&gt;
+&lt;address&gt;Atatürk Bulv. No: 10, İzmir&lt;/address&gt;
+
+&lt;!-- 2. İlgisiz bilgileri içine doldurmak --&gt;
+&lt;address&gt;
+    &lt;h3&gt;İletişim&lt;/h3&gt;
+    Yayın Tarihi: 28.11.2026
+    &amp;copy; 2026 Tüm hakları saklıdır.
+&lt;/address&gt;</code></pre>
+                    <p><small>Müşteri adresi dokümanın yazarının iletişim bilgisi değildir. Ayrıca <code>&lt;h3&gt;</code>, yayın tarihi ve telif hakkı <code>&lt;address&gt;</code> içinde yer almamalıdır.</small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #16a34a;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Normal adres için &lt;p&gt; kullanmak --&gt;
+&lt;p&gt;
+    &lt;strong&gt;Teslimat Adresi:&lt;/strong&gt;&lt;br&gt;
+    Atatürk Bulv. No: 10, İzmir
+&lt;/p&gt;
+
+&lt;!-- 2. Sadece iletişim bilgisini koymak --&gt;
+&lt;h3&gt;İletişim&lt;/h3&gt;
+&lt;address&gt;
+    &lt;a href="mailto:info@ornek.com"&gt;info@ornek.com&lt;/a&gt;
+&lt;/address&gt;
+&lt;p&gt;&lt;small&gt;&amp;copy; 2026 Tüm hakları saklıdır.&lt;/small&gt;&lt;/p&gt;</code></pre>
+                    <p><small>Rastgele posta adresleri <code>&lt;p&gt;</code> ile; yalnızca sayfanın/makalenin sorumlu kişi veya kurumunun iletişim bilgisi <code>&lt;address&gt;</code> ile yazılır.</small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

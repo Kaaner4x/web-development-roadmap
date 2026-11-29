@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;abbr&gt; (Abbreviation / Kısaltma) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;abbr&gt; Özel Demo Stilleri */
+        .styled-abbr {
+            text-decoration: underline dotted #2980b9;
+            text-underline-offset: 3px;
+            cursor: help;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .touch-abbr {
+            position: relative;
+            border-bottom: 2px dotted #16a085;
+            text-decoration: none;
+            cursor: help;
+            padding: 0 2px;
+        }
+
+        .touch-abbr:focus {
+            outline: 2px solid #3498db;
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        .touch-abbr:hover::after,
+        .touch-abbr:focus::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            white-space: nowrap;
+            z-index: 10;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        @media print {
+            abbr[title]::after {
+                content: " (" attr(title) ")";
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;abbr&gt; (Abbreviation / Kısaltma) Etiketi Kapsamlı Rehberi</h1>
+            <p>Kısaltmalar, Akronimler, <code>title</code> Niteliği, Klavye/Dokunmatik Erişilebilirliği ve Yazdırma Stilleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;abbr&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;abbr&gt;</code> etiketi, İngilizce <strong>Abbreviation (Kısaltma)</strong> kelimesinden gelir ve
+                metin içindeki kısaltmaları (ör. <code>Dr.</code>, <code>vb.</code>) veya baş harflerden oluşan akronimleri
+                (ör. <code>HTML</code>, <code>CSS</code>, <code>TÜBİTAK</code>) anlamsal olarak işaretlemek için kullanılır.
+            </p>
+            <p>
+                İsteğe bağlı olarak verilen <code>title</code> niteliği, kısaltmanın tam açılımını taşır. Tarayıcılar, kullanıcı
+                fare imlecini kısaltmanın üzerine getirdiğinde bu açılımı küçük bir ipucu kutusu (tooltip) olarak gösterir.
+                Eski HTML4 sürümünde bulunan <code>&lt;acronym&gt;</code> etiketi HTML5 ile kullanımdan kaldırılmıştır;
+                günümüzde hem kısaltmalar hem de akronimler için tek standart <code>&lt;abbr&gt;</code> etiketidir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Temel &lt;abbr&gt; Kullanımı</h3>
+                <p>
+                    Modern web sayfaları <abbr class="styled-abbr" title="HyperText Markup Language">HTML</abbr>,
+                    <abbr class="styled-abbr" title="Cascading Style Sheets">CSS</abbr> ve
+                    <abbr class="styled-abbr" title="JavaScript">JS</abbr> teknolojileriyle geliştirilir.
+                    Standartlar <abbr class="styled-abbr" title="World Wide Web Consortium">W3C</abbr> ve
+                    <abbr class="styled-abbr" title="Web Hypertext Application Technology Working Group">WHATWG</abbr>
+                    tarafından belirlenir.
+                </p>
+                <small><em>*Fare imlecini altı noktalı kısaltmaların üzerine getirerek tam açılımlarını görebilirsiniz.</em></small>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;abbr&gt;</code> etiketi tüm global HTML niteliklerini destekler. Ancak <code>title</code> niteliği
+                bu etiket üzerinde özel bir anlamsal role sahiptir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Zorunlu mu?</th>
+                        <th>Açıklama ve Özel Davranış</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>title</code></td>
+                        <td>İsteğe bağlı</td>
+                        <td>Kısaltmanın yalnızca tam açılımını içermelidir. Ekstra açıklama cümlesi yerine doğrudan karşılığı yazılmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>lang</code></td>
+                        <td>İsteğe bağlı</td>
+                        <td>Kısaltma veya açılımı belgenin ana dilinden farklıysa (ör. Türkçe metinde İngilizce açılım), ekran okuyucuların doğru telaffuzu için kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>tabindex="0"</code></td>
+                        <td>İsteğe bağlı</td>
+                        <td>Klavye kullanıcılarının <code>Tab</code> tuşuyla kısaltmaya odaklanabilmesini sağlar (özel CSS tooltip ile birlikte faydalıdır).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>/* Modern Tarayıcıların Varsayılan &lt;abbr&gt; Stili */
+abbr[title] {
+    text-decoration: underline dotted; /* Yalnızca title niteliği varsa noktalı alt çizgi */
+}</code></pre>
+            <p>
+                Dikkat ederseniz tarayıcılar yalnızca <code>title</code> niteliği taşıyan <code>&lt;abbr&gt;</code> etiketlerine
+                noktalı alt çizgi uygular. Safari ve bazı mobil tarayıcılarda bu alt çizgi görünmeyebilir; tutarlı tasarım için
+                CSS ile açıkça tanımlanması önerilir.
+            </p>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: İlk Geçişte Parantez İçi Açılım + &lt;abbr&gt; (En İyi Pratik)</h3>
+            <p>
+                Teknik dokümantasyonlarda ve makalelerde, kısaltmayı ilk kez kullanırken tam adını açıkça yazıp kısaltmayı
+                parantez içinde <code>&lt;abbr&gt;</code> ile vermek hem masaüstü hem de mobil kullanıcılar için en net deneyimdir.
+            </p>
+            <pre><code>&lt;p&gt;
+    Uygulama Programlama Arayüzü (&lt;abbr title="Application Programming Interface"&gt;API&lt;/abbr&gt;),
+    yazılımların birbiriyle veri alışverişi yapmasını sağlar. Bir sonraki bölümde
+    &lt;abbr title="Application Programming Interface"&gt;API&lt;/abbr&gt; güvenliğini inceleyeceğiz.
+&lt;/p&gt;</code></pre>
+
+            <h3>Senaryo B: &lt;dfn&gt; ile Terim Tanımlama ve Klavye/Dokunmatik Destekli Tooltip</h3>
+            <p>
+                Aşağıdaki canlı örnekte <code>tabindex="0"</code> ve CSS <code>::after</code> kullanılarak hem fareyle üzerine
+                gelindiğinde hem de klavyeyle odaklanıldığında (veya mobilde dokunulduğunda) açılımı gösteren erişilebilir bir
+                <code>&lt;abbr&gt;</code> bileşeni yer almaktadır:
+            </p>
+
+            <div class="demo-container">
+                <p>
+                    <dfn><abbr class="touch-abbr" tabindex="0" title="Accessible Rich Internet Applications">ARIA</abbr></dfn>,
+                    dinamik web içeriklerinin ve karmaşık arayüz bileşenlerinin ekran okuyucular tarafından anlaşılmasını sağlayan
+                    nitelikler bütünüdür. (Odaklanmak için tıklayın veya <code>Tab</code> tuşunu kullanın.)
+                </p>
+            </div>
+
+            <pre><code>&lt;!-- Klavye ve dokunmatik cihaz dostu &lt;abbr&gt; örneği --&gt;
+&lt;abbr class="touch-abbr" tabindex="0" title="Accessible Rich Internet Applications"&gt;ARIA&lt;/abbr&gt;
+
+&lt;!-- Yazdırma (Print) CSS ile kağıtta açılımı otomatik gösterme --&gt;
+@media print {
+    abbr[title]::after {
+        content: " (" attr(title) ")";
+    }
+}</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Dokunmatik Cihaz Sorunu</h2>
+
+            <div class="warning-box">
+                <p><strong>Dokunmatik Cihazlar ve Ekran Okuyucular İçin Kritik Uyarı:</strong></p>
+                <p>
+                    Mobil telefonlarda ve tabletlerde <strong>hover (fareyle üzerine gelme)</strong> etkileşimi yoktur! Bu nedenle
+                    yalnızca <code>title</code> niteliğine güvenerek gizlenen kısaltma açılımları mobil kullanıcılar tarafından
+                    görülemez. Ayrıca çoğu ekran okuyucu (NVDA, JAWS, VoiceOver) varsayılan ayarlarda <code>&lt;abbr&gt;</code>
+                    üzerindeki <code>title</code> niteliğini otomatik olarak seslendirmez.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (WCAG) ve SEO İpuçları:</strong></p>
+                <ul>
+                    <li><strong>İlk Geçiş Kuralı (WCAG 3.1.4):</strong> Önemli veya az bilinen kısaltmaların tam açılımını metin içinde ilk geçtiği yerde açıkça yazın.</li>
+                    <li><strong>Yazdırma Deneyimi:</strong> <code>@media print</code> kuralıyla <code>abbr[title]::after { content: " (" attr(title) ")"; }</code> eklerseniz sayfa yazdırıldığında tüm kısaltmaların açılımı metne otomatik dahil olur.</li>
+                    <li><strong>SEO Katkısı:</strong> Arama motorları, <code>&lt;abbr title="..."&gt;</code> yapısını kısaltma ile tam terim arasındaki anlamsal ilişkiyi doğrulamak için kullanır.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kaçınılması Gereken Yanlış Kullanımlar:</strong></p>
+                <p>
+                    <code>&lt;abbr&gt;</code> etiketi yalnızca gerçek kısaltmalar ve akronimler için vardır; genel ipucu (tooltip)
+                    göstermek veya kullanımdan kalkmış <code>&lt;acronym&gt;</code> etiketini yazmak modern HTML5 standartlarına aykırıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #ef4444; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Kaldırılmış etiket --&gt;
+&lt;acronym title="HyperText Markup Language"&gt;HTML&lt;/acronym&gt;
+
+&lt;!-- 2. title içine açılım yerine yorum yazmak --&gt;
+&lt;abbr title="Web için çok önemli bir dil"&gt;CSS&lt;/abbr&gt;
+
+&lt;!-- 3. Kısaltma olmayan kelimeye tooltip eklemek --&gt;
+&lt;abbr title="Silmek için tıklayın"&gt;Sil&lt;/abbr&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #22c55e; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Standart HTML5 &lt;abbr&gt; --&gt;
+&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+
+&lt;!-- 2. title içinde yalnızca tam açılım --&gt;
+&lt;abbr title="Cascading Style Sheets"&gt;CSS&lt;/abbr&gt;
+
+&lt;!-- 3. Eylem ipuçları için buton ve aria-label --&gt;
+&lt;button aria-label="Öğeyi sil"&gt;Sil&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

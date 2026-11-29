@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;tfoot&gt; (Table Foot / Tablo Alt Bölümü) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .invoice-table {
+            background: #ffffff;
+        }
+
+        .invoice-table thead th {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+
+        .invoice-table tfoot tr {
+            background-color: #f1f5f9;
+        }
+
+        .invoice-table tfoot tr.grand-total {
+            background-color: #dbeafe;
+            border-top: 2px solid #2563eb;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;tfoot&gt; (Table Foot / Tablo Alt Bölümü) Etiketi Kapsamlı Rehberi</h1>
+            <p>Alt Toplam ve Özet Satırları, HTML5 Sıralama Kuralları, Yazdırma (Print) Tekrarı ve Erişilebilirlik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;tfoot&gt;</code> Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;tfoot&gt;</code> (Table Foot / Tablo Alt Bölümü) etiketi, bir HTML tablosundaki sütunları
+                özetleyen <strong>alt toplam, ortalama, genel sonuç veya dipnot satırlarını</strong> gruplamak için kullanılır.
+            </p>
+            <p>
+                Bir <code>&lt;table&gt;</code> içinde <strong>en fazla bir adet</strong> <code>&lt;tfoot&gt;</code>
+                bulunabilir ve kendi içinde bir veya birden fazla <code>&lt;tr&gt;</code> satırı barındırabilir
+                (örneğin: Ara Toplam, KDV ve Genel Toplam satırları).
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Temel Alt Toplam Kullanımı</h3>
+                <table class="invoice-table" style="margin: 10px 0 0;">
+                    <thead>
+                        <tr>
+                            <th scope="col">Ay</th>
+                            <th scope="col" class="num">Satış Adedi</th>
+                            <th scope="col" class="num">Gelir</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ocak</td>
+                            <td class="num">120</td>
+                            <td class="num">48.000 TL</td>
+                        </tr>
+                        <tr>
+                            <td>Şubat</td>
+                            <td class="num">145</td>
+                            <td class="num">58.000 TL</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="grand-total">
+                            <th scope="row">2 Aylık Toplam</th>
+                            <td class="num">265</td>
+                            <td class="num">106.000 TL</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;tfoot&gt;</code> etiketi tüm <strong>Global Nitelikleri</strong> destekler. Eski HTML4
+                dönemindeki hizalama nitelikleri kaldırılmıştır ve tamamen CSS ile yönetilmelidir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Durum</th>
+                        <th>Açıklama / Modern Alternatif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Global Nitelikler (<code>class</code>, <code>id</code>, <code>data-*</code>)</td>
+                        <td>Geçerli (HTML5)</td>
+                        <td>Özet satırlarını özel olarak stillendirmek ve JavaScript ile <code>table.tFoot</code> üzerinden erişmek için kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>align</code>, <code>valign</code>, <code>char</code>, <code>charoff</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td>CSS <code>text-align</code> ve <code>vertical-align</code> kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;tfoot&gt; Stili */
+tfoot {
+    display: table-footer-group;
+    vertical-align: middle;
+    border-color: inherit;
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>HTML4'ten HTML5'e Kritik Değişiklik: <code>&lt;tfoot&gt;</code> Yerleşim Sırası</strong></p>
+                <p>
+                    Eski HTML4 standardında <code>&lt;tfoot&gt;</code>'un <code>&lt;tbody&gt;</code>'den <em>önce</em>
+                    yazılması zorunluydu (tarayıcılar yine de onu tablonun en altında gösterirdi). <strong>Güncel HTML5 / WHATWG standardında</strong>
+                    ise <code>&lt;tfoot&gt;</code> mutlaka tüm <code>&lt;tbody&gt;</code> (veya <code>&lt;tr&gt;</code>)
+                    elemanlarından <strong>sonra</strong> yazılmalıdır. Bu değişiklik özellikle ekran okuyucuların ve klavye odak sırasının
+                    görsel düzenle tutarlı olmasını sağlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Senaryosu: Çok Satırlı Fatura Özeti (Ara Toplam, KDV, Genel Toplam)</h2>
+            <p>
+                E-ticaret faturaları, muhasebe ekstreleri ve bütçe raporlarında <code>&lt;tfoot&gt;</code> içinde birden
+                fazla satır ve <code>colspan</code> kullanılarak sade, okunaklı bir finansal özet oluşturulur.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Fatura Özeti Tablosu</h3>
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Hizmet / Ürün</th>
+                            <th scope="col" class="num">Adet</th>
+                            <th scope="col" class="num">Birim Fiyat</th>
+                            <th scope="col" class="num">Tutar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bulut Sunucu (Aylık)</td>
+                            <td class="num">2</td>
+                            <td class="num">1.500,00 TL</td>
+                            <td class="num">3.000,00 TL</td>
+                        </tr>
+                        <tr>
+                            <td>SSL Sertifikası (Yıllık)</td>
+                            <td class="num">1</td>
+                            <td class="num">1.000,00 TL</td>
+                            <td class="num">1.000,00 TL</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="3" class="num">Ara Toplam</th>
+                            <td class="num">4.000,00 TL</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" colspan="3" class="num">KDV (%20)</th>
+                            <td class="num">800,00 TL</td>
+                        </tr>
+                        <tr class="grand-total">
+                            <th scope="row" colspan="3" class="num">Genel Toplam</th>
+                            <td class="num">4.800,00 TL</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <pre><code>&lt;table class="invoice-table"&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope="col"&gt;Hizmet / Ürün&lt;/th&gt;
+            &lt;th scope="col"&gt;Adet&lt;/th&gt;
+            &lt;th scope="col"&gt;Birim Fiyat&lt;/th&gt;
+            &lt;th scope="col"&gt;Tutar&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Bulut Sunucu (Aylık)&lt;/td&gt;
+            &lt;td&gt;2&lt;/td&gt;
+            &lt;td&gt;1.500,00 TL&lt;/td&gt;
+            &lt;td&gt;3.000,00 TL&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;th scope="row" colspan="3"&gt;Ara Toplam&lt;/th&gt;
+            &lt;td&gt;4.000,00 TL&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th scope="row" colspan="3"&gt;KDV (%20)&lt;/th&gt;
+            &lt;td&gt;800,00 TL&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr class="grand-total"&gt;
+            &lt;th scope="row" colspan="3"&gt;Genel Toplam&lt;/th&gt;
+            &lt;td&gt;4.800,00 TL&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisilebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Yazdırma Davranışı</h2>
+            <div class="note-box">
+                <p><strong>Semantik Başlık Kullanımı:</strong></p>
+                <p>
+                    <code>&lt;tfoot&gt;</code> içindeki "Toplam", "Ortalama" gibi etiket hücrelerini <code>&lt;td&gt;</code>
+                    yerine <code>&lt;th scope="row"&gt;</code> olarak işaretlemek, ekran okuyucuların ilgili toplam değerini
+                    doğrudan o özet başlığıyla ilişkilendirmesini sağlar.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Örtük ARIA Rolü:</strong> <code>rowgroup</code> rolüne sahiptir.</li>
+                <li><strong>Yazdırma (Print) Davranışı:</strong> Çok sayfalı çıktılarda <code>display: table-footer-group</code> özelliği sayesinde tarayıcılar <code>&lt;tfoot&gt;</code> bölümünü her sayfanın altında tekrarlayabilir. Eğer genel toplamın yalnızca son sayfada görünmesini istiyorsanız, <code>@media print { tfoot { display: table-row-group; } }</code> kuralı ile tekrarı engelleyebilirsiniz.</li>
+                <li><strong>Sticky Alt Toplam:</strong> Uzun kaydırılabilir tablolarda <code>tfoot { position: sticky; bottom: 0; background: #fff; }</code> kullanarak toplam satırını her zaman görünür tutabilirsiniz.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Uyarı:</strong> <code>&lt;tfoot&gt;</code> etiketi yalnızca sütun özetleri ve toplamlar içindir. Tablonun altına sayfalama (pagination) düğmeleri veya uzun açıklama paragrafları koymak için <code>&lt;tfoot&gt;</code> yerine tablo dışında bir <code>&lt;nav&gt;</code> veya <code>&lt;figcaption&gt;</code> kullanın.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Hatalı Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- Eski HTML4 sırası: tfoot, tbody'den önce --&gt;
+&lt;table&gt;
+  &lt;thead&gt;...&lt;/thead&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td colspan="3"&gt;Sayfa 1 / 5&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+  &lt;tbody&gt;...&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru Kullanım (Best Practice)</h3>
+                    <pre><code>&lt;!-- Güncel HTML5 sırası: tfoot en sonda --&gt;
+&lt;table&gt;
+  &lt;thead&gt;...&lt;/thead&gt;
+  &lt;tbody&gt;...&lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;th scope="row" colspan="2"&gt;Toplam&lt;/th&gt;&lt;td&gt;450 TL&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;
+&lt;nav aria-label="Tablo sayfalandırma"&gt;...&lt;/nav&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong>Birden Fazla <code>&lt;tfoot&gt;</code> Eklemek:</strong> <code>&lt;tbody&gt;</code>'nin aksine, bir tabloda birden fazla <code>&lt;tfoot&gt;</code> kullanımı geçersizdir. Ara toplamlar için her grubun kendi <code>&lt;tbody&gt;</code>'sinin son satırını kullanın.</li>
+                <li><strong>Tablo Düzenini (colspan) Hesaplamamak:</strong> <code>&lt;tfoot&gt;</code> satırlarındaki toplam sütun sayısı (<code>colspan</code> dahil) tablonun sütun sayısıyla eşleşmezse sağ kenarda boşluklar veya kaymalar oluşur.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

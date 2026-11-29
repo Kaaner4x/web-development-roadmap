@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;colgroup&gt; (Column Group / Sütun Grubu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .colgroup-demo-table {
+            background-color: #ffffff;
+            margin: 10px 0 0;
+        }
+
+        .colgroup-demo-table th {
+            background-color: transparent;
+        }
+
+        .cg-label {
+            background-color: #f8fafc;
+            width: 28%;
+        }
+
+        .cg-q1 {
+            background-color: #eff6ff;
+            border: 2px solid #93c5fd;
+        }
+
+        .cg-q2 {
+            background-color: #f0fdf4;
+            border: 2px solid #86efac;
+        }
+
+        .cg-pro {
+            background-color: #fef9c3;
+            border: 2px solid #eab308;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;colgroup&gt; (Column Group / Sütun Grubu) Etiketi Kapsamlı Rehberi</h1>
+            <p>Tablo Sütunlarını Mantıksal Gruplara Ayırma, span Niteliği ve Toplu Sütun Biçimlendirme</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;colgroup&gt; Etiketinin Tanımı, Amacı ve Konumlandırma Kuralları</h2>
+            <p>
+                HTML tabloları doğası gereği <strong>satır odaklı</strong> (<code>&lt;tr&gt;</code>) olarak yazılır.
+                Ancak birçok veri tablosunda belirli sütunları bir arada gruplamak (örneğin "1. Çeyrek Ayları",
+                "Hafta Sonu Günleri" veya "Öne Çıkan Plan") ve bunlara tek merkezden arka plan veya genişlik vermek gerekir.
+                <code>&lt;colgroup&gt;</code> etiketi tam olarak bu amaçla <strong>bir veya daha fazla sütunu gruplamak</strong>
+                için kullanılır.
+            </p>
+            <p>
+                <strong>Konumlandırma Kuralı:</strong> <code>&lt;colgroup&gt;</code> etiketi, bir <code>&lt;table&gt;</code>
+                içinde varsa <code>&lt;caption&gt;</code> etiketinden <strong>sonra</strong>, ancak <code>&lt;thead&gt;</code>,
+                <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code> ve <code>&lt;tr&gt;</code> etiketlerinin tamamından
+                <strong>önce</strong> yer almalıdır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: İki Çeyrek Dönemi Gruplayan Tablo</h3>
+                <table class="colgroup-demo-table">
+                    <caption>2026 İlk Yarı Ürün Satışları (Adet)</caption>
+                    <colgroup class="cg-label"></colgroup>
+                    <colgroup span="2" class="cg-q1"></colgroup>
+                    <colgroup span="2" class="cg-q2"></colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2">Ürün</th>
+                            <th scope="colgroup" colspan="2">1. Çeyrek (Grup 1)</th>
+                            <th scope="colgroup" colspan="2">2. Çeyrek (Grup 2)</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">Ocak</th>
+                            <th scope="col">Şubat</th>
+                            <th scope="col">Nisan</th>
+                            <th scope="col">Mayıs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Klavye</th>
+                            <td>120</td>
+                            <td>145</td>
+                            <td>160</td>
+                            <td>190</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Monitör</th>
+                            <td>85</td>
+                            <td>92</td>
+                            <td>110</td>
+                            <td>130</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Önemli Nitelikler (<code>span</code>) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;colgroup&gt;</code> etiketinin HTML5'teki tek geçerli özel niteliği <strong><code>span</code></strong>
+                niteliğidir. <code>span</code>, bu grubun kaç ardışık sütunu kapsayacağını belirten pozitif bir tam sayıdır
+                (varsayılan değeri <code>1</code>'dir).
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer / Durum</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>span</code></td>
+                        <td>Pozitif tam sayı (varsayılan: <code>1</code>)</td>
+                        <td><code>&lt;colgroup&gt;</code> içinde hiç <code>&lt;col&gt;</code> etiketi yoksa grubun kapsadığı sütun sayısını belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code>, <code>align</code>, <code>valign</code>, <code>char</code></td>
+                        <td>Kullanımdan Kaldırıldı</td>
+                        <td>HTML5'te geçersizdir; yerine CSS <code>width</code> ve hücre stilleri kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>colgroup {
+    display: table-column-group;
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Kritik Kural: <code>span</code> ve İç <code>&lt;col&gt;</code> Birlikte Kullanılamaz!</strong></p>
+                <p>
+                    Bir <code>&lt;colgroup&gt;</code> içinde tekil <code>&lt;col&gt;</code> etiketleri tanımlıyorsanız,
+                    <code>&lt;colgroup&gt;</code> etiketinin kendisine <code>span</code> niteliği <strong>yazmamalısınız</strong>.
+                    Eğer yazarsanız HTML5 ayrıştırıcısı bunu geçersiz sayar ve <code>span</code> niteliğini yok sayar.
+                </p>
+            </div>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryosu: Fiyatlandırma Tablosu</h2>
+            <p>
+                SaaS fiyatlandırma tablolarında "En Popüler" veya "Önerilen" paketin bulunduğu sütunu tek tek her
+                <code>&lt;td&gt;</code> hücresine sınıf eklemeden öne çıkarmak için <code>&lt;colgroup&gt;</code> ve
+                <code>&lt;col&gt;</code> birlikteliği son derece temiz bir kod üretir.
+            </p>
+
+            <pre><code>&lt;table&gt;
+    &lt;caption&gt;Abonelik Paketleri Karşılaştırması&lt;/caption&gt;
+    &lt;colgroup&gt;
+        &lt;col style="width: 34%;"&gt;
+        &lt;col style="width: 22%;"&gt;
+        &lt;col class="cg-pro" style="width: 22%;"&gt;
+        &lt;col style="width: 22%;"&gt;
+    &lt;/colgroup&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope="col"&gt;Özellik&lt;/th&gt;
+            &lt;th scope="col"&gt;Başlangıç&lt;/th&gt;
+            &lt;th scope="col"&gt;Pro (Önerilen)&lt;/th&gt;
+            &lt;th scope="col"&gt;Kurumsal&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;Depolama&lt;/th&gt;
+            &lt;td&gt;10 GB&lt;/td&gt;
+            &lt;td&gt;100 GB&lt;/td&gt;
+            &lt;td&gt;Sınırsız&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Öne Çıkan Sütunlu Paket Tablosu</h3>
+                <table class="colgroup-demo-table">
+                    <colgroup>
+                        <col style="width: 34%;">
+                        <col style="width: 22%;">
+                        <col class="cg-pro" style="width: 22%;">
+                        <col style="width: 22%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">Özellik</th>
+                            <th scope="col">Başlangıç</th>
+                            <th scope="col">Pro (Önerilen)</th>
+                            <th scope="col">Kurumsal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Depolama Alanı</th>
+                            <td>10 GB</td>
+                            <td>100 GB</td>
+                            <td>Sınırsız</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">API Limiti</th>
+                            <td>1.000 / gün</td>
+                            <td>50.000 / gün</td>
+                            <td>Özel</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Öncelikli Destek</th>
+                            <td>Yok</td>
+                            <td>7/24 E-posta</td>
+                            <td>Özel Temsilci</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik-performans">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Render Performansı</h2>
+            <p>
+                <code>&lt;colgroup&gt;</code> etiketi görsel ve yapısal bir gruplama sağlar. Erişilebilirlik açısından
+                karmaşık üst başlıklarda <code>&lt;th scope="colgroup" colspan="2"&gt;</code> kullanımıyla eşleştirildiğinde,
+                ekran okuyucuların hangi başlığın hangi sütun grubuna ait olduğunu anlamasına yardımcı olur.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Performans İpucu: <code>table-layout: fixed;</code> ile Artımlı Render</strong></p>
+                <p>
+                    Büyük veri tablolarında (binlerce satır) <code>table-layout: fixed;</code> ile birlikte
+                    <code>&lt;colgroup&gt;</code> / <code>&lt;col&gt;</code> üzerinden sütun genişlikleri önceden tanımlanırsa,
+                    tarayıcı tablonun tüm satırlarını indirip ölçmeyi beklemeden ilk satır geldiği anda tabloyu ekrana çizebilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>1. <code>span</code> Niteliği ile <code>&lt;col&gt;</code> Çocuklarını Karıştırmak</strong></p>
+                <p>
+                    Hem <code>&lt;colgroup span="3"&gt;</code> yazıp hem de içine <code>&lt;col&gt;</code> eklemek geçersiz HTML'dir.
+                    Ayrıca <code>&lt;colgroup&gt;</code> elemanını <code>&lt;thead&gt;</code> sonrasına yerleştirmek de standart dışıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Yanlış: Geçersiz Kullanım</h3>
+                    <pre><code>&lt;table&gt;
+  &lt;!-- HATALI: span ve col bir arada --&gt;
+  &lt;colgroup span="2"&gt;
+    &lt;col class="vurgu"&gt;
+    &lt;col&gt;
+  &lt;/colgroup&gt;
+  &lt;tbody&gt;...&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru: İki Geçerli Yöntem</h3>
+                    <pre><code>&lt;!-- Yöntem A: Yalnızca span --&gt;
+&lt;colgroup span="2" class="grup-a"&gt;&lt;/colgroup&gt;
+
+&lt;!-- Yöntem B: İç col elemanları --&gt;
+&lt;colgroup&gt;
+  &lt;col class="vurgu"&gt;
+  &lt;col&gt;
+&lt;/colgroup&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

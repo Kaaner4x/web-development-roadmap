@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;marquee&gt; (Scrolling Text / Kayan Yazı) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .ticker-wrapper {
+            overflow: hidden;
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 6px;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+
+        .ticker-track {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker-scroll 16s linear infinite;
+            font-weight: 500;
+        }
+
+        .ticker-wrapper:hover .ticker-track,
+        .ticker-wrapper:focus-within .ticker-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ticker-track {
+                animation: none;
+                padding-left: 16px;
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;marquee&gt; (Kayan Yazı Bandı) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Eski Kayan Metin Etiketi, Performans ve Erişilebilirlik Sorunları ile Modern CSS @keyframes + prefers-reduced-motion Alternatifi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. <code>&lt;marquee&gt;</code> Etiketinin Tanımı ve Amacı</h2>
+            <div class="danger-box">
+                <p><strong>Kullanımdan Kaldırıldı (Non-Standard &amp; Obsolete):</strong></p>
+                <p>
+                    <code>&lt;marquee&gt;</code> etiketi ilk olarak Internet Explorer 2 tarafından standart dışı bir
+                    uzantı olarak eklenmiştir ve HTML5'te kesinlikle kullanımdan kaldırılmıştır. Bazı tarayıcılar
+                    geriye dönük uyumluluk için hâlâ desteklese de, her an kaldırılabilir ve yeni projelerde
+                    kesinlikle kullanılmamalıdır.
+                </p>
+            </div>
+            <p>
+                <code>&lt;marquee&gt;</code>, içine yerleştirilen metin veya görsellerin yatay ya da dikey eksende
+                ekran boyunca otomatik olarak kaymasını sağlayan bir etiketti. Genellikle son dakika haber şeritleri
+                (news ticker) veya duyuru bantları için kullanılırdı.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern CSS <code>@keyframes</code> Kayan Yazı Bandı</h3>
+                <p><small><em>*Fare ile üzerine geldiğinizde okunabilirlik için animasyon otomatik duraklatılır:</em></small></p>
+                <div class="ticker-wrapper" tabindex="0" aria-label="Duyuru bandı">
+                    <div class="ticker-track">
+                        Son Dakika: Modern web projelerinde &lt;marquee&gt; yerine GPU hızlandırmalı CSS @keyframes ve prefers-reduced-motion kullanılır!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="eski-nitelikler">
+            <h2>2. Eski Nitelikler (Attributes) ve CSS Karşılıkları</h2>
+            <p>
+                <code>&lt;marquee&gt;</code> etiketi kayma yönünü, hızını ve davranışını kontrol eden birçok özel
+                HTML niteliğine sahipti:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Nitelik</th>
+                        <th>Eski Değerler</th>
+                        <th>Görevi</th>
+                        <th>Modern CSS Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>direction</code></td>
+                        <td><code>left</code>, <code>right</code>, <code>up</code>, <code>down</code></td>
+                        <td>İçeriğin kayma yönünü belirlerdi.</td>
+                        <td><code>@keyframes</code> içinde <code>translateX()</code> / <code>translateY()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>behavior</code></td>
+                        <td><code>scroll</code>, <code>slide</code>, <code>alternate</code></td>
+                        <td>Sürekli kayma, durma veya iki kenar arasında sekme davranışı.</td>
+                        <td><code>animation-direction: alternate;</code> / <code>forwards</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>scrollamount</code> / <code>scrolldelay</code></td>
+                        <td>Sayısal piksel / milisaniye</td>
+                        <td>Her adımdaki kayma miktarını ve gecikmeyi belirlerdi.</td>
+                        <td><code>animation-duration</code> (örn. <code>15s</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>loop</code></td>
+                        <td><code>-1</code> (sonsuz) veya tam sayı</td>
+                        <td>Animasyonun kaç kez tekrarlanacağını belirlerdi.</td>
+                        <td><code>animation-iteration-count: infinite;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: GPU Hızlandırmalı CSS Ticker</h2>
+            <p>
+                Modern projelerde kayan duyuru bandı veya marka logoları şeridi oluştururken CSS <code>transform: translateX()</code>
+                kullanılır. Bu yöntem tarayıcının kompozit katmanında (GPU) çalıştığı için çok daha akıcıdır ve
+                kullanıcı etkileşimine göre kolayca durdurulabilir:
+            </p>
+
+            <pre><code>&lt;!-- Modern ve Erişilebilir CSS Kayan Bant --&gt;
+&lt;div class="ticker-wrapper" tabindex="0"&gt;
+    &lt;div class="ticker-track"&gt;
+        Yeni sürüm yayında! Tüm detaylar için dokümantasyonu inceleyin.
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+    .ticker-wrapper {
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .ticker-track {
+        display: inline-block;
+        padding-left: 100%;
+        animation: ticker-scroll 16s linear infinite;
+    }
+
+    /* Fare üzerine gelince veya klavye ile odaklanınca duraklat */
+    .ticker-wrapper:hover .ticker-track,
+    .ticker-wrapper:focus-within .ticker-track {
+        animation-play-state: paused;
+    }
+
+    @keyframes ticker-scroll {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-100%); }
+    }
+
+    /* Hareket hassasiyeti olan kullanıcılar için animasyonu kapat */
+    @media (prefers-reduced-motion: reduce) {
+        .ticker-track {
+            animation: none;
+            padding-left: 0;
+            white-space: normal;
+        }
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>Performans Notu:</strong></p>
+                <p>
+                    <code>left</code> veya <code>margin-left</code> yerine <code>transform: translateX()</code>
+                    kullanmak, her karede sayfa düzeninin yeniden hesaplanmasını (layout reflow) önler ve 60 FPS akıcılık sağlar.
+                </p>
+            </div>
+        </section>
+
+        <section id="erisebilirlik-ve-ux">
+            <h2>4. Erişilebilirlik (a11y), WCAG ve Kullanıcı Deneyimi</h2>
+            <div class="warning-box">
+                <p><strong>WCAG 2.2.2 (Duraklat, Durdur, Gizle) Zorunluluğu:</strong></p>
+                <p>
+                    Otomatik olarak hareket eden veya kayan metinler; düşük görme yetisine sahip, disleksili veya
+                    bilişsel zorluk yaşayan kullanıcılar için okumayı son derece güçleştirir. Ayrıca hareketli
+                    bağlantılara tıklamak motor beceri zorluğu olan kullanıcılar için neredeyse imkânsızdır.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Duraklatma Mekanizması:</strong> Kullanıcı en azından <code>:hover</code>, <code>:focus-within</code> veya açık bir "Duraklat/Oynat" düğmesi ile kaymayı durdurabilmelidir.</li>
+                <li><strong>Hareketi Azalt Tercihi:</strong> <code>@media (prefers-reduced-motion: reduce)</code> kuralı ile animasyon kapatılarak metin sabit ve okunabilir hâle getirilmelidir.</li>
+            </ul>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski Kullanım (Standart Dışı)</h3>
+                    <pre><code>&lt;marquee behavior="scroll" direction="left" scrollamount="6"&gt;
+    Kampanya başladı! %50 indirim!
+&lt;/marquee&gt;</code></pre>
+                    <p><small><em>*Standart dışı, durdurulamaz, erişilebilirlik kurallarını ihlal eder.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern Kullanım (CSS @keyframes)</h3>
+                    <pre><code>&lt;div class="ticker-wrapper" tabindex="0"&gt;
+    &lt;div class="ticker-track"&gt;
+        Kampanya başladı! %50 indirim!
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    <p><small><em>*GPU hızlandırmalı, duraklatılabilir ve <code>prefers-reduced-motion</code> uyumludur.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

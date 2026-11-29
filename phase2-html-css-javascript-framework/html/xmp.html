@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;xmp&gt; (Example / Ham Örnek Metin) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .badge-deprecated {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;xmp&gt; (Example / Ham Örnek Metin) Etiketi <span class="badge-deprecated">Kullanımdan Kaldırıldı</span></h1>
+            <p>İçindeki HTML Etiketlerini İşlemeden Gösteren Eski RAWTEXT Bloğu, Kısıtlamaları ve Modern &lt;pre&gt;&lt;code&gt; (&amp;lt; / &amp;gt;) Alternatifi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;xmp&gt;` Etiketinin Tanımı ve Amacı</h2>
+            <p>
+                <code>&lt;xmp&gt;</code> (İngilizce <em>Example</em> kelimesinin kısaltması), HTML 1.0/2.0 döneminden kalma ve
+                <strong>HTML 3.2 itibarıyla kullanımdan kaldırılmış (obsolete / deprecated)</strong> bir metin bloğu etiketidir.
+            </p>
+            <p>
+                Amacı, başlangıç ve bitiş etiketleri arasındaki metni <strong>eşit aralıklı (monospace)</strong> yazı tipiyle göstermek ve
+                içindeki HTML etiketlerini (ör. <code>&lt;b&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;script&gt;</code>)
+                <strong>hiçbir kaçış karakteri (<code>&amp;lt;</code> / <code>&amp;gt;</code>) gerektirmeden ham metin olarak</strong> ekrana basmaktı.
+                <code>&lt;plaintext&gt;</code> etiketinden farklı olarak kapanış etiketi (<code>&lt;/xmp&gt;</code>) çalışırdı; ancak
+                kendi kapanış etiketini içinde örnek olarak göstermek mümkün değildi.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern `&lt;pre&gt;&lt;code&gt;` ile HTML Kodu Gösterimi</h3>
+                <p>Modern web geliştirme pratiğinde ham HTML örnekleri <code>&lt;xmp&gt;</code> yerine kaçırılmış karakterlerle <code>&lt;pre&gt;&lt;code&gt;</code> içinde sunulur:</p>
+                <pre><code>&lt;article class="kart"&gt;
+    &lt;h3&gt;Modern HTML Örneği&lt;/h3&gt;
+    &lt;p&gt;Buradaki etiketler güvenle kaçırılmıştır (&amp;lt; ve &amp;gt;).&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="tarayici-davranisi">
+            <h2>2. Ayrıştırıcı (Parser) Davranışı ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                HTML5 ayrıştırma algoritması, eski sayfaları bozmamak için <code>&lt;xmp&gt;</code> etiketini <strong>RAWTEXT</strong>
+                modunda işler:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Davranış</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ayrıştırma Modu</strong></td>
+                        <td><code>RAWTEXT state</code> — Yalnızca tam olarak <code>&lt;/xmp&gt;</code> dizilimini görene kadar tüm etiketleri ve HTML entity'lerini (<code>&amp;copy;</code>, <code>&amp;lt;</code> vb.) çözümlemeden düz yazı olarak gösterir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Özel Nitelikler</strong></td>
+                        <td>Yoktur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sözdizimi Vurgulama (Syntax Highlighting)</strong></td>
+                        <td>İçine <code>&lt;span&gt;</code> gibi etiketler konamadığı için CSS tabanlı kod renklendirme (Prism.js, Highlight.js vb.) ile doğrudan çalışamaz.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>W3C / WHATWG Durumu</strong></td>
+                        <td><strong>Obsolete (Geçersiz)</strong> — HTML 3.2'den beri önerilmez, HTML5 doğrulamasından geçmez.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;xmp&gt; Stili */
+xmp {
+    display: block;
+    font-family: monospace;
+    white-space: pre;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+}</code></pre>
+        </section>
+
+        <section id="kullanim-senaryolari">
+            <h2>3. HTML Karakter Kaçırma (Escaping) Tablosu ve Modern Örnekler</h2>
+            <p>
+                <code>&lt;xmp&gt;</code> yerine <code>&lt;pre&gt;&lt;code&gt;</code> kullanırken dikkat edilmesi gereken tek kural,
+                HTML ayrıştırıcısının özel anlam yüklediği şu 3 temel karakteri (ve niteliklerde tırnakları) kaçırmaktır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Karakter</th>
+                        <th>HTML Entity Kodu</th>
+                        <th>Neden Kaçırılır?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;</code></td>
+                        <td><code>&amp;lt;</code></td>
+                        <td>Yeni bir HTML etiketi açılışını engellemek için.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&gt;</code></td>
+                        <td><code>&amp;gt;</code></td>
+                        <td>Etiket kapanışıyla karışmaması için.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;</code></td>
+                        <td><code>&amp;amp;</code></td>
+                        <td>HTML entity başlangıcı olarak yorumlanmaması için.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>JavaScript ile Güvenli Metin Yerleştirme (`textContent`)</h3>
+            <p>Eğer ham HTML kodunu dinamik olarak ekrana basacaksanız, manuel escape yapmak yerine DOM'un <code>textContent</code> özelliğini kullanmak en güvenli yoldur:</p>
+            <pre><code>const kodAlani = document.querySelector('pre code');
+kodAlani.textContent = '&lt;div class="uyari"&gt;XSS korumalı güvenli çıktı!&lt;/div&gt;';</code></pre>
+        </section>
+
+        <section id="semantik-guvenlik">
+            <h2>4. Güvenlik (XSS), Semantik Rol ve Erişilebilirlik (a11y)</h2>
+            <div class="warning-box">
+                <p><strong>Güvenlik Tuzağı (XSS Riski):</strong></p>
+                <p>
+                    Bir geliştirici kullanıcı girdisini <em>"nasıl olsa HTML çalıştırmıyor"</em> düşüncesiyle <code>&lt;xmp&gt;</code> içine
+                    doğrudan basarsa büyük bir <strong>XSS (Cross-Site Scripting)</strong> açığı doğar! Saldırganın girdisine
+                    <code>&lt;/xmp&gt;&lt;script&gt;alert(1)&lt;/script&gt;</code> yazması bloğu anında kırıp kötü amaçlı JavaScript çalıştırmaya yeter.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Semantik ve Erişilebilirlik Avantajı (`&lt;pre&gt;&lt;code&gt;`):</strong></p>
+                <p>
+                    <code>&lt;xmp&gt;</code> içeriğin programlama kodu olduğunu anlamsal olarak ifade etmez ve içindeki metni
+                    sözdizimi renklendirme etiketleriyle zenginleştirmeye izin vermez. <code>&lt;pre&gt;&lt;code&gt;</code> ise
+                    hem W3C semantik standardına tam uyar hem de ekran okuyuculara ve kod vurgulayıcılara doğru bağlamı sunar.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern Alternatifi Nedir?</h2>
+            <div class="danger-box">
+                <p><strong>Kaldırılma Gerekçeleri:</strong></p>
+                <p>
+                    <code>&lt;xmp&gt;</code> (ve benzeri eski <code>&lt;listing&gt;</code> etiketi), XML/XHTML kurallarıyla uyumsuzluğu,
+                    içinde kendi kapanış etiketini (<code>&lt;/xmp&gt;</code>) barındıramaması, stil/renklendirme etiketlerini desteklememesi
+                    ve yanlış güvenlik hissi yaratması nedeniyle 1990'larda kullanımdan kaldırıldı.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #b91c1c;">Eski `&lt;xmp&gt;` Kullanımı</h3>
+                    <pre><code>&lt;xmp&gt;
+  &lt;h1&gt;Merhaba&lt;/h1&gt;
+  &lt;p&gt;Ham HTML kodu&lt;/p&gt;
+&lt;/xmp&gt;</code></pre>
+                    <small><em>*Obsolete, XML uyumsuz, sözdizimi renklendirmesi yapılamaz.</em></small>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #15803d;">Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;h1&amp;gt;Merhaba&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;Ham HTML kodu&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+                    <small><em>*Geçerli HTML5, semantik, erişilebilir ve güvenli.</em></small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

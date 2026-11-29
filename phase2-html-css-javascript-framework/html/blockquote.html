@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;blockquote&gt; (Block Quotation / Blok Alıntı) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Blockquote Demo Stilleri */
+        .styled-quote {
+            margin: 0;
+            padding: 18px 24px;
+            background-color: #ffffff;
+            border-left: 5px solid #3498db;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+            font-style: italic;
+            color: #334155;
+        }
+
+        .styled-quote p {
+            margin: 0 0 10px 0;
+        }
+
+        .styled-quote p:last-child {
+            margin-bottom: 0;
+        }
+
+        .quote-figure {
+            margin: 0;
+        }
+
+        .quote-figure figcaption {
+            margin-top: 10px;
+            font-size: 0.92em;
+            color: #64748b;
+            text-align: right;
+        }
+
+        .quote-figure figcaption cite {
+            font-style: normal;
+            font-weight: 600;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;blockquote&gt; (Block Quotation) Etiketi Kapsamlı Rehberi</h1>
+            <p>Uzun Alıntı Blokları, cite Niteliği, &lt;figure&gt; + &lt;figcaption&gt; ile Kaynak Gösterimi ve Tipografik En İyi Uygulamalar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;blockquote&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;blockquote&gt;</code> etiketi, başka bir kaynaktan (kitap, makale, konuşma, web sayfası veya yasal metin)
+                birebir alınan <strong>uzun ve blok düzeyindeki alıntıları</strong> işaretlemek için kullanılır.
+            </p>
+            <p>
+                HTML5 standardında kısa ve cümle içi alıntılar için <code>&lt;q&gt;</code> etiketi kullanılırken,
+                bir veya birden fazla paragraftan oluşan kapsamlı alıntılar için <code>&lt;blockquote&gt;</code> tercih edilir.
+                Tarayıcılar bu etiketi varsayılan olarak sol ve sağ kenarlardan girintili (<code>margin</code>) şekilde görselleştirir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Varsayılan ve Modern Stilli Alıntı</h3>
+                <p><strong>Tarayıcı Varsayılan Görünümü:</strong></p>
+                <blockquote cite="https://www.w3.org/mission/">
+                    <p>Web'in gücü evrenselliğindedir. Engellilik durumundan bağımsız olarak herkesin erişebilmesi, web'in temel bir parçasıdır.</p>
+                </blockquote>
+
+                <p><strong>CSS ile Zenginleştirilmiş &lt;figure&gt; + &lt;blockquote&gt; Yapısı:</strong></p>
+                <figure class="quote-figure">
+                    <blockquote class="styled-quote" cite="https://www.w3.org/mission/">
+                        <p>"Web'in gücü evrenselliğindedir. Engellilik durumundan bağımsız olarak herkesin erişebilmesi, web'in temel bir parçasıdır."</p>
+                    </blockquote>
+                    <figcaption>— Tim Berners-Lee, <cite>W3C Web Erişilebilirlik Girişimi (WAI)</cite></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-varsayilan-stiller">
+            <h2>2. Önemli Nitelikler (Attributes) ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;blockquote&gt;</code> etiketi tüm global HTML niteliklerini (<code>id</code>, <code>class</code>, <code>lang</code>, <code>dir</code> vb.)
+                destekler. Bunun yanında kendine özgü tek bir semantik niteliğe sahiptir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Değer Tipi</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cite</code></td>
+                        <td>Geçerli URL</td>
+                        <td>Alıntının yapıldığı kaynak belgenin veya web sayfasının adresini (URL) belirtir. Tarayıcılar bu adresi ekranda otomatik göstermez; arama motorları, botlar ve JavaScript ile okunabilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>lang</code> (Global)</td>
+                        <td>Dil Kodu (ör. <code>en</code>)</td>
+                        <td>Alıntı, sayfanın ana dilinden farklı bir dildeyse ekran okuyucuların doğru telaffuz yapması için mutlaka eklenmelidir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;blockquote&gt; Stili */
+blockquote {
+    display: block;
+    margin-block-start: 1em;      /* Üst boşluk */
+    margin-block-end: 1em;        /* Alt boşluk */
+    margin-inline-start: 40px;    /* Sol girinti (RTL dillerde sağ) */
+    margin-inline-end: 40px;      /* Sağ girinti (RTL dillerde sol) */
+}</code></pre>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: &lt;figure&gt; ve &lt;figcaption&gt; ile Standart Kaynak Gösterimi</h3>
+            <p>
+                W3C HTML Yaşayan Standardı (WHATWG), alıntının yazarını veya eser adını <code>&lt;blockquote&gt;</code> içine değil,
+                dışarıdaki bir <code>&lt;figure&gt;</code> kapsayıcısı içindeki <code>&lt;figcaption&gt;</code> elemanına koymayı önerir.
+                Bunun nedeni, <code>&lt;blockquote&gt;</code> içindeki her şeyin doğrudan alıntılanan kaynağa ait kabul edilmesidir.
+            </p>
+            <pre><code>&lt;figure&gt;
+    &lt;blockquote cite="https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"&gt;
+        &lt;p&gt;Hayatta en hakiki mürşit ilimdir, fendir.&lt;/p&gt;
+    &lt;/blockquote&gt;
+    &lt;figcaption&gt;
+        — Mustafa Kemal Atatürk, &lt;cite&gt;Samsun Öğretmenleri ile Konuşma (1924)&lt;/cite&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+            <h3>Senaryo 2: Farklı Dilde Çok Paragraflı Alıntı ve İç İçe Alıntı</h3>
+            <p>
+                Alıntı birden fazla paragraftan oluşuyorsa her paragraf ayrı bir <code>&lt;p&gt;</code> içine alınmalıdır.
+                Farklı dildeki alıntılarda <code>lang</code> niteliği eklemek erişilebilirlik açısından kritiktir.
+            </p>
+            <pre><code>&lt;figure&gt;
+    &lt;blockquote cite="https://example.com/clean-code" lang="en"&gt;
+        &lt;p&gt;Clean code is simple and direct. Clean code reads like well-written prose.&lt;/p&gt;
+        &lt;p&gt;Clean code never obscures the designer's intent.&lt;/p&gt;
+    &lt;/blockquote&gt;
+    &lt;figcaption&gt;— Grady Booch, &lt;cite&gt;Clean Code&lt;/cite&gt; kitabından aktarım&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Çok Paragraflı Akademik Alıntı</h3>
+                <figure class="quote-figure">
+                    <blockquote class="styled-quote" cite="https://example.com/clean-code" lang="en">
+                        <p>Clean code is simple and direct. Clean code reads like well-written prose.</p>
+                        <p>Clean code never obscures the designer's intent.</p>
+                    </blockquote>
+                    <figcaption>— Grady Booch, <cite>Clean Code</cite> kitabından aktarım</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO / Tarayıcı Desteği</h2>
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (ARIA Rolü) ve Ekran Okuyucular:</strong></p>
+                <p>
+                    <code>&lt;blockquote&gt;</code> etiketi örtük olarak <code>blockquote</code> ARIA rolüne sahiptir.
+                    NVDA, JAWS ve VoiceOver gibi ekran okuyucular bu bloğa geldiklerinde kullanıcıya <em>"alıntı"</em> (blockquote)
+                    bilgisini anons eder; böylece okuyucu yazarın kendi cümleleri ile alıntılanan metni kolayca ayırt eder.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>cite Niteliği vs. &lt;cite&gt; Etiketi Farkı:</strong></p>
+                <p>
+                    <code>&lt;blockquote cite="..."&gt;</code> niteliği yalnızca <strong>URL</strong> kabul eder ve tarayıcıda görünmez.
+                    Kullanıcının göreceği kitap, makale veya film adını işaretlemek için ise <code>&lt;cite&gt;</code> HTML etiketi kullanılır.
+                    Arama motorları <code>cite</code> niteliğindeki URL'yi semantik bağlam ve kaynak doğrulaması için değerlendirebilir.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Tarayıcı Desteği:</strong> HTML'in ilk sürümlerinden beri tüm masaüstü ve mobil tarayıcılarda %100 desteklenir.</li>
+                <li><strong>SEO Katkısı:</strong> Uzun alıntıları <code>&lt;blockquote&gt;</code> ile işaretlemek, arama motorlarına bu metnin kopya içerik (duplicate content) değil, bilinçli bir referans alıntısı olduğunu bildirir.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>En Büyük Anti-Pattern: Sadece Girinti (Indent) Vermek İçin &lt;blockquote&gt; Kullanmak</strong></p>
+                <p>
+                    Bir paragrafı sağa kaydırmak veya görsel olarak vurgulamak için alıntı olmayan metinleri <code>&lt;blockquote&gt;</code>
+                    içine almak semantik yapıyı bozar ve ekran okuyucu kullanıcılarını yanıltır. Görsel girinti için her zaman CSS <code>margin-left</code> veya <code>padding-left</code> kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Hatalı Kullanım (Anti-Pattern):</strong>
+                    <pre><code>&lt;!-- Kaynak bilgisi alıntının içinde ve cite URL değil --&gt;
+&lt;blockquote cite="Albert Einstein"&gt;
+    Hayal gücü bilgiden önemlidir.
+    &lt;footer&gt;— Albert Einstein&lt;/footer&gt;
+&lt;/blockquote&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Doğru Kullanım (HTML5 Standardı):</strong>
+                    <pre><code>&lt;!-- URL cite niteliğinde, yazar figcaption içinde --&gt;
+&lt;figure&gt;
+    &lt;blockquote cite="https://example.com/einstein"&gt;
+        &lt;p&gt;Hayal gücü bilgiden önemlidir.&lt;/p&gt;
+    &lt;/blockquote&gt;
+    &lt;figcaption&gt;— Albert Einstein&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li><strong>Kısa Satır İçi Alıntılarda Kullanmak:</strong> Paragraf ortasındaki birkaç kelimelik alıntılar için <code>&lt;blockquote&gt;</code> değil <code>&lt;q&gt;</code> kullanılmalıdır.</li>
+                <li><strong><code>cite</code> Niteliğine Kişi Adı Yazmak:</strong> <code>cite</code> niteliği yalnızca geçerli bir URL (<code>https://...</code>) almalıdır; yazar adı veya kitap başlığı yazmak geçersiz HTML üretir.</li>
+                <li><strong>Alıntı Metnini <code>&lt;p&gt;</code> Olmadan Çıplak Bırakmak:</strong> Özellikle çok cümleli veya çok paragraflı alıntılarda metni <code>&lt;p&gt;</code> içine almak stil ve erişilebilirlik kontrolünü kolaylaştırır.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

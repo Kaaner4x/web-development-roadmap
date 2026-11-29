@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;header&gt; (Header / Üst Bilgi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        body > header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;header&gt; Rehberine Özel Demo Stilleri */
+        .demo-site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        .demo-site-header a {
+            color: #93c5fd;
+            text-decoration: none;
+            margin-left: 14px;
+            font-size: 0.9em;
+        }
+
+        .demo-article {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .demo-article-header {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .demo-meta {
+            font-size: 0.85em;
+            color: #64748b;
+            margin: 4px 0 0;
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.75em;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;header&gt; (Header / Üst Bilgi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Sayfa ve Bölüm Üst Bilgisi, ARIA banner Rolü, Bağlama Duyarlı Semantik ve İç İçe Kullanım Kuralları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;header&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;header&gt;</code> etiketi, bulunduğu sayfa veya bölüm için <strong>giriş içeriğini (introductory content)</strong>
+                ya da <strong>gezinme yardımcılarını</strong> temsil eder. Genellikle logo, site başlığı, ana menü, arama
+                kutusu veya bir makalenin başlığı, yazarı ve yayın tarihi gibi özet bilgileri içerir.
+            </p>
+            <p>
+                Yaygın bir yanılgının aksine, bir HTML belgesinde <strong>birden fazla</strong> <code>&lt;header&gt;</code>
+                etiketi bulunabilir: Biri tüm sitenin üst bilgisi için <code>&lt;body&gt;</code> altında, diğerleri ise
+                her bir <code>&lt;article&gt;</code> veya <code>&lt;section&gt;</code> bloğunun kendi başlık grubu için
+                kullanılabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Sayfa Üst Bilgisi vs Makale Üst Bilgisi</h3>
+                <header class="demo-site-header">
+                    <div>
+                        <strong>TeknoBlog</strong>
+                        <span class="role-badge" style="margin-left: 8px;">role="banner"</span>
+                    </div>
+                    <nav aria-label="Demo site menüsü">
+                        <a href="#tanim-ve-amac">Ana Sayfa</a>
+                        <a href="#gercek-dunya-senaryolari">Makaleler</a>
+                        <a href="#semantik-ve-a11y">Hakkında</a>
+                    </nav>
+                </header>
+
+                <article class="demo-article">
+                    <header class="demo-article-header">
+                        <span class="role-badge">role="generic" (article içinde)</span>
+                        <h4 style="margin: 6px 0 0; color: #1e293b;">Modern Web'de Semantik HTML5</h4>
+                        <p class="demo-meta">Yazar: Ayşe Demir · Yayın: <time datetime="2026-11-20">20 Kasım 2026</time></p>
+                    </header>
+                    <p style="margin: 0;">Bu makale üst bilgisi, yalnızca kapsadığı <code>&lt;article&gt;</code> öğesine aittir ve sayfa geneli <code>banner</code> rolünü almaz.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-kurallar">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve İç İçe Kullanım Kuralları</h2>
+            <p>
+                <code>&lt;header&gt;</code> etiketi görsel olarak özel bir stil getirmez; tarayıcıların User-Agent stil
+                dosyasında yalnızca blok düzeyinde bir eleman olarak tanımlanır:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;header&gt; Stili */
+header {
+    display: block;
+}</code></pre>
+
+            <h3>Bağlama Göre ARIA Rolü ve İzin Verilen Yapılar</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Üst Kapsayıcı (Parent / Ancestor)</th>
+                        <th>Örtük ARIA Rolü</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Doğrudan <code>&lt;body&gt;</code> (veya <code>&lt;div&gt;</code> içinde)</td>
+                        <td><code>banner</code></td>
+                        <td>Ekran okuyucular bu alanı "Sayfa Üst Bilgisi (Banner)" olarak anons eder. Sayfada yalnızca 1 adet olmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code> veya <code>&lt;nav&gt;</code> içi</td>
+                        <td><code>generic</code> (rol yok)</td>
+                        <td>Bölüm içi üst bilgidir; global landmark listesini kalabalıklaştırmaz.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong>W3C İçerik Modeli Kısıtlaması (İç İçe Kullanım Yasağı):</strong></p>
+                <p>
+                    Bir <code>&lt;header&gt;</code> etiketinin içine başka bir <code>&lt;header&gt;</code>,
+                    <code>&lt;footer&gt;</code> veya <code>&lt;address&gt;</code> etiketi yerleştirilemez! Aynı şekilde
+                    <code>&lt;header&gt;</code> etiketi bir <code>&lt;footer&gt;</code> veya <code>&lt;address&gt;</code>
+                    içine de konulamaz.
+                </p>
+            </div>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo 1: Tam Donanımlı Site Üst Bilgisi (Logo, Menü, Arama)</h3>
+            <pre><code>&lt;header class="site-header"&gt;
+    &lt;a href="/" class="brand-logo" aria-label="Ana Sayfa"&gt;
+        &lt;img src="logo.svg" alt="Marka Logosu" width="120" height="32"&gt;
+    &lt;/a&gt;
+
+    &lt;nav aria-label="Ana gezinme"&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="/urunler"&gt;Ürünler&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/dokumanlar"&gt;Dokümanlar&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/iletisim"&gt;İletişim&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;form role="search" action="/ara"&gt;
+        &lt;label for="site-ara" class="sr-only"&gt;Sitede ara&lt;/label&gt;
+        &lt;input id="site-ara" type="search" name="q" placeholder="Ara..."&gt;
+    &lt;/form&gt;
+&lt;/header&gt;</code></pre>
+
+            <h3>Senaryo 2: Makale İçi Üst Bilgi (<code>&lt;article&gt;</code> + <code>&lt;header&gt;</code>)</h3>
+            <pre><code>&lt;article&gt;
+    &lt;header&gt;
+        &lt;h2&gt;CSS Grid ile Modern Kart Düzenleri&lt;/h2&gt;
+        &lt;p&gt;
+            &lt;time datetime="2026-11-28"&gt;28 Kasım 2026&lt;/time&gt; · Okuma süresi: 5 dk
+        &lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;CSS Grid, iki boyutlu sayfa düzenleri oluşturmak için geliştirilmiştir...&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        </section>
+
+        <section id="semantik-ve-a11y">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO / Tarayıcı Desteği</h2>
+            <p>
+                <code>&lt;header&gt;</code> etiketi, HTML5'in en temel <strong>Landmark (Bölge İşaretçisi)</strong>
+                elemanlarından biridir. Yardımcı teknolojiler (NVDA, JAWS, VoiceOver), kullanıcıların klavye kısayolları
+                ile doğrudan <code>banner</code> bölgesine atlamasını sağlar.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik ve SEO İpuçları:</strong></p>
+                <ul>
+                    <li><strong>Tekil <code>banner</code> Kuralı:</strong> Sayfada doğrudan <code>&lt;body&gt;</code> altında yalnızca bir adet <code>&lt;header&gt;</code> bulundurun. İkincil başlık alanlarını <code>&lt;main&gt;</code> veya <code>&lt;section&gt;</code> içine yerleştirin.</li>
+                    <li><strong>Gereksiz <code>role="banner"</code> Yazmayın:</strong> <code>&lt;body&gt;</code> altındaki <code>&lt;header&gt;</code> zaten örtük olarak <code>banner</code> rolüne sahiptir; fazladan yazmak gereksizdir.</li>
+                    <li><strong><code>&lt;head&gt;</code> ile Karıştırmayın:</strong> <code>&lt;head&gt;</code> tarayıcı ve arama motoru meta verilerini taşır; <code>&lt;header&gt;</code> ise görünür içerik üst bilgisidir.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> <code>&lt;header&gt;</code> etiketini yalnızca tek bir başlığı (örneğin sadece <code>&lt;h2&gt;</code>) sarmak için gereksiz yere kullanmak veya <code>&lt;header&gt;</code> içine <code>&lt;header&gt;</code> / <code>&lt;footer&gt;</code> yerleştirmek geçersiz HTML oluşturur.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- İç içe &lt;header&gt; geçersizdir! --&gt;
+&lt;header&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Site Adı&lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Modern Kullanım</h3>
+                    <pre><code>&lt;!-- Tek &lt;header&gt; içinde anlamlı gruplama --&gt;
+&lt;header&gt;
+    &lt;div class="brand"&gt;
+        &lt;h1&gt;Site Adı&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;nav aria-label="Ana menü"&gt;...&lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong>Her Başlığı <code>&lt;header&gt;</code> İçine Almak:</strong>
+                    Eğer bölümün başında yalnızca tek bir <code>&lt;h2&gt;</code> varsa, onu <code>&lt;header&gt;</code>
+                    ile sarmaya gerek yoktur. <code>&lt;header&gt;</code>; başlıkla birlikte alt başlık, meta bilgi,
+                    yazar veya eylem butonları gibi ek giriş öğeleri bulunduğunda anlam kazanır.
+                </li>
+                <li>
+                    <strong><code>&lt;div class="header"&gt;</code> Kullanmaya Devam Etmek:</strong>
+                    Semantik <code>&lt;header&gt;</code> yerine <code>&lt;div&gt;</code> kullanmak ekran okuyucuların
+                    <code>banner</code> bölgesini tanımasını engeller.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;blink&gt; (Blinking Text / Yanıp Sönen Metin) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .deprecated-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #10b981;
+            animation: gentle-pulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes gentle-pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.45;
+                transform: scale(0.85);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .status-dot {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;blink&gt; (Blinking Text) Etiketi Kapsamlı Rehberi <span class="deprecated-badge">Kullanımdan Kaldırıldı</span></h1>
+            <p>Yanıp Sönen Metin Tarihi, Erişilebilirlik ve Epilepsi Riskleri, WCAG Kuralları ve Güvenli CSS Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-tarihce">
+            <h2>1. <code>&lt;blink&gt;</code> Etiketinin Tanımı ve Tarihçesi</h2>
+            <div class="danger-box">
+                <p><strong>Kesinlikle Kullanmayın (Non-Standard &amp; Obsolete):</strong></p>
+                <p>
+                    <code>&lt;blink&gt;</code> etiketi hiçbir zaman resmi bir W3C HTML standardı olmamıştır.
+                    1994 yılında Netscape Navigator için şaka/deneysel bir eklenti olarak geliştirilmiş, ardından
+                    okunabilirlik ve sağlık sorunları nedeniyle tüm modern tarayıcılardan tamamen silinmiştir.
+                </p>
+            </div>
+            <p>
+                <code>&lt;blink&gt;</code>, içine aldığı metnin sürekli olarak görünür ve görünmez arasında
+                yanıp sönmesini sağlayan özel bir etiketti. Metnin sürekli kaybolup geri gelmesi kullanıcı deneyimini
+                ciddi şekilde bozduğu için web tarihinin en kötü şöhretli etiketlerinden biri hâline gelmiştir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Metni Yanıp Söndürmek Yerine Güvenli Durum Göstergesi</h3>
+                <p>
+                    Metnin tamamını yanıp söndürmek yerine, yalnızca küçük bir durum noktasında yumuşak geçişli
+                    (ve <code>prefers-reduced-motion</code> duyarlı) bir nabız efekti kullanmak çok daha erişilebilirdir:
+                </p>
+                <span class="status-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Sistem Çevrimiçi (Canlı İzleme)
+                </span>
+            </div>
+        </section>
+
+        <section id="tarayici-destegi">
+            <h2>2. Tarayıcı Desteği ve Eski CSS Karşılığı</h2>
+            <p>
+                <code>&lt;blink&gt;</code> etiketinin kendine ait hiçbir niteliği yoktu. Tarayıcılar bu etiketi
+                ve benzeri olan CSS <code>text-decoration: blink;</code> değerini yıllar önce tamamen devre dışı bırakmıştır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tarayıcı</th>
+                        <th>Destek Durumu</th>
+                        <th>Notlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Google Chrome / Edge</td>
+                        <td>Desteklemiyor</td>
+                        <td>Hiçbir zaman desteklemedi; metin sabit görünür.</td>
+                    </tr>
+                    <tr>
+                        <td>Mozilla Firefox</td>
+                        <td>Kaldırıldı (Firefox 23+)</td>
+                        <td>2013 yılında erişilebilirlik gerekçesiyle tamamen kaldırıldı.</td>
+                    </tr>
+                    <tr>
+                        <td>Safari</td>
+                        <td>Desteklemiyor</td>
+                        <td>WebKit motorunda hiçbir zaman etkinleştirilmedi.</td>
+                    </tr>
+                    <tr>
+                        <td>Opera</td>
+                        <td>Kaldırıldı (Opera 15+)</td>
+                        <td>Blink motoruna geçişle birlikte destek sona erdi.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="modern-alternatif">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları: Güvenli CSS Animasyonu</h2>
+            <p>
+                Kullanıcının dikkatini çekmeniz gereken durumlarda (örneğin canlı yayın rozeti, yeni bildirim veya
+                kritik uyarı) metni gizleyip göstermek yerine <strong>renk kontrastı, rozet (badge) veya yavaş
+                ve durdurulabilir CSS animasyonları</strong> kullanın.
+            </p>
+
+            <pre><code>&lt;!-- Güvenli ve Erişilebilir Dikkat Çekici Durum Rozeti --&gt;
+&lt;span class="status-pill"&gt;
+    &lt;span class="status-dot" aria-hidden="true"&gt;&lt;/span&gt;
+    Canlı Yayın
+&lt;/span&gt;
+
+&lt;style&gt;
+    .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #10b981;
+        animation: gentle-pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentle-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+    }
+
+    /* Kullanıcının "Hareketi Azalt" tercihine mutlaka saygı gösterin! */
+    @media (prefers-reduced-motion: reduce) {
+        .status-dot {
+            animation: none;
+        }
+    }
+&lt;/style&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>Altın Kural: <code>prefers-reduced-motion</code></strong></p>
+                <p>
+                    İşletim sisteminde "Hareketi Azalt" seçeneğini açan vestibüler hassasiyete sahip kullanıcılar için
+                    her CSS animasyonunda <code>@media (prefers-reduced-motion: reduce)</code> medya sorgusunu eklemek
+                    modern erişilebilirliğin temel gereksinimidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="erisebilirlik-ve-wcag">
+            <h2>4. Erişilebilirlik (a11y), Epilepsi Riski ve WCAG Kuralları</h2>
+            <div class="warning-box">
+                <p><strong>Sağlık ve WCAG 2.2 Uyarısı:</strong></p>
+                <ul>
+                    <li><strong>WCAG 2.3.1 (Üç Flaş veya Eşik Altı):</strong> Saniyede 3 kereden fazla yanıp sönen içerikler, ışığa duyarlı (fotosensitif) epilepsi hastalarında nöbet tetikleyebilir.</li>
+                    <li><strong>WCAG 2.2.2 (Duraklat, Durdur, Gizle):</strong> 5 saniyeden uzun süren her türlü yanıp sönen veya hareket eden içerik için kullanıcıya durdurma/gizleme kontrolü sunulmalıdır.</li>
+                    <li><strong>Bilişsel Yük:</strong> Dikkat eksikliği (DEHB) veya düşük görme yetisine sahip kullanıcılar için yanıp sönen metinler sayfanın geri kalanını okumayı imkânsız hâle getirir.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kullanımdan Kaldırıldı? Eski vs. Modern Karşılaştırması</h2>
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Eski ve Tehlikeli Kullanım</h3>
+                    <pre><code>&lt;p&gt;
+    &lt;blink&gt;ACİL DUYURU: İndirim Bitiyor!&lt;/blink&gt;
+&lt;/p&gt;</code></pre>
+                    <p><small><em>*Standart dışı, erişilebilirlik ihlali ve modern tarayıcılarda etkisiz.</em></small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Modern ve Erişilebilir Kullanım</h3>
+                    <pre><code>&lt;div class="warning-box" role="alert"&gt;
+    &lt;strong&gt;Önemli Duyuru:&lt;/strong&gt; İndirim bugün sona eriyor.
+&lt;/div&gt;</code></pre>
+                    <p><small><em>*Yüksek kontrastlı uyarı kutusu ve <code>role="alert"</code> ile ekran okuyuculara da net biçimde ulaşır.</em></small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

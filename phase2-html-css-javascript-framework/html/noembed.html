@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;noembed&gt; (No Embed / Gömme Yedek İçeriği) Etiketi Kapsamlı Rehberi [Kullanımdan Kaldırıldı]</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .badge-deprecated {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .fallback-card {
+            border: 2px dashed #94a3b8;
+            background-color: #ffffff;
+            padding: 16px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .fallback-card a {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;noembed&gt; (No Embed / Gömme Yedek İçeriği) Etiketi <span class="badge-deprecated">Kullanımdan Kaldırıldı</span></h1>
+            <p>Eski Eklenti (Plugin) Döneminde &lt;embed&gt; Yedek İçerik Mekanizması, Parser Davranışı ve Modern &lt;object&gt; / &lt;video&gt; / &lt;audio&gt; Alternatifleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. `&lt;noembed&gt;` Etiketinin Tanımı, Amacı ve Tarihsel Rolü</h2>
+            <p>
+                <code>&lt;noembed&gt;</code> etiketi, Netscape Navigator döneminden kalma, <strong>standart dışı (non-standard)</strong> ve
+                modern HTML5 spesifikasyonunda tamamen <strong>kullanımdan kaldırılmış (obsolete / deprecated)</strong> bir HTML öğesidir.
+            </p>
+            <p>
+                Temel amacı, <code>&lt;embed&gt;</code> etiketiyle sayfaya gömülen harici eklentileri (Adobe Flash, Java Applet, QuickTime, RealPlayer vb.)
+                desteklemeyen veya bu eklentilerin kapalı olduğu eski tarayıcılara <strong>yedek (fallback) içerik</strong> göstermektir.
+                <code>&lt;embed&gt;</code> etiketi boş (void) bir eleman olduğu için içine yedek içerik alamıyordu; <code>&lt;noembed&gt;</code> bu eksikliği
+                yamamak için üretilmişti.
+            </p>
+
+            <div class="danger-box">
+                <p><strong>Kritik Uyarı: Modern Projelerde Kullanmayın!</strong></p>
+                <p>
+                    <code>&lt;noembed&gt;</code> hiçbir zaman resmi W3C HTML standardının parçası olmamıştır. Modern tarayıcılarda
+                    <code>&lt;embed&gt;</code> desteği her zaman var sayıldığı için <code>&lt;noembed&gt;</code> içeriği
+                    <strong>hiçbir zaman görsel olarak işlenmez</strong>; yalnızca eski HTML ayrıştırıcı uyumluluğu için ham metin (raw text)
+                    olarak DOM'a alınır ve gizlenir.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Modern Yedek İçerik (Fallback) Mantığı</h3>
+                <p>
+                    Aşağıdaki örnekte, geçersiz/yüklenemeyen bir <code>&lt;object&gt;</code> kaynağı için modern HTML5 yedek içerik
+                    mekanizmasının nasıl kusursuz çalıştığını görebilirsiniz:
+                </p>
+                <object data="olmayan-ornek-belge.pdf" type="application/pdf" width="100%" height="140">
+                    <div class="fallback-card">
+                        <p><strong>Tarayıcınız bu gömülü belgeyi görüntüleyemedi.</strong></p>
+                        <p>Modern <code>&lt;object&gt;</code> etiketi, <code>&lt;noembed&gt;</code> gerektirmeden içindeki HTML'i otomatik olarak yedek içerik olarak sunar.</p>
+                        <a href="#neden-kaldirildi">Modern Alternatifleri İncele &rarr;</a>
+                    </div>
+                </object>
+            </div>
+        </section>
+
+        <section id="ozellikler-ve-tarayici-davranisi">
+            <h2>2. Nitelikler (Attributes) ve Tarayıcı Ayrıştırıcı (Parser) Davranışı</h2>
+            <p>
+                <code>&lt;noembed&gt;</code> etiketine özgü hiçbir HTML niteliği yoktur; yalnızca evrensel (global) nitelikleri
+                (<code>id</code>, <code>class</code>, <code>style</code> vb.) teorik olarak kabul eder. Ancak HTML5 ayrıştırıcısı (WHATWG HTML Parsing Algorithm)
+                bu etiketi özel bir kurala tabi tutar:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Davranış</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ayrıştırma Modu (RAWTEXT)</strong></td>
+                        <td>Tarayıcı <code>&lt;noembed&gt;</code> açılış etiketini gördüğünde içeriğini HTML olarak değil, <strong>ham metin (RAWTEXT)</strong> olarak okur. İçindeki <code>&lt;p&gt;</code> veya <code>&lt;img&gt;</code> etiketleri DOM düğümüne dönüştürülmez, düz metin düğümü olur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Varsayılan CSS (User-Agent)</strong></td>
+                        <td>Modern tarayıcıların User-Agent stil dosyasında <code>noembed { display: none; }</code> benzeri bir kural veya gizleme davranışı bulunur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İçerik Modeli</strong></td>
+                        <td>HTML5 spesifikasyonunda geçersizdir (conforming document içinde bulunamaz). W3C Validator hata verir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DOM Arayüzü</strong></td>
+                        <td>Özel bir arayüzü yoktur; standart <code>HTMLElement</code> arayüzünü miras alır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tarayıcıların Varsayılan &lt;noembed&gt; Davranışı */
+noembed {
+    display: none; /* Modern tarayıcılarda kullanıcıya hiçbir zaman gösterilmez */
+}</code></pre>
+        </section>
+
+        <section id="tarihsel-ve-modern-kullanim">
+            <h2>3. Tarihsel Kullanım ve Modern Gerçek Dünya Senaryoları</h2>
+            <p>
+                1990'ların sonu ve 2000'lerin başında Flash animasyonları veya gömülü ses oynatıcıları eklerken geliştiriciler
+                <code>&lt;embed&gt;</code> etiketinin hemen ardına <code>&lt;noembed&gt;</code> yerleştirirdi:
+            </p>
+
+            <pre><code>&lt;!-- TARİHSEL KULLANIM (1998 - ARTIK GEÇERSİZ) --&gt;
+&lt;embed src="tanitim.swf" width="600" height="400" type="application/x-shockwave-flash"&gt;
+&lt;noembed&gt;
+    &lt;img src="tanitim-kapak.jpg" alt="Tanıtım animasyonu önizlemesi"&gt;
+    &lt;p&gt;Bu içeriği görmek için Flash Player eklentisi gereklidir.&lt;/p&gt;
+&lt;/noembed&gt;</code></pre>
+
+            <h3>Modern HTML5 Senaryosu 1: Çoklu Kaynaklı Video ve Yedek İçerik</h3>
+            <p>
+                Günümüzde medya oynatmak için <code>&lt;video&gt;</code> ve <code>&lt;audio&gt;</code> etiketleri kullanılır.
+                Birden fazla <code>&lt;source&gt;</code> tanımlanabilir ve hiçbiri desteklenmezse etiketin içindeki metin/link otomatik olarak yedek içerik olur:
+            </p>
+            <pre><code>&lt;video controls width="640" poster="kapak.jpg"&gt;
+    &lt;source src="tanitim.webm" type="video/webm"&gt;
+    &lt;source src="tanitim.mp4" type="video/mp4"&gt;
+    &lt;p&gt;
+        Tarayıcınız HTML5 video etiketini desteklemiyor.
+        Videoyu &lt;a href="tanitim.mp4" download&gt;buradan indirebilirsiniz&lt;/a&gt;.
+    &lt;/p&gt;
+&lt;/video&gt;</code></pre>
+
+            <h3>Modern HTML5 Senaryosu 2: PDF veya SVG için `&lt;object&gt;` Kullanımı</h3>
+            <pre><code>&lt;object data="kullanim-kilavuzu.pdf" type="application/pdf" width="100%" height="500"&gt;
+    &lt;p&gt;
+        PDF görüntüleyici yüklenemedi.
+        &lt;a href="kullanim-kilavuzu.pdf"&gt;Kullanım kılavuzunu indirin (PDF, 2.4 MB)&lt;/a&gt;.
+    &lt;/p&gt;
+&lt;/object&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO Etkisi</h2>
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik (a11y) ve Ekran Okuyucu Sorunu:</strong></p>
+                <p>
+                    <code>&lt;noembed&gt;</code> içeriği modern tarayıcılarda RAWTEXT olarak ayrıştırılıp gizlendiği için
+                    <strong>ekran okuyucular (NVDA, VoiceOver, JAWS) bu etiketin içindeki alternatif metni okuyamaz.</strong>
+                    Görme engelli kullanıcılar için gömülü içeriğin anlamlı bir açıklaması tamamen kaybolur.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>SEO ve Arama Motoru Tarama Etkisi:</strong></p>
+                <p>
+                    Arama motorları (Googlebot vb.) <code>&lt;noembed&gt;</code> içindeki metni gizli/eski içerik olarak değerlendirir ve
+                    indekslemede güvenilir bir kaynak saymaz. Modern <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code>,
+                    <code>&lt;video&gt;</code> + <code>&lt;track&gt;</code> (altyazı) ve <code>&lt;object&gt;</code> yedek metinleri
+                    hem SEO hem de WCAG erişilebilirlik standartları açısından çok daha üstündür.
+                </p>
+            </div>
+        </section>
+
+        <section id="neden-kaldirildi">
+            <h2>5. Neden Kaldırıldı ve Modern Alternatifi Nedir?</h2>
+            <p>
+                <code>&lt;noembed&gt;</code> etiketinin tarihe karışmasının üç temel sebebi vardır:
+            </p>
+            <ul>
+                <li><strong>Eklenti (NPAPI) Çağının Bitmesi:</strong> Adobe Flash, Silverlight ve Java Applet gibi tarayıcı eklentileri güvenlik açıkları ve performans sorunları nedeniyle tüm modern tarayıcılardan kaldırıldı.</li>
+                <li><strong>Doğal HTML5 Medya Etiketleri:</strong> Video, ses, vektör grafik ve etkileşimli çizimler artık <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;svg&gt;</code> ve <code>&lt;canvas&gt;</code> ile eklentisiz çalışıyor.</li>
+                <li><strong>Yerleşik Fallback Mimarisi:</strong> <code>&lt;object&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code> ve <code>&lt;picture&gt;</code> etiketleri ayrı bir <code>&lt;no...&gt;</code> etiketine ihtiyaç duymadan kendi içlerinde yedek içerik barındırabiliyor.</li>
+            </ul>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #b91c1c;">Eski / Hatalı Yaklaşım</h3>
+                    <pre><code>&lt;embed src="ses.mp3" autostart="false"&gt;
+&lt;noembed&gt;
+  &lt;a href="ses.mp3"&gt;Sesi indir&lt;/a&gt;
+&lt;/noembed&gt;</code></pre>
+                    <small><em>*Standart dışı, HTML5 doğrulamasından geçmez ve modern tarayıcılarda fallback çalışmaz.</em></small>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="margin-top: 0; color: #15803d;">Modern HTML5 Alternatifi</h3>
+                    <pre><code>&lt;audio controls&gt;
+  &lt;source src="ses.mp3" type="audio/mpeg"&gt;
+  &lt;a href="ses.mp3"&gt;Sesi indir&lt;/a&gt;
+&lt;/audio&gt;</code></pre>
+                    <small><em>*Eklentisiz, erişilebilir, semantik ve yerleşik yedek içerik destekli.</em></small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

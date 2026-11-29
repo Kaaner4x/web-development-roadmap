@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;table&gt; (Table / Tablo) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Etikete Özel Demo Stilleri */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .table-responsive table {
+            margin: 0;
+            min-width: 680px;
+        }
+
+        .demo-data-table {
+            background-color: #ffffff;
+            margin: 10px 0 0;
+        }
+
+        .demo-data-table caption {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .demo-data-table thead th {
+            background-color: #2980b9;
+            color: #ffffff;
+            border-color: #2471a3;
+        }
+
+        .demo-data-table tfoot td,
+        .demo-data-table tfoot th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;table&gt; (Table / Tablo) Etiketi Kapsamlı Rehberi</h1>
+            <p>İki Boyutlu Veri Tabloları, Semantik Tablo Mimarisi, Responsive Sarmalama ve Layout Anti-Pattern'ı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-temel-kullanim">
+            <h2>1. &lt;table&gt; Etiketinin Tanımı, Amacı ve Temel Yapısı</h2>
+            <p>
+                <code>&lt;table&gt;</code> etiketi, satırlar ve sütunlardan oluşan <strong>iki boyutlu tablosal verileri</strong>
+                (finansal raporlar, ürün karşılaştırmaları, ders programları, istatistikler, veri matrisleri) semantik olarak
+                sunmak için kullanılan ana kapsayıcı elemandır.
+            </p>
+            <p>
+                HTML5 standardına göre eksiksiz ve erişilebilir bir tablo yapısı, alt elemanların belirli bir hiyerarşik
+                sırayla dizilmesiyle oluşturulur:
+            </p>
+            <ol>
+                <li><code>&lt;caption&gt;</code> — Tablonun başlığı (isteğe bağlı, ancak varsa <strong>ilk çocuk</strong> olmalıdır).</li>
+                <li><code>&lt;colgroup&gt;</code> ve <code>&lt;col&gt;</code> — Sütun grupları ve sütun genişliği/stil tanımları.</li>
+                <li><code>&lt;thead&gt;</code> — Tablo üst başlık satırları grubu.</li>
+                <li><code>&lt;tbody&gt;</code> — Ana veri satırları grubu (birden fazla olabilir).</li>
+                <li><code>&lt;tfoot&gt;</code> — Toplam, ortalama veya özet satırları içeren alt bilgi grubu.</li>
+            </ol>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: Tam Semantik Veri Tablosu</h3>
+                <table class="demo-data-table">
+                    <caption>2026 İlk Çeyrek Bölgesel Satış Özeti</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Bölge</th>
+                            <th scope="col" class="num">Sipariş Adedi</th>
+                            <th scope="col" class="num">Toplam Ciro (TL)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Marmara</th>
+                            <td class="num">1.420</td>
+                            <td class="num">845.000</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">İç Anadolu</th>
+                            <td class="num">860</td>
+                            <td class="num">512.400</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ege</th>
+                            <td class="num">740</td>
+                            <td class="num">468.900</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row">Genel Toplam</th>
+                            <td class="num">3.020</td>
+                            <td class="num">1.826.300</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stilleri">
+            <h2>2. Önemli Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                HTML4 döneminde tabloları biçimlendirmek için kullanılan <code>border</code>, <code>cellpadding</code>,
+                <code>cellspacing</code>, <code>width</code>, <code>align</code> ve <code>bgcolor</code> niteliklerinin tamamı
+                <strong>HTML5 ile kullanımdan kaldırılmıştır (deprecated)</strong>. Modern web geliştirmede tüm görsel kontrol
+                CSS üzerinden sağlanır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski HTML Nitelikleri (Kullanma)</th>
+                        <th>Durumu</th>
+                        <th>Modern CSS Karşılığı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>border="1"</code></td>
+                        <td>Kaldırıldı</td>
+                        <td><code>border: 1px solid #cbd5e1;</code> ve <code>border-collapse: collapse;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>cellpadding="10"</code></td>
+                        <td>Kaldırıldı</td>
+                        <td><code>th, td { padding: 10px; }</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>cellspacing="0"</code></td>
+                        <td>Kaldırıldı</td>
+                        <td><code>border-spacing: 0;</code> veya <code>border-collapse: collapse;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>width="100%"</code> / <code>align="center"</code></td>
+                        <td>Kaldırıldı</td>
+                        <td><code>width: 100%;</code> / <code>margin-inline: auto;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>summary="..."</code></td>
+                        <td>Kaldırıldı</td>
+                        <td><code>&lt;caption&gt;</code> veya <code>aria-describedby</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stilleri (User-Agent Stylesheet)</h3>
+            <pre><code>table {
+    display: table;
+    border-collapse: separate;   /* Hücre kenarlıkları varsayılan olarak ayrıktır */
+    box-sizing: border-box;
+    text-indent: initial;
+    border-spacing: 2px;         /* Hücreler arası 2px boşluk */
+    border-color: gray;
+}</code></pre>
+        </section>
+
+        <section id="responsive-sarmalama-ve-senaryolar">
+            <h2>3. Gerçek Dünya Senaryosu: Responsive Tablo Sarmalama</h2>
+            <p>
+                Çok sütunlu veri tabloları, küçük ekranlarda (mobil cihazlarda) kapsayıcı genişliğinden taşarak tüm sayfanın
+                yatay olarak bozulmasına neden olur. En güvenilir ve erişilebilir çözüm, <code>&lt;table&gt;</code> elemanını
+                yatay kaydırılabilir bir kapsayıcı (<code>overflow-x: auto</code>) içine sarmalamaktır.
+            </p>
+
+            <pre><code>&lt;div class="table-responsive" role="region" aria-labelledby="sunucu-tablo-baslik" tabindex="0"&gt;
+    &lt;table&gt;
+        &lt;caption id="sunucu-tablo-baslik"&gt;Sunucu Performans Metrikleri&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Sunucu&lt;/th&gt;
+                &lt;th scope="col"&gt;Bölge&lt;/th&gt;
+                &lt;th scope="col"&gt;CPU&lt;/th&gt;
+                &lt;th scope="col"&gt;RAM&lt;/th&gt;
+                &lt;th scope="col"&gt;Gecikme&lt;/th&gt;
+                &lt;th scope="col"&gt;Durum&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;eu-west-01&lt;/th&gt;
+                &lt;td&gt;Frankfurt&lt;/td&gt;
+                &lt;td&gt;%34&lt;/td&gt;
+                &lt;td&gt;12 / 32 GB&lt;/td&gt;
+                &lt;td&gt;28 ms&lt;/td&gt;
+                &lt;td&gt;Aktif&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Yatay Kaydırılabilir Responsive Tablo</h3>
+                <p><small>Tarayıcı penceresini daralttığınızda sayfa bozulmadan yalnızca tablo kutusu yatay kaydırılır.</small></p>
+                <div class="table-responsive" role="region" aria-label="Sunucu Performans Metrikleri" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Sunucu Adı</th>
+                                <th scope="col">Bölge</th>
+                                <th scope="col">CPU Kullanımı</th>
+                                <th scope="col">RAM Kullanımı</th>
+                                <th scope="col">Ortalama Gecikme</th>
+                                <th scope="col">Çalışma Süresi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">eu-central-01</th>
+                                <td>Frankfurt</td>
+                                <td>%34</td>
+                                <td>12 / 32 GB</td>
+                                <td>28 ms</td>
+                                <td>99.98%</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">tr-ist-02</th>
+                                <td>İstanbul</td>
+                                <td>%52</td>
+                                <td>20 / 32 GB</td>
+                                <td>9 ms</td>
+                                <td>99.99%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO</h2>
+            <p>
+                <code>&lt;table&gt;</code> etiketi örtük olarak <code>role="table"</code> ARIA rolüne sahiptir. Ekran okuyucular
+                (NVDA, JAWS, VoiceOver) bu rol sayesinde kullanıcılara tablo içinde hücre hücre gezinme kısayolları sunar
+                ve her veri hücresine gelindiğinde ilgili satır/sütun başlığını otomatik olarak okur.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Erişilebilir Tablo Kontrol Listesi:</strong></p>
+                <ul>
+                    <li>Tabloya mutlaka açıklayıcı bir <code>&lt;caption&gt;</code> ekleyin.</li>
+                    <li>Başlık hücrelerinde <code>&lt;td&gt;</code> yerine <code>&lt;th&gt;</code> kullanın ve <code>scope="col"</code> / <code>scope="row"</code> belirtin.</li>
+                    <li>Yatay kaydırılabilir sarmalayıcıya klavye erişimi için <code>tabindex="0"</code> ve <code>role="region"</code> ekleyin.</li>
+                    <li>Sayısal sütunlarda hizalama için CSS <code>font-variant-numeric: tabular-nums;</code> kullanın.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>CSS <code>display</code> Değişikliğine Dikkat!</strong></p>
+                <p>
+                    Responsive tasarım uğruna <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> veya <code>&lt;td&gt;</code>
+                    elemanlarına <code>display: block</code> veya <code>display: flex</code> vermek, bazı tarayıcı ve ekran
+                    okuyucularda tablonun semantik erişilebilirlik ağacını (Accessibility Tree) bozabilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="layout-icin-kullanmama">
+            <h2>5. Sık Yapılan Hatalar: Sayfa Düzeni (Layout) İçin &lt;table&gt; Kullanmama</h2>
+            <div class="danger-box">
+                <p><strong>Altın Kural: Tablolar Yalnızca Veri İçindir, Sayfa İskeleti İçin Değil!</strong></p>
+                <p>
+                    1990'lı yıllarda CSS yetersizken sayfa düzeni (header, sidebar, ana içerik, footer) oluşturmak için iç içe
+                    <code>&lt;table&gt;</code> etiketleri kullanılırdı. Modern HTML5 ve CSS3'te sayfa düzeni için tablo kullanmak;
+                    ekran okuyucu kullanıcılarının deneyimini mahveder, SEO'yu zedeler, mobil uyumu imkânsızlaştırır ve bakım
+                    maliyetini katlar.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3>Yanlış: Layout İçin &lt;table&gt;</h3>
+                    <pre><code>&lt;!-- KÖTÜ UYGULAMA --&gt;
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td width="250"&gt;Yan Menü&lt;/td&gt;
+    &lt;td&gt;Ana İçerik&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                    <p><small>Ekran okuyucu bunu "1 satır 2 sütunlu veri tablosu" olarak duyurur.</small></p>
+                </div>
+                <div class="comparison-col">
+                    <h3>Doğru: Modern CSS Grid / Flexbox</h3>
+                    <pre><code>&lt;!-- DOĞRU UYGULAMA --&gt;
+&lt;div class="sayfa-duzeni"&gt;
+  &lt;aside&gt;Yan Menü&lt;/aside&gt;
+  &lt;main&gt;Ana İçerik&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+                    <p><small><code>display: grid; grid-template-columns: 250px 1fr;</code> ile tam semantik ve responsive yapı.</small></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

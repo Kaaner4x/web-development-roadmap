@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;bdi&gt; (Bidirectional Isolate / Çift Yönlü Metin İzolasyonu) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;bdi&gt; Özel Demo Stilleri */
+        .leaderboard {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+        }
+
+        .leaderboard li {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.05em;
+        }
+
+        .leaderboard li:last-child {
+            border-bottom: none;
+        }
+
+        .badge-bad {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+            font-size: 0.78em;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .badge-good {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.78em;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;bdi&gt; (Bidirectional Isolate / Çift Yönlü Metin İzolasyonu) Etiketi Kapsamlı Rehberi</h1>
+            <p>LTR ve RTL (Arapça/İbranice) Metinlerin Bir Arada Bozulmadan Gösterimi, Unicode BiDi Algoritması ve Kullanıcı Verileri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;bdi&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;bdi&gt;</code> etiketi, İngilizce <strong>Bidirectional Isolate (Çift Yönlü İzolasyon)</strong>
+                ifadesinin kısaltmasıdır. Tarayıcının Unicode çift yönlü (BiDi) metin algoritmasına, bu etiket içindeki metnin
+                çevresindeki metinden <strong>yön olarak izole edilmesi gerektiğini</strong> bildirir.
+            </p>
+            <p>
+                Özellikle veritabanından dinamik olarak gelen kullanıcı adları, yorumlar veya ürün isimleri gibi yönü önceden
+                bilinmeyen metinler (örneğin soldan sağa <strong>LTR</strong> bir Türkçe/İngilizce arayüzde sağdan sola
+                <strong>RTL</strong> Arapça veya İbranice bir kullanıcı adı) yanındaki rakamların ve noktalama işaretlerinin
+                sırasını bozabilir. <code>&lt;bdi&gt;</code> bu taşmayı engelleyerek metni güvenli bir kapsüle alır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: Skor Tablosunda &lt;bdi&gt; Olmadan vs &lt;bdi&gt; ile</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <span class="badge-bad">&lt;bdi&gt; Olmadan (Bozuk Sıralama)</span>
+                        <ul class="leaderboard">
+                            <li>Kullanıcı <span>Ahmet</span>: 90 puan</li>
+                            <li>Kullanıcı <span>إيان</span>: 85 puan</li>
+                            <li>Kullanıcı <span>דוד</span>: 80 puan</li>
+                        </ul>
+                        <small><em>*Arapça ve İbranice isimlerden hemen sonra gelen ": 85" ve ": 80" sayıları BiDi algoritması yüzünden isimle yer değiştirip sola kayabilir!</em></small>
+                    </div>
+                    <div class="comparison-col">
+                        <span class="badge-good">&lt;bdi&gt; ile İzole Edilmiş (Doğru)</span>
+                        <ul class="leaderboard">
+                            <li>Kullanıcı <bdi>Ahmet</bdi>: 90 puan</li>
+                            <li>Kullanıcı <bdi>إيان</bdi>: 85 puan</li>
+                            <li>Kullanıcı <bdi>דוד</bdi>: 80 puan</li>
+                        </ul>
+                        <small><em>*&lt;bdi&gt; sayesinde Arapça ve İbranice isimler kendi yönünde kalır, ardından gelen ": 85 puan" metni bozulmaz.</em></small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelikler-ve-tarayici-stili">
+            <h2>2. Önemli Nitelikler ve Tarayıcı Varsayılan Stilleri</h2>
+            <p>
+                <code>&lt;bdi&gt;</code> etiketinde <code>dir</code> global niteliği diğer HTML elemanlarından farklı bir
+                varsayılan değere sahiptir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Varsayılan Değer</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>dir</code></td>
+                        <td><code>auto</code> (Ebeveynden miras almaz!)</td>
+                        <td>Diğer etiketlerin aksine <code>&lt;bdi&gt;</code> ebeveyninin yönünü miras almaz; içeriğindeki ilk güçlü yönlü karaktere bakarak yönünü otomatik belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>lang</code></td>
+                        <td>Miras alınır</td>
+                        <td>İzole edilen metnin dili biliniyorsa (ör. <code>lang="ar"</code> veya <code>lang="he"</code>) ekran okuyucular için belirtilmesi faydalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tarayıcı Varsayılan Stili (User-Agent Stylesheet)</h3>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;bdi&gt; Stili */
+bdi {
+    unicode-bidi: isolate;
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>CSS Alternatifi ile İlişkisi:</strong></p>
+                <p>
+                    Bir <code>&lt;span dir="auto"&gt;</code> etiketi de modern tarayıcılarda benzer şekilde
+                    <code>unicode-bidi: isolate;</code> davranışı gösterir. Ancak <code>&lt;bdi&gt;</code> doğrudan bu amaç
+                    için tasarlanmış semantik HTML5 etiketidir ve CSS devre dışı kalsa bile izolasyon davranışını korur.
+                </p>
+            </div>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+
+            <h3>Senaryo A: Çok Dilli Yorumlar, Sosyal Medya ve Sohbet Uygulamaları</h3>
+            <p>
+                Kullanıcı tarafından üretilen içeriklerde (UGC) kimin hangi alfabeyi kullanacağını önceden bilemezsiniz.
+                Kullanıcı adlarını, etiketleri ve arama sorgularını <code>&lt;bdi&gt;</code> içine almak uluslararası
+                uygulamalarda (i18n) standart bir güvenlik önlemidir.
+            </p>
+
+            <div class="demo-container">
+                <p>
+                    <strong>Bildirim:</strong> <bdi>محمد العلي</bdi> gönderinize <strong>3</strong> yeni yorum ekledi.
+                </p>
+                <p>
+                    <strong>Arama Sonucu:</strong> "<bdi>תכנות</bdi>" kelimesi için <strong>142</strong> sonuç bulundu.
+                </p>
+            </div>
+
+            <pre><code>&lt;!-- Dinamik kullanıcı adı ve sayı yan yana geldiğinde --&gt;
+&lt;p&gt;
+    &lt;bdi&gt;محمد العلي&lt;/bdi&gt; gönderinize &lt;strong&gt;3&lt;/strong&gt; yeni yorum ekledi.
+&lt;/p&gt;
+
+&lt;!-- Arama sorgusu gösteriminde --&gt;
+&lt;p&gt;
+    "&lt;bdi&gt;תכנות&lt;/bdi&gt;" kelimesi için &lt;strong&gt;142&lt;/strong&gt; sonuç bulundu.
+&lt;/p&gt;</code></pre>
+
+            <h3>Senaryo B: RTL (Sağdan Sola) Bir Sayfada LTR Kullanıcı Adı veya Telefon Numarası</h3>
+            <p>
+                Aynı sorun ters yönde de geçerlidir: Arapça bir arayüzde İngilizce kullanıcı adı veya kod parçası
+                gösterilirken <code>&lt;bdi&gt;</code> kullanılmazsa noktalama işaretleri yanlış tarafa kayar.
+            </p>
+            <div class="demo-container" dir="rtl" lang="ar">
+                <p style="margin: 0;">
+                    مرحباً <bdi>emir_dev99</bdi>! لديك 5 رسائل جديدة.
+                </p>
+            </div>
+            <pre><code>&lt;p dir="rtl" lang="ar"&gt;
+    مرحباً &lt;bdi&gt;emir_dev99&lt;/bdi&gt;! لديك 5 رسائل جديدة.
+&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve Tarayıcı Desteği</h2>
+
+            <div class="warning-box">
+                <p><strong>&lt;bdi&gt; vs &lt;bdo&gt; Farkını Karıştırmayın!</strong></p>
+                <p>
+                    <code>&lt;bdi&gt;</code> metnin yönünü <strong>zorla değiştirmez</strong>; yalnızca içindeki metni dış
+                    metnin yön etkisinden <strong>izole eder</strong> ve kendi doğal yönünde okunmasını sağlar.
+                    Metnin yönünü zorla ters çevirmek için kullanılan etiket <code>&lt;bdo&gt;</code> (Bidirectional Override)
+                    etiketidir.
+                </p>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği ve Erişilebilirlik:</strong></p>
+                <ul>
+                    <li><strong>Tarayıcı Desteği:</strong> Chrome, Firefox, Edge, Safari ve tüm modern mobil tarayıcılar tarafından tam olarak desteklenir.</li>
+                    <li><strong>Erişilebilirlik:</strong> Ekran okuyucular için ek bir rol anons etmez; ancak görsel sıralama bozulmadığı için az gören veya ekran büyüteci kullanan kullanıcıların metni doğru sırada okumasını garanti eder.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Yönü Belirsiz Kullanıcı Verilerini Çıplak Yazdırmak:</strong></p>
+                <p>
+                    Özellikle liderlik tabloları, e-ticaret satıcı adları ve dosya yolları gibi rakam veya noktalama işaretiyle
+                    bitişik alanlarda <code>&lt;bdi&gt;</code> kullanmamak, RTL dillerindeki kullanıcılar için okunamaz arayüzler
+                    üretir.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #ef4444; margin-top: 0;">Yanlış Kullanım</h3>
+                    <pre><code>&lt;!-- 1. İzolasyon olmadan dinamik veri --&gt;
+&lt;li&gt;{{ username }} - 45 puan&lt;/li&gt;
+
+&lt;!-- 2. İzolasyon için yanlışlıkla &lt;bdo&gt; kullanmak --&gt;
+&lt;bdo dir="ltr"&gt;محمد&lt;/bdo&gt; &lt;!-- Harfleri ters çevirir! --&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #22c55e; margin-top: 0;">Doğru Kullanım</h3>
+                    <pre><code>&lt;!-- 1. Dinamik veriyi &lt;bdi&gt; ile sarmak --&gt;
+&lt;li&gt;&lt;bdi&gt;{{ username }}&lt;/bdi&gt; - 45 puan&lt;/li&gt;
+
+&lt;!-- 2. Doğal yönü koruyarak izole etmek --&gt;
+&lt;bdi&gt;محمد&lt;/bdi&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

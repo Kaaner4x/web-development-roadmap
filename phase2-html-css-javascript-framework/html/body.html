@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 &lt;body&gt; (Document Body / Belge Gövdesi) Etiketi Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* &lt;body&gt; Rehberine Özel Demo Stilleri */
+        .viewport-mock {
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            background: #e2e8f0;
+            overflow: hidden;
+            font-size: 0.9em;
+        }
+
+        .viewport-bar {
+            background: #334155;
+            color: #f8fafc;
+            padding: 5px 10px;
+            font-size: 0.8em;
+            font-family: monospace;
+        }
+
+        .mock-body-default {
+            margin: 8px;
+            background: #ffffff;
+            border: 1px dashed #ef4444;
+            padding: 12px;
+        }
+
+        .mock-body-reset {
+            margin: 0;
+            background: #ffffff;
+            border-top: 1px solid #22c55e;
+            padding: 12px;
+        }
+
+        .dom-tree {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px 18px;
+            font-family: monospace;
+            font-size: 0.9em;
+            line-height: 1.7;
+        }
+
+        .dom-highlight {
+            color: #2980b9;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <hgroup>
+            <h1>HTML5 &lt;body&gt; (Document Body / Belge Gövdesi) Etiketi Kapsamlı Rehberi</h1>
+            <p>Görünür İçerik Kökü, Varsayılan 8px Margin Davranışı, Pencere Olayları (Window Events) ve Erişilebilirlik Temelleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tanim-ve-amac">
+            <h2>1. &lt;body&gt; Etiketinin Tanımı, Amacı ve Temel Kullanımı</h2>
+            <p>
+                <code>&lt;body&gt;</code> etiketi, bir HTML belgesinin <strong>kullanıcıya görünen tüm içeriğini</strong>
+                barındıran ana kapsayıcıdır. Başlıklar, paragraflar, görseller, bağlantılar, tablolar, formlar, medya
+                öğeleri ve etkileşimli bileşenlerin tamamı <code>&lt;body&gt;</code> içinde yer alır.
+            </p>
+            <p>
+                HTML standardına göre her belgede <strong>tam olarak bir adet</strong> <code>&lt;body&gt;</code> etiketi
+                bulunabilir ve bu etiket <code>&lt;html&gt;</code> kök elemanının içinde, <code>&lt;head&gt;</code>
+                bölümünün hemen ardından gelmelidir. JavaScript tarafında bu elemana doğrudan
+                <code>document.body</code> özelliği üzerinden erişilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Görselleştirme: Tarayıcı Varsayılan <code>margin: 8px</code> vs CSS Reset (<code>margin: 0</code>)</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>Varsayılan Tarayıcı Görünümü (<code>margin: 8px</code>):</strong>
+                        <div class="viewport-mock" style="margin-top: 10px;">
+                            <div class="viewport-bar">tarayici-penceresi</div>
+                            <div class="mock-body-default">
+                                <strong>&lt;body&gt;</strong> çevresinde 8px gri boşluk kalır. Tam genişlikli (full-bleed) banner'lar kenarlara yapışmaz.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>Modern CSS Reset Sonrası (<code>margin: 0</code>):</strong>
+                        <div class="viewport-mock" style="margin-top: 10px;">
+                            <div class="viewport-bar">tarayici-penceresi</div>
+                            <div class="mock-body-reset">
+                                <strong>&lt;body&gt;</strong> pencere kenarlarına sıfır oturur. Hero alanları ve üst menüler tam ekran genişliğinde görünür.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tarayici-stilleri-ve-nitelikler">
+            <h2>2. Tarayıcı Varsayılan Stilleri ve Önemli Nitelikler (Attributes)</h2>
+            <p>
+                Tüm modern tarayıcılar (Chrome, Firefox, Safari, Edge) <code>&lt;body&gt;</code> etiketine varsayılan
+                olarak aşağıdaki User-Agent stilini uygular:
+            </p>
+            <pre><code>/* Tarayıcıların Varsayılan &lt;body&gt; Stili */
+body {
+    display: block;
+    margin: 8px; /* Tüm projelerde genellikle CSS Reset ile 0 yapılır */
+}</code></pre>
+
+            <h3>&lt;body&gt; Üzerinde Tanımlanabilen Önemli Olay Nitelikleri (Window Event Handlers)</h3>
+            <p>
+                <code>&lt;body&gt;</code> etiketi HTML5'te global niteliklere (<code>id</code>, <code>class</code>,
+                <code>data-*</code>, <code>dir</code> vb.) ek olarak doğrudan <code>window</code> nesnesine yönlendirilen
+                özel pencere olay niteliklerini destekler:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nitelik</th>
+                        <th>Tetiklenme Zamanı</th>
+                        <th>Modern Kullanım Notu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>onload</code></td>
+                        <td>Belge ve tüm harici kaynaklar (görsel, CSS, script) yüklendiğinde</td>
+                        <td>HTML içine yazmak yerine <code>window.addEventListener('load', ...)</code> tercih edilmelidir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onbeforeunload</code></td>
+                        <td>Kullanıcı sayfadan ayrılmak veya sekmeyi kapatmak üzereyken</td>
+                        <td>Kaydedilmemiş form verileri için uyarı göstermek amacıyla kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onresize</code></td>
+                        <td>Tarayıcı penceresinin boyutu değiştiğinde</td>
+                        <td>Performans için CSS Media Queries veya <code>ResizeObserver</code> daha uygundur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ononline</code> / <code>onoffline</code></td>
+                        <td>Cihazın ağ bağlantısı geldiğinde veya kesildiğinde</td>
+                        <td>PWA ve çevrimdışı destekli uygulamalarda durum bildirimi için faydalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onhashchange</code></td>
+                        <td>URL'deki <code>#bolum</code> parçası değiştiğinde</td>
+                        <td>Tek sayfa uygulamalarında (SPA) veya sayfa içi sekme geçişlerinde kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>bgcolor</code>, <code>text</code>, <code>link</code>, <code>topmargin</code></td>
+                        <td>HTML4 döneminden kalma görsel nitelikler</td>
+                        <td><strong>Kullanımdan kaldırıldı (Deprecated).</strong> Yerine mutlaka CSS kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gercek-dunya-senaryolari">
+            <h2>3. Gerçek Dünya Kullanım Senaryoları ve Kod Örnekleri</h2>
+            <p>
+                Modern bir web sayfasında <code>&lt;body&gt;</code>, semantik bölge (landmark) etiketlerini düzenli bir
+                iskelet içinde barındırır ve sticky footer (sayfa kısa olsa bile en alta sabitlenen alt bilgi) gibi
+                yerleşim düzenlerinin temelini oluşturur.
+            </p>
+
+            <h3>Senaryo 1: Semantik İskelet ve Sticky Footer Düzeni</h3>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="tr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Örnek Uygulama&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            margin: 0;
+            min-height: 100dvh;        /* Dinamik viewport yüksekliği */
+            display: flex;
+            flex-direction: column;    /* Header, Main, Footer dikey hizalanır */
+        }
+        main {
+            flex: 1;                   /* Kalan boşluğu doldurur, footer'ı alta iter */
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class="theme-light" data-env="production"&gt;
+    &lt;a href="#ana-icerik" class="skip-link"&gt;Ana içeriğe atla&lt;/a&gt;
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;main id="ana-icerik"&gt;...&lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h3>Senaryo 2: Tema ve Durum Yönetimi İçin <code>data-*</code> Nitelikleri</h3>
+            <div class="demo-container">
+                <p><strong>Örnek DOM Ağacı Yapısı:</strong></p>
+                <div class="dom-tree">
+                    &lt;html lang="tr"&gt;<br>
+                    &nbsp;&nbsp;├── &lt;head&gt; (Meta veriler, başlık, stiller)<br>
+                    &nbsp;&nbsp;└── <span class="dom-highlight">&lt;body data-theme="dark" data-sidebar="collapsed"&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;header&gt; (Site üst bilgisi)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;main&gt; (Benzersiz ana içerik)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── &lt;footer&gt; (Alt bilgi ve yasal bağlantılar)
+                </div>
+            </div>
+        </section>
+
+        <section id="semantik-erisebilirlik-seo">
+            <h2>4. Semantik Rol, Erişilebilirlik (a11y) ve SEO / Tarayıcı Desteği</h2>
+            <p>
+                ARIA spesifikasyonuna göre <code>&lt;body&gt;</code> etiketi örtük olarak <code>generic</code> (eski
+                tarayıcılarda belge kökü) rolüne sahiptir. Erişilebilirlik açısından doğrudan <code>&lt;body&gt;</code>
+                üzerinde dikkat edilmesi gereken en önemli noktalar şunlardır:
+            </p>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (a11y) En İyi Uygulamaları:</strong></p>
+                <ul>
+                    <li><strong>Odaklanma ve Klavye Gezintisi:</strong> <code>&lt;body&gt;</code> içindeki ilk odaklanabilir öğe genellikle <em>"Ana içeriğe atla"</em> (Skip to Content) bağlantısı olmalıdır.</li>
+                    <li><strong>Modal Açıkken Kaydırma ve Arka Plan Kilidi:</strong> Modal pencere açıldığında arka planın ekran okuyucularca okunmasını engellemek için <code>&lt;body&gt;</code> içindeki diğer ana bölümlere <code>inert</code> niteliği eklenir; <code>&lt;body&gt;</code> kendisine <code>aria-hidden="true"</code> verilmez!</li>
+                    <li><strong>Temel Tipografi ve Kontrast:</strong> Okunabilir bir temel <code>font-size</code> (en az <code>16px</code> / <code>1rem</code>) ve <code>line-height: 1.5</code> değeri <code>&lt;body&gt;</code> üzerinde tanımlanarak tüm belgeye miras bırakılmalıdır.</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>SEO ve Tarayıcı Desteği:</strong></p>
+                <p>
+                    <code>&lt;body&gt;</code> etiketi HTML'in ilk sürümünden beri %100 desteklenir. Arama motorları,
+                    sayfanın indekslenecek asıl metin içeriğini yalnızca <code>&lt;body&gt;</code> içinden okur.
+                    Gereksiz satır içi (inline) <code>&lt;script&gt;</code> bloklarının gövde başında render'ı
+                    engellemesi (render-blocking) Core Web Vitals (özellikle LCP) skorlarını olumsuz etkiler; scriptler
+                    <code>&lt;head&gt;</code> içinde <code>defer</code> ile yüklenmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>Kritik Hata:</strong> HTML4 döneminden kalma görsel nitelikleri (<code>bgcolor</code>, <code>text</code>, <code>background</code>) kullanmak, belge içine birden fazla <code>&lt;body&gt;</code> yazmak veya tüm belgeyi saran <code>&lt;body&gt;</code> etiketine <code>aria-hidden="true"</code> vermek ciddi erişilebilirlik ve geçerlilik hatalarına yol açar.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <h3 style="color: #dc2626; margin-top: 0;">Yanlış Kullanım (Anti-Pattern)</h3>
+                    <pre><code>&lt;!-- Kaldırılmış görsel nitelikler ve
+     satır içi JS olayları --&gt;
+&lt;body bgcolor="#ffffff"
+      text="#000000"
+      onload="initApp()"&gt;
+    &lt;div id="content"&gt;...&lt;/div&gt;
+&lt;/body&gt;</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <h3 style="color: #16a34a; margin-top: 0;">Doğru Modern Kullanım</h3>
+                    <pre><code>&lt;!-- Stil CSS'te, olaylar harici JS'te
+     yönetilir --&gt;
+&lt;body class="app-shell"&gt;
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;main&gt;...&lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+                </div>
+            </div>
+
+            <ol>
+                <li>
+                    <strong><code>overflow-x: hidden</code> Yerine <code>overflow-x: clip</code> Kullanmamak:</strong>
+                    <code>&lt;body&gt;</code> üzerinde <code>overflow-x: hidden</code> kullanmak, sayfa içindeki
+                    <code>position: sticky</code> öğelerinin çalışmasını bozabilir. Taşmayı engellemek için modern
+                    <code>overflow-x: clip</code> tercih edilmelidir.
+                </li>
+                <li>
+                    <strong><code>height: 100vh</code> Sabitlemesi Yapmak:</strong>
+                    <code>&lt;body&gt;</code> için sabit <code>height: 100vh</code> vermek uzun sayfalarda arka planın
+                    kesilmesine veya mobil tarayıcı adres çubuğu nedeniyle taşmaya yol açar. Bunun yerine
+                    <code>min-height: 100dvh</code> kullanılmalıdır.
+                </li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>
