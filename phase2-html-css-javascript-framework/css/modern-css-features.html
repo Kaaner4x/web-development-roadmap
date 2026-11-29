@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern CSS Özellikleri &amp; Performans Araçları Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; vertical-align: top; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        .support-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .badge-fallback { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+        .badge-ok { display: none; background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+
+        /* --- Demo 1: :has() Ebeveyn Seçici --- */
+        @supports selector(:has(*)) {
+            .has-ok { display: inline-block; }
+            .has-fallback { display: none; }
+
+            .has-card-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 14px;
+            }
+            .has-card {
+                background: #ffffff;
+                border: 2px solid #cbd5e1;
+                border-radius: 8px;
+                padding: 14px;
+                transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            }
+            .has-card label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .has-card .card-status {
+                display: inline-block;
+                margin-top: 8px;
+                font-size: 0.82rem;
+                padding: 2px 8px;
+                border-radius: 4px;
+                background: #e2e8f0;
+                color: #475569;
+            }
+            .has-card:has(input:checked) {
+                border-color: #22c55e;
+                background: #f0fdf4;
+                box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+            }
+            .has-card:has(input:checked) .card-status {
+                background: #22c55e;
+                color: #ffffff;
+            }
+            .has-card-grid:has(input:checked) .has-card:not(:has(input:checked)) {
+                opacity: 0.65;
+            }
+        }
+
+        /* --- Demo 2: Container Queries --- */
+        .cq-wrapper {
+            resize: horizontal;
+            overflow: auto;
+            min-width: 240px;
+            max-width: 100%;
+            width: 340px;
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 14px;
+            background: #ffffff;
+        }
+        .cq-card {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+        .cq-thumb {
+            height: 90px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #3498db, #16a085);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .cq-title { margin: 0 0 6px; font-size: 1.05rem; color: #1e293b; }
+        .cq-desc { margin: 0; font-size: 0.9rem; color: #475569; }
+
+        @supports (container-type: inline-size) {
+            .cq-ok { display: inline-block; }
+            .cq-fallback { display: none; }
+
+            .cq-wrapper {
+                container-type: inline-size;
+                container-name: demo-card;
+            }
+            @container demo-card (min-width: 420px) {
+                .cq-card {
+                    grid-template-columns: 140px 1fr;
+                }
+                .cq-thumb {
+                    height: 110px;
+                }
+                .cq-title {
+                    font-size: clamp(1.05rem, 4cqi, 1.35rem);
+                    color: #2980b9;
+                }
+            }
+        }
+
+        /* --- Demo 3: Popover API + Anchor Positioning --- */
+        .demo-btn {
+            background: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .demo-btn:hover { background: #1f6694; }
+        .demo-btn-secondary {
+            background: #16a085;
+        }
+        .demo-btn-secondary:hover { background: #12806a; }
+
+        #demo-popover {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px 16px;
+            max-width: 280px;
+            background: #ffffff;
+            color: #2c3e50;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+        }
+        #demo-popover::backdrop {
+            background: rgba(15, 23, 42, 0.2);
+        }
+
+        @supports (anchor-name: --demo-anchor) {
+            .anchor-ok { display: inline-block; }
+            .anchor-fallback { display: none; }
+
+            #anchor-trigger {
+                anchor-name: --demo-anchor;
+            }
+            #demo-popover {
+                position-anchor: --demo-anchor;
+                inset: auto;
+                top: anchor(bottom);
+                left: anchor(left);
+                margin-top: 8px;
+            }
+            #demo-popover::backdrop {
+                background: transparent;
+            }
+        }
+
+        /* --- Demo 4: @starting-style + allow-discrete & View Transitions --- */
+        .discrete-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(-8px);
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-top: 12px;
+        }
+        .discrete-panel.is-open {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @supports (transition-behavior: allow-discrete) {
+            .discrete-ok { display: inline-block; }
+            .discrete-fallback { display: none; }
+
+            .discrete-panel {
+                transition:
+                    opacity 0.35s ease,
+                    transform 0.35s ease,
+                    display 0.35s allow-discrete;
+            }
+            @starting-style {
+                .discrete-panel.is-open {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+            }
+        }
+
+        .vt-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .vt-item {
+            padding: 14px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+        }
+        .vt-a { background: #3498db; view-transition-name: demo-card-a; }
+        .vt-b { background: #16a085; view-transition-name: demo-card-b; }
+        .vt-c { background: #8e44ad; view-transition-name: demo-card-c; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .discrete-panel { transition: none; }
+            ::view-transition-group(*),
+            ::view-transition-old(*),
+            ::view-transition-new(*) {
+                animation: none !important;
+            }
+        }
+
+        /* --- Demo 5: text-wrap & field-sizing --- */
+        .wrap-compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .wrap-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+        }
+        .wrap-box h4 {
+            margin: 6px 0 0;
+            font-size: 1.15rem;
+            line-height: 1.35;
+            color: #1e293b;
+        }
+        .wrap-normal { text-wrap: wrap; }
+        @supports (text-wrap: balance) {
+            .balance-ok { display: inline-block; }
+            .balance-fallback { display: none; }
+            .wrap-balance { text-wrap: balance; }
+        }
+
+        .auto-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 44px;
+            max-height: 180px;
+            padding: 10px 12px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font: inherit;
+            background: #ffffff;
+        }
+        @supports (field-sizing: content) {
+            .field-ok { display: inline-block; }
+            .field-fallback { display: none; }
+            .auto-textarea {
+                field-sizing: content;
+            }
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 22 / 23
+        </div>
+        <hgroup>
+            <h1>Modern CSS Özellikleri &amp; Performans Araçları</h1>
+            <p>:has(), @layer &amp; @scope, Container Queries, Anchor Positioning, Popover API, View Transitions, @starting-style, text-wrap, field-sizing ve Render Performansı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="seciciler-ve-kapsam">
+            <h2>1. Modern Seçiciler ve Kapsam Yönetimi: <code>:has()</code>, <code>@layer</code> ve <code>@scope</code></h2>
+            <p>
+                Modern CSS artık yalnızca yukarıdan aşağıya stil uygulamakla kalmaz; alt öğelerin durumuna göre üst öğeyi
+                biçimlendirebilir, basamak (cascade) katmanlarını deterministik biçimde yönetebilir ve stilleri belirli bir
+                DOM alt ağacına hapsedebilir.
+            </p>
+
+            <h3><code>:has()</code> İlişkisel (Ebeveyn) Seçici</h3>
+            <p>
+                <code>:has()</code> sözde sınıfı (relational pseudo-class), bir öğenin belirli bir alt öğeye, kardeş öğeye
+                veya duruma sahip olup olmadığını kontrol eder. Yıllarca JavaScript ile yapılan kart durumları, form doğrulama
+                vurguları ve düzen değişimleri artık saf CSS ile çözülebilir.
+            </p>
+            <pre><code>/* İçinde &lt;img&gt; bulunan kartlara 2 sütunlu düzen uygula */
+.card:has(&gt; img) {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+}
+
+/* Hatalı giriş içeren formun gönder düğmesini soluklaştır */
+form:has(:user-invalid) button[type="submit"] {
+    opacity: 0.6;
+}</code></pre>
+
+            <h3><code>@layer</code> (Cascade Layers) Özeti ve <code>@scope</code></h3>
+            <ul>
+                <li>
+                    <strong><code>@layer</code> (Basamak Katmanları):</strong> Seçici özgüllüğü (specificity) savaşlarını
+                    bitirir. Öncelik sırası katman bildirimiyle belirlenir: <code>@layer reset, base, components, utilities;</code>.
+                    Unutmayın: <strong>katman dışındaki (unlayered) normal kurallar her zaman katmanlı kuralları ezer</strong>.
+                </li>
+                <li>
+                    <strong><code>@scope</code> (Kapsamlı Stiller):</strong> Stilleri bir kök öğeden başlayıp isteğe bağlı bir
+                    alt sınıra kadar (<em>donut scope</em>) izole eder. Eşit özgüllükteki kurallarda kapsayıcıya daha yakın
+                    (proximity) olan kural kazanır.
+                </li>
+            </ul>
+            <pre><code>@layer reset, base, components, utilities;
+
+@scope (.card) to (.card-nested-widget) {
+    a { color: #2980b9; font-weight: 600; }
+    /* .card-nested-widget içindeki bağlantılar bu kuraldan etkilenmez */
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Tarayıcı Destek Durumu</th>
+                        <th><code>@supports</code> Koruması</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>:has()</code></td>
+                        <td><strong>Baseline 2023</strong> — Chrome 105+, Safari 15.4+, Firefox 121+ (yaygın destek)</td>
+                        <td><code>@supports selector(:has(*))</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>@layer</code></td>
+                        <td><strong>Baseline 2022</strong> — Tüm modern tarayıcılarda tam destek</td>
+                        <td>Gerekli değil (yaygın); eski tarayıcılar bloğu atlar</td>
+                    </tr>
+                    <tr>
+                        <td><code>@scope</code></td>
+                        <td><strong>Kademeli Destek</strong> — Chrome/Edge 118+, Safari 17.4+, Firefox 146+</td>
+                        <td><code>@supports selector(:scope)</code> veya aşamalı geliştirme</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>:has()</code> ile JavaScript Olmadan Kart Seçimi</h3>
+                <span class="support-badge badge-ok has-ok">Tarayıcınız :has() destekliyor</span>
+                <span class="support-badge badge-fallback has-fallback">:has() bu tarayıcıda desteklenmiyor</span>
+                <p>Bir veya daha fazla kutuyu işaretleyin; üst <code>.has-card</code> kenarlığı ve seçilmemiş kartların opaklığı yalnızca CSS <code>:has(:checked)</code> ile değişir:</p>
+                <div class="has-card-grid">
+                    <div class="has-card">
+                        <label><input type="checkbox"> Performans Denetimi</label>
+                        <span class="card-status">Seçim bekleniyor</span>
+                    </div>
+                    <div class="has-card">
+                        <label><input type="checkbox"> Erişilebilirlik Testi</label>
+                        <span class="card-status">Seçim bekleniyor</span>
+                    </div>
+                    <div class="has-card">
+                        <label><input type="checkbox"> Container Query Geçişi</label>
+                        <span class="card-status">Seçim bekleniyor</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="container-queries">
+            <h2>2. Container Queries: Boyut (Size) ve Stil (Style) Sorguları</h2>
+            <p>
+                Klasik <code>@media</code> sorguları tüm tarayıcı penceresini (viewport) ölçer. Oysa yeniden kullanılabilir bir
+                kart bileşeni bazen geniş ana sütunda, bazen dar kenar çubuğunda (sidebar) yer alabilir.
+                <strong>Container Queries (Kapsayıcı Sorguları)</strong>, bileşenin doğrudan kendi kapsayıcısının boyutuna
+                veya özel değişken (custom property) değerine göre şekil almasını sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Birim</th>
+                        <th>Açıklama</th>
+                        <th>Destek Durumu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>container-type: inline-size</code></td>
+                        <td>Yatay eksende boyut sorgularını etkinleştirir (en yaygın ve güvenli mod).</td>
+                        <td><strong>Baseline 2023</strong> (tüm modern tarayıcılar)</td>
+                    </tr>
+                    <tr>
+                        <td><code>container-type: size</code></td>
+                        <td>Hem yatay hem dikey ekseni sorgular; kapsayıcıya açık <code>height</code> verilmezse yükseklik çöker.</td>
+                        <td><strong>Baseline 2023</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>cqi</code>, <code>cqw</code>, <code>cqh</code></td>
+                        <td>Kapsayıcı sorgu birimleri (ör. <code>4cqi</code> = kapsayıcı yatay genişliğinin %4'ü).</td>
+                        <td><strong>Baseline 2023</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>@container style(--tema: koyu)</code></td>
+                        <td><strong>Style Queries:</strong> Kapsayıcıdaki CSS custom property değerine göre koşullu stil uygular.</td>
+                        <td><strong>Kısmi Destek</strong> — Chrome/Edge 111+, Safari 18+; Firefox'ta destek gelişme aşamasında</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Kapsayıcı tanımlama (kısa yazım: container: card / inline-size;) */
+.card-shell {
+    container-type: inline-size;
+    container-name: card;
+    --variant: featured;
+}
+
+/* Boyut sorgusu (Size Query) */
+@container card (min-width: 420px) {
+    .card { grid-template-columns: 140px 1fr; }
+}
+
+/* Stil sorgusu (Style Query - yalnızca custom property için) */
+@container card style(--variant: featured) {
+    .card { border-color: #2980b9; }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Yeniden Boyutlandırılabilir <code>@container</code> Kartı</h3>
+                <span class="support-badge badge-ok cq-ok">Tarayıcınız Container Queries destekliyor</span>
+                <span class="support-badge badge-fallback cq-fallback">Container Queries desteklenmiyor — tek sütun fallback</span>
+                <p>Aşağıdaki kesikli kutunun <strong>sağ alt köşesinden tutup genişletin</strong> (420px eşiğinde kart yatay düzene geçer):</p>
+                <div class="cq-wrapper">
+                    <article class="cq-card">
+                        <div class="cq-thumb">Görsel Alanı</div>
+                        <div>
+                            <h4 class="cq-title">Bileşen Tabanlı Duyarlılık</h4>
+                            <p class="cq-desc">Bu kart sayfa genişliğini değil, yalnızca kendi kapsayıcısının <code>inline-size</code> değerini dinler.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="anchor-ve-popover">
+            <h2>3. Anchor Positioning ve Popover API ile Saf CSS Katmanları</h2>
+            <p>
+                Açılır menüler, ipuçları (tooltip) ve bildirim kutuları uzun süre <code>z-index</code> çakışmaları ve karmaşık
+                JavaScript konumlandırma kütüphaneleri gerektirdi. Modern web platformu bu iki sorunu iki yerleşik özellik ile
+                çözer: <strong>Popover API</strong> ve <strong>CSS Anchor Positioning</strong>.
+            </p>
+
+            <h3>Popover API ve Top Layer (Üst Katman)</h3>
+            <p>
+                Bir HTML öğesine <code>popover</code> niteliği eklendiğinde tarayıcı onu otomatik olarak gizler ve tetiklendiğinde
+                (<code>popovertarget="id"</code>) <strong>Top Layer</strong> adı verilen özel katmana taşır. Top Layer öğeleri
+                <code>overflow: hidden</code> veya <code>z-index</code> yığınlama bağlamlarından (stacking context) etkilenmez;
+                <code>popover="auto"</code> modunda dışarı tıklama veya <code>Esc</code> tuşuyla kendiliğinden kapanır.
+            </p>
+
+            <h3>CSS Anchor Positioning (Çapa Konumlandırma)</h3>
+            <p>
+                <code>anchor-name</code> ile bir tetikleyici öğeye çapa adı verilir; açılır kutuda <code>position-anchor</code>
+                ve <code>anchor()</code> fonksiyonu (veya <code>position-area</code>) kullanılarak hedef öğenin kenarına
+                hizalanır. Ekrandan taşma durumunda <code>position-try-fallbacks</code> ile yön otomatik çevrilebilir.
+            </p>
+
+            <pre><code>/* Tetikleyiciye çapa adı ver */
+.menu-btn {
+    anchor-name: --menu-anchor;
+}
+
+/* @supports korumalı Anchor Positioning */
+@supports (anchor-name: --menu-anchor) {
+    .menu-popover {
+        position-anchor: --menu-anchor;
+        inset: auto;
+        top: anchor(bottom);
+        left: anchor(left);
+        margin-top: 8px;
+        position-try-fallbacks: flip-block, flip-inline;
+    }
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Tarayıcı Destek Durumu</th>
+                        <th>Güvenli Kullanım Stratejisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Popover API (<code>popover</code>, <code>:popover-open</code>, <code>::backdrop</code>)</td>
+                        <td><strong>Baseline 2024</strong> — Chrome 114+, Safari 17+, Firefox 125+</td>
+                        <td>Doğrudan kullanılabilir; erişilebilirlik ve <code>Esc</code> desteği yerleşiktir.</td>
+                    </tr>
+                    <tr>
+                        <td>Anchor Positioning (<code>anchor-name</code>, <code>anchor()</code>)</td>
+                        <td><strong>Deneysel / Kısmi Destek</strong> — Chrome/Edge 125+ tam destek; Safari ve Firefox desteği kademeli olarak eklenmektedir</td>
+                        <td>Mutlaka <code>@supports (anchor-name: --a)</code> ile sarın; desteklemeyen tarayıcılarda Popover varsayılan olarak ekran ortasında açılır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Popover API + <code>@supports</code> Korumalı Anchor Positioning</h3>
+                <span class="support-badge badge-ok anchor-ok">Tarayıcınız Anchor Positioning destekliyor (düğmenin altında açılır)</span>
+                <span class="support-badge badge-fallback anchor-fallback">Anchor Positioning desteklenmiyor — Popover ekran ortasında açılır</span>
+                <div>
+                    <button id="anchor-trigger" class="demo-btn" popovertarget="demo-popover">
+                        Bilgi Kutusunu Aç / Kapat
+                    </button>
+                    <div id="demo-popover" popover>
+                        <strong>Saf HTML + CSS Popover</strong>
+                        <p style="margin: 8px 0 0; font-size: 0.9rem;">
+                            Dışarı tıklayarak veya <code>Esc</code> tuşuna basarak kapatabilirsiniz. Anchor Positioning destekleyen tarayıcılarda doğrudan düğmenin altına sabitlenir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="starting-style-ve-view-transitions">
+            <h2>4. <code>@starting-style</code>, <code>allow-discrete</code> ve View Transitions API</h2>
+            <p>
+                Geleneksel CSS'te <code>display: none</code> durumundan <code>display: block</code> durumuna geçerken
+                <code>transition</code> çalışmazdı çünkü tarayıcı başlangıç karesi (frame) hesaplayamazdı. Yeni CSS geçiş
+                özellikleri ve View Transitions API bu sınırı tamamen ortadan kaldırır.
+            </p>
+
+            <h3><code>@starting-style</code> ve <code>transition-behavior: allow-discrete</code></h3>
+            <ul>
+                <li>
+                    <strong><code>transition-behavior: allow-discrete;</code>:</strong> <code>display</code> ve
+                    <code>overlay</code> gibi ayrık (discrete) özelliklerin geçiş süresi bitene kadar anlık değişmesini erteler
+                    (çıkış animasyonunun oynayabilmesini sağlar).
+                </li>
+                <li>
+                    <strong><code>@starting-style</code>:</strong> Bir öğe DOM'a ilk kez eklendiğinde veya
+                    <code>display: none</code> durumundan çıktığında başlangıç stillerini tanımlar (giriş animasyonu).
+                </li>
+            </ul>
+
+            <pre><code>.panel {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.35s ease, display 0.35s allow-discrete;
+}
+
+.panel.is-open {
+    display: block;
+    opacity: 1;
+}
+
+@starting-style {
+    .panel.is-open {
+        opacity: 0;
+    }
+}</code></pre>
+
+            <h3>View Transitions API</h3>
+            <p>
+                <strong>View Transitions API</strong>, iki DOM durumu (SPA) veya iki HTML sayfası (MPA) arasında tarayıcının
+                otomatik ekran görüntüsü alıp akıcı geçiş (cross-fade veya paylaşılan öğe hareketi) oluşturmasını sağlar.
+                Aynı <code>view-transition-name</code> değerine sahip öğeler eski konumlarından yeni konumlarına kayar.
+            </p>
+            <pre><code>/* Çok sayfalı (MPA) otomatik geçiş bildirimi */
+@view-transition {
+    navigation: auto;
+}
+
+/* Paylaşılan öğe eşleştirme */
+.hero-image {
+    view-transition-name: product-hero;
+}
+
+/* Sözde öğeler ile geçiş animasyonunu özelleştirme */
+::view-transition-old(product-hero),
+::view-transition-new(product-hero) {
+    animation-duration: 0.35s;
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Tarayıcı Destek Durumu</th>
+                        <th>Erişilebilirlik Notu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>@starting-style</code> &amp; <code>allow-discrete</code></td>
+                        <td><strong>Geniş Modern Destek</strong> — Chrome 117+, Safari 17.5+, Firefox 129+ (<code>overlay</code> desteği tarayıcıya göre değişebilir)</td>
+                        <td><code>@media (prefers-reduced-motion: reduce)</code> ile animasyonları kapatın.</td>
+                    </tr>
+                    <tr>
+                        <td>Same-Document View Transitions (<code>document.startViewTransition</code>)</td>
+                        <td><strong>Kademeli Yaygınlaşma</strong> — Chrome 111+, Safari 18+, Firefox 144+</td>
+                        <td>JS tarafında mutlaka <code>if (document.startViewTransition)</code> kontrolü yapın.</td>
+                    </tr>
+                    <tr>
+                        <td>Cross-Document (MPA) <code>@view-transition</code></td>
+                        <td><strong>Kısmi / Yeni</strong> — Chrome 126+, Safari 18.2+; Firefox'ta sınırlı/deneysel</td>
+                        <td>Desteklemeyen tarayıcılar normal sayfa geçişi yapar (doğal fallback).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>@starting-style</code> Paneli &amp; View Transitions Sıralama</h3>
+                <span class="support-badge badge-ok discrete-ok">Tarayıcınız allow-discrete + @starting-style destekliyor</span>
+                <span class="support-badge badge-fallback discrete-fallback">allow-discrete desteklenmiyor — panel anlık açılır/kapanır</span>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" id="toggle-discrete-btn" class="demo-btn">
+                        display: none Panelini Aç / Kapat
+                    </button>
+                    <button type="button" id="vt-shuffle-btn" class="demo-btn demo-btn-secondary">
+                        Kartları View Transition ile Yer Değiştir
+                    </button>
+                </div>
+
+                <div id="discrete-panel" class="discrete-panel">
+                    Bu panel <code>display: none</code> ile <code>display: block</code> arasında geçiş yapıyor.
+                    Destekleyen tarayıcılarda hem açılışta (<code>@starting-style</code>) hem kapanışta (<code>allow-discrete</code>) akıcı animasyon oynar.
+                </div>
+
+                <div id="vt-grid" class="vt-grid" aria-live="polite">
+                    <div class="vt-item vt-a">Kart A</div>
+                    <div class="vt-item vt-b">Kart B</div>
+                    <div class="vt-item vt-c">Kart C</div>
+                </div>
+                <p id="vt-status" style="font-size: 0.85rem; color: #475569; margin: 10px 0 0;"></p>
+            </div>
+        </section>
+
+        <section id="tipografi-ve-formlar">
+            <h2>5. Modern Tipografi ve Form İyileştirmeleri: <code>text-wrap</code> ve <code>field-sizing</code></h2>
+            <p>
+                Küçük ama kullanıcı deneyimini doğrudan yükselten iki modern CSS özelliği, eskiden JavaScript veya manuel
+                <code>&lt;br&gt;</code> hileleriyle çözülen tipografi ve form boyutu sorunlarını tek satırda çözer.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik &amp; Değer</th>
+                        <th>Ne İşe Yarar?</th>
+                        <th>Tarayıcı Desteği</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text-wrap: balance;</code></td>
+                        <td>Başlıklardaki satır genişliklerini dengeler, son satırda tek kelime (orphan) kalmasını önler.</td>
+                        <td><strong>Baseline 2024</strong> — Chrome 114+, Safari 17.5+, Firefox 121+</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-wrap: pretty;</code></td>
+                        <td>Uzun paragraflarda satır sonu yetim kelimelerini azaltmak için daha kaliteli satır kırma kullanır.</td>
+                        <td><strong>Kısmi Destek</strong> — Chrome/Edge 117+, Safari (kademeli), Firefox (geliştirme aşamasında)</td>
+                    </tr>
+                    <tr>
+                        <td><code>field-sizing: content;</code></td>
+                        <td><code>&lt;textarea&gt;</code>, <code>&lt;input&gt;</code> ve <code>&lt;select&gt;</code> alanlarını içeriğe göre otomatik genişletir/büyütür.</td>
+                        <td><strong>Deneysel / Kısmi</strong> — Chrome/Edge 123+; Safari ve Firefox'ta henüz yaygın değil</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>text-wrap: balance</code> ve <code>field-sizing: content</code></h3>
+                <div>
+                    <span class="support-badge badge-ok balance-ok">text-wrap: balance destekleniyor</span>
+                    <span class="support-badge badge-fallback balance-fallback">text-wrap: balance desteklenmiyor</span>
+                </div>
+                <div class="wrap-compare">
+                    <div class="wrap-box">
+                        <small><code>text-wrap: wrap</code> (Varsayılan)</small>
+                        <h4 class="wrap-normal">Modern CSS Rehberi ile Web Arayüzlerini Daha Dengeli ve Okunaklı Tasarlayın</h4>
+                    </div>
+                    <div class="wrap-box">
+                        <small><code>text-wrap: balance</code> (Dengeli)</small>
+                        <h4 class="wrap-balance">Modern CSS Rehberi ile Web Arayüzlerini Daha Dengeli ve Okunaklı Tasarlayın</h4>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="support-badge badge-ok field-ok">field-sizing: content destekleniyor (yazdıkça büyür)</span>
+                    <span class="support-badge badge-fallback field-fallback">field-sizing: content desteklenmiyor (standart textarea)</span>
+                </div>
+                <label for="auto-grow" style="display: block; font-weight: 600; margin-bottom: 6px;">
+                    Otomatik Büyüyen Mesaj Kutusu (<code>min-height: 44px; max-height: 180px;</code>):
+                </label>
+                <textarea id="auto-grow" class="auto-textarea" placeholder="Birden fazla satır yazın ve kutunun JavaScript olmadan büyüdüğünü izleyin..."></textarea>
+            </div>
+        </section>
+
+        <section id="performans-araclari">
+            <h2>6. Render Performansı Araçları: <code>content-visibility</code>, <code>contain</code> ve <code>will-change</code></h2>
+            <p>
+                Büyük DOM ağaçlarında ve yoğun animasyonlarda tarayıcının <strong>Layout (Düzen)</strong>,
+                <strong>Paint (Boyama)</strong> ve <strong>Composite (Birleştirme)</strong> maliyetlerini düşürmek için
+                CSS bize doğrudan tarayıcı motoruna ipucu veren üç güçlü araç sunar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Çalışma Mantığı</th>
+                        <th>Destek Durumu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>contain</code></td>
+                        <td>Bir alt ağacın sayfanın geri kalanını etkilemeyeceğini garanti eder (<code>layout</code>, <code>paint</code>, <code>size</code>, <code>style</code>, <code>content</code>, <code>strict</code>).</td>
+                        <td><strong>Baseline</strong> — Tüm modern tarayıcılarda tam destek</td>
+                    </tr>
+                    <tr>
+                        <td><code>content-visibility: auto;</code></td>
+                        <td>Ekran dışındaki (off-screen) bölümlerin layout ve paint işini atlar; kullanıcı yaklaştıkça işler.</td>
+                        <td><strong>Baseline 2024</strong> — Chrome 85+, Firefox 125+, Safari 18+</td>
+                    </tr>
+                    <tr>
+                        <td><code>will-change</code></td>
+                        <td>Hangi özelliğin (ör. <code>transform</code>, <code>opacity</code>) yakında değişeceğini bildirerek tarayıcının önceden GPU katmanı hazırlamasını sağlar.</td>
+                        <td><strong>Baseline</strong> — Tüm modern tarayıcılarda tam destek</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Uzun makale/yorum bölümlerinde ekran dışı render atlama */
+.article-section {
+    content-visibility: auto;
+    /* Kaydırma çubuğu zıplamasını (CLS) önlemek için tahmini yükseklik */
+    contain-intrinsic-size: auto 500px;
+}
+
+/* İzole bileşen kutusu (layout + paint kapsama) */
+.widget-box {
+    contain: content;
+}
+
+/* Yalnızca etkileşim anında GPU katmanı hazırla */
+.drawer:hover,
+.drawer:focus-within {
+    will-change: transform;
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik ve Sayfa İçi Arama (Ctrl+F) Notu:</strong></p>
+                <p>
+                    <code>content-visibility: auto;</code> ile atlanan içerik <code>display: none</code> gibi gizlenmez;
+                    tarayıcının <strong>Ctrl+F</strong> aramasında bulunur, ekran okuyucular tarafından erişilebilir kalır ve
+                    odaklanıldığında otomatik olarak görünür hale gelir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>1. <code>will-change: transform;</code> Kuralını Her Öğeye Kalıcı Vermek:</strong></p>
+                <p>
+                    <code>will-change</code> her öğe için ayrı bir GPU kompozitör katmanı (VRAM) ayırır. Yüzlerce karta veya
+                    <code>*</code> seçicisine uygulamak performansı artırmak yerine bellek tüketimini patlatır ve sayfayı dondurur.
+                    Yalnızca gerçekten dar boğaz ölçülen öğelerde ve mümkünse geçici olarak kullanın.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>2. <code>content-visibility: auto</code> Kullanıp <code>contain-intrinsic-size</code> Vermemek:</strong></p>
+                <p>
+                    Tahmini bir boyut verilmezse ekran dışındaki bölümlerin yüksekliği <code>0px</code> kabul edilir. Kullanıcı
+                    aşağı kaydırdıkça kaydırma çubuğu sürekli sıçrar. Mutlaka <code>contain-intrinsic-size: auto 400px;</code> gibi
+                    bir yer tutucu tanımlayın.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>3. <code>container-type: size</code> Yüzünden Yüksekliğin 0'a Çökmesi:</strong></p>
+                <p>
+                    <code>container-type: size</code> öğenin yüksekliğini içeriğinden bağımsız hale getirir. Sabit yükseklik
+                    verilmemiş kartlarda her zaman <code>container-type: inline-size;</code> kullanın.
+                </p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>4. Deneysel Özellikleri <code>@supports</code> ve Fallback Olmadan Zorunlu Kılmak:</strong></p>
+                <p>
+                    Anchor Positioning veya <code>field-sizing: content</code> gibi tüm tarayıcılarda henüz Baseline olmamış
+                    özellikler, temel işlevselliği bozmayacak şekilde <strong>Kademeli Geliştirme (Progressive Enhancement)</strong>
+                    ilkesiyle ve <code>@supports</code> blokları içinde yazılmalıdır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>5. <code>text-wrap: balance</code> Özelliğini Uzun Paragraflara Uygulamak:</strong></p>
+                <p>
+                    Tarayıcılar performans nedeniyle <code>balance</code> algoritmasını genellikle 4–6 satırla sınırlar.
+                    Uzun gövde metinlerinde <code>text-wrap: balance</code> yerine <code>text-wrap: pretty</code> tercih edin.
+                </p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="logical-properties-and-tables-forms.html">&larr; Modül 21: Mantıksal Özellikler, Tablolar &amp; Formlar</a>
+            <a href="index.html">Dizin</a>
+            <a href="css-architecture-and-best-practices.html">Modül 23: CSS Mimarisi &amp; En İyi Uygulamalar &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggle-discrete-btn');
+        const discretePanel = document.getElementById('discrete-panel');
+        if (toggleBtn && discretePanel) {
+            toggleBtn.addEventListener('click', () => {
+                discretePanel.classList.toggle('is-open');
+            });
+        }
+
+        const shuffleBtn = document.getElementById('vt-shuffle-btn');
+        const vtGrid = document.getElementById('vt-grid');
+        const vtStatus = document.getElementById('vt-status');
+        if (shuffleBtn && vtGrid && vtStatus) {
+            const hasVT = typeof document.startViewTransition === 'function';
+            vtStatus.textContent = hasVT
+                ? 'Tarayıcınız document.startViewTransition() destekliyor.'
+                : 'Tarayıcınız View Transitions API desteklemiyor — kartlar anlık yer değiştirir (fallback).';
+
+            shuffleBtn.addEventListener('click', () => {
+                const reorder = () => {
+                    const first = vtGrid.firstElementChild;
+                    if (first) vtGrid.appendChild(first);
+                };
+                if (hasVT) {
+                    document.startViewTransition(reorder);
+                } else {
+                    reorder();
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

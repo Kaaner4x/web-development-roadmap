@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Filtreler, Maskeler, Kırpma ve Karışım Modları Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        /* Demo 1: Filter Galerisi */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .filter-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+        .filter-sample {
+            width: 100%;
+            height: 84px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            color: #ffffff;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .filter-sample::before {
+            content: "";
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #facc15;
+            top: -10px;
+            right: -8px;
+        }
+        .filter-sample::after {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #10b981;
+            bottom: -24px;
+            left: -12px;
+        }
+        .filter-sample span {
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+        .f-blur { filter: blur(2px); }
+        .f-gray { filter: grayscale(100%); }
+        .f-sepia { filter: sepia(85%); }
+        .f-hue { filter: hue-rotate(150deg); }
+        .f-bright-contrast { filter: brightness(1.2) contrast(1.25); }
+
+        /* Demo 2: box-shadow vs drop-shadow */
+        .shadow-compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 12px;
+        }
+        .shadow-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+        .star-box-shadow {
+            box-shadow: 0 10px 14px rgba(15, 23, 42, 0.35);
+        }
+        .star-drop-shadow {
+            filter: drop-shadow(0 10px 8px rgba(15, 23, 42, 0.4));
+        }
+
+        /* Demo 3: Glassmorphism (backdrop-filter) */
+        .glass-stage {
+            position: relative;
+            border-radius: 10px;
+            padding: 28px 20px;
+            background:
+                radial-gradient(circle at 18% 25%, #f43f5e 0%, transparent 45%),
+                radial-gradient(circle at 82% 75%, #06b6d4 0%, transparent 48%),
+                linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .glass-card {
+            max-width: 440px;
+            padding: 20px 24px;
+            border-radius: 12px;
+            color: #ffffff;
+            /* backdrop-filter desteklemeyen tarayıcılar için güvenli yedek */
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        }
+        @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .glass-card {
+                background: rgba(255, 255, 255, 0.16);
+                -webkit-backdrop-filter: blur(12px) saturate(140%);
+                backdrop-filter: blur(12px) saturate(140%);
+            }
+        }
+        @media (prefers-reduced-transparency: reduce) {
+            .glass-card {
+                background: rgba(15, 23, 42, 0.94);
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+            }
+        }
+
+        /* Demo 4: Blend Modes & Isolation */
+        .blend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .blend-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+            text-align: center;
+        }
+        .blend-stage {
+            height: 110px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        .blend-stage.dark-bg {
+            background: #0f172a;
+        }
+        .blend-stage.isolated {
+            isolation: isolate;
+        }
+        .circle-a, .circle-b {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+        }
+        .circle-a {
+            background: #ef4444;
+            margin-right: -22px;
+        }
+        .circle-b {
+            background: #38bdf8;
+        }
+        .bm-multiply { mix-blend-mode: multiply; }
+        .bm-screen { mix-blend-mode: screen; }
+        .bm-difference { mix-blend-mode: difference; }
+
+        .bg-blend-box {
+            height: 110px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background-color: #0284c7;
+            background-image:
+                repeating-linear-gradient(45deg, #facc15 0 14px, #f97316 14px 28px);
+            background-blend-mode: multiply;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Demo 5: clip-path */
+        .clip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .clip-item {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+        }
+        .clip-box {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, #10b981, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .clip-circle { clip-path: circle(46% at 50% 50%); }
+        .clip-polygon { clip-path: polygon(50% 4%, 95% 28%, 95% 72%, 50% 96%, 5% 72%, 5% 28%); }
+        .clip-inset { clip-path: inset(10px 6px 10px 6px round 18px 4px); }
+        .clip-path-svg { clip-path: path('M 55 10 C 80 10, 100 32, 100 55 C 100 84, 55 102, 55 102 C 55 102, 10 84, 10 55 C 10 32, 30 10, 55 10 Z'); }
+
+        /* Demo 6: mask-image */
+        .mask-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .mask-fade-text {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+            height: 115px;
+            overflow: hidden;
+            font-size: 0.92rem;
+            -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+        }
+        .mask-radial-box {
+            height: 143px;
+            border-radius: 6px;
+            background:
+                repeating-linear-gradient(135deg, #2563eb 0 18px, #0ea5e9 18px 36px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            -webkit-mask-image: radial-gradient(circle at center, #000 45%, transparent 78%);
+            mask-image: radial-gradient(circle at center, #000 45%, transparent 78%);
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 11 / 23
+        </div>
+        <hgroup>
+            <h1>Filtreler, Maskeler, Kırpma ve Karışım Modları</h1>
+            <p><code>filter</code>, <code>backdrop-filter</code> (Glassmorphism), <code>mix-blend-mode</code>, <code>background-blend-mode</code>, <code>isolation</code>, <code>clip-path</code> ve <code>mask-image</code></p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="css-filter">
+            <h2>1. CSS <code>filter</code> Fonksiyonları ve <code>drop-shadow()</code> vs <code>box-shadow</code></h2>
+            <p>
+                <code>filter</code> özelliği, bir HTML öğesine (ve onun içindeki tüm çocuk öğelere, kenarlıklara ve arka plana)
+                görüntü işleme efektleri (post-processing) uygular. Fotoğraf düzenleme yazılımlarında alışkın olduğumuz
+                bulanıklaştırma, renk tonu döndürme, kontrast ve şeffaf alan duyarlı gölge efektlerini doğrudan tarayıcıda
+                GPU hızlandırmalı olarak elde etmemizi sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonksiyon</th>
+                        <th>Örnek Değer</th>
+                        <th>Etkisi ve Varsayılan (Etkisiz) Değer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>blur()</code></td><td><code>blur(4px)</code></td><td>Gauss bulanıklığı (Gaussian blur) uygular. Varsayılan: <code>0</code>. Yüzde (%) kabul etmez.</td></tr>
+                    <tr><td><code>brightness()</code></td><td><code>brightness(1.2)</code></td><td>Parlaklığı artırır veya azaltır (<code>0</code> = tam siyah, <code>1</code> / <code>100%</code> = normal).</td></tr>
+                    <tr><td><code>contrast()</code></td><td><code>contrast(130%)</code></td><td>Renkler arası kontrastı ayarlar (<code>0%</code> = düz gri, <code>100%</code> = normal).</td></tr>
+                    <tr><td><code>grayscale()</code></td><td><code>grayscale(100%)</code></td><td>Öğeyi gri tonlamaya çevirir (<code>0%</code> = renkli, <code>100%</code> = tam siyah-beyaz).</td></tr>
+                    <tr><td><code>sepia()</code></td><td><code>sepia(80%)</code></td><td>Eski fotoğraf (sepya) tonu verir (<code>0%</code>–<code>100%</code>).</td></tr>
+                    <tr><td><code>saturate()</code></td><td><code>saturate(1.6)</code></td><td>Renk doygunluğunu artırır veya azaltır (<code>0</code> = doygunluk yok, <code>1</code> = normal).</td></tr>
+                    <tr><td><code>hue-rotate()</code></td><td><code>hue-rotate(120deg)</code></td><td>Renk çarkında tüm renkleri belirtilen açı kadar (<code>deg</code>, <code>rad</code>, <code>turn</code>) döndürür.</td></tr>
+                    <tr><td><code>invert()</code></td><td><code>invert(100%)</code></td><td>Renkleri tersine çevirir (negatif efekt). Karanlık mod hilelerinde dikkatli kullanılmalıdır.</td></tr>
+                    <tr><td><code>drop-shadow()</code></td><td><code>drop-shadow(0 8px 6px rgb(0 0 0 / 0.35))</code></td><td>Kutu sınırına değil, öğenin <strong>alfa (şeffaflık) siluetine</strong> göre gölge düşürür.</td></tr>
+                </tbody>
+            </table>
+
+            <p>
+                Birden fazla filtreyi boşlukla ayırarak zincirleyebilirsiniz. <strong>Sıralama önemlidir:</strong> örneğin
+                <code>grayscale(100%) sepia(100%)</code> ile <code>sepia(100%) grayscale(100%)</code> tamamen farklı sonuç üretir
+                (ikincisi sepyayı da griye çevirir).
+            </p>
+
+            <pre><code>/* Çoklu filtre zincirleme örneği */
+.kart-gorsel {
+    filter: brightness(1.08) contrast(1.12) saturate(1.15);
+    transition: filter 200ms ease;
+}
+
+.kart-gorsel:hover {
+    filter: brightness(1.15) contrast(1.18) drop-shadow(0 8px 12px rgb(15 23 42 / 0.25));
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Temel <code>filter</code> Fonksiyonları</h3>
+                <div class="filter-grid">
+                    <div class="filter-card">
+                        <div class="filter-sample"><span>Orijinal</span></div>
+                        <code>filter: none</code>
+                    </div>
+                    <div class="filter-card">
+                        <div class="filter-sample f-blur"><span>Bulanık</span></div>
+                        <code>blur(2px)</code>
+                    </div>
+                    <div class="filter-card">
+                        <div class="filter-sample f-gray"><span>Gri</span></div>
+                        <code>grayscale(100%)</code>
+                    </div>
+                    <div class="filter-card">
+                        <div class="filter-sample f-sepia"><span>Sepya</span></div>
+                        <code>sepia(85%)</code>
+                    </div>
+                    <div class="filter-card">
+                        <div class="filter-sample f-hue"><span>Ton</span></div>
+                        <code>hue-rotate(150deg)</code>
+                    </div>
+                    <div class="filter-card">
+                        <div class="filter-sample f-bright-contrast"><span>Canlı</span></div>
+                        <code>brightness(1.2) contrast(1.25)</code>
+                    </div>
+                </div>
+            </div>
+
+            <h3><code>filter: drop-shadow()</code> vs <code>box-shadow</code></h3>
+            <p>
+                <code>box-shadow</code> her zaman öğenin dikdörtgen kutu sınırına (border-box) gölge ekler. Şeffaf arka planlı
+                PNG logolar, satır içi <code>&lt;svg&gt;</code> ikonlar veya <code>clip-path</code> ile kesilmiş şekillerde
+                gölgenin şeklin kıvrımlarını takip etmesi için <code>filter: drop-shadow()</code> kullanılır. Not:
+                <code>drop-shadow()</code>, <code>box-shadow</code>'daki <code>inset</code> (iç gölge) ve 4. değer olan
+                <code>spread-radius</code> (yayılma yarıçapı) parametrelerini desteklemez.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Şeffaf SVG Üzerinde <code>box-shadow</code> vs <code>drop-shadow()</code></h3>
+                <div class="shadow-compare">
+                    <div class="shadow-col">
+                        <svg class="star-box-shadow" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="box-shadow uygulanmış yıldız">
+                            <polygon points="50,6 63,36 95,38 70,58 78,90 50,72 22,90 30,58 5,38 37,36" fill="#f59e0b" />
+                        </svg>
+                        <p><code>box-shadow</code><br><small>Dikdörtgen SVG kutusuna gölge düşürür.</small></p>
+                    </div>
+                    <div class="shadow-col">
+                        <svg class="star-drop-shadow" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="drop-shadow uygulanmış yıldız">
+                            <polygon points="50,6 63,36 95,38 70,58 78,90 50,72 22,90 30,58 5,38 37,36" fill="#f59e0b" />
+                        </svg>
+                        <p><code>filter: drop-shadow()</code><br><small>Yıldızın gerçek dış hattını (alfa kanalını) takip eder.</small></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="backdrop-filter">
+            <h2>2. <code>backdrop-filter</code> ve Glassmorphism (Buzlu Cam)</h2>
+            <p>
+                <code>filter</code> öğenin kendi içeriğini etkilerken, <code>backdrop-filter</code> öğenin <strong>arkasında
+                kalan alana</strong> (backdrop) filtre uygular. Modern arayüzlerde sıkça gördüğümüz <strong>Glassmorphism
+                (Buzlu Cam)</strong> efekti, yarı saydam bir arka plan rengi ile <code>backdrop-filter: blur()</code>
+                birleşiminden oluşur.
+            </p>
+
+            <pre><code>.cam-kart {
+    /* 1. Yedek (fallback): backdrop-filter yoksa okunaklı koyu yarı saydam arka plan */
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+}
+
+/* 2. Özellik sorgusu (@supports) ile güvenli yükseltme */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .cam-kart {
+        background: rgba(255, 255, 255, 0.16);
+        -webkit-backdrop-filter: blur(12px) saturate(140%); /* Eski Safari uyumluluğu */
+        backdrop-filter: blur(12px) saturate(140%);
+    }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>@supports</code> Korumalı Glassmorphism Kartı</h3>
+                <div class="glass-stage">
+                    <div class="glass-card">
+                        <strong>Buzlu Cam Paneli (<code>backdrop-filter</code>)</strong>
+                        <p style="margin: 8px 0 0; font-size: 0.92rem;">
+                            Bu kartın kendi metni keskin kalırken, yalnızca kartın arkasındaki renkli gradyan
+                            <code>blur(12px) saturate(140%)</code> ile bulanıklaştırılır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik İpucu (<code>prefers-reduced-transparency</code>):</strong></p>
+                <p>
+                    Bazı kullanıcılar işletim sistemlerinde şeffaflığı azaltmayı (Reduce Transparency) açar.
+                    <code>@media (prefers-reduced-transparency: reduce)</code> medya sorgusu ile cam kartları daha opak
+                    hale getirip <code>backdrop-filter: none;</code> uygulayarak metin okunabilirliğini koruyabilirsiniz.
+                </p>
+            </div>
+        </section>
+
+        <section id="blend-modes">
+            <h2>3. Karışım Modları: <code>mix-blend-mode</code>, <code>background-blend-mode</code> ve <code>isolation</code></h2>
+            <p>
+                Karışım modları (Blend Modes), üst üste binen piksel renklerinin matematiksel olarak nasıl birleştirileceğini
+                belirler. CSS'te iki ayrı karışım özelliği vardır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Ne ile Karışır?</th>
+                        <th>Tipik Kullanım Senaryosu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>mix-blend-mode</code></td>
+                        <td>Öğenin tamamı, arkasında duran üst (parent) ve kardeş öğelerin pikselleriyle karışır.</td>
+                        <td>Üst üste binen tipografi, renkli şekiller, ters renkli (<code>difference</code>) özel imleç veya başlıklar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>background-blend-mode</code></td>
+                        <td>Yalnızca aynı öğenin kendi <code>background-image</code> katmanları ve <code>background-color</code> değeri birbirine karışır.</td>
+                        <td>Fotoğraf + renk katmanı ile duotone (çift ton) hero arka planları, dokulu gradyanlar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>En Sık Kullanılan Karışım Değerleri</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Değer</th>
+                        <th>Görsel Davranış</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>multiply</code></td><td>Renkleri çarparak koyulaştırır. Beyaz tamamen şeffaf gibi davranır, siyah baskın kalır.</td></tr>
+                    <tr><td><code>screen</code></td><td>Renkleri ters çevirip çarparak aydınlatır. Siyah kaybolur, beyaz baskın kalır (parlama efektleri).</td></tr>
+                    <tr><td><code>overlay</code></td><td>Koyu alanlarda <code>multiply</code>, açık alanlarda <code>screen</code> uygulayarak kontrastı artırır.</td></tr>
+                    <tr><td><code>difference</code></td><td>Renk değerlerinin mutlak farkını alır. Beyaz metin koyu zeminde beyaz, açık zeminde siyah görünür.</td></tr>
+                    <tr><td><code>color</code> / <code>luminosity</code></td><td>Bir katmanın yalnızca renk tonunu (hue/saturation) veya yalnızca parlaklığını (luminosity) diğerine aktarır.</td></tr>
+                </tbody>
+            </table>
+
+            <h3><code>isolation: isolate</code> Neden Kritik?</h3>
+            <p>
+                Varsayılan olarak <code>mix-blend-mode</code> uygulanmış bir öğe, sayfanın en altındaki gövde (<code>body</code>)
+                arka planına kadar tüm katmanlarla karışmaya çalışır. Kapsayıcı bileşene <code>isolation: isolate;</code>
+                verdiğinizde yeni bir <strong>Yığınlama Bağlamı (Stacking Context)</strong> oluşur ve içerideki karışım
+                efektleri o kapsayıcının dışına taşmaz.
+            </p>
+
+            <pre><code>.kart-kapsayici {
+    isolation: isolate; /* İçerideki mix-blend-mode etkisini bu kutuya hapseder */
+}
+
+.vurgu-daire {
+    mix-blend-mode: multiply;
+}
+
+.duotone-banner {
+    background-color: #0284c7;
+    background-image: repeating-linear-gradient(45deg, #facc15 0 14px, #f97316 14px 28px);
+    background-blend-mode: multiply;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>mix-blend-mode</code>, <code>isolation: isolate</code> ve <code>background-blend-mode</code></h3>
+                <div class="blend-grid">
+                    <div class="blend-card">
+                        <div class="blend-stage isolated">
+                            <div class="circle-a bm-multiply"></div>
+                            <div class="circle-b bm-multiply"></div>
+                        </div>
+                        <code>mix-blend-mode: multiply</code>
+                        <br><small>Kesişim koyulaşır (<code>isolation: isolate</code>)</small>
+                    </div>
+                    <div class="blend-card">
+                        <div class="blend-stage dark-bg isolated">
+                            <div class="circle-a bm-screen"></div>
+                            <div class="circle-b bm-screen"></div>
+                        </div>
+                        <code>mix-blend-mode: screen</code>
+                        <br><small>Koyu zeminde kesişim aydınlanır</small>
+                    </div>
+                    <div class="blend-card">
+                        <div class="blend-stage dark-bg isolated">
+                            <div class="circle-a bm-difference"></div>
+                            <div class="circle-b bm-difference"></div>
+                        </div>
+                        <code>mix-blend-mode: difference</code>
+                        <br><small>Renk farkı ile yüksek kontrast</small>
+                    </div>
+                    <div class="blend-card">
+                        <div class="bg-blend-box">Duotone</div>
+                        <code>background-blend-mode: multiply</code>
+                        <br><small>Arka plan rengi + şerit gradyanı</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clip-path">
+            <h2>4. <code>clip-path</code> ile Geometrik Kırpma (Clipping)</h2>
+            <p>
+                <code>clip-path</code>, bir öğenin yalnızca belirli bir geometrik bölge içinde kalan kısmını görünür kılar;
+                dışında kalan alanlar gizlenir. Önemli bir fark: kırpılan alanlar yalnızca görsel olarak gizlenmez, aynı
+                zamanda <strong>tıklama ve fare (pointer) olaylarını da almaz</strong>. Ancak öğenin düzen akışında (layout)
+                kapladığı dikdörtgen alan değişmez.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonksiyon</th>
+                        <th>Sözdizimi Örneği</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>circle()</code></td><td><code>circle(45% at 50% 50%)</code></td><td>Belirtilen yarıçap ve merkez noktasına göre daire kırpar.</td></tr>
+                    <tr><td><code>ellipse()</code></td><td><code>ellipse(45% 30% at center)</code></td><td>Yatay ve dikey yarıçaplarla elips kırpar.</td></tr>
+                    <tr><td><code>inset()</code></td><td><code>inset(10px 12px round 16px)</code></td><td>Kenarlardan içeri doğru dikdörtgen kırpar; <code>round</code> ile köşe yuvarlama eklenebilir.</td></tr>
+                    <tr><td><code>polygon()</code></td><td><code>polygon(50% 0%, 100% 100%, 0% 100%)</code></td><td>X/Y koordinat çiftlerinden oluşan çokgen (üçgen, altıgen, eğik banner vb.) oluşturur.</td></tr>
+                    <tr><td><code>path()</code></td><td><code>path('M 10 10 H 90 V 90 Z')</code></td><td>SVG yol (path) verisi ile serbest kavisli şekiller kırpar. Not: piksel tabanlıdır, esnek (responsive) şekiller için SVG <code>&lt;clipPath clipPathUnits="objectBoundingBox"&gt;</code> tercih edilir.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: <code>clip-path</code> Şekil Galerisi</h3>
+                <div class="clip-grid">
+                    <div class="clip-item">
+                        <div class="clip-box clip-circle">Daire</div>
+                        <code>circle(46% at 50% 50%)</code>
+                    </div>
+                    <div class="clip-item">
+                        <div class="clip-box clip-polygon">Altıgen</div>
+                        <code>polygon(...)</code>
+                    </div>
+                    <div class="clip-item">
+                        <div class="clip-box clip-inset">Inset</div>
+                        <code>inset(10px 6px round 18px 4px)</code>
+                    </div>
+                    <div class="clip-item">
+                        <div class="clip-box clip-path-svg">Path</div>
+                        <code>path('M 55 10 ... Z')</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong><code>polygon()</code> Animasyonu Kuralı:</strong></p>
+                <p>
+                    İki <code>polygon()</code> değeri arasında akıcı CSS <code>transition</code> yapabilmek için başlangıç ve
+                    bitiş çokgenlerinin <strong>aynı sayıda köşe noktasına (vertex)</strong> sahip olması gerekir.
+                </p>
+            </div>
+        </section>
+
+        <section id="mask-image">
+            <h2>5. <code>mask</code> ve <code>mask-image</code> ile Gradyan Solma ve Maskeleme</h2>
+            <p>
+                <code>clip-path</code> keskin bir vektör sınırı çizer (bir piksel ya %100 görünür ya da %100 gizlidir).
+                Oysa <code>mask-image</code>, bir görselin veya CSS gradyanının <strong>alfa (şeffaflık) kanalını</strong>
+                kullanarak yumuşak geçişli (yarı saydam) gizleme yapmanızı sağlar. Uzun metinlerin veya yatay kaydırılan
+                listelerin kenarlarda yumuşakça kaybolması (fade-out) için en temiz modern yöntemdir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Açıklama ve Örnek Değerler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>mask-image</code></td><td>Maske kaynağı: <code>linear-gradient(...)</code>, <code>radial-gradient(...)</code> veya <code>url(maske.svg)</code>. Opak pikseller görünür, <code>transparent</code> pikseller gizlenir.</td></tr>
+                    <tr><td><code>mask-mode</code></td><td><code>alpha</code> (varsayılan, şeffaflığa bakar) veya <code>luminance</code> (parlaklığa bakar: beyaz görünür, siyah gizlenir).</td></tr>
+                    <tr><td><code>mask-size</code> / <code>mask-position</code></td><td>Tıpkı <code>background-size</code> ve <code>background-position</code> gibi maskeyi ölçekler ve hizalar.</td></tr>
+                    <tr><td><code>mask-repeat</code></td><td>Maskenin tekrar edip etmeyeceğini belirler (<code>no-repeat</code>, <code>repeat</code>, <code>space</code>).</td></tr>
+                    <tr><td><code>mask-composite</code></td><td>Birden fazla maske katmanının nasıl birleşeceğini belirler (<code>add</code>, <code>subtract</code>, <code>intersect</code>, <code>exclude</code>).</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Uzun metni alt kenarda yumuşakça soldurma */
+.solan-metin {
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 6: <code>mask-image</code> ile Gradyan Solma</h3>
+                <div class="mask-grid">
+                    <div>
+                        <div class="mask-fade-text">
+                            <strong>Alt Kenarı Solan Metin Kutusu:</strong> Arka plan renginden bağımsız olarak
+                            (örneğin desenli veya gradyanlı bir zeminde bile) metnin son satırları <code>mask-image</code>
+                            sayesinde kusursuz biçimde şeffaflaşır. Eski <code>::after</code> gradyan örtüsü tekniğinin
+                            aksine, arka plan değiştiğinde rengi elle güncellemeniz gerekmez.
+                        </div>
+                        <small><code>mask-image: linear-gradient(to bottom, #000 45%, transparent 100%)</code></small>
+                    </div>
+                    <div>
+                        <div class="mask-radial-box">Radyal Maske</div>
+                        <small><code>mask-image: radial-gradient(circle, #000 45%, transparent 78%)</code></small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği Notu:</strong></p>
+                <p>
+                    Öneksiz (unprefixed) <code>mask-image</code> modern Chrome (120+), Edge (120+), Firefox (53+) ve Safari
+                    (15.4+) sürümlerinde standart olarak desteklenir (Baseline). Yine de daha eski Chromium/WebKit tarayıcıları
+                    destekliyorsanız <code>-webkit-mask-image</code> satırını standart kuralın hemen üstünde bulundurmak iyi bir
+                    uygulamadır.
+                </p>
+            </div>
+        </section>
+
+        <section id="performans-erisebilirlik">
+            <h2>6. Performans, Yığınlama Bağlamı (Stacking Context) ve Okunabilirlik</h2>
+            <p>
+                Bu rehberdeki özelliklerin tamamı tarayıcının birleştirme (compositing) aşamasında ekstra GPU katmanları ve
+                ara bellekler (offscreen buffers) oluşturur. Üretim ortamında şu kurallara dikkat edilmelidir:
+            </p>
+            <ul>
+                <li>
+                    <strong>Yığınlama Bağlamı (Stacking Context) Yan Etkisi:</strong> <code>filter</code> (<code>none</code>
+                    dışında), <code>backdrop-filter</code>, <code>mix-blend-mode</code>, <code>clip-path</code>, <code>mask</code>
+                    ve <code>isolation: isolate</code> uygulanan her öğe yeni bir yığınlama bağlamı oluşturur. Bu durum
+                    içerideki <code>z-index</code> değerlerinin dışarıdaki öğelerle kıyaslanmasını sınırlar.
+                </li>
+                <li>
+                    <strong><code>position: fixed</code> Kırılması:</strong> Bir üst kapsayıcıya <code>filter</code> veya
+                    <code>backdrop-filter</code> (<code>none</code> dışında) uygulandığında, o kapsayıcı içindeki
+                    <code>position: fixed</code> öğeler için yeni bir <strong>Kapsayıcı Blok (Containing Block)</strong>
+                    haline gelir; artık tarayıcı penceresine (viewport) değil, filtreli üst öğeye göre sabitlenirler.
+                </li>
+                <li>
+                    <strong>GPU ve Pil Maliyeti:</strong> Büyük <code>blur()</code> yarıçapları (ör. <code>blur(40px)</code>)
+                    ve özellikle kaydırılan (scroll) alanlar üzerindeki çok sayıda <code>backdrop-filter</code> katmanı,
+                    mobil cihazlarda kare hızını (FPS) ciddi biçimde düşürebilir. Bulanıklık değerlerini makul tutun
+                    (<code>8px</code>–<code>16px</code>) ve büyük alanlarda <code>filter: blur()</code> animasyonu yapmaktan kaçının.
+                </li>
+                <li>
+                    <strong>Okunabilirlik ve Kontrast:</strong> Glassmorphism ve <code>mix-blend-mode</code> kullanılan
+                    metinlerde arka plan fotoğrafı veya kaydırma içeriği değiştikçe kontrast bozulabilir. En kötü senaryoda
+                    bile WCAG AA (normal metin için en az 4.5:1) kontrastını koruyacak yarı saydam bir taban rengi ekleyin.
+                </li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>1. <code>clip-path</code> Uygulanmış Öğeye Doğrudan <code>box-shadow</code> Vermek:</strong></p>
+                <p>
+                    <code>clip-path</code>, öğenin <code>box-shadow</code> gölgesini de kırparak yok eder. Kırpılmış bir şekle
+                    gölge eklemek için şekli bir üst kapsayıcı (wrapper) içine alın ve üst kapsayıcıya
+                    <code>filter: drop-shadow(...)</code> uygulayın.
+                </p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>2. <code>backdrop-filter</code> Kullanırken Arka Planı Tam Opak Bırakmak:</strong></p>
+                <p>
+                    Öğenin <code>background-color</code> değeri tam opak (ör. <code>#ffffff</code>) ise arkasındaki bulanıklaştırılmış
+                    alan görünmez. <code>backdrop-filter</code> yalnızca yarı saydam (<code>rgba()</code>, <code>rgb(... / 0.2)</code>
+                    veya <code>transparent</code>) arka planlarla görünür hale gelir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>3. <code>isolation: isolate</code> Olmadan <code>mix-blend-mode</code> Kullanmak:</strong></p>
+                <p>
+                    Bileşen kapsayıcısında <code>isolation: isolate;</code> tanımlanmadığında, içerideki karışım efekti sayfanın
+                    açık/koyu tema arka planıyla beklenmedik şekilde etkileşime girer ve renkler bozulur.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>4. Sayfa Köküne (<code>body</code> / <code>main</code>) <code>filter</code> Verip Modalları Bozmak:</strong></p>
+                <p>
+                    Örneğin karanlık mod veya renk efekti için tüm kapsayıcıya <code>filter</code> uygulamak, içindeki
+                    <code>position: fixed</code> gezinme çubuklarını ve modal pencereleri viewport'tan koparır. Sabit
+                    konumlu arayüz öğelerini filtre uygulanan kapsayıcının dışında tutun.
+                </p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="borders-shadows-effects.html">&larr; Modül 10: Kenarlıklar, Gölgeler &amp; Efektler</a>
+            <a href="index.html">Dizin</a>
+            <a href="display-and-flow.html">Modül 12: Normal Akış, Display &amp; Overflow &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

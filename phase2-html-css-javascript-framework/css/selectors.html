@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Seçiciler (Selectors) Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 { color: #2c3e50; }
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+        h3 { color: #16a085; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        /* Canlı Combinator Demoları */
+        .comb-demo {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+        }
+
+        .comb-demo > p {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 6px 10px;
+            margin: 6px 0;
+        }
+
+        .comb-demo h4 + p {
+            background: #dcfce7;
+            border-left: 4px solid #16a34a;
+            padding: 6px 10px;
+        }
+
+        .comb-demo .inner p {
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+            padding: 6px 10px;
+            margin: 6px 0;
+        }
+
+        /* Canlı :has() Ebeveyn Seçici Demosu */
+        .has-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .has-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .has-card:has(input:checked) {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .has-card label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .page-nav a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+
+        .page-nav a:hover {
+            background: #eff6ff;
+            border-color: #3498db;
+        }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 02 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Seçiciler (Selectors) Kapsamlı Rehberi</h1>
+            <p>Temel Seçiciler, Birleştiriciler (Combinators), Nitelik Seçicileri ve Modern Fonksiyonel Seçiciler (:is, :where, :not, :has)</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="temel-seciciler">
+            <h2>1. Temel Seçiciler (Basic Selectors)</h2>
+            <p>
+                CSS seçicileri, belgedeki hangi HTML öğelerinin stillendirileceğini hedefleyen desenlerdir.
+                Tarayıcılar seçicileri <strong>sağdan sola</strong> doğru değerlendirir; örneğin <code>.menu li a</code>
+                kuralında önce tüm <code>&lt;a&gt;</code> öğelerini bulur, sonra üst öğelerini kontrol eder.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Seçici</th>
+                        <th>Örnek</th>
+                        <th>Neyi Hedefler?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Evrensel (Universal)</td>
+                        <td><code>*</code></td>
+                        <td>Belgedeki tüm öğeleri seçer (genellikle <code>box-sizing: border-box</code> için kullanılır).</td>
+                    </tr>
+                    <tr>
+                        <td>Tip / Etiket (Type)</td>
+                        <td><code>p</code>, <code>h2</code>, <code>button</code></td>
+                        <td>Belirtilen HTML etiketine sahip tüm öğeleri seçer.</td>
+                    </tr>
+                    <tr>
+                        <td>Sınıf (Class)</td>
+                        <td><code>.btn</code>, <code>.btn.primary</code></td>
+                        <td>Belirtilen <code>class</code> adına sahip öğeleri seçer. En esnek ve en çok önerilen yöntemdir.</td>
+                    </tr>
+                    <tr>
+                        <td>Kimlik (ID)</td>
+                        <td><code>#ana-baslik</code></td>
+                        <td>Sayfada benzersiz <code>id</code> değerine sahip öğeyi seçer. Çok yüksek özgüllük oluşturur.</td>
+                    </tr>
+                    <tr>
+                        <td>Liste / Gruplama</td>
+                        <td><code>h1, h2, h3</code></td>
+                        <td>Virgülle ayrılmış tüm seçicilere aynı stilleri uygular.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="combinators">
+            <h2>2. Birleştiriciler (Combinators)</h2>
+            <p>
+                Birleştiriciler, HTML ağacındaki öğeler arasındaki <strong>soy (descendant), doğrudan çocuk (child) ve kardeş (sibling)</strong>
+                ilişkilerine göre seçim yapmanızı sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Birleştirici</th>
+                        <th>Örnek</th>
+                        <th>Anlamı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Boşluk (Descendant)</td>
+                        <td><code>article p</code></td>
+                        <td><code>&lt;article&gt;</code> içindeki <em>herhangi bir derinlikteki</em> tüm <code>&lt;p&gt;</code> öğeleri.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&gt;</code> (Direct Child)</td>
+                        <td><code>ul &gt; li</code></td>
+                        <td>Yalnızca <code>&lt;ul&gt;</code> öğesinin <em>doğrudan çocuğu</em> olan <code>&lt;li&gt;</code> öğeleri.</td>
+                    </tr>
+                    <tr>
+                        <td><code>+</code> (Next-Sibling)</td>
+                        <td><code>h2 + p</code></td>
+                        <td>Bir <code>&lt;h2&gt;</code> öğesinden <em>hemen sonra</em> gelen tek kardeş <code>&lt;p&gt;</code> öğesi.</td>
+                    </tr>
+                    <tr>
+                        <td><code>~</code> (Subsequent-Sibling)</td>
+                        <td><code>h2 ~ p</code></td>
+                        <td>Aynı ebeveyn içinde <code>&lt;h2&gt;</code> öğesinden <em>sonra gelen tüm</em> kardeş <code>&lt;p&gt;</code> öğeleri.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Örnek: <code>&gt;</code> (Doğrudan Çocuk) ve <code>+</code> (Hemen Sonraki Kardeş)</h3>
+                <div class="comb-demo">
+                    <h4 style="margin: 0 0 8px;">Başlık (&lt;h4&gt;)</h4>
+                    <p>Bu paragraf <code>h4 + p</code> ile yeşil renklendi (hemen sonraki kardeş).</p>
+                    <p>Bu paragraf <code>.comb-demo &gt; p</code> ile mavi renklendi (doğrudan çocuk).</p>
+                    <div class="inner">
+                        <p>Bu paragraf iç <code>.inner</code> div'inin içinde olduğu için <code>.comb-demo &gt; p</code> kuralından etkilenmedi; <code>.inner p</code> ile sarı oldu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nitelik-secicileri">
+            <h2>3. Nitelik (Attribute) Seçicileri</h2>
+            <p>
+                HTML niteliklerinin (<code>href</code>, <code>type</code>, <code>data-*</code>, <code>aria-*</code>) varlığına veya
+                değerine göre hassas hedefleme yapabilirsiniz:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sözdizimi</th>
+                        <th>Anlamı</th>
+                        <th>Örnek Kullanım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>[attr]</code></td>
+                        <td>Niteliğe sahip tüm öğeler</td>
+                        <td><code>button[disabled]</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>[attr="val"]</code></td>
+                        <td>Tam eşleşme</td>
+                        <td><code>input[type="email"]</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>[attr^="val"]</code></td>
+                        <td>Değer belirtilen metinle <strong>başlıyorsa</strong></td>
+                        <td><code>a[href^="https://"]</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>[attr$="val"]</code></td>
+                        <td>Değer belirtilen metinle <strong>bitiyorsa</strong></td>
+                        <td><code>a[href$=".pdf"]</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>[attr*="val"]</code></td>
+                        <td>Değer belirtilen alt metni <strong>içeriyorsa</strong></td>
+                        <td><code>a[href*="github"]</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>[attr="val" i]</code></td>
+                        <td>Büyük/küçük harf duyarsız eşleşme</td>
+                        <td><code>a[href$=".PDF" i]</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="modern-seciciler">
+            <h2>4. Modern Fonksiyonel Seçiciler: <code>:is()</code>, <code>:where()</code>, <code>:not()</code> ve <code>:has()</code></h2>
+            <p>
+                Modern CSS, yıllarca sadece JavaScript ile çözülebilen veya çok uzun yazılan seçicileri dört güçlü fonksiyonla devrimleştirdi:
+            </p>
+            <pre><code>/* 1. :is() — Tekrarlı seçicileri kısaltır (en yüksek argüman özgüllüğünü alır) */
+:is(header, main, footer) a:hover {
+  text-decoration: underline;
+}
+
+/* 2. :where() — :is() ile aynıdır ama özgüllüğü HER ZAMAN 0'dır! */
+:where(section, article) p {
+  margin-block: 0.75rem;
+}
+
+/* 3. :not() — Belirtilen seçiciye uymayanları seçer */
+.menu-item:not(:last-child) {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* 4. :has() — "Ebeveyn / İlişkisel Seçici"! İçeriğine göre üst öğeyi stillendirir */
+.card:has(img) {
+  grid-template-columns: 120px 1fr;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>:has(input:checked)</code> ile JavaScript Olmadan Kart Seçimi</h3>
+                <p style="margin-top: 0;">Kutucukları işaretleyin — kartın dış çerçevesi ve arka planı saf CSS <code>:has()</code> ile değişir:</p>
+                <div class="has-grid">
+                    <div class="has-card">
+                        <label><input type="checkbox" checked> Başlangıç Paketi</label>
+                        <small style="color:#475569; display:block; margin-top:6px;">Seçili olduğunda üst <code>.has-card</code> yeşile döner.</small>
+                    </div>
+                    <div class="has-card">
+                        <label><input type="checkbox"> Profesyonel Paket</label>
+                        <small style="color:#475569; display:block; margin-top:6px;">İşaretleyerek <code>:has()</code> tepkisini görün.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong><code>:is()</code> ve <code>:where()</code> Hata Toleransı (Forgiving Selector List):</strong></p>
+                <p>
+                    Normal bir virgüllü listede (<code>.a, :unknown-pseudo</code>) tek bir geçersiz seçici tüm kuralı iptal eder.
+                    Oysa <code>:is(.a, :unknown-pseudo)</code> içindeki geçersiz kısım yok sayılır, <code>.a</code> çalışmaya devam eder.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>Aşırı Derin ve Kırılgan Seçiciler Yazmak:</strong></p>
+                <p>
+                    <code>body div.container main section ul li a span</code> gibi HTML yapısına sıkı sıkıya bağlı seçiciler
+                    hem özgüllüğü gereksiz şişirir hem de HTML'de en ufak bir değişiklikte tasarımı bozar. Bunun yerine
+                    doğrudan anlamlı bir sınıf (<code>.nav-link-label</code>) kullanın.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Stil İçin <code>#id</code> Seçicisi Kullanmak:</strong> ID seçicileri çok yüksek özgüllüğe sahiptir ve tekrar kullanılamaz. ID'leri HTML çapa bağlantıları (<code>#bolum</code>) ve <code>label[for]</code> erişilebilirliği için ayırın; CSS için sınıf (<code>.class</code>) kullanın.</li>
+                <li><strong><code>.a.b</code> ile <code>.a .b</code> Arasındaki Farkı Karıştırmak:</strong> Boşluksuz <code>.a.b</code> <em>aynı öğede</em> her iki sınıfın da olmasını ister; boşluklu <code>.a .b</code> ise <code>.a</code> içindeki <code>.b</code> torununu seçer.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="syntax-ve-ekleme.html">&larr; Modül 01: Sözdizimi &amp; CSS Ekleme</a>
+            <a href="index.html">Dizin</a>
+            <a href="cascade-specificity-inheritance.html">Modül 03: Kaskad, Özgüllük &amp; Kalıtım &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

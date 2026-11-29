@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Kenarlıklar, Gölgeler ve Görsel Efektler Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        kbd { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 3px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1); color: #334155; display: inline-block; font-size: 0.85em; font-weight: 600; line-height: 1; padding: 2px 5px; white-space: nowrap; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        .fx-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        /* Demo 1: border-radius */
+        .radius-tile {
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+            border: 2px solid #3b82f6;
+            padding: 16px;
+            text-align: center;
+            font-size: 0.88rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 92px;
+        }
+        .radius-pill { border-radius: 9999px; }
+        .radius-elliptic { border-radius: 50% 20% / 15% 45%; background: linear-gradient(135deg, #fae8ff, #e0e7ff); border-color: #8b5cf6; }
+        .radius-outer {
+            background: #e2e8f0;
+            border: 1px solid #94a3b8;
+            border-radius: 20px;
+            padding: 8px;
+        }
+        .radius-inner {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px; /* 20px - 8px = 12px */
+            padding: 12px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* Demo 2: outline vs border */
+        .focus-demo-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+        .demo-btn {
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ffffff;
+            color: #1e293b;
+            border: 2px solid #cbd5e1;
+        }
+        .btn-bad-border:hover,
+        .btn-bad-border:focus {
+            border-width: 5px;
+            border-color: #ef4444;
+            outline: none;
+        }
+        .btn-good-outline:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 3px;
+            border-color: #2563eb;
+        }
+        .btn-always-outline {
+            outline: 3px dashed #16a34a;
+            outline-offset: 4px;
+            border-color: #16a34a;
+        }
+
+        /* Demo 3: box-shadow */
+        .shadow-card {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 24px -6px rgba(15, 23, 42, 0.14);
+        }
+        .shadow-inset {
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+        }
+        .shadow-ring {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px #3b82f6, 0 8px 18px rgba(37, 99, 235, 0.22);
+        }
+
+        /* Demo 4: text-shadow */
+        .ts-hero {
+            background: linear-gradient(120deg, #0ea5e9, #6366f1, #ec4899);
+            color: #ffffff;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(15, 23, 42, 0.55);
+            text-align: center;
+        }
+        .ts-letterpress {
+            background: #e2e8f0;
+            color: #334155;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+            text-align: center;
+        }
+        .ts-glow {
+            background: #0f172a;
+            color: #e0f2fe;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-shadow: 0 0 6px #38bdf8, 0 0 18px #0284c7;
+            text-align: center;
+        }
+
+        /* Demo 5: border-image */
+        .bi-gradient {
+            background: #ffffff;
+            padding: 16px;
+            border: 6px solid transparent;
+            border-image: linear-gradient(135deg, #2563eb, #9333ea, #ec4899) 1;
+            font-size: 0.88rem;
+        }
+        .bi-striped {
+            background: #ffffff;
+            padding: 16px;
+            border: 8px solid transparent;
+            border-image: repeating-linear-gradient(45deg, #0ea5e9 0 8px, #e0f2fe 8px 16px) 8;
+            font-size: 0.88rem;
+        }
+        .bi-rounded-alt {
+            padding: 16px;
+            border: 4px solid transparent;
+            border-radius: 14px;
+            background:
+                linear-gradient(#ffffff, #ffffff) padding-box,
+                linear-gradient(135deg, #10b981, #3b82f6) border-box;
+            font-size: 0.88rem;
+        }
+
+        /* Demo 6: opacity vs alpha */
+        .alpha-stage {
+            background: repeating-linear-gradient(45deg, #e2e8f0 0 10px, #f8fafc 10px 20px);
+            padding: 16px;
+            border-radius: 10px;
+        }
+        .box-opacity {
+            background: #1d4ed8;
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 8px;
+            opacity: 0.4;
+            font-weight: 600;
+        }
+        .box-alpha {
+            background: rgb(29 78 216 / 0.4);
+            color: #0f172a;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 10 / 23
+        </div>
+        <hgroup>
+            <h1>Kenarlıklar, Gölgeler ve Görsel Efektler</h1>
+            <p>Eliptik border-radius, outline vs border (Focus Göstergesi), Katmanlı ve inset box-shadow, text-shadow, border-image ve opacity</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="kenarlik-ve-border-radius">
+            <h2>1. Kenarlıklar ve Eliptik <code>border-radius</code></h2>
+            <p>
+                <code>border</code> özelliği bir öğenin kutu sınırını (<code>border-width</code>, <code>border-style</code>, <code>border-color</code>) çizer
+                ve <code>box-sizing: border-box</code> kullanılmıyorsa öğenin toplam boyutuna eklenir.
+                Köşeleri yuvarlatmak için kullanılan <code>border-radius</code> ise yalnızca tek bir yarıçap değil,
+                <strong>eğik çizgi (<code>/</code>)</strong> ile ayrılmış <strong>yatay / dikey eliptik yarıçaplar (elliptical radii)</strong> kabul eder.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sözdizimi</th>
+                        <th>Etkisi</th>
+                        <th>Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>border-radius: 12px;</code></td>
+                        <td>Dört köşeye eşit dairesel yarıçap uygular.</td>
+                        <td>Kartlar, butonlar, girdi kutuları</td>
+                    </tr>
+                    <tr>
+                        <td><code>border-radius: 12px 12px 0 0;</code></td>
+                        <td>Saat yönünde: sol-üst, sağ-üst, sağ-alt, sol-alt.</td>
+                        <td>Kart üst görselleri, sekme başlıkları</td>
+                    </tr>
+                    <tr>
+                        <td><code>border-radius: 9999px;</code></td>
+                        <td>Kısa kenar yarıçapına göre otomatik tam yuvarlak uç oluşturur.</td>
+                        <td>Hap (pill) rozetler ve butonlar</td>
+                    </tr>
+                    <tr>
+                        <td><code>border-radius: 50%;</code></td>
+                        <td>Kare kutuda tam daire, dikdörtgende elips oluşturur.</td>
+                        <td>Avatarlar, durum noktaları</td>
+                    </tr>
+                    <tr>
+                        <td><code>border-radius: 50% 20% / 15% 45%;</code></td>
+                        <td><code>/</code> öncesi yatay yarıçapları, sonrası dikey yarıçapları tanımlar.</td>
+                        <td>Organik şekiller (blob), asimetrik kartlar</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Eliptik köşe yarıçapı: yatay yarıçaplar / dikey yarıçaplar */
+.organik-kutu {
+  border-radius: 50% 20% 40% 25% / 15% 45% 20% 35%;
+}
+
+/* Mantıksal (Logical) köşe özellikleri — RTL dillerde otomatik uyarlanır */
+.kart-ust {
+  border-start-start-radius: 12px;
+  border-start-end-radius: 12px;
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>İç İçe Köşe Yarıçapı Kuralı (Concentric Border Radius):</strong></p>
+                <p>
+                    Dış kartın <code>border-radius: 20px</code> ve <code>padding: 8px</code> değerleri varsa, içindeki kutunun
+                    köşelerinin görsel olarak eş merkezli durması için <code>İç Yarıçap = Dış Yarıçap - Padding</code>
+                    (20 - 8 = <strong>12px</strong>) formülünü kullanın. Aynı yarıçapı vermek iç köşelerde rahatsız edici boşluk dengesizliği yaratır.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Hap (Pill), Eliptik ve Eş Merkezli <code>border-radius</code></h3>
+                <div class="fx-grid">
+                    <div class="radius-tile radius-pill">
+                        <strong>Hap (Pill)</strong>
+                        <code>border-radius: 9999px</code>
+                    </div>
+                    <div class="radius-tile radius-elliptic">
+                        <strong>Eliptik Şekil</strong>
+                        <code>50% 20% / 15% 45%</code>
+                    </div>
+                    <div class="radius-outer">
+                        <div class="radius-inner">
+                            <strong>Eş Merkezli İç Kutu</strong><br>
+                            Dış: <code>20px</code>, Padding: <code>8px</code><br>
+                            İç: <code>12px</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="outline-vs-border">
+            <h2>2. <code>outline</code> vs <code>border</code> ve Odak (Focus) Göstergesi</h2>
+            <p>
+                <code>outline</code> (dış hat), öğenin kenarlığının dışına çizilen ancak <strong>kutu modeline (box model) dahil olmayan</strong> bir çizgidir.
+                Bu nedenle sonradan eklendiğinde veya kalınlığı değiştiğinde sayfa düzenini kaydırmaz (reflow tetiklemez).
+                Klavye ile gezinme erişilebilirliğinde (accessibility / a11y) odak göstergesi için birincil araçtır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>border</code></th>
+                        <th><code>outline</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kutu boyutunu etkiler mi?</td>
+                        <td><strong>Evet</strong> (genişlik değişirse düzen kayar / layout shift).</td>
+                        <td><strong>Hayır</strong> (düzen akışından bağımsız olarak üstte çizilir).</td>
+                    </tr>
+                    <tr>
+                        <td>Tek bir kenara verilebilir mi?</td>
+                        <td><strong>Evet</strong> (<code>border-top</code>, <code>border-inline-start</code> vb.).</td>
+                        <td><strong>Hayır</strong> (her zaman öğenin tamamını çevreler).</td>
+                    </tr>
+                    <tr>
+                        <td><code>border-radius</code>'u takip eder mi?</td>
+                        <td>Evet.</td>
+                        <td>Evet (tüm modern tarayıcılarda köşe yarıçapını izler).</td>
+                    </tr>
+                    <tr>
+                        <td>Kutudan uzaklaştırılabilir mi?</td>
+                        <td>Hayır (kenara yapışıktır).</td>
+                        <td><strong>Evet</strong> — <code>outline-offset</code> (pozitif veya negatif değer alır).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Klavye kullanıcılarına net odak halkası, fare tıklamasında görsel gürültü yok */
+.buton:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* Windows Yüksek Kontrast Modu (forced-colors) için güvenli odak göstergesi */
+.ozel-odak:focus-visible {
+  box-shadow: 0 0 0 3px #2563eb;
+  outline: 2px solid transparent; /* Yüksek kontrast modunda otomatik görünür olur */
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>border</code> Kayması vs <code>outline</code> + <code>outline-offset</code></h3>
+                <p style="margin-top:0; font-size:0.9rem; color:#475569;">
+                    Aşağıdaki butonlara <kbd>Tab</kbd> tuşu ile odaklanın veya üzerine gelin. İlk buton <code>border-width</code> değiştirdiği için çevresini iter; ikincisi <code>outline</code> ile düzeni hiç bozmaz.
+                </p>
+                <div class="focus-demo-row">
+                    <button type="button" class="demo-btn btn-bad-border">Kötü: border-width 2px &rarr; 5px</button>
+                    <button type="button" class="demo-btn btn-good-outline">İyi: :focus-visible + outline-offset</button>
+                    <button type="button" class="demo-btn btn-always-outline">Sabit outline-offset: 4px</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="box-shadow">
+            <h2>3. Katmanlı <code>box-shadow</code> ve <code>inset</code> Gölgeler</h2>
+            <p>
+                <code>box-shadow</code> sözdizimi: <code>[inset] offset-x offset-y [blur-radius] [spread-radius] color</code>.
+                Gerçekçi ve modern derinlik (elevation) hissi için tek ağır siyah gölge yerine <strong>virgülle ayrılmış 2–3 yumuşak katman</strong> kullanılır.
+                Başına <code>inset</code> eklendiğinde gölge kutunun dışına değil <strong>içine</strong> düşer; basılı butonlar ve gömülü form alanları için idealdir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parametre</th>
+                        <th>Açıklama</th>
+                        <th>Örnek Değer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>inset</code> (isteğe bağlı)</td>
+                        <td>Gölgeyi dıştan içe çevirir.</td>
+                        <td><code>inset 0 2px 6px rgb(0 0 0 / 0.2)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>offset-x</code> / <code>offset-y</code></td>
+                        <td>Yatay ve dikey kaydırma (pozitif: sağ/aşağı, negatif: sol/yukarı).</td>
+                        <td><code>0 10px</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>blur-radius</code></td>
+                        <td>Bulanıklık yarıçapı. <code>0</code> keskin kenarlı gölge üretir.</td>
+                        <td><code>24px</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>spread-radius</code></td>
+                        <td>Gölgeyi büyütür (pozitif) veya daraltır (negatif).</td>
+                        <td><code>-6px</code> (doğal daralma) veya <code>3px</code> (halka)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* 1) İki katmanlı gerçekçi kart gölgesi */
+.kart {
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 10px 24px -6px rgba(15, 23, 42, 0.14);
+}
+
+/* 2) Gömülü (inset) iç gölge */
+.gomulu-alan {
+  box-shadow:
+    inset 0 2px 6px rgba(15, 23, 42, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 3) spread-radius ile layout shift yaratmayan çoklu halka */
+.halkali-kart {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px #3b82f6;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Katmanlı Gölge, <code>inset</code> ve Çoklu Halka</h3>
+                <div class="fx-grid">
+                    <div class="shadow-card">
+                        <strong>Katmanlı <code>box-shadow</code></strong>
+                        <p style="margin:6px 0 0; font-size:0.86rem; color:#475569;">İki katmanlı yumuşak derinlik ve negatif <code>spread</code>.</p>
+                    </div>
+                    <div class="shadow-inset">
+                        <strong><code>inset</code> İç Gölge</strong>
+                        <p style="margin:6px 0 0; font-size:0.86rem; color:#475569;">Kutu yüzeye gömülü gibi algılanır.</p>
+                    </div>
+                    <div class="shadow-ring">
+                        <strong><code>spread-radius</code> Halka</strong>
+                        <p style="margin:6px 0 0; font-size:0.86rem; color:#475569;">Beyaz ara boşluk + mavi halka + yumuşak gölge.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong><code>box-shadow</code> vs <code>filter: drop-shadow()</code>:</strong></p>
+                <p>
+                    <code>box-shadow</code> her zaman öğenin dikdörtgen kutusuna gölge verir. Saydam PNG, SVG veya <code>clip-path</code> ile
+                    kırpılmış öğelerin gerçek şeklini takip eden gölge için <code>filter: drop-shadow(...)</code> kullanılır
+                    (ayrıntılar için <a href="filters-masks-blend.html">Filtreler, Maskeler ve Harmanlama Modları</a> modülüne bakın).
+                </p>
+            </div>
+        </section>
+
+        <section id="text-shadow">
+            <h2>4. <code>text-shadow</code> ile Metin Derinliği ve Okunabilirlik</h2>
+            <p>
+                <code>text-shadow</code>, gölgeyi kutuya değil doğrudan harflerin (glyph) konturuna uygular.
+                Sözdizimi <code>box-shadow</code>'a benzer: <code>offset-x offset-y [blur-radius] color</code>.
+                Ancak <code>text-shadow</code> içinde <strong><code>inset</code> ve <code>spread-radius</code> yoktur</strong>.
+                Virgülle ayırarak birden fazla gölge katmanı tanımlanabilir.
+            </p>
+
+            <pre><code>/* 1) Fotoğraf veya renkli gradyan üzerinde okunabilirlik gölgesi */
+.hero-baslik {
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(15, 23, 42, 0.55);
+}
+
+/* 2) Hafif kabartma (letterpress) efekti */
+.kabartma {
+  color: #334155;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 3) Çok katmanlı neon parıltı */
+.parilti {
+  color: #e0f2fe;
+  text-shadow: 0 0 6px #38bdf8, 0 0 18px #0284c7;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>text-shadow</code> Kullanım Kalıpları</h3>
+                <div class="fx-grid">
+                    <div class="ts-hero">Okunabilirlik Gölgesi</div>
+                    <div class="ts-letterpress">Kabartma (Letterpress)</div>
+                    <div class="ts-glow">Çok Katmanlı Parıltı</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="border-image">
+            <h2>5. <code>border-image</code> ile Gradyanlı ve Desenli Kenarlıklar</h2>
+            <p>
+                <code>border-image</code> özelliği, bir kenarlığı düz renk yerine bir görsel veya CSS gradyanı (<code>linear-gradient</code>,
+                <code>repeating-linear-gradient</code> vb.) ile kaplamanızı sağlar. Çalışması için öğede mutlaka sıfırdan büyük bir
+                <code>border-width</code> ve <code>border-style</code> (ör. <code>border: 6px solid transparent;</code>) tanımlı olmalıdır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alt Özellik</th>
+                        <th>Görev</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>border-image-source</code></td>
+                        <td>Kenarlıkta kullanılacak görsel veya gradyan.</td>
+                        <td><code>linear-gradient(135deg, #2563eb, #ec4899)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>border-image-slice</code></td>
+                        <td>Kaynağı 9 parçalı ızgaraya (9-slice) nasıl böleceğini belirler.</td>
+                        <td><code>1</code> (gradyanlar için), <code>30%</code> veya <code>24 fill</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>border-image-width</code></td>
+                        <td>Kenarlık görselinin genişliğini ayarlar (varsayılan <code>border-width</code>).</td>
+                        <td><code>8px</code> veya <code>1</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>border-image-repeat</code></td>
+                        <td>Kenarların nasıl doldurulacağını seçer.</td>
+                        <td><code>stretch</code>, <code>repeat</code>, <code>round</code>, <code>space</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Gradyan kenarlık (keskin köşeler için en kısa yol) */
+.gradyan-kenarlik {
+  border: 6px solid transparent;
+  border-image: linear-gradient(135deg, #2563eb, #9333ea, #ec4899) 1;
+}
+
+/* border-radius + gradyan kenarlık birlikte gerekiyorsa: çift arka plan tekniği */
+.yuvarlak-gradyan-kenarlik {
+  border: 4px solid transparent;
+  border-radius: 14px;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, #10b981, #3b82f6) border-box;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: <code>border-image</code> vs Yuvarlak Gradyan Kenarlık</h3>
+                <div class="fx-grid">
+                    <div class="bi-gradient">
+                        <strong><code>border-image</code> Gradyan</strong><br>
+                        <code>border-image: linear-gradient(...) 1;</code>
+                    </div>
+                    <div class="bi-striped">
+                        <strong>Çizgili Desen</strong><br>
+                        <code>repeating-linear-gradient(...) 8;</code>
+                    </div>
+                    <div class="bi-rounded-alt">
+                        <strong>Yuvarlak Gradyan</strong><br>
+                        <code>padding-box</code> + <code>border-box</code> hilesi
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Önemli Sınırlama:</strong> <code>border-image</code>, <code>border-radius</code> değerini <strong>yok sayar</strong> (köşeler her zaman dik kalır). Yuvarlatılmış gradyan kenarlık için yukarıdaki çift <code>background</code> + <code>padding-box / border-box</code> tekniğini kullanın.</p>
+            </div>
+        </section>
+
+        <section id="opacity-ve-filtre-referansi">
+            <h2>6. <code>opacity</code>, Saydamlık ve İleri Görsel Efektler</h2>
+            <p>
+                <code>opacity</code> özelliği bir öğenin görünürlüğünü <code>0</code> (tamamen saydam) ile <code>1</code> (tamamen opak) arasında ayarlar.
+                Ancak yeni başlayanların en sık düştüğü tuzak, <code>opacity</code> ile renklerin alfa kanalı (<code>rgb(29 78 216 / 0.4)</code> veya <code>rgba()</code>)
+                arasındaki kritik farkı karıştırmaktır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Alt Öğeleri (Metin/İkon) Etkiler mi?</th>
+                        <th>Yeni Stacking Context Oluşturur mu?</th>
+                        <th>Animasyon Performansı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>opacity: 0.4;</code></td>
+                        <td><strong>Evet</strong> — tüm alt ağaç birlikte soluklaşır.</td>
+                        <td><strong>Evet</strong> (<code>opacity &lt; 1</code> ise).</td>
+                        <td>Çok yüksek (GPU composited).</td>
+                    </tr>
+                    <tr>
+                        <td><code>background: rgb(29 78 216 / 0.4);</code></td>
+                        <td><strong>Hayır</strong> — yalnızca arka plan saydamlaşır, metin %100 net kalır.</td>
+                        <td>Hayır.</td>
+                        <td>Orta (boyama / paint gerektirir).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 6: <code>opacity: 0.4</code> vs Alfa Kanalı (<code>rgb(... / 0.4)</code>)</h3>
+                <div class="alpha-stage">
+                    <div class="fx-grid">
+                        <div class="box-opacity">
+                            <code>opacity: 0.4</code><br>
+                            <small>Metin de %40 saydamlaştı ve kontrast düştü.</small>
+                        </div>
+                        <div class="box-alpha">
+                            <code>background: rgb(29 78 216 / 0.4)</code><br>
+                            <small>Sadece arka plan saydam; metin %100 keskin.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>İleri Görsel Efektler Ayrı Modülde:</strong></p>
+                <p>
+                    <code>filter</code> (blur, grayscale, drop-shadow), <code>backdrop-filter</code> (buzlu cam / glassmorphism),
+                    <code>clip-path</code>, <code>mask-image</code> ve <code>mix-blend-mode</code> konuları kapsamlı örnekleriyle
+                    <a href="filters-masks-blend.html">Filtreler, Maskeler ve Harmanlama Modları (<code>filters-masks-blend.html</code>)</a>
+                    rehberinde işlenmektedir.
+                </p>
+            </div>
+        </section>
+
+        <section id="performans-ve-hatalar">
+            <h2>7. Tarayıcı Desteği, Performans ve Sık Yapılan Hatalar</h2>
+            <p>
+                Bu rehberdeki tüm özellikler (eliptik <code>border-radius</code>, <code>outline-offset</code>, <code>:focus-visible</code>,
+                katmanlı/<code>inset</code> <code>box-shadow</code>, <code>text-shadow</code>, <code>border-image</code> ve <code>opacity</code>)
+                tüm güncel tarayıcılarda (Chrome, Edge, Firefox, Safari) kararlı ve geniş desteğe (Baseline Widely Available) sahiptir.
+            </p>
+
+            <div class="danger-box">
+                <p><strong>Erişilebilirlik İhlali — <code>outline: none;</code> Yazıp Alternatif Bırakmamak:</strong></p>
+                <p>
+                    Tarayıcının varsayılan odak halkasını beğenmeyip <code>*:focus { outline: none; }</code> yazmak, klavye ve ekran okuyucu
+                    kullanıcılarının sayfada nerede olduklarını tamamen kaybetmesine yol açar. Bunun yerine <code>:focus-visible</code> ile
+                    markanıza uygun, yüksek kontrastlı bir <code>outline</code> + <code>outline-offset</code> tanımlayın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>box-shadow</code> Değerini Doğrudan Canlandırmak:</strong> <code>transition: box-shadow 0.3s;</code> her karede yeniden boyama (repaint) tetikler. Akıcı 60fps animasyon için son halin gölgesini <code>::after</code> sözde öğesine koyup onun <code>opacity</code> değerini canlandırın.</li>
+                <li><strong>Tek Bir Sert Siyah Gölge Kullanmak:</strong> <code>0 4px 10px black</code> arayüzü kirli ve eski gösterir. Düşük opaklıklı (<code>0.06</code>–<code>0.16</code>) koyu lacivert/arduvaz tonlarında 2 katmanlı gölgeler çok daha doğal durur.</li>
+                <li><strong><code>opacity: 0</code> ile Öğeyi Gizlediğini Sanmak:</strong> <code>opacity: 0</code> uygulanan bir buton görünmez olur ama hâlâ tıklanabilir ve klavyeyle odaklanılabilir kalır. Etkileşimi kapatmak için <code>visibility: hidden</code>, <code>display: none</code> veya HTML <code>inert</code> niteliği gerekir.</li>
+                <li><strong><code>border-image</code> Üzerinde <code>border-radius</code> Beklemek:</strong> <code>border-image</code> köşe yarıçapını kırpmaz; yuvarlak gradyan kenarlık için çift <code>background</code> + <code>background-clip</code> yöntemini kullanın.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="lists-and-counters.html">&larr; Modül 09: Listeler &amp; Sayaçlar</a>
+            <a href="index.html">Dizin</a>
+            <a href="filters-masks-blend.html">Modül 11: Filtreler, Maskeler &amp; Karışım Modları &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

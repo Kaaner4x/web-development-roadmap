@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Mimarisi, Erişilebilirlik (a11y) ve Performans En İyi Pratikleri</title>
+    <style>
+        /* Demo 2 için izole Cascade Layers (@layer) tanımı */
+        @layer demo-components, demo-utilities;
+
+        @layer demo-components {
+            /* Özgüllük: (0, 2, 1) — normalde tek sınıftan daha güçlüdür */
+            div.layer-demo-box .layer-demo-btn {
+                background-color: #2563eb;
+                color: #ffffff;
+                border: 2px solid #1d4ed8;
+                padding: 10px 16px;
+                border-radius: 6px;
+                font-weight: 600;
+                font-size: 0.9rem;
+                cursor: pointer;
+            }
+        }
+
+        @layer demo-utilities {
+            /* Özgüllük: (0, 1, 0) — daha düşük özgüllük ama katman sırası üstün! */
+            .u-bg-emerald {
+                background-color: #059669;
+                border-color: #047857;
+            }
+            .u-rounded-pill {
+                border-radius: 999px;
+            }
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        /* Demo 1: BEM vs Utility-First Yan Yana */
+        .arch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        /* BEM stilleri */
+        .plan-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .plan-card--featured {
+            border-color: #2563eb;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+        .plan-card__badge {
+            align-self: flex-start;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .plan-card__title {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #0f172a;
+        }
+        .plan-card__price {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        /* Mini Utility sınıfları (Tailwind mantığı) */
+        .u-bg-white { background: #ffffff; }
+        .u-border-blue { border: 1px solid #2563eb; }
+        .u-rounded-md { border-radius: 8px; }
+        .u-p-4 { padding: 16px; }
+        .u-flex-col { display: flex; flex-direction: column; }
+        .u-gap-2 { gap: 8px; }
+        .u-shadow-blue { box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12); }
+        .u-badge-teal { align-self: flex-start; background: #ccfbf1; color: #0f766e; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .u-title { margin: 0; font-size: 1.05rem; color: #0f172a; }
+        .u-price-teal { margin: 0; font-size: 1.3rem; font-weight: 700; color: #0f766e; }
+
+        /* Demo 2: @layer kutusu */
+        .layer-demo-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Demo 3: Erişilebilirlik (Focus-Visible & Dokunma Hedefi) */
+        .a11y-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .a11y-panel {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+        }
+        .btn-bad {
+            padding: 2px 6px;
+            font-size: 0.78rem;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-bad:focus {
+            outline: none;
+        }
+        .btn-good {
+            min-width: 44px;
+            min-height: 44px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: #2563eb;
+            color: #ffffff;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .btn-good:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+        .btn-good:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 23 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Mimarisi, Erişilebilirlik (a11y) ve Performans</h1>
+            <p>Reset vs Normalize, BEM, Utility-First (Tailwind), CSS Modules, @layer Mimarisi, Dosya Organizasyonu, Performans, Stylelint ve a11y</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="reset-vs-normalize">
+            <h2>1. CSS Reset vs Normalize ve Modern Başlangıç Şablonu</h2>
+            <p>
+                Her tarayıcının yerleşik bir <strong>Kullanıcı Aracısı Stil Sayfası (User-Agent Stylesheet)</strong> vardır;
+                örneğin <code>&lt;body&gt;</code> kenar boşluğu, başlık boyutları veya form kontrollerinin yazı tipleri tarayıcıdan
+                tarayıcıya küçük farklar gösterebilir. Projeye başlarken bu farkları yönetmenin üç ana yolu vardır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yaklaşım</th>
+                        <th>Felsefesi</th>
+                        <th>Artıları / Eksileri</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Klasik CSS Reset</strong><br>(ör. Eric Meyer Reset)</td>
+                        <td>Tüm tarayıcı varsayılanlarını (<code>margin</code>, <code>padding</code>, <code>font-size</code>) sıfırlar.</td>
+                        <td>Tam kontrol sunar; ancak her başlık, liste ve form öğesini sıfırdan yeniden stillemek gerekir. DevTools'ta uzun sıfırlama kuralları üretir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Normalize.css</strong></td>
+                        <td>Yararlı varsayılanları korur, yalnızca tarayıcılar arası tutarsızlıkları ve bilinen hataları eşitler.</td>
+                        <td>Semantik HTML daha az eforla düzgün görünür; ancak günümüz modern tarayıcıları zaten çok tutarlı olduğu için eski IE/Edge düzeltmeleri gereksiz yük oluşturabilir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Modern Minimal Reset</strong><br>(ör. Josh Comeau / Andy Bell)</td>
+                        <td>Yalnızca modern geliştirmede gerçekten iş kolaylaştıran ~25 satırlık akıllı varsayılanları ayarlar.</td>
+                        <td>Sıfır dış bağımlılık, temiz DevTools çıktısı, <code>box-sizing: border-box</code> ve duyarlı medya için ideal başlangıç.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                Eski <code>* { margin: 0; padding: 0; }</code> sıfırlaması tüm form ve liste boşluklarını körlemesine yok eder.
+                Modern projelerde aşağıdaki kısa, akıllı reset şablonu tüm temel tutarsızlıkları giderir:
+            </p>
+            <pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}</code></pre>
+        </section>
+
+        <section id="mimari-yaklasimlar">
+            <h2>2. Ölçeklenebilir CSS Mimarileri: BEM, Utility-First (Tailwind) ve CSS Modules</h2>
+            <p>
+                CSS'in global kapsama (global scope) sahip olması küçük sayfalarda pratik, büyük ekiplerde ise tehlikelidir:
+                bir sayfada değiştirilen <code>.title</code> kuralı bambaşka bir ekranı bozabilir. Modern ekipler bu sorunu
+                çözmek için belirli bir adlandırma disiplini veya araç destekli izolasyon benimser:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yaklaşım</th>
+                        <th>Örnek Sözdizimi</th>
+                        <th>Güçlü Yönü</th>
+                        <th>Zayıf Yönü / Trade-off</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BEM (Block–Element–Modifier)</strong></td>
+                        <td><code>.card</code>, <code>.card__title</code>, <code>.card--featured</code></td>
+                        <td>Düz (tek sınıf) özgüllük, çakışmasız adlandırma, saf CSS ile sıfır derleme aracı bağımlılığı.</td>
+                        <td>Sınıf adları uzayabilir; iyi adlandırma disiplini gerektirir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSS Modules / Scoped CSS</strong></td>
+                        <td><code>styles.cardTitle</code> (derlemede <code>Card_cardTitle__x9k2</code> olur)</td>
+                        <td>Bileşen bazlı otomatik izolasyon (React, Vite, Next.js, Vue, Svelte, Astro).</td>
+                        <td>Derleme aracı (bundler) gerektirir; bileşenler arası ortak stil paylaşımı ayrıca kurgulanmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Utility-First (Tailwind CSS)</strong></td>
+                        <td><code>class="flex items-center gap-4 p-4 rounded-lg"</code></td>
+                        <td>Hızlı prototipleme, tasarım token tutarlılığı, kullanılmayan CSS'in otomatik elenmesi (küçük üretim paketi).</td>
+                        <td>HTML sınıf listeleri uzayabilir; bileşen soyutlaması (React/Vue bileşeni) olmadan tekrar oluşur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CUBE CSS + <code>@layer</code></strong></td>
+                        <td><code>@layer reset, base, layout, components, utilities;</code></td>
+                        <td>CSS'in doğal Cascade gücünü kucaklar; özgüllük savaşlarını dil seviyesinde çözer.</td>
+                        <td>Ekibin Cascade ve katman sırasını iyi anlamasını gerektirir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* BEM yaklaşımı: semantik sınıf adı + düz (0,1,0) özgüllük */
+.plan-card { padding: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
+.plan-card--featured { border-color: #2563eb; }
+.plan-card__title { margin: 0; font-size: 1.05rem; }
+
+/* CSS Modules (PlanCard.module.css -> React içinde import styles from './PlanCard.module.css') */
+.card { padding: 16px; border: 1px solid #cbd5e1; }
+.title { margin: 0; font-size: 1.05rem; }
+
+/* Utility-First (Tailwind HTML örneği) */
+&lt;article class="bg-white border border-blue-600 rounded-lg p-4 flex flex-col gap-2 shadow"&gt;
+  &lt;h4 class="text-base font-bold text-slate-900"&gt;Pro Plan&lt;/h4&gt;
+&lt;/article&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Aynı Kart Bileşeni — BEM vs Utility-First</h3>
+                <p style="margin-top:0; font-size:0.9rem;">
+                    İki kart da görsel olarak aynı sonucu üretir; soldaki kart <strong>BEM</strong> sınıflarıyla
+                    (<code>.plan-card</code>, <code>.plan-card--featured</code>, <code>.plan-card__title</code>),
+                    sağdaki kart ise tek amaçlı <strong>utility</strong> sınıflarıyla (<code>.u-bg-white .u-p-4 .u-flex-col ...</code>) oluşturulmuştur:
+                </p>
+                <div class="arch-grid">
+                    <article class="plan-card plan-card--featured">
+                        <span class="plan-card__badge">BEM Yaklaşımı</span>
+                        <h4 class="plan-card__title">Profesyonel Plan</h4>
+                        <p class="plan-card__price">₺499 / ay</p>
+                        <p style="margin:0; font-size:0.86rem; color:#475569;">HTML temiz kalır; stiller <code>.plan-card__*</code> kurallarında toplanır.</p>
+                    </article>
+
+                    <article class="u-bg-white u-border-blue u-rounded-md u-p-4 u-flex-col u-gap-2 u-shadow-blue">
+                        <span class="u-badge-teal">Utility-First</span>
+                        <h4 class="u-title">Profesyonel Plan</h4>
+                        <p class="u-price-teal">₺499 / ay</p>
+                        <p style="margin:0; font-size:0.86rem; color:#475569;">Yeni CSS dosyası açmadan atomik sınıfları birleştirerek hızlıca kurulur.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="layer-ve-dosya-yapisi">
+            <h2>3. <code>@layer</code> Tabanlı Mimari ve Dosya Organizasyonu</h2>
+            <p>
+                <strong>CSS Cascade Layers (<code>@layer</code>)</strong>, büyük projelerde özgüllük (specificity) savaşlarını
+                ve <code>!important</code> bağımlılığını kökten çözer. Katmanların dosya başında ilan edilme sırası, içlerindeki
+                seçicilerin özgüllüğünden <strong>daha önceliklidir</strong>: sonraki katmandaki basit bir sınıf, önceki
+                katmandaki çok karmaşık bir seçiciyi rahatlıkla ezer.
+            </p>
+
+            <pre><code>/* 1) Katman sırasını ana CSS dosyasının EN ÜSTÜNDE ilan edin */
+@layer reset, tokens, base, layout, vendor, components, utilities;
+
+/* 2) Üçüncü parti kütüphaneleri kendi katmanına hapsedin */
+@import url("datepicker.css") layer(vendor);
+
+/* 3) components içindeki yüksek özgüllüklü kural bile utilities katmanına yenilir */
+@layer components {
+  div.card .btn-primary { background: #2563eb; }   /* Özgüllük (0,2,1) */
+}
+
+@layer utilities {
+  .u-bg-emerald { background: #059669; }           /* Özgüllük (0,1,0) -> KAZANIR! */
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>@layer</code> Önceliği Özgüllüğü (Specificity) Nasıl Yener?</h3>
+                <p style="margin-top:0; font-size:0.9rem;">
+                    Bu sayfada <code>@layer demo-components, demo-utilities;</code> tanımlıdır. Soldaki buton
+                    <code>div.layer-demo-box .layer-demo-btn</code> kuralıyla <code>(0, 2, 1)</code> özgüllüğüne sahiptir.
+                    Sağdaki butona yalnızca <code>(0, 1, 0)</code> özgüllüğündeki <code>.u-bg-emerald</code> ve
+                    <code>.u-rounded-pill</code> sınıfları eklendi — katman sırası üstün olduğu için <code>!important</code> olmadan kazandı:
+                </p>
+                <div class="layer-demo-box">
+                    <button type="button" class="layer-demo-btn">Varsayılan (<code>demo-components</code>)</button>
+                    <button type="button" class="layer-demo-btn u-bg-emerald u-rounded-pill">Geçersiz Kılınmış (<code>demo-utilities</code> kazandı!)</button>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Kritik <code>@layer</code> Kuralı — Katmansız (Unlayered) Stiller Her Zaman Kazanır:</strong></p>
+                <p>
+                    Herhangi bir <code>@layer</code> bloğu dışına yazılan normal CSS kuralları, tüm katmanlardan daha yüksek
+                    önceliğe sahiptir. Bu sayede eski bir projeyi aşamalı olarak <code>@layer</code>'a taşıyabilirsiniz; ancak
+                    <code>!important</code> kullanıldığında katman önceliği <em>tersine döner</em> (erken katmandaki <code>!important</code> kazanır).
+                    <strong>Tarayıcı Desteği:</strong> <code>@layer</code> tüm modern tarayıcılarda desteklenir (Chrome/Edge 99+, Firefox 97+, Safari 15.4+).
+                </p>
+            </div>
+
+            <h3>Dosya Organizasyonu: ITCSS / 7-1 vs Bileşen Odaklı Yapı</h3>
+            <p>
+                Projenizin teknolojisine göre iki ana klasör organizasyonundan birini seçin:
+            </p>
+            <pre><code># 1) Klasik Çok Sayfalı / Saf CSS Projesi (ITCSS / 7-1 esinli)
+styles/
+├── main.css              # @layer sırası ve @import giriş noktası
+├── 01-reset.css          # Modern minimal reset
+├── 02-tokens.css         # :root CSS değişkenleri (renk, tipografi, boşluk)
+├── 03-base.css           # body, h1-h6, a, table varsayılanları
+├── 04-layout.css         # .container, .grid, .stack düzen yardımcıları
+├── components/           # button.css, card.css, modal.css
+└── 05-utilities.css      # .sr-only, tek amaçlı yardımcı sınıflar
+
+# 2) Modern Bileşen Çerçevesi (React / Vue / Svelte / Next.js)
+src/
+├── styles/
+│   ├── tokens.css        # Global tasarım tokenları
+│   └── reset.css
+└── components/
+    └── Button/
+        ├── Button.tsx
+        └── Button.module.css   # Stil, bileşenin hemen yanında yaşar (colocation)</code></pre>
+        </section>
+
+        <section id="performans">
+            <h2>4. Performans: Render Pipeline, Kritik CSS ve Seçici Maliyeti Efsanesi</h2>
+            <p>
+                Tarayıcı bir sayfayı ekrana çizerken şu işlem hattını (<strong>Render Pipeline</strong>) izler:
+                <strong>Style &rarr; Layout (Reflow) &rarr; Paint (Repaint) &rarr; Composite (GPU)</strong>.
+                Bir CSS değişikliği bu zincirde ne kadar erken bir aşamayı tetiklerse maliyeti o kadar artar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aşama</th>
+                        <th>Tetikleyen Özellik Örnekleri</th>
+                        <th>Performans Maliyeti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Layout (Reflow)</strong></td>
+                        <td><code>width</code>, <code>height</code>, <code>top/left</code>, <code>margin</code>, <code>font-size</code></td>
+                        <td><strong>En Yüksek</strong> — Tüm etkilenen öğelerin geometrisi yeniden hesaplanır, ardından Paint ve Composite de çalışır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paint (Repaint)</strong></td>
+                        <td><code>color</code>, <code>background-color</code>, <code>box-shadow</code>, <code>border-color</code></td>
+                        <td><strong>Orta</strong> — Geometri değişmez, pikseller yeniden boyanır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Composite (GPU)</strong></td>
+                        <td><code>transform</code>, <code>opacity</code>, <code>filter</code> (donanım hızlandırmalı)</td>
+                        <td><strong>En Düşük</strong> — Ana iş parçacığını (main thread) yormadan doğrudan GPU katmanında 60/120 FPS çalışır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Kritik CSS (Critical CSS) ve Render Engelleyici Kaynaklar</h3>
+            <p>
+                CSS varsayılan olarak <strong>render engelleyicidir (render-blocking)</strong>: tarayıcı <code>&lt;head&gt;</code>
+                içindeki tüm harici stil dosyalarını indirip ayrıştırmadan (CSSOM oluşturmadan) ilk kareyi çizmez.
+                <strong>Kritik CSS</strong> tekniğinde, kullanıcının ekranında ilk açılışta görünen üst bölümün
+                (<em>above-the-fold</em>) minimum stilleri HTML içinde <code>&lt;style&gt;</code> olarak satır içi (inline) verilir;
+                kalan stil dosyası ise engellemeden yüklenir. Ayrıca CSS içinde <code>@import</code> zincirleri kullanmak ağ
+                isteklerini sıraya soktuğu için İlk İçerikli Boyama (<strong>FCP</strong>) ve En Büyük İçerikli Boyama
+                (<strong>LCP</strong>) metriklerini ciddi biçimde yavaşlatır.
+            </p>
+
+            <h3>Seçici Maliyeti Efsanesi (Selector Performance Myth)</h3>
+            <p>
+                Eski performans rehberlerinde <em>"tarayıcılar seçicileri sağdan sola okur, bu yüzden <code>.nav ul li a</code>
+                yerine tek sınıf yazmazsanız siteniz yavaşlar"</em> iddiası sıkça tekrarlanır. Gerçek şudur: modern tarayıcı
+                motorları (Blink, Gecko, WebKit) <strong>Bloom filtreleri</strong> ve stil paylaşım önbellekleri kullanır;
+                seçici eşleştirme çoğu sayfada 1 milisaniyenin bile altındadır. Gerçek CSS performans darboğazları şunlardır:
+            </p>
+            <ul>
+                <li><strong>Aşırı büyük DOM ağacı</strong> (binlerce gereksiz düğüm) ve sık <strong>Layout Thrashing</strong> (JS içinde peş peşe layout okuyup yazmak).</li>
+                <li><strong>Devasa ve kullanılmayan CSS paketleri</strong> (ağ indirme ve ayrıştırma süresi).</li>
+                <li><strong><code>@import</code> zincirleri</strong> ve optimize edilmemiş web fontları.</li>
+                <li><strong>Layout tetikleyen animasyonlar</strong> (<code>width</code>/<code>top</code> yerine <code>transform</code> kullanmamak).</li>
+            </ul>
+            <p>
+                Yine de kısa ve düz seçiciler (ör. <code>.nav-link</code>) performans için değil, <strong>düşük özgüllük ve
+                bakım kolaylığı</strong> için hâlâ en iyi pratiktir.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Hızlı ve Akıcı CSS İçin 4 Altın Kural:</strong></p>
+                <ol style="margin-bottom:0;">
+                    <li><strong><code>content-visibility: auto;</code></strong> uzun sayfalarda ekran dışındaki bölümlerin düzen ve boyama işini erteleyerek ilk yüklemeyi hızlandırır (<code>contain-intrinsic-size</code> ile kaydırma çubuğu zıplamasını önleyin).</li>
+                    <li>Animasyonlarda yalnızca <strong><code>transform</code></strong> ve <strong><code>opacity</code></strong> (Composite aşaması) kullanın.</li>
+                    <li>Görsellerde <code>aspect-ratio</code> veya HTML <code>width</code>/<code>height</code> belirterek <strong>CLS (Cumulative Layout Shift)</strong> skorunu sıfırlayın.</li>
+                    <li><code>will-change: transform;</code> özelliğini her öğeye değil, yalnızca yoğun canlandırılan tekil öğelere geçici olarak verin (aşırı kullanımı GPU belleğini tüketir).</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="linting-stylelint">
+            <h2>5. Kod Kalitesi ve Linting: Stylelint ile Standartları Otomatikleştirme</h2>
+            <p>
+                Büyük kod tabanlarında mimari kuralları yalnızca ekip içi sözlü anlaşmalarla korumak zordur.
+                <strong>Stylelint</strong>, CSS ve SCSS dosyalarınızdaki sözdizimi hatalarını, geçersiz özellikleri,
+                yinelenen seçicileri, aşırı derin iç içe geçmeyi ve <code>!important</code> suistimalini derleme veya
+                commit aşamasında otomatik olarak yakalar.
+            </p>
+
+            <pre><code>// .stylelintrc.json — Modern standart yapılandırma örneği
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "max-nesting-depth": 3,
+    "selector-max-id": 0,
+    "declaration-no-important": true,
+    "color-named": "never",
+    "custom-property-pattern": "^[a-z][a-z0-9-]*$"
+  }
+}</code></pre>
+
+            <ul>
+                <li><strong>Kod Biçimlendirme Ayrımı:</strong> Stylelint v15+ sürümünden itibaren biçimlendirme kuralları (boşluk, girinti, noktalı virgül) <strong>Prettier</strong>'e bırakılmıştır; Stylelint yalnızca kod kalitesi ve olası hatalara odaklanır.</li>
+                <li><strong>CI / Pre-Commit Entegrasyonu:</strong> <code>npx stylelint "**/*.css"</code> komutunu GitHub Actions'a veya <code>lint-staged</code> + Husky kancasına ekleyerek hatalı CSS'in ana dala girmesini engelleyebilirsiniz.</li>
+            </ul>
+        </section>
+
+        <section id="erisebilirlik-ve-hatalar">
+            <h2>6. Erişilebilirlik (a11y) ve Sık Yapılan Hatalar</h2>
+            <p>
+                İyi bir CSS mimarisi yalnızca geliştiriciler için değil, klavye, ekran okuyucu ve dokunmatik ekran kullanan
+                tüm ziyaretçiler için erişilebilir olmalıdır:
+            </p>
+            <ul>
+                <li><strong>Odak Halkasını Asla Silmeyin:</strong> <code>outline: none;</code> yazmak klavye kullanıcılarını kör eder. Yerine <code>:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }</code> kullanın.</li>
+                <li><strong>Dokunma Hedef Boyutu:</strong> Etkileşimli buton ve bağlantılar mobilde en az <strong>44&times;44px</strong> (WCAG 2.2 AA minimum 24&times;24px) tıklama alanına sahip olmalıdır.</li>
+                <li><strong>Kullanıcı Tercihlerine Saygı:</strong> <code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code> ve <code>forced-colors</code> (Windows Yüksek Kontrast modu) medya sorgularını destekleyin.</li>
+                <li><strong>Görsel Olarak Gizli, Ekran Okuyucuya Açık (<code>.sr-only</code>):</strong></li>
+            </ul>
+
+            <pre><code>.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Klavye Odağı (<code>:focus-visible</code>) ve Dokunma Hedefi Karşılaştırması</h3>
+                <p style="margin-top:0; font-size:0.9rem;">
+                    Klavyenizde <kbd>Tab</kbd> tuşuna basarak iki buton arasında geçiş yapın. Soldaki küçük butonda
+                    <code>outline: none</code> olduğu için odak tamamen görünmez; sağdaki buton ise <code>44×44px</code>
+                    minimum hedef boyutuna, net <code>:focus-visible</code> halkasına ve GPU dostu <code>transform</code> efektine sahiptir:
+                </p>
+                <div class="a11y-demo-grid">
+                    <div class="a11y-panel">
+                        <p style="margin:0 0 10px; font-size:0.86rem;"><strong>Kötü Pratik:</strong> Küçük hedef + <code>outline: none</code></p>
+                        <button type="button" class="btn-bad">Kaydet</button>
+                    </div>
+                    <div class="a11y-panel">
+                        <p style="margin:0 0 10px; font-size:0.86rem;"><strong>Doğru Pratik:</strong> <code>min-height: 44px</code> + <code>:focus-visible</code></p>
+                        <button type="button" class="btn-good">Değişiklikleri Kaydet</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>Kaçınılması Gereken 5 Anti-Pattern (Sık Yapılan Hatalar):</strong></p>
+                <ol style="margin-bottom:0;">
+                    <li>Sorunu kökünden çözmek yerine her yere <code>!important</code> veya <code>z-index: 99999</code> eklemek (yerine <code>@layer</code> ve kontrollü stacking context kullanın).</li>
+                    <li><code>outline: none</code> ile klavye odağını yok etmek.</li>
+                    <li>Sabit <code>px</code> font boyutları (<code>rem</code> yerine) ve sabit kart yükseklikleriyle metin büyütüldüğünde taşmaya yol açmak.</li>
+                    <li><code>transition: all</code> ve layout tetikleyen (<code>top</code>/<code>left</code>/<code>width</code>) animasyonlar yazmak.</li>
+                    <li>CSS içinde <code>@import</code> zincirleriyle kritik render yolunu yavaşlatmak.</li>
+                </ol>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="modern-css-features.html">&larr; Modül 22: Modern CSS Özellikleri</a>
+            <a href="index.html">Dizin &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

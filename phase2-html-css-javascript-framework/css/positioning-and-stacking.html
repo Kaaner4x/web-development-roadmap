@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Konumlandırma (Positioning), z-index ve Stacking Context Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; align-items: start; }
+
+        /* Demo 1: static / relative / absolute */
+        .flow-track {
+            display: flex;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 82px;
+            align-items: flex-start;
+        }
+        .flow-box {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #64748b;
+        }
+        .flow-box.is-relative {
+            position: relative;
+            top: 16px;
+            left: 10px;
+            background: #0284c7;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+        .pos-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .pos-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e11d48;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
+        }
+
+        /* Demo 2: sticky + fixed mini-viewport */
+        .sticky-scroll-box {
+            height: 175px;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            background: #1e40af;
+            color: #ffffff;
+            padding: 7px 14px;
+            font-weight: 700;
+            font-size: 0.86rem;
+        }
+        .sticky-header.alt { background: #0f766e; }
+        .sticky-content { padding: 10px 14px; font-size: 0.86rem; }
+        .sticky-content p { margin: 6px 0; }
+
+        .fixed-viewport-frame {
+            position: relative;
+            transform: translateZ(0);
+            height: 175px;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+        .fixed-viewport-scroll {
+            height: 100%;
+            overflow-y: auto;
+            padding: 44px 14px 14px;
+            box-sizing: border-box;
+            font-size: 0.85rem;
+        }
+        .fixed-sim-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+        .fixed-sim-fab {
+            position: fixed;
+            right: 12px;
+            bottom: 12px;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+        }
+
+        /* Demo 3: inset shorthand */
+        .inset-stage {
+            position: relative;
+            height: 140px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .inset-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .inset-frame {
+            position: relative;
+            height: 140px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            border: 1px solid #94a3b8;
+        }
+        .inset-inner {
+            position: absolute;
+            inset: 14px 20px;
+            background: #ffffff;
+            border: 2px solid #16a34a;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Demo 4: Stacking context z-index trap & isolation */
+        .sc-arena {
+            position: relative;
+            height: 165px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+            overflow: hidden;
+        }
+        .sc-parent-a {
+            position: relative;
+            z-index: 1;
+            background: #dbeafe;
+            border: 2px solid #2563eb;
+            border-radius: 6px;
+            padding: 8px 10px;
+            width: 72%;
+            font-size: 0.82rem;
+        }
+        .sc-child-high {
+            position: relative;
+            z-index: 9999;
+            margin-top: 8px;
+            background: #ef4444;
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            width: 115%;
+        }
+        .sc-parent-b {
+            position: absolute;
+            z-index: 2;
+            top: 56px;
+            right: 12px;
+            width: 54%;
+            background: #16a34a;
+            color: #ffffff;
+            border: 2px solid #14532d;
+            border-radius: 6px;
+            padding: 14px 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(20, 83, 45, 0.25);
+        }
+        .iso-card {
+            position: relative;
+            isolation: isolate;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 18px 16px;
+            overflow: hidden;
+        }
+        .iso-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 70px;
+            background: linear-gradient(135deg, #fde68a, #f59e0b);
+            z-index: -1;
+        }
+
+        /* Demo 5: Anchor Positioning (progressive enhancement with @supports) */
+        .anchor-fallback-note { font-size: 0.84rem; color: #475569; margin: 8px 0 0; }
+        .anchor-stage {
+            position: relative;
+            background: #ffffff;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 46px 16px 20px;
+            text-align: center;
+        }
+        .anchor-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 0;
+        }
+        .anchor-tip {
+            display: inline-block;
+            margin-left: 8px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+        @supports (anchor-name: --demo-btn) and (top: anchor(top)) {
+            .anchor-btn {
+                anchor-name: --demo-btn;
+            }
+            .anchor-tip {
+                position: absolute;
+                position-anchor: --demo-btn;
+                bottom: calc(anchor(top) + 8px);
+                left: anchor(center);
+                transform: translateX(-50%);
+                margin-left: 0;
+                white-space: nowrap;
+            }
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 13 / 23
+        </div>
+        <hgroup>
+            <h1>Konumlandırma (Positioning), <code>z-index</code> ve Stacking Context</h1>
+            <p>static, relative, absolute, fixed, sticky, inset Kısayolu, Containing Block Kuralları ve Yığınlama Bağlamı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="position-turleri">
+            <h2>1. Beş Temel <code>position</code> Değeri ve Akış Davranışı</h2>
+            <p>
+                CSS'te <code>position</code> özelliği bir öğenin <strong>Normal Akış (Normal Flow)</strong> içinde kalıp kalmayacağını,
+                <code>top</code> / <code>right</code> / <code>bottom</code> / <code>left</code> (veya <code>inset</code>) kaydırma
+                değerlerine nasıl tepki vereceğini ve hangi referans çerçevesine göre hizalanacağını belirler.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Değer</th>
+                        <th>Normal Akışta Kalır mı?</th>
+                        <th>Referans Çerçevesi (Containing Block)</th>
+                        <th><code>z-index</code> Çalışır mı?</th>
+                        <th>Tipik Kullanım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>static</code></td>
+                        <td>Evet (varsayılan)</td>
+                        <td><code>top/right/bottom/left</code> ve <code>inset</code> yok sayılır.</td>
+                        <td>Hayır (Flex/Grid çocuğu değilse)</td>
+                        <td>Standart akış öğeleri</td>
+                    </tr>
+                    <tr>
+                        <td><code>relative</code></td>
+                        <td>Evet (eski yeri boşluk olarak korunur)</td>
+                        <td>Kendi normal konumu</td>
+                        <td>Evet</td>
+                        <td>İçindeki <code>absolute</code> çocuklara referans çerçevesi olmak, mikro kaydırma</td>
+                    </tr>
+                    <tr>
+                        <td><code>absolute</code></td>
+                        <td><strong>Hayır</strong> (akıştan çıkar)</td>
+                        <td>En yakın <code>static</code> olmayan ata (veya <code>transform</code> vb. taşıyan ata); yoksa ilk içeren blok</td>
+                        <td>Evet</td>
+                        <td>Kart köşe rozetleri, açılır menüler (dropdown), görsel üstü etiketler</td>
+                    </tr>
+                    <tr>
+                        <td><code>fixed</code></td>
+                        <td><strong>Hayır</strong> (akıştan çıkar)</td>
+                        <td>Tarayıcı görünüm alanı (viewport) — <em>ata öğede <code>transform</code> vb. yoksa</em></td>
+                        <td>Evet (her zaman yeni stacking context açar)</td>
+                        <td>Sabit üst çubuk (navbar), modal karartma, "Yukarı Çık" butonu</td>
+                    </tr>
+                    <tr>
+                        <td><code>sticky</code></td>
+                        <td>Evet (eşiğe ulaşana kadar)</td>
+                        <td>En yakın kaydırılabilir kapsayıcı (en az bir <code>top</code>/<code>bottom</code>/<code>left</code>/<code>right</code> şarttır)</td>
+                        <td>Evet (her zaman yeni stacking context açar)</td>
+                        <td>Yapışkan bölüm/tablo başlıkları, kenar çubuğu (sidebar) içindekiler</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>static</code>, <code>relative</code> ve <code>absolute</code></h3>
+                <div class="demo-grid">
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>relative</code> Eski Yerini Korur:</strong></p>
+                        <div class="flow-track">
+                            <div class="flow-box">static 1</div>
+                            <div class="flow-box is-relative">relative<br>top:16px</div>
+                            <div class="flow-box">static 3</div>
+                        </div>
+                        <p style="margin:8px 0 0; font-size:0.83rem; color:#475569;">
+                            Mavi kutu aşağı ve sağa kaydırıldı ancak <code>static 3</code> onun eski boşluğuna kaymadı.
+                        </p>
+                    </div>
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>relative</code> Ebeveyn + <code>absolute</code> Rozet:</strong></p>
+                        <div class="pos-card">
+                            <span class="pos-badge">YENİ</span>
+                            <strong>Ürün Kartı</strong>
+                            <p style="margin:6px 0 0; font-size:0.86rem;">
+                                Karta <code>position: relative</code>, rozete <code>position: absolute; top: -10px; right: -10px;</code> verilmiştir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>position: sticky</code> ve Mini Görünüm Alanında <code>position: fixed</code></h3>
+                <div class="demo-grid">
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>position: sticky; top: 0;</code> (Aşağı Kaydırın):</strong></p>
+                        <div class="sticky-scroll-box">
+                            <section>
+                                <div class="sticky-header">Bölüm A — Yapışkan Başlık</div>
+                                <div class="sticky-content">
+                                    <p>1. Satır — Kaydırdıkça mavi başlık üst kenara yapışır.</p>
+                                    <p>2. Satır — Bölüm A bitene kadar yukarıda kalır.</p>
+                                    <p>3. Satır — Sonraki bölüm geldiğinde yerini ona bırakır.</p>
+                                </div>
+                            </section>
+                            <section>
+                                <div class="sticky-header alt">Bölüm B — İkinci Yapışkan Başlık</div>
+                                <div class="sticky-content">
+                                    <p>4. Satır — Yeşil başlık kendi kapsayıcısı boyunca yapışır.</p>
+                                    <p>5. Satır — Normal akışta yer kapladığı için metni örtmez.</p>
+                                    <p>6. Satır — Tablo başlıkları için idealdir.</p>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>position: fixed</code> Davranışı (İçeriği Kaydırın):</strong></p>
+                        <div class="fixed-viewport-frame">
+                            <div class="fixed-sim-bar">Sabit Üst Çubuk (position: fixed)</div>
+                            <div class="fixed-viewport-scroll">
+                                <p style="margin-top:0;">Üstteki koyu çubuk ve sağ alttaki mavi buton <code>position: fixed</code> ile sabitlenmiştir.</p>
+                                <p>İçeriği aşağı kaydırdığınızda sabit öğeler hareket etmez; metin onların altından kayar.</p>
+                                <p>Not: Bu kutuda dış çerçeveye <code>transform: translateZ(0)</code> verildiği için <code>fixed</code> öğeler tüm sayfa yerine bu kutuya kilitlendi (Bölüm 3'te detaylandırıldı).</p>
+                                <p style="margin-bottom:0;">Son satır — Sabit çubuk hâlâ yerinde.</p>
+                            </div>
+                            <div class="fixed-sim-fab">↑ Yukarı</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="inset-kisayolu">
+            <h2>2. Konumlandırma Ofsetleri ve Modern <code>inset</code> Kısayolu</h2>
+            <p>
+                Konumlandırılmış (<code>position !== static</code>) bir öğeyi kenarlardan itmek için fiziksel
+                (<code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>) veya yazı yönüne duyarlı mantıksal
+                (<code>inset-block-start</code>, <code>inset-inline-end</code> vb.) özellikler kullanılır.
+                <strong><code>inset</code></strong> kısayolu, tıpkı <code>margin</code> ve <code>padding</code> gibi 1 ila 4 değer alarak
+                dört kenarı tek satırda tanımlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yazım</th>
+                        <th>Eşdeğeri</th>
+                        <th>Kullanım Amacı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>inset: 0;</code></td>
+                        <td><code>top: 0; right: 0; bottom: 0; left: 0;</code></td>
+                        <td>Ebeveyni tam kaplayan karartma (overlay) veya arka plan katmanı</td>
+                    </tr>
+                    <tr>
+                        <td><code>inset: 12px 20px;</code></td>
+                        <td><code>top/bottom: 12px; left/right: 20px;</code></td>
+                        <td>Kapsayıcı içinde eşit dikey ve yatay iç çerçeve</td>
+                    </tr>
+                    <tr>
+                        <td><code>inset: 0 0 auto 0;</code></td>
+                        <td><code>top: 0; right: 0; bottom: auto; left: 0;</code></td>
+                        <td>Yalnızca üst kenara yapışan tam genişlikte şerit</td>
+                    </tr>
+                    <tr>
+                        <td><code>inset-inline-end: 12px;</code></td>
+                        <td>LTR'de <code>right: 12px</code>, RTL'de <code>left: 12px</code></td>
+                        <td>Çok dilli (Arapça/İbranice destekli) arayüzlerde rozet ve kapatma butonu</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tam ekran modal arka planı */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(15 23 42 / 0.6);
+}
+
+/* absolute öğeyi ekstra transform olmadan ortalama */
+.modal-kutu {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 480px);
+  height: fit-content;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>inset: 0</code> Overlay ve <code>inset: 14px 20px</code> İç Çerçeve</h3>
+                <div class="demo-grid">
+                    <div class="inset-stage">
+                        <div class="inset-overlay">
+                            <code>position: absolute; inset: 0;</code><br>Tüm kapsayıcıyı tek satırda kaplar.
+                        </div>
+                    </div>
+                    <div class="inset-frame">
+                        <div class="inset-inner">
+                            <div><code>inset: 14px 20px;</code> — Üst/alt 14px, sağ/sol 20px boşluk bırakarak gerilir.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (<code>inset</code>):</strong> <code>inset</code>, <code>inset-block</code> ve <code>inset-inline</code> özellikleri tüm modern tarayıcılarda (Chrome/Edge 87+, Firefox 66+, Safari 14.1+) eksiksiz desteklenir.</p>
+            </div>
+        </section>
+
+        <section id="containing-block">
+            <h2>3. İçeren Blok (Containing Block) Kuralları</h2>
+            <p>
+                Bir öğenin <code>top: 20%</code> veya <code>width: 50%</code> gibi yüzdesel değerleri ve <code>absolute</code>/<code>fixed</code>
+                koordinatları her zaman <strong>İçeren Blok (Containing Block)</strong> adı verilen referans kutusuna göre hesaplanır.
+                Geliştiricilerin konumlandırmada en sık şaşırdığı hatalar, Containing Block'un sanıldığından farklı bir ata öğeye bağlanmasından kaynaklanır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Öğenin <code>position</code> Değeri</th>
+                        <th>İçeren Blok (Containing Block) Nasıl Belirlenir?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>static</code>, <code>relative</code>, <code>sticky</code></td>
+                        <td>En yakın blok kapsayıcı (block container) atanın <strong>içerik kutusu (content box)</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>absolute</code></td>
+                        <td>En yakın <code>position</code> değeri <code>static</code> olmayan atanın <strong>dolgu kutusu (padding box)</strong>. Böyle bir ata yoksa <strong>İlk İçeren Blok (Initial Containing Block)</strong> kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>fixed</code></td>
+                        <td>Normalde tarayıcı görünüm alanı (<strong>viewport</strong>). <strong>Kritik İstisna:</strong> Aşağıdaki özelliklerden birini taşıyan herhangi bir ata varsa, <code>fixed</code> öğe artık viewport'a değil <em>o ataya</em> göre konumlanır!</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong><code>position: fixed</code> ve <code>absolute</code> İçin Yeni İçeren Blok Oluşturan Özellikler:</strong></p>
+                <p>
+                    Bir ata öğede <code>transform</code> (ör. <code>translateY(0)</code>), <code>perspective</code>, <code>filter</code>,
+                    <code>backdrop-filter</code>, <code>contain: layout / paint</code> veya <code>will-change: transform</code> tanımlıysa,
+                    bu ata hem <code>absolute</code> hem de <strong><code>fixed</code></strong> torunları için yeni Containing Block haline gelir.
+                    Sayfa animasyonu için <code>main { transform: translateX(0); }</code> bıraktığınızda içindeki modalın ekran yerine <code>main</code> içine sıkışmasının sebebi budur!
+                </p>
+            </div>
+
+            <pre><code>/* DİKKAT: .kart'ta transform olduğu için içindeki .modal viewport'a değil .kart'a sabitlenir! */
+.kart {
+  transform: translateY(-2px); /* Yeni containing block oluşturur */
+}
+.kart .modal {
+  position: fixed; /* Beklenen: ekranı kapla | Gerçek: sadece .kart'ı kaplar */
+  inset: 0;
+}
+
+/* Çözüm: Modal ve toast bileşenlerini DOM'da &lt;body&gt; altına (Portal / &lt;dialog&gt;) taşıyın. */</code></pre>
+        </section>
+
+        <section id="stacking-context">
+            <h2>4. <code>z-index</code> ve Yığınlama Bağlamı (Stacking Context)</h2>
+            <p>
+                Tarayıcı, öğeleri ekranın derinlik (Z) ekseninde belirli bir boyama sırasıyla çizer. <code>z-index</code> bu sırayı
+                değiştirir; ancak altın kural şudur: <strong><code>z-index</code> küresel değildir, yalnızca kendi Yığınlama Bağlamı
+                (Stacking Context) içinde karşılaştırılır.</strong>
+            </p>
+            <p>
+                Bir Stacking Context'i kapalı bir klasör gibi düşünebilirsiniz: Klasör A'nın sırası <code>1</code>, Klasör B'nin sırası
+                <code>2</code> ise; Klasör A'nın içindeki bir dosyanın numarası <code>999999</code> olsa bile Klasör B'nin üstüne çıkamaz.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yeni Stacking Context Oluşturan Kural</th>
+                        <th>Notlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kök öğe (<code>&lt;html&gt;</code>)</td>
+                        <td>Sayfanın ana yığınlama bağlamıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>position: relative / absolute</code> + sayısal <code>z-index</code></td>
+                        <td><code>z-index: auto</code> yeni bağlam oluşturmaz; <code>0</code> veya başka bir tam sayı oluşturur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>position: fixed</code> veya <code>position: sticky</code></td>
+                        <td><code>z-index: auto</code> olsa bile modern tarayıcılarda <strong>her zaman</strong> yeni bağlam açar.</td>
+                    </tr>
+                    <tr>
+                        <td>Flex / Grid çocuğu + sayısal <code>z-index</code></td>
+                        <td><code>position: relative</code> yazmadan bile <code>z-index</code> çalışır ve yeni bağlam oluşturur!</td>
+                    </tr>
+                    <tr>
+                        <td><code>opacity</code> değeri <code>1</code>'den küçük (ör. <code>0.99</code>)</td>
+                        <td>Fade-in animasyonları sırasında beklenmedik katman kaymalarına neden olabilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>transform</code>, <code>filter</code>, <code>backdrop-filter</code>, <code>clip-path</code>, <code>mask</code>, <code>perspective</code></td>
+                        <td><code>none</code> dışındaki herhangi bir değer yeni bağlam oluşturur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>isolation: isolate;</code></td>
+                        <td><strong>En temiz yöntem!</strong> Konumlandırma, opaklık veya transform yan etkisi olmadan bilinçli yeni bağlam açar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>z-index: 9999</code> Tuzağı vs <code>isolation: isolate</code></h3>
+                <div class="demo-grid">
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong>Tuzak: <code>z-index: 9999</code> Neden Altta Kaldı?</strong></p>
+                        <div class="sc-arena">
+                            <div class="sc-parent-a">
+                                <strong>Kapsayıcı A</strong> (<code>z-index: 1</code>)
+                                <div class="sc-child-high">Çocuk A1 (<code>z-index: 9999</code>) — B'nin altında!</div>
+                            </div>
+                            <div class="sc-parent-b">Kapsayıcı B (<code>z-index: 2</code>) — Üstte kazanır!</div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong>Çözüm: <code>isolation: isolate</code> ile Güvenli <code>z-index: -1</code></strong></p>
+                        <div class="iso-card">
+                            <strong>İzole Edilmiş Kart</strong>
+                            <p style="margin:6px 0 0; font-size:0.85rem;">
+                                Soldaki sarı şerit <code>::before</code> ile <code>z-index: -1</code> taşır. Kartta <code>isolation: isolate</code>
+                                olduğu için şerit metnin arkasında ama kartın beyaz arka planının <strong>önünde</strong> güvenle kalır!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <pre><code>/* Disiplinli z-index ölçeği: rastgele 99999 yerine CSS değişkenleri kullanın */
+:root {
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+.bileşen-kapsayici {
+  isolation: isolate; /* Bileşen içindeki z-index'leri dış dünyadan yalıtır */
+}</code></pre>
+        </section>
+
+        <section id="anchor-positioning">
+            <h2>5. CSS Anchor Positioning (Çapa Konumlandırma) — Kısa Bakış</h2>
+            <p>
+                Geleneksel CSS'te bir açılır menüyü (popover) veya ipucunu (tooltip) başka bir öğeye göre konumlandırmak için ikisinin
+                ortak bir <code>position: relative</code> ebeveyn içinde olması ya da JavaScript (Floating UI / Popper.js) ile koordinat
+                hesaplanması gerekirdi. Modern <strong>CSS Anchor Positioning</strong> belirtimi, DOM'da farklı yerlerde duran bir öğeyi
+                <code>anchor-name</code> ve <code>anchor()</code> fonksiyonuyla saf CSS kullanarak başka bir öğeye bağlamanızı sağlar.
+            </p>
+
+            <pre><code>@supports (anchor-name: --menu-btn) and (top: anchor(top)) {
+  .tetikleyici {
+    anchor-name: --menu-btn;
+  }
+  .ipucu {
+    position: absolute;
+    position-anchor: --menu-btn;
+    bottom: calc(anchor(top) + 8px);
+    left: anchor(center);
+    transform: translateX(-50%);
+  }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: <code>@supports</code> Korumalı Anchor Positioning</h3>
+                <div class="anchor-stage">
+                    <button type="button" class="anchor-btn">Çapa Butonu (--demo-btn)</button>
+                    <span class="anchor-tip">Saf CSS ile üstte sabitlendi</span>
+                    <p class="anchor-fallback-note">
+                        Destekleyen tarayıcılarda koyu etiket butonun tam üstüne yerleşir; desteklemeyen tarayıcılarda <code>@supports</code>
+                        sayesinde bozulmadan yan yana görünür.
+                    </p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Güncel Tarayıcı Desteği ve Derinlemesine Rehber:</strong></p>
+                <p>
+                    CSS Anchor Positioning, Chrome/Edge 125+ ve Safari 26+ sürümlerinde desteklenmektedir; Firefox tarafında destek
+                    henüz tüm sürümlere yaygınlaşmadığından üretimde mutlaka <code>@supports</code> ile aşamalı geliştirme (progressive enhancement)
+                    uygulayın. <code>position-try-fallbacks</code> ve tam kullanım örnekleri için
+                    <a href="modern-css-features.html">Modern CSS Özellikleri (modern-css-features.html)</a> rehberine göz atın.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Performans, Erişilebilirlik ve Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>Sayfa Düzeni (Layout) İçin <code>position: absolute</code> Kullanmak:</strong></p>
+                <p>
+                    Tüm sayfayı <code>position: absolute; top: 240px; left: 120px;</code> ile yerleştirmek ekran boyutu değiştiğinde
+                    veya kullanıcı yazı tipini büyüttüğünde öğelerin üst üste binmesine yol açar. Sayfa düzeni için her zaman
+                    <strong>Flexbox</strong> ve <strong>CSS Grid</strong> kullanın; <code>position</code> yalnızca akış dışı katmanlar
+                    (rozet, modal, yapışkan başlık, tooltip) içindir.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>position: sticky</code> Çalışmıyorsa 3 Kontrol:</strong> (1) <code>top</code> / <code>bottom</code> eşik değeri verilmiş mi? (2) Üst atalardan birinde <code>overflow: hidden</code> veya <code>overflow: auto</code> var mı? (Varsa <code>overflow: clip</code> yapın.) (3) Sticky öğe bir Flex/Grid çocuğuysa varsayılan <code>align-items: stretch</code> nedeniyle yüksekliği kapsayıcıyla aynı olabilir — <code>align-self: flex-start;</code> ekleyin.</li>
+                <li><strong>Animasyonlarda <code>top</code>/<code>left</code> Yerine <code>transform</code> Kullanın:</strong> <code>top</code> ve <code>left</code> değerlerini animasyonla değiştirmek her karede tarayıcıyı <em>Layout (Reflow)</em> hesaplamaya zorlar. Hareket animasyonlarında daima GPU hızlandırmalı <code>transform: translate()</code> tercih edin.</li>
+                <li><strong>Sabit (<code>fixed</code>) Üst Çubuk ve Klavye Erişilebilirliği:</strong> Sabit bir üst çubuk (ör. <code>64px</code>) sayfa içi <code>#bolum</code> bağlantılarına atlandığında veya klavye (<kbd>Tab</kbd>) ile odaklanıldığında hedef öğeyi örtebilir. Kök öğeye <code>html { scroll-padding-top: 80px; }</code> eklemek bu sorunu çözer.</li>
+                <li><strong><code>z-index</code> Silahlanma Yarışı:</strong> Sorunu çözmek için <code>z-index: 999999</code> yazmak uzun vadede tüm projeyi yönetilemez kılar. Tarayıcı DevTools'ta hangi atanın yeni Stacking Context oluşturduğunu kontrol edin ve merkezi CSS değişkenleri + <code>isolation: isolate</code> kullanın.</li>
+                <li><strong>Modallarda Arka Plan Odağını Kilitlemek:</strong> Görsel olarak <code>position: fixed; inset: 0;</code> ile ekranı kaplamak klavye odağının arka plandaki linklere kaçmasını tek başına engellemez; mümkünse yerel HTML <code>&lt;dialog&gt;</code> öğesini (<code>showModal()</code>) kullanın (tarayıcının <em>top layer</em> katmanında <code>z-index</code> derdi olmadan açılır!).</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="display-and-flow.html">&larr; Modül 12: Normal Akış, Display &amp; Overflow</a>
+            <a href="index.html">Dizin</a>
+            <a href="flexbox.html">Modül 14: Flexbox &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

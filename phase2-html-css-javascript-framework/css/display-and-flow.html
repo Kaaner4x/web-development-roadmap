@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Normal Akış, Display Modları ve Taşma (Overflow) Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        /* Demo 1: block / inline / inline-block */
+        .disp-block { display: block; background: #dbeafe; border: 1px solid #3b82f6; padding: 8px 12px; margin-bottom: 8px; border-radius: 4px; }
+        .disp-inline { display: inline; background: #dcfce7; border: 1px solid #16a34a; padding: 4px 8px; border-radius: 4px; }
+        .disp-ib { display: inline-block; width: 160px; background: #fef3c7; border: 1px solid #d97706; padding: 8px 12px; margin: 4px 4px 4px 0; border-radius: 4px; text-align: center; }
+
+        /* Demo 2: BFC & flow-root */
+        .bfc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+        .bfc-col { padding-bottom: 26px; }
+        .bfc-parent-broken {
+            display: block;
+            background: #fee2e2;
+            border: 2px dashed #ef4444;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .bfc-parent-fixed {
+            display: flow-root;
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .bfc-float-box {
+            float: left;
+            width: 82px;
+            height: 76px;
+            margin-right: 12px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        /* Demo 3: Editorial float & clear */
+        .editorial-card {
+            display: flow-root;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 0.9rem;
+        }
+        .editorial-thumb {
+            float: left;
+            width: 96px;
+            height: 72px;
+            margin: 0 14px 8px 0;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .editorial-cleared {
+            clear: both;
+            margin: 10px 0 0;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.86rem;
+        }
+
+        /* Demo 4: overflow comparison */
+        .overflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+        .ov-box { height: 92px; background: #ffffff; border: 2px solid #94a3b8; border-radius: 6px; padding: 10px; font-size: 0.84rem; }
+
+        /* Demo 5: text-overflow & line-clamp */
+        .trunc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .trunc-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px;
+            min-width: 0;
+        }
+        .trunc-ellipsis {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+        }
+        .trunc-clip {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: clip;
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+        }
+        .trunc-clamp {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 12 / 23
+        </div>
+        <hgroup>
+            <h1>Normal Akış (Normal Flow), Display Modları ve Overflow</h1>
+            <p>İki Anahtar Sözcüklü display, BFC ve flow-root, Tarihsel float/clear, visually-hidden (sr-only), overflow Modları ve text-overflow</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="display-modlari">
+            <h2>1. Normal Akış ve İki Anahtar Sözcüklü <code>display</code> Modeli</h2>
+            <p>
+                Hiçbir özel düzen kuralı (Flexbox, Grid, Position, Float) uygulanmadığında tarayıcı öğeleri <strong>Normal Akış (Normal Flow)</strong>
+                içinde yerleştirir: blok (block) kutular yukarıdan aşağıya, satır içi (inline) kutular satır boyunca akar.
+            </p>
+            <p>
+                Modern <strong>CSS Display Level 3</strong> belirtimi, <code>display</code> özelliğini iki ayrı sorumluluğa ayırır:
+                <strong>dış görünüm (outer display)</strong> — öğenin kardeşleriyle nasıl dizileceği — ve
+                <strong>iç görünüm (inner display)</strong> — öğenin kendi çocuklarını hangi düzen algoritmasıyla yerleştireceği.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Klasik (Tek Sözcük)</th>
+                        <th>Modern (İki Anahtar Sözcük)</th>
+                        <th>Dış Davranış (Outer)</th>
+                        <th>İç Düzen (Inner)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>block</code></td>
+                        <td><code>block flow</code></td>
+                        <td>Yeni satır başlatır, tam genişliği kaplar; <code>width</code>/<code>height</code> alır.</td>
+                        <td>Normal akış (<code>flow</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>inline</code></td>
+                        <td><code>inline flow</code></td>
+                        <td>Satır içinde akar; <code>width</code>/<code>height</code> ve dikey <code>margin</code> almaz.</td>
+                        <td>Normal akış (<code>flow</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>inline-block</code></td>
+                        <td><code>inline flow-root</code></td>
+                        <td>Satır içinde yan yana dizilir; tüm kutu modeli çalışır.</td>
+                        <td>Yeni BFC (<code>flow-root</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>flow-root</code></td>
+                        <td><code>block flow-root</code></td>
+                        <td>Yeni satır başlatır, blok kutu gibi davranır.</td>
+                        <td>Yeni BFC (<code>flow-root</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex</code> / <code>inline-flex</code></td>
+                        <td><code>block flex</code> / <code>inline flex</code></td>
+                        <td>Blok veya satır içi dış kutu.</td>
+                        <td>Flexbox (<code>flex</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>grid</code> / <code>inline-grid</code></td>
+                        <td><code>block grid</code> / <code>inline grid</code></td>
+                        <td>Blok veya satır içi dış kutu.</td>
+                        <td>CSS Grid (<code>grid</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>contents</code></td>
+                        <td><em>(Kutu oluşturmaz)</em></td>
+                        <td>Kendi kutusunu yok sayar; çocukları doğrudan üst Flex/Grid'e taşır.</td>
+                        <td>Üst kapsayıcı devralır</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (İki Anahtar Sözcüklü <code>display</code>):</strong></p>
+                <p>
+                    <code>display: block flow</code>, <code>inline flow-root</code>, <code>block flex</code> gibi iki sözcüklü yazım
+                    Chrome/Edge 115+, Firefox 70+ ve Safari 15+ sürümlerinde desteklenir. Çok eski tarayıcı uyumluluğu gerekiyorsa
+                    tek sözcüklü karşılıklar (<code>block</code>, <code>inline-block</code>, <code>flex</code>) birebir aynı sonucu verir.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>block</code>, <code>inline</code> ve <code>inline-block</code></h3>
+                <div class="disp-block"><code>display: block</code> (<code>block flow</code>) — Tüm satırı kaplar</div>
+                <p>
+                    <span class="disp-inline"><code>inline</code> 1</span>
+                    <span class="disp-inline"><code>inline</code> 2 (satır içinde yan yana akar)</span>
+                </p>
+                <div>
+                    <span class="disp-ib"><code>inline-block</code> 160px</span>
+                    <span class="disp-ib"><code>inline-block</code> 160px</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="bfc-ve-flow-root">
+            <h2>2. Block Formatting Context (BFC) ve <code>display: flow-root</code></h2>
+            <p>
+                <strong>Block Formatting Context (BFC / Blok Biçimlendirme Bağlamı)</strong>, içindeki öğelerin düzenini sayfanın geri kalanından
+                izole eden bağımsız bir mini düzen ortamıdır. Bir kapsayıcıda BFC oluşturmak üç kritik sorunu tek seferde çözer:
+            </p>
+            <ul>
+                <li><strong>İçindeki <code>float</code> öğeleri kapsar:</strong> Ebeveyn kutunun yüksekliğinin sıfıra çökmesini engeller.</li>
+                <li><strong>Dikey kenar boşluğu çökmesini (margin collapsing) durdurur:</strong> Ebeveyn ile ilk/son çocuk arasındaki margin dışarı taşmaz.</li>
+                <li><strong>Kardeş <code>float</code> öğelerle çakışmayı önler:</strong> BFC oluşturan bir blok, yanındaki <code>float</code> kutunun altına girmez.</li>
+            </ul>
+
+            <pre><code>/* Eski yöntem: overflow: hidden yan etki olarak gölgeleri ve sticky'yi bozabilir */
+.kapsayici-eski { overflow: hidden; }
+
+/* Modern, yan etkisiz standart: yeni BFC oluşturur */
+.kapsayici {
+  display: flow-root;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>display: block</code> vs <code>display: flow-root</code> (BFC)</h3>
+                <div class="bfc-grid">
+                    <div class="bfc-col">
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong>Normal <code>display: block</code> (BFC yok):</strong></p>
+                        <div class="bfc-parent-broken">
+                            <div class="bfc-float-box">float: left</div>
+                            <p style="margin:0; font-size:0.84rem;">Kısa metin — kırmızı kesikli ebeveyn kutu, mavi <code>float</code> öğeyi kapsayamadı ve taşma oluştu!</p>
+                        </div>
+                    </div>
+                    <div class="bfc-col">
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>display: flow-root</code> (BFC aktif):</strong></p>
+                        <div class="bfc-parent-fixed">
+                            <div class="bfc-float-box">float: left</div>
+                            <p style="margin:0; font-size:0.84rem;">Kısa metin — yeşil ebeveyn kutu yeni BFC oluşturduğu için mavi <code>float</code> öğeyi eksiksiz sardı.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="float-ve-temizleme">
+            <h2>3. <code>float</code> ve Temizleme (Clearing): Tarihsel Bağlam</h2>
+            <p>
+                Flexbox ve CSS Grid ortaya çıkmadan önce geliştiriciler çok sütunlu sayfa düzenleri kurmak için <code>float: left</code> / <code>right</code>
+                kullanmak zorundaydı. Bu yaklaşım ebeveyn yüksekliğinin çökmesine yol açtığı için <code>clear: both</code> ve ünlü
+                <strong>clearfix</strong> (<code>::after</code> sözde öğesi) hilesi icat edilmişti.
+            </p>
+            <p>
+                <strong>Günümüzde kural nettir:</strong> Sayfa düzeni ve kart ızgaraları için <code>float</code> <strong>kullanmayın</strong>
+                (Flexbox ve Grid kullanın). <code>float</code> artık yalnızca asıl tipografik amacı olan <em>metnin bir görsel veya alıntı kutusu etrafında akması</em> için kullanılır.
+            </p>
+
+            <pre><code>/* Tarihsel clearfix hilesi (eski kod tabanlarında sık görülür) */
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Modern eşdeğeri (tek satır, sözde öğe gerektirmez): */
+.makale-kapsayici {
+  display: flow-root;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Modern <code>float</code> (Metin Akışı) ve <code>clear: both</code></h3>
+                <div class="editorial-card">
+                    <div class="editorial-thumb">Görsel<br>float: left</div>
+                    <p style="margin:0;">
+                        Editoryal içeriklerde <code>float: left</code> hâlâ en doğal çözümdür: paragraf metni görselin sağından başlar ve görselin
+                        yüksekliği bittiğinde altından tam genişlikte akmaya devam eder. Kapsayıcı kart ise <code>display: flow-root</code> sayesinde temiz kalır.
+                    </p>
+                    <p class="editorial-cleared">
+                        Bu alt not <code>clear: both</code> taşıdığı için görsel ne kadar uzun olursa olsun her zaman onun altına iner.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gizleme-farklari">
+            <h2>4. Öğeleri Gizleme Stratejileri ve <code>visually-hidden</code> (<code>sr-only</code>) Kalıbı</h2>
+            <p>
+                Bir öğeyi ekrandan gizlemenin tek bir yolu yoktur; seçtiğiniz CSS kuralı düzen akışını, klavye odağını ve
+                <strong>ekran okuyucuların (screen readers)</strong> içeriği seslendirip seslendirmeyeceğini doğrudan belirler.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>CSS Yöntemi</th>
+                        <th>Sayfada Yer Kaplar mı?</th>
+                        <th>Ekran Okuyucu Okur mu?</th>
+                        <th>Etkileşim / Animasyon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>display: none;</code></td>
+                        <td>Hayır (düzen ağacından çıkar)</td>
+                        <td>Hayır</td>
+                        <td>Tıklanamaz; standart geçiş yok (modern <code>@starting-style</code> hariç).</td>
+                    </tr>
+                    <tr>
+                        <td><code>visibility: hidden;</code></td>
+                        <td><strong>Evet</strong> (boşluk kalır)</td>
+                        <td>Hayır</td>
+                        <td>Tıklanamaz; anlık değişir (alt öğe <code>visibility: visible</code> yapabilir).</td>
+                    </tr>
+                    <tr>
+                        <td><code>opacity: 0;</code></td>
+                        <td><strong>Evet</strong></td>
+                        <td><strong>Evet</strong></td>
+                        <td><strong>Tıklanabilir ve odaklanılabilir kalır!</strong> GPU animasyonuna uygundur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.sr-only</code> (<code>visually-hidden</code>)</td>
+                        <td>Hayır (1px kırpılmış, akış dışı)</td>
+                        <td><strong>Evet</strong></td>
+                        <td>Sadece görsel olarak gizler; ikon buton etiketleri ve "İçeriğe Atla" bağlantıları için standarttır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Modern ve erişilebilir visually-hidden (sr-only) kalıbı */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%); /* Eski clip: rect(0, 0, 0, 0) yerine modern standart */
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Klavye ile odaklanıldığında görünür olan "İçeriğe Atla" bağlantısı */
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Neden <code>width: 0; height: 0;</code> Kullanılmaz?</strong></p>
+                <p>
+                    Bazı ekran okuyucular boyutu tam <code>0px</code> olan veya <code>font-size: 0</code> verilen öğeleri tamamen yok sayar.
+                    <code>1px × 1px</code> + <code>clip-path: inset(50%)</code> birleşimi, öğeyi görsel olarak sıfır piksele indirirken
+                    erişilebilirlik ağacında (accessibility tree) güvenle tutar.
+                </p>
+            </div>
+        </section>
+
+        <section id="overflow">
+            <h2>5. Taşma (<code>overflow</code>) Kontrolü: <code>clip</code>, <code>hidden</code>, <code>auto</code>, <code>scroll</code></h2>
+            <p>
+                İçerik, kutunun sınırlarını aştığında tarayıcının nasıl davranacağını <code>overflow</code> (<code>overflow-x</code>,
+                <code>overflow-y</code>) belirler. Özellikle <code>hidden</code> ile modern <code>clip</code> arasındaki fark kritik önem taşır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Değer</th>
+                        <th>Taşmayı Kırpar mı?</th>
+                        <th>Kaydırma Çubuğu</th>
+                        <th>JS ile Kaydırılabilir mi?</th>
+                        <th><code>position: sticky</code> Bozar mı?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>visible</code> (varsayılan)</td>
+                        <td>Hayır</td>
+                        <td>Yok</td>
+                        <td>Hayır</td>
+                        <td>Hayır</td>
+                    </tr>
+                    <tr>
+                        <td><code>hidden</code></td>
+                        <td>Evet</td>
+                        <td>Yok</td>
+                        <td><strong>Evet</strong> (<code>scrollTo</code> çalışır; scroll container oluşturur)</td>
+                        <td><strong>Evet!</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>clip</code></td>
+                        <td>Evet</td>
+                        <td>Yok</td>
+                        <td><strong>Hayır</strong> (scroll container oluşturmaz)</td>
+                        <td><strong>Hayır</strong> (<code>sticky</code> korunur!)</td>
+                    </tr>
+                    <tr>
+                        <td><code>auto</code></td>
+                        <td>Evet</td>
+                        <td>Yalnızca taşma varsa</td>
+                        <td>Evet</td>
+                        <td>Evet (kendi içinde scroll bağlamı açar)</td>
+                    </tr>
+                    <tr>
+                        <td><code>scroll</code></td>
+                        <td>Evet</td>
+                        <td>Her zaman görünür (OS ayarına bağlı)</td>
+                        <td>Evet</td>
+                        <td>Evet</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>hidden</code>, <code>clip</code>, <code>auto</code> ve <code>scroll</code></h3>
+                <div class="overflow-grid">
+                    <div class="ov-box" style="overflow: hidden;">
+                        <strong><code>overflow: hidden</code></strong> — Fazla içerik kırpılır; kullanıcı kaydıramaz ama JS kaydırabilir ve içerdeki <code>sticky</code> öğeler bozulur. Bu satırın devamı kesilir.
+                    </div>
+                    <div class="ov-box" style="overflow: clip;">
+                        <strong><code>overflow: clip</code></strong> — Fazla içeriği kırpar, scroll container açmaz ve <code>position: sticky</code> özelliğini korur. Bu satırın devamı kesilir.
+                    </div>
+                    <div class="ov-box" style="overflow: auto;">
+                        <strong><code>overflow: auto</code></strong> — Yalnızca taşma olduğunda kaydırma çubuğu ekler. Aşağı kaydırarak bu metnin devamını okuyabilirsiniz. Modern arayüzlerde <code>scroll</code> yerine tercih edilir.
+                    </div>
+                    <div class="ov-box" style="overflow: scroll;">
+                        <strong><code>overflow: scroll</code></strong> — İçerik kısa olsa bile her iki eksende kaydırma izi açmaya çalışır. Kısa kutularda gereksiz görsel kalabalık yaratabilir.
+                    </div>
+                </div>
+            </div>
+
+            <pre><code>/* Yatay taşmayı kırp ama sayfadaki position: sticky başlıkları bozma */
+main {
+  overflow-x: clip;
+  overflow-clip-margin: 8px; /* Kutu gölgelerinin kesilmemesi için 8px pay bırakır */
+}
+
+/* Kaydırma çubuğu açılıp kapandığında sayfanın yatay sıçramasını önler */
+.kaydirilabilir-panel {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği:</strong> <code>overflow: clip</code> tüm modern tarayıcılarda (Chrome/Edge 90+, Firefox 81+, Safari 16+) desteklenir. <code>overflow-clip-margin</code> desteği Safari'de kısmi/sınırlı olduğundan kritik düzenlerde yalnızca görsel iyileştirme olarak kullanın.</p>
+            </div>
+        </section>
+
+        <section id="text-overflow">
+            <h2>6. Metin Kırpma: <code>text-overflow</code> ve Çok Satırlı <code>line-clamp</code></h2>
+            <p>
+                Uzun başlıkların veya kullanıcı adlarının dar kartları bozmasını önlemek için <code>text-overflow: ellipsis;</code>
+                (sona üç nokta <code>…</code> ekleme) kullanılır. Ancak <code>text-overflow</code> <strong>tek başına çalışmaz</strong>;
+                metnin tek satırda kalması ve taşmanın kırpılması gerekir.
+            </p>
+
+            <pre><code>/* 1) Tek satırlı üç nokta (...) reçetesi — 3 kural birlikte zorunludur */
+.tek-satir-kirp {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2) Çok satırlı kırpma (ör. 2 satır sonra ...) */
+.iki-satir-kirp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: <code>ellipsis</code>, <code>clip</code> ve 2 Satırlı <code>-webkit-line-clamp</code></h3>
+                <div class="trunc-grid">
+                    <div class="trunc-card">
+                        <strong><code>text-overflow: ellipsis</code></strong>
+                        <p class="trunc-ellipsis">Çok uzun bir ürün veya makale başlığı dar karta sığmadığında üç nokta ile zarifçe kesilir.</p>
+                    </div>
+                    <div class="trunc-card">
+                        <strong><code>text-overflow: clip</code></strong>
+                        <p class="trunc-clip">Çok uzun bir ürün veya makale başlığı dar karta sığmadığında harfin ortasından sertçe kesilir.</p>
+                    </div>
+                    <div class="trunc-card">
+                        <strong><code>-webkit-line-clamp: 2</code></strong>
+                        <p class="trunc-clamp">İki satır boyunca doğal olarak akan bir özet metni, üçüncü satıra geçerken otomatik olarak üç nokta ile sonlandırılır ve kart yüksekliği dengede kalır.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Flexbox/Grid İçinde <code>text-overflow</code> Çalışmıyorsa:</strong></p>
+                <p>
+                    Flex ve Grid öğelerinin varsayılan <code>min-width: auto</code> değeri öğenin metin genişliğinden daha fazla küçülmesini engeller.
+                    Kırpılan öğeye (ve gerekirse üst Flex/Grid hücresine) <strong><code>min-width: 0;</code></strong> ekleyin.
+                    Ayrıca kırpılan metnin tamamına kullanıcının (dokunmatik ve klavye dahil) bir detay sayfası veya açılır bileşenle erişebildiğinden emin olun.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Performans, Erişilebilirlik ve Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong><code>height: 200px</code> Sabitleyip Metin Taşmasına Yol Açmak:</strong></p>
+                <p>
+                    Metin içeren kartlara sabit <code>height</code> vermek yerine <code>min-height</code> kullanın. Farklı dillerde
+                    (ör. Almanca/Türkçe) veya kullanıcı tarayıcı yazı boyutunu büyüttüğünde sabit <code>height</code> içeriğin kutudan taşmasına
+                    veya <code>overflow: hidden</code> ile metnin okunamaz hale gelmesine sebep olur.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>overflow: hidden</code> ile <code>position: sticky</code>'yi Bozmak:</strong> Sayfa genelinde yatay taşmayı engellemek için <code>body { overflow-x: hidden; }</code> yazmak sayfadaki tüm <code>position: sticky</code> bileşenlerini devre dışı bırakır; yerine <code>overflow-x: clip;</code> kullanın.</li>
+                <li><strong><code>display: contents</code> Erişilebilirlik Riskleri:</strong> <code>display: contents</code> geçmişte bazı tarayıcılarda tablo ve butonların semantik rollerini erişilebilirlik ağacından silebiliyordu. Güncel tarayıcılarda büyük ölçüde düzeltilmiş olsa da etkileşimli ve tablo öğelerinde kullanırken ekran okuyucu testi yapın.</li>
+                <li><strong>Sayfa Düzeni İçin <code>float</code> Kullanmak:</strong> Yeni projelerde sütun düzeni için <code>float</code> yazmak gereksiz <code>clear</code> karmaşası üretir; her zaman Flexbox veya CSS Grid tercih edin.</li>
+                <li><strong>İkon Butonlarda Metni <code>display: none</code> ile Gizlemek:</strong> Ekran okuyucular <code>display: none</code> içindeki metni okumaz. Yalnızca görsel gizleme için <code>.sr-only</code> sınıfını veya <code>aria-label</code> niteliğini kullanın.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="filters-masks-blend.html">&larr; Modül 11: Filtreler, Maskeler &amp; Karışım Modları</a>
+            <a href="index.html">Dizin</a>
+            <a href="positioning-and-stacking.html">Modül 13: Konumlandırma &amp; z-index &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

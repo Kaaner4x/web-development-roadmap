@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Kaydırma (Scroll) ve Kullanıcı Etkileşimi Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        /* Demo 1: Sticky Header + scroll-behavior + scroll-margin-top */
+        .anchor-viewport {
+            height: 240px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            scroll-padding-top: 56px;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            position: relative;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .anchor-viewport {
+                scroll-behavior: auto;
+            }
+        }
+        .anchor-sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 10px 14px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .anchor-sticky-nav a {
+            color: #7dd3fc;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .anchor-sticky-nav a:hover { background: rgba(255, 255, 255, 0.18); }
+        .anchor-block {
+            padding: 18px 16px;
+            min-height: 155px;
+            border-bottom: 1px dashed #cbd5e1;
+            scroll-margin-top: 56px;
+        }
+        .anchor-block h4 { margin: 0 0 6px; color: #0f172a; }
+
+        /* Demo 2: Scroll Snap Carousel */
+        .snap-carousel {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 16px;
+            padding: 12px 16px 18px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            overscroll-behavior-x: contain;
+        }
+        @supports (scrollbar-width: thin) {
+            .snap-carousel {
+                scrollbar-width: thin;
+                scrollbar-color: #3498db #e2e8f0;
+            }
+        }
+        .snap-card {
+            flex: 0 0 78%;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+        .snap-card h4 { margin: 0 0 8px; color: #2980b9; }
+        .snap-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        /* Demo 3: Overscroll & Scrollbar Styling */
+        .scroll-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .scroll-box {
+            height: 150px;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+        .scroll-box-contain {
+            overscroll-behavior: contain;
+        }
+        @supports (scrollbar-gutter: stable) {
+            .scroll-box-contain {
+                scrollbar-gutter: stable;
+            }
+        }
+        @supports (scrollbar-color: auto) {
+            .scroll-box-styled {
+                scrollbar-width: thin;
+                scrollbar-color: #16a085 #e2e8f0;
+            }
+        }
+
+        /* Demo 4: Cursor, Pointer-Events & User-Select */
+        .cursor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .cursor-chip {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .pe-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 8px 0 14px;
+        }
+        .pe-button {
+            background: #2980b9;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .pe-button:hover { background: #1f6391; }
+        .pe-overlay-badge {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: #e11d48;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+        .select-samples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+        .select-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+        }
+        .sel-none { user-select: none; -webkit-user-select: none; }
+        .sel-all { user-select: all; -webkit-user-select: all; background: #eff6ff; border-color: #93c5fd; }
+
+        /* Demo 5: Form Controls */
+        .form-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+        }
+        .accent-teal { accent-color: #16a085; }
+        .caret-demo-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            caret-color: #e11d48;
+        }
+        .caret-demo-input:focus { outline: none; border-color: #3498db; }
+        .custom-select {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 100%;
+            padding: 8px 34px 8px 12px;
+            border: 2px solid #3498db;
+            border-radius: 6px;
+            background-color: #f8fafc;
+            background-image: linear-gradient(45deg, transparent 50%, #2980b9 50%), linear-gradient(135deg, #2980b9 50%, transparent 50%);
+            background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+            background-size: 5px 5px;
+            background-repeat: no-repeat;
+            font-size: 0.92rem;
+            color: #2c3e50;
+            cursor: pointer;
+        }
+        .resize-demo {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 70px;
+            max-height: 180px;
+            padding: 8px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 19 / 23
+        </div>
+        <hgroup>
+            <h1>Kaydırma (Scroll) ve Kullanıcı Etkileşimi (Interaction)</h1>
+            <p>Yumuşak kaydırma, Scroll Snap, taşma zinciri, kaydırma çubuğu stillendirme, işaretçi/dokunma kontrolü ve yerel form özellikleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="smooth-scroll-ve-anchor">
+            <h2>1. Yumuşak Kaydırma (<code>scroll-behavior</code>), <code>scroll-margin</code> ve <code>scroll-padding</code></h2>
+            <p>
+                Modern CSS, eskiden JavaScript kütüphaneleri gerektiren kaydırma davranışlarını tek satırla yönetmenizi sağlar.
+                Sayfa içi bağlantılara (<code>#bolum-id</code>) tıklandığında veya <code>element.scrollIntoView()</code> çağrıldığında
+                tarayıcının aniden sıçramak yerine akıcı biçimde kayması <code>scroll-behavior: smooth;</code> ile sağlanır.
+            </p>
+            <p>
+                Ancak sayfada sabit (<code>position: fixed</code> veya <code>sticky</code>) bir üst menü (header) varsa,
+                hedef başlık çubuğun altında kalabilir. Bu sorunu çözmek için iki tamamlayıcı özellik kullanılır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Nereye Uygulanır?</th>
+                        <th>Görev ve Kullanım Senaryosu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>scroll-behavior</code></td>
+                        <td>Kaydırılan kapsayıcı (genellikle <code>html</code>)</td>
+                        <td><code>auto</code> (anlık sıçrama) veya <code>smooth</code> (akıcı kaydırma).</td>
+                    </tr>
+                    <tr>
+                        <td><code>scroll-margin-*</code></td>
+                        <td><strong>Hedef öğeye</strong> (ör. <code>section</code>, <code>h2[id]</code>)</td>
+                        <td>Hedef öğe görünür alana kaydırıldığında etrafında bırakılacak dış tampon boşluk (ör. <code>scroll-margin-top: 80px;</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>scroll-padding-*</code></td>
+                        <td><strong>Kaydırılan kapsayıcıya</strong> (ör. <code>html</code>, carousel)</td>
+                        <td>Kaydırma görünüm alanının (scrollport) iç kenarından bırakılacak boşluk. Tüm anchor ve scroll-snap hedeflerini otomatik etkiler.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tüm sayfa için akıcı kaydırma ve sabit 72px header telafisi */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+}
+
+/* Hedef bazlı ince ayar gerekirse */
+h2[id], section[id] {
+    scroll-margin-top: 80px;
+}
+
+/* ERİŞİLEBİLİRLİK (ZORUNLU): Hareket hassasiyeti olan kullanıcılar için kapat */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (Accessibility) Notu — <code>prefers-reduced-motion</code>:</strong></p>
+                <p>
+                    Vestibüler rahatsızlığı (hareket bulantısı / baş dönmesi) olan kullanıcılar işletim sistemlerinde
+                    <em>"Hareketi Azalt"</em> seçeneğini açarlar. <code>scroll-behavior: smooth</code> kuralını mutlaka
+                    <code>@media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }</code> ile geri alın.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Sabit Başlık Altında <code>scroll-behavior: smooth</code> ve <code>scroll-margin-top</code></h3>
+                <p>Aşağıdaki mini penceredeki üst menü bağlantılarına tıklayın. Sabit koyu üst çubuk (<code>56px</code>) hedef başlıkları örtmez:</p>
+                <div class="anchor-viewport">
+                    <nav class="anchor-sticky-nav" aria-label="Demo içi gezinme">
+                        <strong>Sabit Üst Menü:</strong>
+                        <a href="#demo-bolum-1">Bölüm 1</a>
+                        <a href="#demo-bolum-2">Bölüm 2</a>
+                        <a href="#demo-bolum-3">Bölüm 3</a>
+                    </nav>
+                    <div id="demo-bolum-1" class="anchor-block">
+                        <h4>Bölüm 1: Giriş</h4>
+                        <p>Bu alan <code>scroll-margin-top: 56px</code> ve kapsayıcıda <code>scroll-padding-top: 56px</code> sayesinde yapışkan menünün hemen altında hizalanır.</p>
+                    </div>
+                    <div id="demo-bolum-2" class="anchor-block">
+                        <h4>Bölüm 2: Teknik Detay</h4>
+                        <p>Eğer <code>scroll-margin-top</code> olmasaydı, "Bölüm 2" başlığı üstteki koyu çubuğun arkasında kalarak okunmaz hale gelirdi.</p>
+                    </div>
+                    <div id="demo-bolum-3" class="anchor-block">
+                        <h4>Bölüm 3: Sonuç</h4>
+                        <p>JavaScript kullanmadan, yalnızca CSS ile hem yumuşak geçiş hem de temiz hizalama elde edildi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="scroll-snap">
+            <h2>2. Scroll Snap ile Saf CSS Carousel (<code>scroll-snap-*</code>)</h2>
+            <p>
+                <strong>CSS Scroll Snap</strong>, kullanıcı kaydırmayı bıraktığında görünümün belirli öğelere (kart, slayt, bölüm)
+                mıknatıs gibi kilitlenmesini sağlar. Mobilde yerel uygulama hissi veren yatay galeriler ve ürün karuselleri için idealdir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Kapsayıcı / Çocuk</th>
+                        <th>Temel Değerler ve Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>scroll-snap-type</code></td>
+                        <td>Kapsayıcı</td>
+                        <td>Eksen (<code>x</code>, <code>y</code>, <code>inline</code>, <code>block</code>, <code>both</code>) + katılık: <code>mandatory</code> (her zaman en yakın noktaya kilitler) veya <code>proximity</code> (yalnızca yakınsa kilitler).</td>
+                    </tr>
+                    <tr>
+                        <td><code>scroll-snap-align</code></td>
+                        <td>Çocuk öğe</td>
+                        <td><code>start</code>, <code>center</code>, <code>end</code>, <code>none</code> — öğenin hangi kenarının kilitleneceğini belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>scroll-snap-stop</code></td>
+                        <td>Çocuk öğe</td>
+                        <td><code>normal</code> (hızlı kaydırmada birden çok kart atlanabilir) veya <code>always</code> (her kartta zorunlu duraklama).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>.carousel {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+}
+
+.carousel-item {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always; /* Hızlı sürüklemede kart atlamayı engeller */
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Yatay Scroll Snap Carousel</h3>
+                <p>Kartları yatay kaydırın (fare tekerleği + Shift, dokunmatik yüzey veya kaydırma çubuğu). Bıraktığınızda en yakın kart ortaya kilitlenir:</p>
+                <div class="snap-carousel" tabindex="0" aria-label="Scroll Snap Örnek Karusel">
+                    <article class="snap-card">
+                        <span class="snap-badge">Kart 1 / 4</span>
+                        <h4><code>scroll-snap-type: x mandatory</code></h4>
+                        <p>Yatay eksende her kaydırma hareketinin sonunda bir snap noktasına kesin olarak oturur.</p>
+                    </article>
+                    <article class="snap-card">
+                        <span class="snap-badge">Kart 2 / 4</span>
+                        <h4><code>scroll-snap-align: center</code></h4>
+                        <p>Aktif kartı kapsayıcının tam yatay merkezine hizalar; yandaki kartların kenarları ipucu olarak görünür.</p>
+                    </article>
+                    <article class="snap-card">
+                        <span class="snap-badge">Kart 3 / 4</span>
+                        <h4><code>scroll-snap-stop: always</code></h4>
+                        <p>Dokunmatik ekranlarda sert kaydırmalarda bile kullanıcının kartları atlamasını önler.</p>
+                    </article>
+                    <article class="snap-card">
+                        <span class="snap-badge">Kart 4 / 4</span>
+                        <h4>Klavye Erişilebilirliği</h4>
+                        <p>Kapsayıcıya <code>tabindex="0"</code> ekleyerek klavye kullanıcılarının ok tuşlarıyla kaydırabilmesini sağlayın.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="overscroll-ve-scrollbar">
+            <h2>3. Taşma Zinciri ve Kaydırma Çubuğu Kontrolü</h2>
+            <p>
+                İç içe kaydırılabilir alanlarda (modal pencereler, sohbet kutuları, yan menüler) iç kutu sonuna geldiğinde
+                kaydırma hareketi üstteki ana sayfaya sıçrar. Buna <strong>Kaydırma Zincirlemesi (Scroll Chaining)</strong> denir.
+                Ayrıca kaydırma çubuğunun aniden belirip kaybolması istenmeyen düzen kaymasına (Layout Shift / CLS) yol açar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Değerler</th>
+                        <th>Ne İşe Yarar?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>overscroll-behavior</code></td>
+                        <td><code>auto</code> | <code>contain</code> | <code>none</code></td>
+                        <td><code>contain</code>: Kaydırma zincirlemesini durdurur (modal içi kaydırma ana sayfayı oynatmaz). <code>none</code>: Ek olarak mobil "aşağı çekip yenile" (pull-to-refresh) ve yaylanma (bounce) efektini de kapatır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>scrollbar-gutter</code></td>
+                        <td><code>auto</code> | <code>stable</code> | <code>stable both-edges</code></td>
+                        <td>Kaydırma çubuğu görünmese bile yerini önceden rezerve eder; içerik uzayıp kısaldığında yatay zıplamayı önler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>scrollbar-width</code></td>
+                        <td><code>auto</code> | <code>thin</code> | <code>none</code></td>
+                        <td>Standart CSS ile kaydırma çubuğunun kalınlığını ayarlar (<code>none</code> çubuğu gizler ama kaydırma devam eder).</td>
+                    </tr>
+                    <tr>
+                        <td><code>scrollbar-color</code></td>
+                        <td><code>auto</code> | <code>&lt;thumb&gt; &lt;track&gt;</code></td>
+                        <td>İlk renk sürgü (thumb), ikinci renk kanal (track) rengidir. Örn: <code>scrollbar-color: #16a085 #e2e8f0;</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Modal gövdesi: ana sayfayı kaydırmaz ve düzen zıplaması yapmaz */
+.modal-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+/* Standart kaydırma çubuğu renklendirme (@supports ile güvenli) */
+@supports (scrollbar-color: auto) {
+    .custom-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #16a085 #e2e8f0;
+    }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>overscroll-behavior</code> ve Standart Scrollbar Stillendirme</h3>
+                <p>Her iki kutuyu en alta kadar kaydırıp kaydırmaya devam edin. Sağdaki kutuda ana sayfa kaymaya başlamaz ve ince yeşil kaydırma çubuğu görünür:</p>
+                <div class="scroll-grid">
+                    <div class="scroll-box">
+                        <strong>Varsayılan (<code>overscroll-behavior: auto</code>)</strong>
+                        <p>Bu kutunun sonuna ulaştığınızda fare tekerleğini çevirmeye devam ederseniz, kaydırma hareketi üstteki ana sayfaya aktarılır.</p>
+                        <p>Satır 1 — İçerik taşması için örnek metin.</p>
+                        <p>Satır 2 — İçerik taşması için örnek metin.</p>
+                        <p>Satır 3 — Sona ulaştınız; devam ederseniz sayfa kayar.</p>
+                    </div>
+                    <div class="scroll-box scroll-box-contain scroll-box-styled">
+                        <strong><code>overscroll-behavior: contain</code> + <code>scrollbar-width: thin</code></strong>
+                        <p>Bu kutuda <code>contain</code>, <code>scrollbar-gutter: stable</code> ve <code>scrollbar-color: #16a085 #e2e8f0</code> aktiftir.</p>
+                        <p>Satır 1 — Sona gelince ana sayfa sabit kalır.</p>
+                        <p>Satır 2 — Yan menüler ve modallar için en iyi pratik.</p>
+                        <p>Satır 3 — Sona ulaştınız; ana sayfa hareket etmez.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği ve Eski <code>::-webkit-scrollbar</code> Notu:</strong></p>
+                <p>
+                    <code>scrollbar-width</code>, <code>scrollbar-color</code> ve <code>scrollbar-gutter</code> özellikleri
+                    Firefox, Chrome/Edge (121+) ve Safari (18.2+) ile modern tarayıcılarda standart olarak desteklenir.
+                    Eski WebKit/Blink sürümleri için <code>::-webkit-scrollbar</code> kullanıyorsanız, standart kuralları
+                    <code>@supports (scrollbar-color: auto)</code> bloğuna alarak çakışmaları önleyebilirsiniz.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="isaretci-secim-dokunma">
+            <h2>4. İşaretçi, Seçim ve Dokunma Etkileşimi</h2>
+            <p>
+                Kullanıcının fare, kalem (stylus) veya parmakla arayüzdeki öğelerle nasıl etkileşime gireceğini yöneten dört temel CSS özelliği vardır:
+                <code>cursor</code>, <code>pointer-events</code>, <code>user-select</code> ve <code>touch-action</code>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Yaygın Değerler</th>
+                        <th>Kullanım Amacı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cursor</code></td>
+                        <td><code>default</code>, <code>pointer</code>, <code>text</code>, <code>not-allowed</code>, <code>grab</code>, <code>grabbing</code>, <code>wait</code>, <code>zoom-in</code></td>
+                        <td>Fare imlecinin görsel biçimini değiştirir. Tıklanabilir bağlantılar için <code>pointer</code>, sürüklenebilir kartlar için <code>grab</code>/<code>grabbing</code> kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>pointer-events</code></td>
+                        <td><code>auto</code> | <code>none</code></td>
+                        <td><code>none</code> verildiğinde öğe fare/dokunma olaylarını yakalamaz; tıklama doğrudan arkasındaki öğeye geçer.</td>
+                    </tr>
+                    <tr>
+                        <td><code>user-select</code></td>
+                        <td><code>auto</code> | <code>none</code> | <code>text</code> | <code>all</code></td>
+                        <td>Metin seçimini kontrol eder. <code>none</code>: buton/sekme etiketlerinde yanlışlıkla seçimi engeller. <code>all</code>: tek tıkla tüm token/kod parçasını seçer.</td>
+                    </tr>
+                    <tr>
+                        <td><code>touch-action</code></td>
+                        <td><code>auto</code>, <code>none</code>, <code>pan-x</code>, <code>pan-y</code>, <code>pinch-zoom</code>, <code>manipulation</code></td>
+                        <td>Dokunmatik ekranlarda hangi tarayıcı jestlerine izin verileceğini belirler. <code>manipulation</code> çift dokunma ile yakınlaştırmayı kapatıp dokunma gecikmesini sıfırlar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Sürükle-bırak kartı: dokunma kaydırmasını kapat, imleci tutma yap */
+.draggable-card {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+.draggable-card:active { cursor: grabbing; }
+
+/* Tek tıkla seçilebilen API anahtarı kutusu */
+.api-token { user-select: all; }
+
+/* Butonun üzerindeki dekoratif rozet tıklamayı engellemesin */
+.badge-overlay { pointer-events: none; }</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>cursor</code>, <code>pointer-events: none</code> ve <code>user-select</code></h3>
+                <p>Aşağıdaki kutuların üzerine fareyle gelerek imleç değişimlerini test edin:</p>
+                <div class="cursor-grid">
+                    <div class="cursor-chip" style="cursor: pointer;"><code>pointer</code></div>
+                    <div class="cursor-chip" style="cursor: grab;"><code>grab</code></div>
+                    <div class="cursor-chip" style="cursor: not-allowed;"><code>not-allowed</code></div>
+                    <div class="cursor-chip" style="cursor: zoom-in;"><code>zoom-in</code></div>
+                    <div class="cursor-chip" style="cursor: help;"><code>help</code></div>
+                </div>
+
+                <p><strong><code>pointer-events: none</code> Testi:</strong> Kırmızı "YENİ" rozetinin tam üzerine tıklasanız bile tıklama alttaki butona iletilir:</p>
+                <div class="pe-wrapper">
+                    <button type="button" class="pe-button" onclick="this.textContent = 'Tıklandı! ✓'">
+                        Bildirimleri Aç
+                    </button>
+                    <span class="pe-overlay-badge">YENİ</span>
+                </div>
+
+                <p><strong><code>user-select</code> Testi:</strong> Aşağıdaki iki kutudaki metinleri seçmeyi deneyin:</p>
+                <div class="select-samples">
+                    <div class="select-card sel-none">
+                        <strong><code>user-select: none</code></strong><br>
+                        Bu metni sürükleyerek seçemezsiniz (UI butonları ve sekme başlıkları için uygundur).
+                    </div>
+                    <div class="select-card sel-all">
+                        <strong><code>user-select: all</code></strong><br>
+                        <code>AGY-DEMO-2026-9X4K</code> (Tek tıkla tamamı seçilir!)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="form-ve-arayuz-kontrolleri">
+            <h2>5. Form ve Arayüz Kontrolleri (<code>accent-color</code>, <code>caret-color</code>, <code>appearance</code>, <code>resize</code>)</h2>
+            <p>
+                Yerel HTML form kontrollerini (checkbox, radio, range, select, textarea) sıfırdan yeniden kodlamak çoğu zaman
+                erişilebilirlik sorunlarına yol açar. Modern CSS, yerel kontrolleri koruyarak marka renginize uyarlamanızı sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Etkilediği Öğeler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>accent-color</code></td>
+                        <td><code>checkbox</code>, <code>radio</code>, <code>range</code>, <code>&lt;progress&gt;</code></td>
+                        <td>Yerel kontrollerin vurgu rengini değiştirir; tarayıcı okunabilirlik için onay işareti kontrastını otomatik ayarlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>caret-color</code></td>
+                        <td><code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>contenteditable</code></td>
+                        <td>Metin yazarken yanıp sönen dikey metin imlecinin (caret) rengini belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>appearance</code></td>
+                        <td>Tüm form kontrolleri</td>
+                        <td><code>appearance: none;</code> işletim sisteminin varsayılan görünümünü kaldırır (ör. özel <code>&lt;select&gt;</code> oku yapmak için).</td>
+                    </tr>
+                    <tr>
+                        <td><code>resize</code></td>
+                        <td><code>&lt;textarea&gt;</code> ve <code>overflow !== visible</code> kutular</td>
+                        <td><code>none</code>, <code>vertical</code>, <code>horizontal</code>, <code>both</code> — kullanıcının öğeyi köşeden tutup boyutlandırmasını kontrol eder.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Tüm form kontrollerinde marka rengi */
+form { accent-color: #16a085; }
+
+/* Özel metin imleci rengi */
+input[type="text"] { caret-color: #e11d48; }
+
+/* Yalnızca dikey boyutlandırılabilen güvenli textarea */
+textarea {
+    resize: vertical;
+    min-height: 80px;
+    max-height: 300px;
+}
+
+/* Yerel select görünümünü sıfırlayıp özel ok ekleme */
+select.custom {
+    appearance: none;
+    padding-right: 2rem;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: Modern Form ve Etkileşim Özellikleri</h3>
+                <div class="form-demo-grid">
+                    <div class="form-card accent-teal">
+                        <strong><code>accent-color: #16a085</code></strong>
+                        <p style="margin: 8px 0;">
+                            <label><input type="checkbox" checked> Bildirimler</label> &nbsp;
+                            <label><input type="radio" name="demo-r" checked> Seçenek A</label>
+                            <label><input type="radio" name="demo-r"> B</label>
+                        </p>
+                        <label style="display: block; font-size: 0.85rem;">Ses Seviyesi:
+                            <input type="range" value="65" style="width: 100%;">
+                        </label>
+                        <progress value="70" max="100" style="width: 100%; margin-top: 6px;"></progress>
+                    </div>
+
+                    <div class="form-card">
+                        <strong><code>caret-color</code> &amp; <code>appearance: none</code></strong>
+                        <p style="margin: 8px 0;">
+                            <input type="text" class="caret-demo-input" value="Buraya tıklayıp yazın (kırmızı imleç)" aria-label="Caret color örneği">
+                        </p>
+                        <select class="custom-select" aria-label="Özel select örneği">
+                            <option>appearance: none — Seçenek 1</option>
+                            <option>Özel CSS Oklu Menü — Seçenek 2</option>
+                            <option>Yerel Klavye Desteği Korunur</option>
+                        </select>
+                    </div>
+
+                    <div class="form-card">
+                        <strong><code>resize: vertical</code></strong>
+                        <p style="margin: 8px 0 4px; font-size: 0.85rem;">Sağ alt köşeden yalnızca dikey olarak çekebilirsiniz (yatay düzen bozulmaz):</p>
+                        <textarea class="resize-demo" aria-label="Dikey boyutlandırılabilir metin alanı">Yalnızca yukarı/aşağı boyutlandırılabilir (min-height: 70px, max-height: 180px).</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="tarayici-destegi-ve-hatalar">
+            <h2>6. Tarayıcı Desteği, Erişilebilirlik ve Sık Yapılan Hatalar</h2>
+            <p>
+                Bu modüldeki özelliklerin büyük çoğunluğu modern tarayıcılarda yaygın olarak desteklenir (Baseline). Yine de eski tarayıcılar
+                ve erişilebilirlik gereksinimleri için aşağıdaki tabloyu referans alın:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Tarayıcı Desteği Özeti</th>
+                        <th>Önerilen Yaklaşım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>scroll-behavior</code>, <code>scroll-margin/padding</code>, <code>scroll-snap-*</code></td>
+                        <td>Tüm modern tarayıcılar (Chrome, Edge, Firefox, Safari)</td>
+                        <td>Doğrudan kullanın; <code>prefers-reduced-motion: reduce</code> kuralını unutmayın.</td>
+                    </tr>
+                    <tr>
+                        <td><code>overscroll-behavior</code>, <code>accent-color</code>, <code>caret-color</code></td>
+                        <td>Tüm modern tarayıcılar (Baseline)</td>
+                        <td>Kademeli geliştirme (progressive enhancement) olarak güvenle kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>scrollbar-width</code>, <code>scrollbar-color</code>, <code>scrollbar-gutter</code></td>
+                        <td>Firefox, Chrome/Edge (121+), Safari (18.2+)</td>
+                        <td><code>@supports</code> ile sarın; desteklemeyen eski sürümlerde varsayılan sistem çubuğu sorunsuz çalışır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>user-select</code>, <code>appearance</code></td>
+                        <td>Standart destek yaygın; eski Safari için <code>-webkit-</code> öneki gerekebilir</td>
+                        <td><code>-webkit-user-select</code> ve <code>-webkit-appearance</code> öneklerini standart özelliğin üstünde tutun.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Sık Yapılan Hatalar</h3>
+
+            <div class="danger-box">
+                <p><strong>1. Bir Butonu Devre Dışı Bırakmak İçin Sadece <code>pointer-events: none</code> Kullanmak:</strong></p>
+                <p>
+                    <code>pointer-events: none</code> yalnızca fare ve dokunma tıklamalarını engeller! Klavye kullanıcıları
+                    <code>Tab</code> tuşuyla o butona odaklanıp <code>Enter</code> veya <code>Space</code> ile tıklamaya devam edebilir.
+                    Gerçekten devre dışı bırakmak için HTML <code>disabled</code> niteliğini (veya <code>aria-disabled="true"</code> + JS kontrolü) kullanın.
+                </p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>2. Tüm Sayfaya <code>user-select: none</code> Vermek:</strong></p>
+                <p>
+                    Kopyalamayı engellemek amacıyla <code>body { user-select: none; }</code> yazmak kullanıcı deneyimini ve
+                    erişilebilirliği ciddi biçimde bozar (hata mesajlarını, adresleri veya metinleri kopyalamayı imkânsız kılar).
+                    <code>user-select: none</code> yalnızca butonlar, sürükleme tutamaçları ve oyun kontrolleri gibi etkileşimli arayüz parçalarında kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>3. <code>prefers-reduced-motion</code> Olmadan <code>scroll-behavior: smooth</code> Açmak:</strong></p>
+                <p>
+                    Uzun sayfalarda sürekli animasyonlu kaydırma bazı kullanıcılarda baş dönmesine yol açar.
+                    <code>@media (prefers-reduced-motion: reduce)</code> içinde <code>scroll-behavior: auto;</code> tanımlamak profesyonel bir standarttır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>4. <code>appearance: none</code> Sonrası Odak (Focus) Halkasını Kaybetmek:</strong></p>
+                <p>
+                    <code>appearance: none</code> ile yerel checkbox veya select stilini sıfırladığınızda, özel <code>:focus-visible</code>
+                    stili eklemeyi unutmayın; aksi halde klavye kullanıcıları hangi form alanında olduklarını göremez.
+                </p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="transitions-and-animations.html">&larr; Modül 18: Geçişler &amp; Animasyonlar</a>
+            <a href="index.html">Dizin</a>
+            <a href="custom-properties-and-nesting.html">Modül 20: Özel Özellikler &amp; Nesting &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

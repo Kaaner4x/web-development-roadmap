@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Değişkenleri (Custom Properties), Temalama ve Yerel Nesting Rehberi</title>
+    <style>
+        /* @property tanımları: tipli CSS değişkenleri */
+        @property --spin-angle {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @property --glow-start {
+            syntax: "<color>";
+            inherits: false;
+            initial-value: #3b82f6;
+        }
+
+        @property --glow-end {
+            syntax: "<color>";
+            inherits: false;
+            initial-value: #8b5cf6;
+        }
+
+        :root {
+            --demo-scope-accent: #2563eb;
+            --demo-scope-bg: #eff6ff;
+            --demo-scope-radius: 8px;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        /* Demo 1: Kapsam & Kalıtım */
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .scope-zone-emerald {
+            --demo-scope-accent: #059669;
+            --demo-scope-bg: #ecfdf5;
+            --demo-scope-radius: 16px;
+        }
+        .scope-card {
+            background: var(--demo-scope-bg);
+            border: 2px solid var(--demo-scope-accent);
+            border-radius: var(--demo-scope-radius);
+            padding: var(--undefined-pad, 14px);
+            font-size: 0.88rem;
+        }
+        .scope-card strong {
+            color: var(--demo-scope-accent);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .scope-card-local {
+            --demo-scope-accent: #d97706;
+            --demo-scope-bg: #fffbeb;
+            --demo-scope-radius: 2px;
+        }
+
+        /* Demo 2: Canlı CSS Değişkeni Tema Demosu */
+        .theme-playground {
+            --surface: #ffffff;
+            --text: #0f172a;
+            --accent: #2563eb;
+            --accent-contrast: #ffffff;
+            --border: #cbd5e1;
+
+            background: var(--surface);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .theme-playground[data-theme="dark"] {
+            --surface: #0f172a;
+            --text: #f8fafc;
+            --accent: #38bdf8;
+            --accent-contrast: #0f172a;
+            --border: #334155;
+        }
+
+        .theme-playground[data-theme="forest"] {
+            --surface: #ecfdf5;
+            --text: #064e3b;
+            --accent: #059669;
+            --accent-contrast: #ffffff;
+            --border: #6ee7b7;
+        }
+
+        .theme-btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .theme-btn {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border: 2px solid transparent;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .theme-btn[aria-pressed="true"] {
+            border-color: var(--text);
+            box-shadow: 0 0 0 2px var(--surface) inset;
+        }
+
+        /* Demo 3: JS ile CSS Değişkeni Okuma/Yazma */
+        .js-var-demo {
+            --box-accent: #2563eb;
+            --box-radius: 12px;
+            --box-pad: 18px;
+            display: grid;
+            gap: 16px;
+        }
+        .js-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+        }
+        .js-controls label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .js-preview-card {
+            background: #ffffff;
+            border: 3px solid var(--box-accent);
+            border-radius: var(--box-radius);
+            padding: var(--box-pad);
+            box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--box-accent) 40%, transparent);
+            transition: border-radius 0.15s ease, padding 0.15s ease;
+        }
+        .js-preview-badge {
+            display: inline-block;
+            background: var(--box-accent);
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .js-readout {
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.82rem;
+            padding: 10px 14px;
+            border-radius: 6px;
+        }
+        .reset-btn {
+            justify-self: start;
+            background: #475569;
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .reset-btn:hover { background: #334155; }
+
+        /* Demo 4: @property Animasyonu */
+        @keyframes rotateConic {
+            to { --spin-angle: 360deg; }
+        }
+        .property-card-wrap {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .property-card {
+            position: relative;
+            padding: 4px;
+            border-radius: 14px;
+            background: conic-gradient(from var(--spin-angle), var(--glow-start), var(--glow-end), #ec4899, var(--glow-start));
+            animation: rotateConic 4s linear infinite;
+            transition: --glow-start 0.5s ease, --glow-end 0.5s ease;
+            cursor: pointer;
+            max-width: 360px;
+        }
+        .property-card:hover {
+            --glow-start: #10b981;
+            --glow-end: #06b6d4;
+        }
+        .property-card-inner {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 18px;
+            font-size: 0.9rem;
+        }
+
+        /* Demo 5: Native CSS Nesting */
+        .nest-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            & .nest-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-bottom: 8px;
+            }
+
+            & .nest-title {
+                margin: 0;
+                font-size: 1.05rem;
+                color: #1e293b;
+            }
+
+            & .nest-tag {
+                font-size: 0.78rem;
+                font-weight: 700;
+                padding: 3px 10px;
+                border-radius: 999px;
+                background: #e2e8f0;
+                color: #334155;
+            }
+
+            &:hover {
+                border-color: #3b82f6;
+                box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.25);
+            }
+
+            &.is-featured {
+                border-color: #16a34a;
+                background: #f0fdf4;
+
+                & .nest-title {
+                    color: #14532d;
+                }
+
+                & .nest-tag {
+                    background: #16a34a;
+                    color: #ffffff;
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .property-card {
+                animation: none !important;
+            }
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 20 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Değişkenleri (Custom Properties), Temalama ve Yerel Nesting</h1>
+            <p>--custom-property, var() Yedekleri, Kapsam &amp; Kalıtım, JS API, Dark Mode, @property ve Yerel CSS Nesting (&amp;)</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="custom-properties">
+            <h2>1. CSS Değişkenleri (<code>--ozel-ozellik</code>), <code>var()</code> ve Yedek Değerler</h2>
+            <p>
+                Sass/SCSS değişkenlerinin aksine <strong>CSS Özel Özellikleri (Custom Properties)</strong> derleme zamanında silinmez;
+                <strong>çalışma zamanında (runtime) tarayıcıda yaşar</strong>. DOM ağacı üzerinden kalıtılır (inherit), medya sorgularında
+                değişebilir, JavaScript ile okunup güncellenebilir ve tek bir <code>data-theme</code> niteliğiyle tüm tasarımı anında dönüştürebilir.
+            </p>
+            <p>
+                Bir özel özellik <code>--</code> önekiyle tanımlanır ve <code>var()</code> fonksiyonuyla okunur.
+                <code>var(--degisken, yedek-deger)</code> biçiminde verilen ikinci parametre, değişken o kapsamda tanımlı değilse
+                (veya <code>initial</code> ise) devreye giren <strong>yedek (fallback)</strong> değerdir.
+            </p>
+
+            <pre><code>:root {
+  --color-primary: #2563eb;
+  --radius-md: 8px;
+  --space-4: 1rem;
+}
+
+.card {
+  border-radius: var(--radius-md);
+  /* 1) Basit yedek değer */
+  padding: var(--card-padding, 1.5rem);
+  /* 2) Zincirleme (iç içe) yedek değer */
+  color: var(--card-text, var(--text-default, #0f172a));
+  /* 3) İlk virgülden sonraki her şey tek yedek değer sayılır (font listesi dahil) */
+  font-family: var(--font-body, system-ui, -apple-system, sans-serif);
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Geçersiz Değer Davranışı (IACVT — Invalid At Computed-Value Time):</strong></p>
+                <p>
+                    Normal CSS'te tarayıcı geçersiz bir bildirimi (ör. <code>color: 20px;</code>) yok sayıp bir üst satırdaki geçerli
+                    kurala döner. Ancak <code>--size: 20px; color: var(--size);</code> yazıldığında tarayıcı değişkeni ancak hesaplama
+                    aşamasında çözdüğü için önceki <code>color</code> kuralına <strong>geri dönemez</strong>; özellik kalıtılan
+                    değerine veya başlangıç (<code>initial</code>) değerine sıfırlanır.
+                </p>
+            </div>
+        </section>
+
+        <section id="kapsam-ve-kalitim">
+            <h2>2. Kapsam (Scope) ve Kalıtım (Inheritance)</h2>
+            <p>
+                CSS değişkenleri standart CSS kalıtım ve kaskad (cascade) kurallarına uyar: <code>:root</code> (<code>&lt;html&gt;</code>)
+                üzerinde tanımlanan değişkenler tüm belgede geçerlidir. Bir üst kapsayıcıda veya tek bir bileşende aynı değişken
+                yeniden tanımlandığında, o öğe ve alt öğeleri yeni değeri devralır; sayfanın geri kalanı etkilenmez.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kapsam Düzeyi</th>
+                        <th>Nerede Tanımlanır?</th>
+                        <th>Kullanım Amacı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Küresel (Global)</strong></td>
+                        <td><code>:root { --brand: #2563eb; }</code></td>
+                        <td>Tasarım belirteçleri (design tokens): renk paleti, boşluk ölçeği, tipografi.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bölge / Tema Kapsamı</strong></td>
+                        <td><code>[data-theme="dark"]</code>, <code>.sidebar</code></td>
+                        <td>Belirli bir bölümün veya temanın yüzey/metin renklerini topluca geçersiz kılma.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yerel Bileşen Kapsamı</strong></td>
+                        <td><code>.btn { --btn-bg: ...; }</code></td>
+                        <td>Tek bir bileşenin varyantlarını (<code>.btn--danger</code>) yalnızca 1–2 değişken değiştirerek üretme.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Kapsam, Kalıtım ve <code>var()</code> Yedek Değeri</h3>
+                <p style="margin-top:0; font-size:0.9rem;">
+                    Aşağıdaki üç kutu birebir aynı <code>.scope-card</code> sınıfını kullanır; yalnızca bulundukları kapsamdaki
+                    CSS değişkenleri farklıdır. Ayrıca <code>padding: var(--undefined-pad, 14px)</code> yedek değeriyle çalışır:
+                </p>
+                <div class="scope-grid">
+                    <div class="scope-card">
+                        <strong>1. <code>:root</code> Varsayılanı</strong>
+                        Küresel mavi vurgu ve <code>8px</code> köşe yuvarlaklığını kalıtır.
+                    </div>
+                    <div class="scope-zone-emerald">
+                        <div class="scope-card">
+                            <strong>2. Ebeveyn Kapsayıcı Override</strong>
+                            Üst <code>.scope-zone-emerald</code> kapsayıcısından yeşil renk ve <code>16px</code> yuvarlaklık devralır.
+                        </div>
+                    </div>
+                    <div class="scope-card scope-card-local">
+                        <strong>3. Yerel Bileşen Override</strong>
+                        Kendi sınıfındaki amber vurgu ve <code>2px</code> köşe yuvarlaklığıyla ebeveyni ezer.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dark-mode">
+            <h2>3. Tema Değiştirme (Dark Mode), <code>color-scheme</code> ve <code>light-dark()</code></h2>
+            <p>
+                Anlamsal (semantic) değişkenler (<code>--surface</code>, <code>--text</code>, <code>--accent</code>, <code>--border</code>)
+                kullandığınızda, karanlık mod veya çoklu tema desteği yalnızca üst öğedeki tek bir <code>data-theme</code> niteliğini
+                değiştirerek çalışır — bileşenlerin tek tek yeniden yazılmasına gerek kalmaz.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Tek <code>data-theme</code> Değişikliğiyle Anlık Temalama</h3>
+                <div class="theme-playground" id="themeBox" data-theme="light">
+                    <div class="theme-btn-group" role="group" aria-label="Tema Seçimi">
+                        <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="true">Açık Tema</button>
+                        <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Koyu Tema</button>
+                        <button type="button" class="theme-btn" data-set-theme="forest" aria-pressed="false">Orman Teması</button>
+                    </div>
+                    <strong style="color: var(--accent);">CSS Değişkeni ile Canlı Kart</strong>
+                    <p style="margin:6px 0 0;">Yalnızca <code>--surface</code>, <code>--text</code>, <code>--accent</code>, <code>--accent-contrast</code> ve <code>--border</code> değerleri değişiyor; bileşenin kendi CSS kuralları hiç değişmiyor!</p>
+                </div>
+            </div>
+
+            <pre><code>/* 1) Sistem tercihine uyumlu + yerleşik form/scrollbar temalama */
+:root {
+  color-scheme: light dark;
+  /* Modern light-dark(): ilk değer açık, ikinci değer koyu tema içindir */
+  --surface: light-dark(#ffffff, #0f172a);
+  --text: light-dark(#0f172a, #f8fafc);
+}
+
+/* 2) Kullanıcının manuel seçimi sistem tercihini ezebilir */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (<code>color-scheme</code> ve <code>light-dark()</code>):</strong></p>
+                <p>
+                    <code>color-scheme</code> tüm modern tarayıcılarda uzun süredir desteklenir. <code>light-dark()</code> fonksiyonu
+                    Chrome/Edge 123+, Firefox 120+ ve Safari 17.5+ (Baseline 2024) sürümlerinde desteklenir. Daha eski tarayıcılar için
+                    klasik <code>@media (prefers-color-scheme: dark)</code> + <code>[data-theme="dark"]</code> yaklaşımı %100 güvenlidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="js-ile-degiskenler">
+            <h2>4. JavaScript ile CSS Değişkenlerini Okuma ve Yazma</h2>
+            <p>
+                CSS değişkenleri DOM'un parçası olduğundan JavaScript ile anlık olarak okunabilir ve güncellenebilir.
+                Bu yöntem; kullanıcı tercihleri, dinamik renk seçiciler, fare konumuna bağlı efektler ve canlı tema editörleri için
+                inline stil yığınları yazmaktan çok daha temizdir.
+            </p>
+
+            <pre><code>const box = document.getElementById('jsVarDemo');
+
+// 1) Yazma (setProperty): yalnızca bu kapsayıcı ve çocuklarını etkiler
+box.style.setProperty('--box-accent', '#e11d48');
+box.style.setProperty('--box-radius', '24px');
+
+// 2) Okuma (getComputedStyle): kaskad sonrası gerçek hesaplanan değeri verir
+const currentAccent = getComputedStyle(box).getPropertyValue('--box-accent').trim();
+
+// 3) Sıfırlama (removeProperty): CSS dosyasındaki varsayılana döner
+box.style.removeProperty('--box-accent');</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: JS ile <code>setProperty()</code> ve <code>getComputedStyle()</code></h3>
+                <div class="js-var-demo" id="jsVarDemo">
+                    <div class="js-controls">
+                        <label>
+                            Vurgu Rengi (<code>--box-accent</code>)
+                            <input type="color" id="ctrlAccent" value="#2563eb">
+                        </label>
+                        <label>
+                            Köşe Yuvarlaklığı (<code>--box-radius</code>): <span id="valRadius">12px</span>
+                            <input type="range" id="ctrlRadius" min="0" max="32" value="12">
+                        </label>
+                        <label>
+                            İç Boşluk (<code>--box-pad</code>): <span id="valPad">18px</span>
+                            <input type="range" id="ctrlPad" min="8" max="36" value="18">
+                        </label>
+                    </div>
+
+                    <div class="js-preview-card">
+                        <span class="js-preview-badge">JS &harr; CSS Canlı Önizleme</span>
+                        <p style="margin:0;">
+                            Sürgüleri veya renk seçiciyi oynattığınızda JavaScript yalnızca <code>#jsVarDemo</code> kapsayıcısındaki
+                            üç CSS değişkenini günceller; kartın kenarlığı, gölgesi, köşeleri ve iç boşluğu anında tepki verir.
+                        </p>
+                    </div>
+
+                    <div class="js-readout" id="jsReadout" aria-live="polite"></div>
+                    <button type="button" class="reset-btn" id="resetVarsBtn">Varsayılanlara Sıfırla (<code>removeProperty</code>)</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="at-property">
+            <h2>5. <code>@property</code> ile Tipli Değişkenler ve Gradyan Animasyonu</h2>
+            <p>
+                Standart CSS değişkenleri tarayıcı açısından yalnızca <em>ham metin (token dizisi)</em> olarak tutulur. Bu yüzden
+                tarayıcı <code>--angle: 0deg</code> değerinden <code>360deg</code> değerine ara kare (interpolation) üretemez.
+                <strong><code>@property</code></strong> kuralı değişkene kesin bir veri tipi (<code>syntax</code>), kalıtım davranışı
+                (<code>inherits</code>) ve başlangıç değeri (<code>initial-value</code>) tanımlayarak onu doğrudan canlandırılabilir hale getirir!
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th><code>syntax</code> Değeri</th>
+                        <th>Kabul Ettiği Veri Tipi</th>
+                        <th>Örnek <code>initial-value</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>"&lt;color&gt;"</code></td>
+                        <td>Geçerli CSS renkleri (hex, rgb, hsl, oklch)</td>
+                        <td><code>#3b82f6</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>"&lt;angle&gt;"</code></td>
+                        <td>Açılar (<code>deg</code>, <code>rad</code>, <code>turn</code>)</td>
+                        <td><code>0deg</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>"&lt;length&gt;"</code></td>
+                        <td>Uzunluk birimleri (<code>px</code>, <code>rem</code>, <code>em</code>)</td>
+                        <td><code>16px</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>"&lt;percentage&gt;"</code></td>
+                        <td>Yüzde değerleri</td>
+                        <td><code>50%</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>"&lt;number&gt;"</code></td>
+                        <td>Birimsiz sayılar (opaklık, ölçek vb.)</td>
+                        <td><code>1</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>@property --spin-angle {
+  syntax: "&lt;angle&gt;";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes rotateConic {
+  to { --spin-angle: 360deg; }
+}
+
+.glow-card {
+  background: conic-gradient(from var(--spin-angle), #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+  animation: rotateConic 4s linear infinite;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>@property</code> ile Dönen Gradyan Kenarlık ve Renk Geçişi</h3>
+                <div class="property-card-wrap">
+                    <div class="property-card">
+                        <div class="property-card-inner">
+                            <strong><code>@property --spin-angle</code> Aktif!</strong>
+                            <p style="margin:6px 0 0; color:#cbd5e1;">
+                                Dış kenarlıktaki <code>conic-gradient</code> açısı <code>@property</code> sayesinde akıcı şekilde dönüyor.
+                                Kartın üzerine gelin (hover): <code>--glow-start</code> ve <code>--glow-end</code> tipli renkleri de yumuşakça yeşile geçer!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (<code>@property</code>):</strong></p>
+                <p>
+                    <code>@property</code> Chrome/Edge 85+, Safari 15.4+ ve Firefox 128+ ile tüm modern tarayıcılarda (Baseline 2024)
+                    desteklenir. Desteklemeyen çok eski tarayıcılarda kart kırılmaz; yalnızca statik kenarlık görünür.
+                </p>
+            </div>
+        </section>
+
+        <section id="css-nesting">
+            <h2>6. Yerel CSS Nesting (İç İçe Yazım) ve <code>&amp;</code> Seçici Kuralları</h2>
+            <p>
+                Artık Sass/SCSS veya derleme aracı olmadan, doğrudan tarayıcıda <strong>Yerel CSS Nesting</strong> kullanabilirsiniz.
+                <strong><code>&amp;</code> (nesting selector)</strong>, içinde bulunduğu üst seçiciyi temsil eder ve özellikle
+                durum sınıfları (<code>&amp;:hover</code>), değiştirici sınıflar (<code>&amp;.is-featured</code>) ve sözde öğeler
+                (<code>&amp;::before</code>) için kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İç İçe Yazım Kalıbı</th>
+                        <th>Eşdeğer Düz CSS</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>.card { &amp; h3 { ... } }</code> veya <code>.card { h3 { ... } }</code></td>
+                        <td><code>.card h3 { ... }</code></td>
+                        <td>Alt öğe (descendant) seçicisi. Modern gevşetilmiş sözdiziminde <code>&amp;</code> isteğe bağlıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.card { &amp;:hover { ... } }</code></td>
+                        <td><code>.card:hover { ... }</code></td>
+                        <td>Üst öğenin kendi sözde sınıfı veya <code>&amp;::after</code> sözde öğesi (<strong><code>&amp;</code> zorunlu</strong>; boşluksuz!).</td>
+                    </tr>
+                    <tr>
+                        <td><code>.card { &amp;.is-active { ... } }</code></td>
+                        <td><code>.card.is-active { ... }</code></td>
+                        <td>Aynı öğedeki ek sınıf (birleşik seçici).</td>
+                    </tr>
+                    <tr>
+                        <td><code>.card { .dark &amp; { ... } }</code></td>
+                        <td><code>.dark .card { ... }</code></td>
+                        <td>Üst bağlama göre ters çevirme (tema/kapsayıcı bağımlı kural).</td>
+                    </tr>
+                    <tr>
+                        <td><code>.card { @media (width &gt;= 768px) { ... } }</code></td>
+                        <td><code>@media (min-width: 768px) { .card { ... } }</code></td>
+                        <td>Medya ve konteyner sorgularını doğrudan bileşenin içinde tutar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>.nest-card {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+
+  &amp; .nest-title {
+    color: #1e293b;
+  }
+
+  &amp;:hover {
+    border-color: #3b82f6;
+  }
+
+  &amp;.is-featured {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+
+  @media (width &gt;= 768px) {
+    padding: 20px;
+  }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: Yerel CSS Nesting ile Stillendirilmiş Bileşen</h3>
+                <p style="margin-top:0; font-size:0.9rem;">
+                    Bu kartın tüm stilleri (<code>&amp;:hover</code>, <code>&amp;.is-featured</code>, <code>&amp; .nest-tag</code>)
+                    hiçbir ön işlemci olmadan doğrudan yerel CSS Nesting ile yazılmıştır:
+                </p>
+                <div class="nest-card" id="nestCard">
+                    <div class="nest-header">
+                        <h4 class="nest-title">Yerel CSS Nesting Bileşeni</h4>
+                        <span class="nest-tag" id="nestTag">Standart</span>
+                    </div>
+                    <p style="margin:0 0 12px; font-size:0.9rem;">
+                        Kartın üzerine gelerek <code>&amp;:hover</code> etkisini, aşağıdaki düğmeye basarak <code>&amp;.is-featured</code>
+                        iç içe değiştirici kuralını test edin.
+                    </p>
+                    <button type="button" class="reset-btn" id="toggleFeaturedBtn" aria-pressed="false">Öne Çıkar (<code>.is-featured</code>)</button>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Sass ile Kritik Farklar ve Derinlik Kuralı:</strong></p>
+                <ul>
+                    <li><strong>Metin Birleştirme Yoktur:</strong> Sass'ta çalışan <code>.card { &amp;-title { ... } }</code> (<code>.card-title</code> üretme) <strong>yerel CSS Nesting'de geçersizdir!</strong> <code>&amp;</code> yalnızca geçerli bir seçiciyi temsil eder.</li>
+                    <li><strong>Özgüllük (Specificity):</strong> <code>&amp;</code> seçicisi perde arkasında <code>:is()</code> gibi davranır; örneğin <code>#hero, .banner { &amp; p { ... } }</code> yazıldığında <code>.banner p</code> kuralı da <code>#hero</code>'nun yüksek özgüllüğünü devralır.</li>
+                    <li><strong>Derinlik Sınırı:</strong> Okunabilirlik ve bakım kolaylığı için nesting derinliğini en fazla <strong>2–3 seviye</strong> ile sınırlayın.</li>
+                    <li><strong>Tarayıcı Desteği:</strong> Gevşetilmiş (relaxed) yerel nesting sözdizimi Chrome/Edge 120+, Firefox 117+ ve Safari 17.2+ sürümlerinde tam desteklenir.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Performans, Erişilebilirlik ve Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong><code>:root</code> Üzerinde Sık JS Güncellemesi Yapmak (Performans Tuzağı):</strong></p>
+                <p>
+                    Fare hareketi (<code>mousemove</code>) veya kaydırma sırasında <code>document.documentElement.style.setProperty(...)</code>
+                    çağırmak tüm DOM ağacındaki yüzlerce öğede stil yeniden hesaplaması (<strong>Recalculate Style</strong>) tetikleyebilir.
+                    Dinamik değişkenleri her zaman yalnızca ihtiyaç duyan <strong>en dar kapsayıcıya</strong> yazın.
+                </p>
+            </div>
+            <ul>
+                <li><strong>Büyük/Küçük Harf Duyarlılığı:</strong> <code>--anaRenk</code> ile <code>--anarenk</code> iki tamamen farklı değişkendir! Tutarlılık için her zaman küçük harf ve tire (<code>--color-brand-primary</code>) kullanın.</li>
+                <li><strong>Birim Birleştirme Hatası:</strong> <code>--size: 16;</code> tanımlayıp <code>font-size: var(--size)px;</code> yazmak <strong>çalışmaz</strong> (CSS bunu geçersiz token olarak görür). Birim eklemek için <code>calc(var(--size) * 1px)</code> yazmalısınız.</li>
+                <li><strong>Koyu Temada Kontrastı İhmal Etmek:</strong> Açık temada okunaklı olan bir vurgu rengi (ör. koyu mavi <code>#1d4ed8</code>) koyu zemin (<code>#0f172a</code>) üzerinde kontrastını kaybeder. Koyu tema paletinde metin ve etkileşimli öğeler için WCAG AA (en az <strong>4.5:1</strong>) kontrast oranını koruyan daha açık tonlar (ör. <code>#38bdf8</code>) tanımlayın.</li>
+                <li><strong><code>@property</code> Olmadan Gradyan Canlandırmaya Çalışmak:</strong> Normal bir <code>--angle</code> değişkenini <code>@keyframes</code> içinde değiştirirseniz akıcı geçiş değil, yalnızca ani bir sıçrama elde edersiniz; ara kare üretimi için <code>@property</code> şarttır.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="scroll-and-interaction.html">&larr; Modül 19: Kaydırma &amp; Kullanıcı Etkileşimi</a>
+            <a href="index.html">Dizin</a>
+            <a href="logical-properties-and-tables-forms.html">Modül 21: Mantıksal Özellikler, Tablolar &amp; Formlar &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        // Demo 2: Tema değiştirme
+        const themeBox = document.getElementById('themeBox');
+        const themeButtons = document.querySelectorAll('[data-set-theme]');
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nextTheme = btn.dataset.setTheme;
+                themeBox.dataset.theme = nextTheme;
+                themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            });
+        });
+
+        // Demo 3: JS ile CSS Custom Properties okuma ve yazma
+        const jsVarDemo = document.getElementById('jsVarDemo');
+        const ctrlAccent = document.getElementById('ctrlAccent');
+        const ctrlRadius = document.getElementById('ctrlRadius');
+        const ctrlPad = document.getElementById('ctrlPad');
+        const valRadius = document.getElementById('valRadius');
+        const valPad = document.getElementById('valPad');
+        const jsReadout = document.getElementById('jsReadout');
+        const resetVarsBtn = document.getElementById('resetVarsBtn');
+
+        function updateReadout() {
+            const styles = getComputedStyle(jsVarDemo);
+            const accent = styles.getPropertyValue('--box-accent').trim();
+            const radius = styles.getPropertyValue('--box-radius').trim();
+            const pad = styles.getPropertyValue('--box-pad').trim();
+            jsReadout.textContent = `getComputedStyle -> --box-accent: ${accent} | --box-radius: ${radius} | --box-pad: ${pad}`;
+        }
+
+        ctrlAccent.addEventListener('input', (e) => {
+            jsVarDemo.style.setProperty('--box-accent', e.target.value);
+            updateReadout();
+        });
+
+        ctrlRadius.addEventListener('input', (e) => {
+            const v = `${e.target.value}px`;
+            valRadius.textContent = v;
+            jsVarDemo.style.setProperty('--box-radius', v);
+            updateReadout();
+        });
+
+        ctrlPad.addEventListener('input', (e) => {
+            const v = `${e.target.value}px`;
+            valPad.textContent = v;
+            jsVarDemo.style.setProperty('--box-pad', v);
+            updateReadout();
+        });
+
+        resetVarsBtn.addEventListener('click', () => {
+            jsVarDemo.style.removeProperty('--box-accent');
+            jsVarDemo.style.removeProperty('--box-radius');
+            jsVarDemo.style.removeProperty('--box-pad');
+            ctrlAccent.value = '#2563eb';
+            ctrlRadius.value = '12';
+            ctrlPad.value = '18';
+            valRadius.textContent = '12px';
+            valPad.textContent = '18px';
+            updateReadout();
+        });
+
+        updateReadout();
+
+        // Demo 5: Native CSS Nesting toggle
+        const nestCard = document.getElementById('nestCard');
+        const nestTag = document.getElementById('nestTag');
+        const toggleFeaturedBtn = document.getElementById('toggleFeaturedBtn');
+        toggleFeaturedBtn.addEventListener('click', () => {
+            const active = nestCard.classList.toggle('is-featured');
+            toggleFeaturedBtn.setAttribute('aria-pressed', String(active));
+            nestTag.textContent = active ? 'Öne Çıkarıldı' : 'Standart';
+        });
+    </script>
+</body>
+
+</html>

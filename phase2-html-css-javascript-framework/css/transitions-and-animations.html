@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Geçişler (Transitions) ve Animasyonlar (@keyframes) Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        .demo-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .demo-btn:hover { background: #1d4ed8; }
+        .demo-btn:active { transform: scale(0.97); }
+        .demo-btn-secondary { background: #475569; }
+        .demo-btn-secondary:hover { background: #334155; }
+
+        /* Demo 1: Yaylı Buton & Zamanlama Fonksiyonları Yarışı */
+        .trans-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+        .trans-btn:hover,
+        .trans-btn:focus-visible {
+            background: #1d4ed8;
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .timing-race {
+            margin-top: 16px;
+            display: grid;
+            gap: 10px;
+        }
+        .timing-lane {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 12px;
+        }
+        .timing-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+        .timing-track {
+            position: relative;
+            height: 24px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .timing-ball {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2563eb;
+            transform: translateX(0);
+            transition-property: transform;
+            transition-duration: 1.4s;
+        }
+        .timing-race.is-moved .timing-ball {
+            transform: translateX(calc(100% + 220px));
+        }
+        .timing-ball.t-linear { transition-timing-function: linear; background: #0ea5e9; }
+        .timing-ball.t-ease-out { transition-timing-function: ease-out; background: #10b981; }
+        .timing-ball.t-spring { transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); background: #8b5cf6; }
+        .timing-ball.t-steps { transition-timing-function: steps(6, end); background: #f97316; }
+
+        /* Demo 2: @keyframes + play-state */
+        .anim-row {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.92); opacity: 0.8; }
+            50% { transform: scale(1.14); opacity: 1; }
+            100% { transform: scale(0.92); opacity: 0.8; }
+        }
+
+        @keyframes spinLoader {
+            to { transform: rotate(1turn); }
+        }
+
+        @keyframes stepTick {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .pulse-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulseRing 1.8s ease-in-out infinite;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #cbd5e1;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spinLoader 0.9s linear infinite;
+        }
+
+        .clock-dial {
+            width: 42px;
+            height: 42px;
+            border: 3px solid #334155;
+            border-radius: 50%;
+            position: relative;
+            background: #ffffff;
+        }
+        .clock-hand {
+            position: absolute;
+            left: 50%;
+            top: 6px;
+            width: 3px;
+            height: 15px;
+            margin-left: -1.5px;
+            background: #e11d48;
+            border-radius: 2px;
+            transform-origin: center bottom;
+            animation: stepTick 4s steps(8, end) infinite;
+        }
+
+        .anim-paused .pulse-dot,
+        .anim-paused .spinner,
+        .anim-paused .clock-hand {
+            animation-play-state: paused;
+        }
+
+        /* Demo 3: animation-fill-mode */
+        @keyframes fillModeSlide {
+            from {
+                transform: translateX(0);
+                background-color: #f59e0b;
+            }
+            to {
+                transform: translateX(180px);
+                background-color: #16a34a;
+            }
+        }
+
+        .fill-grid {
+            display: grid;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .fill-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 12px;
+            flex-wrap: wrap;
+        }
+        .fill-name {
+            width: 100px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .fill-track {
+            flex: 1;
+            min-width: 220px;
+            height: 28px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            padding: 3px;
+            box-sizing: border-box;
+        }
+        .fill-box {
+            width: 56px;
+            height: 22px;
+            border-radius: 4px;
+            background-color: #64748b;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fill-run .fill-box {
+            animation-name: fillModeSlide;
+            animation-duration: 1.4s;
+            animation-delay: 0.9s;
+            animation-timing-function: ease-in-out;
+        }
+        .fill-run .fm-none { animation-fill-mode: none; }
+        .fill-run .fm-forwards { animation-fill-mode: forwards; }
+        .fill-run .fm-backwards { animation-fill-mode: backwards; }
+        .fill-run .fm-both { animation-fill-mode: both; }
+
+        /* Demo 4: Scroll-Driven Animations (@supports korumalı) */
+        .scroll-demo-wrap {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .scroll-fallback-notice {
+            padding: 10px 14px;
+            background: #fff7ed;
+            border-bottom: 1px solid #fed7aa;
+            color: #9a3412;
+            font-size: 0.86rem;
+        }
+        .scroll-stage {
+            position: relative;
+            height: 220px;
+            overflow-y: auto;
+            padding: 0 18px 18px;
+            scroll-timeline-name: --demo-scroll;
+            scroll-timeline-axis: block;
+        }
+        .scroll-progress-bar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            height: 6px;
+            margin: 0 -18px 14px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            transform-origin: left center;
+            transform: scaleX(0.15);
+        }
+        .scroll-content p {
+            margin: 0 0 12px;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        @keyframes growProgress {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        @supports (animation-timeline: scroll()) {
+            .scroll-fallback-notice {
+                display: none;
+            }
+            .scroll-progress-bar {
+                transform: scaleX(0);
+                animation: growProgress linear both;
+                animation-timeline: scroll(nearest block);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pulse-dot,
+            .spinner,
+            .clock-hand,
+            .trans-btn,
+            .timing-ball,
+            .fill-run .fill-box,
+            .scroll-progress-bar {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 18 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Geçişler (Transitions) ve Animasyonlar (<code>@keyframes</code>)</h1>
+            <p>transition, Zamanlama Fonksiyonları (cubic-bezier, steps), @keyframes, animation-fill-mode, 60 FPS GPU Kompozitleme, prefers-reduced-motion ve Scroll-Driven Animations</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="transitions">
+            <h2>1. Geçişler (<code>transition</code>): İki Durum Arası Yumuşak Hareket</h2>
+            <p>
+                <strong>CSS Geçişleri (Transitions)</strong>, bir CSS özelliğinin değeri değiştiğinde (ör. normal durumdan
+                <code>:hover</code>, <code>:focus-visible</code> veya JS ile eklenen bir <code>.is-open</code> sınıfına geçerken)
+                değişimin anında değil, belirlenen süre ve hız eğrisi boyunca yumuşakça gerçekleşmesini sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alt Özellik</th>
+                        <th>Görevi</th>
+                        <th>Örnek Değerler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>transition-property</code></td>
+                        <td>Hangi CSS özelliklerinin geçiş yapacağını seçer.</td>
+                        <td><code>transform</code>, <code>opacity</code>, <code>background-color</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>transition-duration</code></td>
+                        <td>Geçişin ne kadar süreceğini belirler (zorunlu; varsayılan <code>0s</code>).</td>
+                        <td><code>180ms</code>, <code>0.3s</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>transition-timing-function</code></td>
+                        <td>Geçiş boyunca hızın nasıl değişeceğini (ivme eğrisi) belirler.</td>
+                        <td><code>ease</code>, <code>ease-out</code>, <code>cubic-bezier(...)</code>, <code>steps(4)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>transition-delay</code></td>
+                        <td>Geçiş başlamadan önce beklenecek süreyi belirler.</td>
+                        <td><code>0s</code>, <code>100ms</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>transition-behavior</code></td>
+                        <td>Ayrık (discrete) özelliklerin (ör. <code>display</code>) geçiş zamanlamasını kontrol eder.</td>
+                        <td><code>normal</code>, <code>allow-discrete</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Kısayol (shorthand): özellik | süre | hız-eğrisi | gecikme */
+.btn {
+  background-color: #2563eb;
+  transform: translateY(0) scale(1);
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 200ms ease;
+}
+
+.btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-3px) scale(1.03);
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>İki Süre Değerinin Sırası:</strong></p>
+                <p>
+                    <code>transition</code> kısayolunda geçen <strong>ilk zaman değeri</strong> her zaman
+                    <code>transition-duration</code>, <strong>ikinci zaman değeri</strong> ise <code>transition-delay</code> olarak
+                    yorumlanır. Örneğin <code>transition: opacity 300ms 100ms ease-out;</code> 100ms bekleyip 300ms sürer.
+                </p>
+            </div>
+        </section>
+
+        <section id="timing-functions">
+            <h2>2. Zamanlama Fonksiyonları (Timing Functions): <code>cubic-bezier()</code> ve <code>steps()</code></h2>
+            <p>
+                Gerçek dünyadaki nesneler aniden sabit hızla hareket edip aniden durmaz; ivmelenir ve yavaşlar.
+                <strong>Zamanlama fonksiyonları (easing / timing functions)</strong>, bir geçişin veya animasyonun
+                ilerleme yüzdesini zamana göre şekillendirerek harekete fiziksel doğallık kazandırır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonksiyon</th>
+                        <th>Hareket Profili</th>
+                        <th>İdeal Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>ease</code> (varsayılan)</td>
+                        <td>Hızlı başlar, yumuşakça yavaşlayıp durur (<code>cubic-bezier(0.25, 0.1, 0.25, 1)</code>).</td>
+                        <td>Genel amaçlı buton, renk ve kart geçişleri.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ease-out</code></td>
+                        <td>En yüksek hızla başlar, hedefe yaklaşırken yavaşlar.</td>
+                        <td><strong>Ekrana giren</strong> menü, modal ve bildirim kutuları.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ease-in</code></td>
+                        <td>Yavaş başlar, hızlanarak biter.</td>
+                        <td><strong>Ekrandan çıkan</strong> veya kapatılan öğeler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ease-in-out</code></td>
+                        <td>Yavaş başlar, ortada hızlanır, yavaş durur.</td>
+                        <td>Ekran içinde bir noktadan diğerine taşınan öğeler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>linear</code></td>
+                        <td>Baştan sona tamamen sabit hız.</td>
+                        <td>Dönen yükleme göstergeleri (spinner), ilerleme çubukları.</td>
+                    </tr>
+                    <tr>
+                        <td><code>cubic-bezier(x1, y1, x2, y2)</code></td>
+                        <td>İki kontrol noktasıyla özel Bézier eğrisi. <code>y1</code> veya <code>y2</code> 1'i aşarsa yaylı (overshoot) etki üretir.</td>
+                        <td>Mikro etkileşimler, esnek/yaylı (spring-like) butonlar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>steps(n, konum)</code></td>
+                        <td>Sürekli akış yerine <code>n</code> adet kesikli (kare kare) sıçrama yapar (<code>jump-start</code>, <code>jump-end</code>, <code>start</code>, <code>end</code>).</td>
+                        <td>Sprite sheet animasyonları, saat ibresi, daktilo imleci.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Modern <code>linear()</code> Fonksiyonu:</strong></p>
+                <p>
+                    Güncel tarayıcılar (Chrome/Edge 113+, Firefox 112+, Safari 17.2+), çok noktalı parça parça doğrusal eğri tanımlayan
+                    <code>linear(0, 0.4, 1.1, 0.96, 1)</code> fonksiyonunu destekler. Böylece <code>cubic-bezier()</code> ile yapılamayan
+                    gerçek zıplama (bounce) ve sönümlü yay fiziği tek satır CSS ile yazılabilir.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Yaylı <code>cubic-bezier</code> Buton ve Zamanlama Fonksiyonları Yarışı</h3>
+                <p>
+                    <button type="button" class="trans-btn">Üzerime Gel (Yaylı Transition)</button>
+                </p>
+                <p style="margin-bottom:10px;">
+                    Aşağıdaki 4 top aynı mesafeyi aynı sürede (<code>1.4s</code>) kat eder; tek farkları <code>transition-timing-function</code> değerleridir:
+                </p>
+                <button type="button" class="demo-btn" id="toggleRaceBtn">Yarışı Başlat / Geri Al</button>
+                <div class="timing-race" id="timingRace">
+                    <div class="timing-lane">
+                        <div class="timing-label"><code>linear</code> — Sabit hız</div>
+                        <div class="timing-track"><div class="timing-ball t-linear"></div></div>
+                    </div>
+                    <div class="timing-lane">
+                        <div class="timing-label"><code>ease-out</code> — Hızlı başlar, yumuşak durur</div>
+                        <div class="timing-track"><div class="timing-ball t-ease-out"></div></div>
+                    </div>
+                    <div class="timing-lane">
+                        <div class="timing-label"><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code> — Hedefi hafifçe aşan yaylı etki</div>
+                        <div class="timing-track"><div class="timing-ball t-spring"></div></div>
+                    </div>
+                    <div class="timing-lane">
+                        <div class="timing-label"><code>steps(6, end)</code> — 6 ayrı karede kesikli sıçrama</div>
+                        <div class="timing-track"><div class="timing-ball t-steps"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="keyframes">
+            <h2>3. <code>@keyframes</code> ve <code>animation-*</code> Özellikleri</h2>
+            <p>
+                <code>transition</code> yalnızca tetiklenen iki durum (A &rarr; B) arasında çalışır. Birden fazla ara durak
+                (<code>0%</code>, <code>35%</code>, <code>70%</code>, <code>100%</code>), sayfa yüklenir yüklenmez otomatik başlama,
+                ters yönde tekrarlama veya sonsuz döngü (<code>infinite</code>) gerektiğinde <strong><code>@keyframes</code></strong> kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Açıklama</th>
+                        <th>Örnek Değerler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>animation-name</code></td>
+                        <td>Uygulanacak <code>@keyframes</code> kuralının adı.</td>
+                        <td><code>spinLoader</code>, <code>pulseRing</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-duration</code></td>
+                        <td>Bir tam döngünün süresi.</td>
+                        <td><code>0.9s</code>, <code>1800ms</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-timing-function</code></td>
+                        <td>Her iki anahtar kare arasındaki hız eğrisi.</td>
+                        <td><code>ease-in-out</code>, <code>linear</code>, <code>steps(8)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-delay</code></td>
+                        <td>Başlamadan önceki gecikme. Negatif değer (ör. <code>-0.5s</code>) animasyonu ortasından başlatır.</td>
+                        <td><code>0s</code>, <code>300ms</code>, <code>-0.5s</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-iteration-count</code></td>
+                        <td>Animasyonun kaç kez tekrarlanacağı.</td>
+                        <td><code>1</code>, <code>3</code>, <code>infinite</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-direction</code></td>
+                        <td>Oynatma yönü (ileri, geri veya gidip gelme).</td>
+                        <td><code>normal</code>, <code>reverse</code>, <code>alternate</code>, <code>alternate-reverse</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-fill-mode</code></td>
+                        <td>Gecikme sırasında ve animasyon bittikten sonra hangi karelerin uygulanacağı.</td>
+                        <td><code>none</code>, <code>forwards</code>, <code>backwards</code>, <code>both</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-play-state</code></td>
+                        <td>Animasyonu çalışır halde tutar veya bulunduğu karede dondurur.</td>
+                        <td><code>running</code>, <code>paused</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>@keyframes pulseRing {
+  0%, 100% { transform: scale(0.92); opacity: 0.8; }
+  50%      { transform: scale(1.14); opacity: 1; }
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(1turn); }
+}
+
+.spinner {
+  animation: spinLoader 0.9s linear infinite;
+}
+
+.spinner:hover {
+  animation-play-state: paused; /* Fareyle üzerine gelince olduğu karede durur */
+}</code></pre>
+
+            <div class="demo-container" id="keyframesDemo">
+                <h3>Canlı Demo 2: <code>@keyframes</code> Türleri ve <code>animation-play-state</code></h3>
+                <button type="button" class="demo-btn demo-btn-secondary" id="togglePlayBtn" aria-pressed="false">Animasyonları Duraklat (paused)</button>
+                <div class="anim-row">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="pulse-dot" aria-hidden="true"></div>
+                        <span><code>pulseRing</code> (<code>ease-in-out</code>)</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="spinner" aria-hidden="true"></div>
+                        <span><code>spinLoader</code> (<code>linear</code>)</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="clock-dial" aria-hidden="true"><div class="clock-hand"></div></div>
+                        <span><code>stepTick</code> (<code>steps(8, end)</code>)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fill-mode">
+            <h2>4. <code>animation-fill-mode</code>: Başlangıç Öncesi ve Bitiş Sonrası Stiller</h2>
+            <p>
+                Varsayılan olarak bir CSS animasyonu yalnızca <em>aktif olarak oynadığı</em> süre boyunca öğenin stillerini etkiler.
+                Gecikme (<code>animation-delay</code>) süresinde veya animasyon sona erdiğinde öğenin aniden ilk haline dönmesini
+                (sıçramasını) önlemek için <code>animation-fill-mode</code> kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Değer</th>
+                        <th><code>animation-delay</code> Sırasında (Önce)</th>
+                        <th>Animasyon Bittikten Sonra</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>none</code> (varsayılan)</td>
+                        <td>Öğenin normal CSS stilleri görünür.</td>
+                        <td>Öğenin normal CSS stillerine geri döner.</td>
+                    </tr>
+                    <tr>
+                        <td><code>forwards</code></td>
+                        <td>Öğenin normal CSS stilleri görünür.</td>
+                        <td><strong>Son karenin (<code>100%</code>) stillerini korur.</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>backwards</code></td>
+                        <td><strong>İlk karenin (<code>0%</code>) stilleri hemen uygulanır.</strong></td>
+                        <td>Öğenin normal CSS stillerine geri döner.</td>
+                    </tr>
+                    <tr>
+                        <td><code>both</code></td>
+                        <td><strong>İlk karenin (<code>0%</code>) stilleri hemen uygulanır.</strong></td>
+                        <td><strong>Son karenin (<code>100%</code>) stillerini korur.</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>animation-fill-mode</code> Karşılaştırması</h3>
+                <p style="margin-top:0; font-size:0.9rem;">
+                    Kutuların normal rengi <strong>gri</strong>, <code>from (0%)</code> rengi <strong>turuncu</strong>,
+                    <code>to (100%)</code> rengi <strong>yeşil</strong>dir. Gecikme <code>0.9s</code>, süre <code>1.4s</code> olarak ayarlanmıştır.
+                    Başlat'a bastığınızda ilk 0.9 saniyede hangilerinin turuncu olduğuna, bitişte hangilerinin sağda yeşil kaldığına dikkat edin:
+                </p>
+                <button type="button" class="demo-btn" id="replayFillBtn">Fill-Mode Demosunu Oynat</button>
+                <div class="fill-grid" id="fillGrid">
+                    <div class="fill-row">
+                        <span class="fill-name"><code>none</code></span>
+                        <div class="fill-track"><div class="fill-box fm-none">Kutu</div></div>
+                    </div>
+                    <div class="fill-row">
+                        <span class="fill-name"><code>forwards</code></span>
+                        <div class="fill-track"><div class="fill-box fm-forwards">Kutu</div></div>
+                    </div>
+                    <div class="fill-row">
+                        <span class="fill-name"><code>backwards</code></span>
+                        <div class="fill-track"><div class="fill-box fm-backwards">Kutu</div></div>
+                    </div>
+                    <div class="fill-row">
+                        <span class="fill-name"><code>both</code></span>
+                        <div class="fill-track"><div class="fill-box fm-both">Kutu</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="performans-ve-erisebilirlik">
+            <h2>5. 60 FPS Performans (Güvenli Özellikler) ve <code>prefers-reduced-motion</code></h2>
+            <p>
+                Tarayıcı bir sayfayı ekrana çizerken üç aşamalı bir işleme hattından (rendering pipeline) geçer:
+                <strong>Layout (Düzen / Reflow)</strong> &rarr; <strong>Paint (Boyama / Repaint)</strong> &rarr;
+                <strong>Composite (GPU Katman Birleştirme)</strong>. Akıcı 60/120 FPS animasyonlar için yalnızca son aşamayı
+                tetikleyen özellikleri canlandırmalısınız.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Örnek Özellikler</th>
+                        <th>Performans Etkisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kompozitör Güvenli (En Hızlı)</strong></td>
+                        <td><code>transform</code> (<code>translate</code>, <code>scale</code>, <code>rotate</code>), <code>opacity</code></td>
+                        <td>Doğrudan GPU kompozitör iş parçacığında çalışır; ana iş parçacığı yoğun olsa bile akıcı kalır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paint Tetikleyen (Orta Maliyet)</strong></td>
+                        <td><code>color</code>, <code>background-color</code>, <code>border-color</code>, <code>box-shadow</code></td>
+                        <td>Düzeni değiştirmez ama pikselleri yeniden boyar. Küçük düğmelerde sorunsuzdur; geniş alanlarda dikkatli kullanın.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Layout / Reflow Tetikleyen (Kaçının)</strong></td>
+                        <td><code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code>, <code>padding</code>, <code>font-size</code></td>
+                        <td>Her karede tüm sayfanın geometrisini yeniden hesaplatır; takılma (jank) ve yüksek pil tüketimi yaratır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Pratik Dönüşüm Örnekleri:</strong></p>
+                <ul>
+                    <li>Konum kaydırmak için <code>left: 100px</code> yerine <code>transform: translateX(100px)</code> kullanın.</li>
+                    <li>Büyütmek için <code>width</code>/<code>height</code> yerine <code>transform: scale(1.05)</code> kullanın.</li>
+                    <li><code>will-change: transform;</code> kuralını tüm öğelere değil, <em>yalnızca gerçekten takılma yaşanan</em> az sayıdaki öğeye ve geçici olarak uygulayın (fazlası GPU belleğini tüketir).</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik (Vestibüler Rahatsızlıklar): <code>prefers-reduced-motion</code></strong></p>
+                <p>
+                    Büyük ölçekli kaydırma, döndürme ve paralaks efektleri hareket hassasiyeti (vestibüler bozukluk) olan
+                    kullanıcılarda baş dönmesi veya mide bulantısına yol açabilir. İşletim sisteminde "Hareketi Azalt" seçeneğini açan
+                    kullanıcılar için animasyonları mutlaka sadeleştirin veya kapatın:
+                </p>
+                <pre><code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="scroll-driven-animations">
+            <h2>6. Kaydırmaya Bağlı Animasyonlar (Scroll-Driven Animations: <code>animation-timeline</code>)</h2>
+            <p>
+                Geleneksel CSS animasyonları zamana (saniyelere) bağlı olarak ilerler. Modern
+                <strong>CSS Scroll-Driven Animations</strong> belirtimi ise <code>animation-timeline</code> özelliğiyle bir
+                <code>@keyframes</code> animasyonunun ilerlemesini doğrudan kaydırma çubuğu konumuna (<code>scroll()</code>)
+                veya öğenin görünüm alanına giriş/çıkışına (<code>view()</code>) bağlar — sıfır JavaScript ile, doğrudan GPU kompozitöründe!
+            </p>
+
+            <pre><code>@keyframes growProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Destekleyen tarayıcılarda aşamalı geliştirme (progressive enhancement) */
+@supports (animation-timeline: scroll()) {
+  .progress-bar {
+    transform-origin: left center;
+    animation: growProgress linear both;
+    animation-timeline: scroll(nearest block);
+  }
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği (Dürüst Durum):</strong></p>
+                <p>
+                    <code>animation-timeline: scroll()</code> ve <code>view()</code> Chromium tabanlı tarayıcılarda (Chrome/Edge 115+)
+                    kararlı olarak desteklenir. Firefox'ta destek gelişim/bayrak aşamasında, Safari'de ise modern sürümlerde (Safari 26+ /
+                    Technology Preview) yeni yaygınlaşmaktadır. Bu nedenle üretim projelerinde kritik işlevselliği buna bağlamayın;
+                    her zaman <strong><code>@supports (animation-timeline: scroll())</code></strong> içine alarak aşamalı geliştirme
+                    (progressive enhancement) uygulayın.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>@supports (animation-timeline: scroll())</code> Korumalı Okuma İlerleme Çubuğu</h3>
+                <p style="margin-top:0; font-size:0.9rem;">
+                    Aşağıdaki metin kutusunu aşağı kaydırın; üstteki renkli çubuk hiçbir JavaScript kodu çalışmadan kaydırma
+                    yüzdesiyle eşzamanlı olarak genişler (tarayıcınız destekliyorsa):
+                </p>
+                <div class="scroll-demo-wrap">
+                    <div class="scroll-fallback-notice">
+                        Tarayıcınız şu an <code>animation-timeline: scroll()</code> özelliğini desteklemiyor; <code>@supports</code>
+                        koruması sayesinde sayfa bozulmadan statik çubuk gösteriliyor.
+                    </div>
+                    <div class="scroll-stage" tabindex="0" aria-label="Kaydırılabilir animasyon demosu">
+                        <div class="scroll-progress-bar" aria-hidden="true"></div>
+                        <div class="scroll-content">
+                            <p><strong>1. Paragraf:</strong> Scroll-driven animasyonlarda zaman çizelgesi saniye yerine kaydırma yüzdesidir (<code>0%</code> en üst, <code>100%</code> en alt).</p>
+                            <p><strong>2. Paragraf:</strong> Klasik <code>window.addEventListener('scroll', ...)</code> dinleyicileri ana iş parçacığını meşgul ederken, CSS <code>animation-timeline</code> doğrudan kompozitör katmanında çalışır.</p>
+                            <p><strong>3. Paragraf:</strong> <code>scroll(nearest block)</code> en yakın kaydırılabilir kapsayıcının blok (dikey) eksenini izler; <code>scroll(root)</code> ise tüm sayfanın kaydırmasını izler.</p>
+                            <p><strong>4. Paragraf:</strong> <code>view()</code> zaman çizelgesi ise bir öğenin ekrana girdiği andan çıktığı ana kadarki görünürlük aralığını izler ve <code>animation-range: entry 0% cover 40%;</code> ile hassas ayarlanabilir.</p>
+                            <p><strong>5. Paragraf:</strong> Erişilebilirlik için <code>@media (prefers-reduced-motion: reduce)</code> içinde bu animasyonların da devre dışı bırakılması önemlidir.</p>
+                            <p><strong>6. Paragraf (Son):</strong> Kutunun sonuna ulaştınız; üstteki ilerleme çubuğu tam genişliğe (<code>scaleX(1)</code>) ulaşmış olmalıdır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong><code>transition: all 0.3s;</code> Yazmaktan Kaçının:</strong></p>
+                <p>
+                    <code>all</code> anahtar kelimesi, niyet etmediğiniz tüm özelliklerin (ör. pencere boyutu değişirken genişlik,
+                    font boyutu veya tema değişikliğinde tüm kenarlıklar) istenmeyen şekilde canlanmasına ve performans kaybına yol açar.
+                    Her zaman yalnızca değiştirdiğiniz özellikleri açıkça yazın: <code>transition: transform 0.2s ease, opacity 0.2s ease;</code>.
+                </p>
+            </div>
+            <ul>
+                <li><strong><code>transition</code> Kuralını <code>:hover</code> İçine Yazmak:</strong> Kuralı <code>:hover</code> içine yazarsanız fare öğeye girerken yumuşak geçiş olur, ancak fare ayrıldığında geçiş kuralı kaybolduğu için öğe aniden (keskin) geri sıçrar. Her zaman öğenin <strong>normal durumuna</strong> yazın.</li>
+                <li><strong><code>display: none</code> ile Doğrudan Geçiş Beklemek:</strong> Geleneksel CSS'te <code>display: none</code> öğeyi düzen ağacından çıkardığı için <code>opacity</code> geçişi çalışmaz. Modern tarayıcılarda bunu çözmek için <code>transition-behavior: allow-discrete</code> ve <code>@starting-style</code> kuralları kullanılır (eski tarayıcılar için güvenli yedek bırakın).</li>
+                <li><strong><code>animation</code> Kısayolunda İsim Çakışması:</strong> <code>@keyframes</code> adını <code>ease</code>, <code>none</code> veya <code>reverse</code> gibi CSS anahtar kelimeleriyle aynı seçmeyin; tarayıcı bunları animasyon adı yerine özellik değeri olarak ayrıştırır.</li>
+                <li><strong><code>prefers-reduced-motion</code> Kuralını Unutmak:</strong> Özellikle dönen, sallanan veya kaydırmayla büyük mesafe kat eden animasyonlarda hareket azaltma tercihine mutlaka saygı gösterin.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="transforms.html">&larr; Modül 17: Dönüşümler</a>
+            <a href="index.html">Dizin</a>
+            <a href="scroll-and-interaction.html">Modül 19: Kaydırma &amp; Kullanıcı Etkileşimi &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        // Demo 1: Zamanlama fonksiyonları yarışı
+        const toggleRaceBtn = document.getElementById('toggleRaceBtn');
+        const timingRace = document.getElementById('timingRace');
+        toggleRaceBtn.addEventListener('click', () => {
+            timingRace.classList.toggle('is-moved');
+        });
+
+        // Demo 2: animation-play-state toggle
+        const togglePlayBtn = document.getElementById('togglePlayBtn');
+        const keyframesDemo = document.getElementById('keyframesDemo');
+        togglePlayBtn.addEventListener('click', () => {
+            const paused = keyframesDemo.classList.toggle('anim-paused');
+            togglePlayBtn.setAttribute('aria-pressed', String(paused));
+            togglePlayBtn.textContent = paused
+                ? 'Animasyonları Devam Ettir (running)'
+                : 'Animasyonları Duraklat (paused)';
+        });
+
+        // Demo 3: animation-fill-mode tekrar oynatma
+        const replayFillBtn = document.getElementById('replayFillBtn');
+        const fillGrid = document.getElementById('fillGrid');
+        replayFillBtn.addEventListener('click', () => {
+            fillGrid.classList.remove('fill-run');
+            void fillGrid.offsetWidth; // Reflow ile animasyonu sıfırdan tetikle
+            fillGrid.classList.add('fill-run');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Sözdizimi (Syntax) ve Dahil Etme Yöntemleri Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-col {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 680px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Anatomi Diyagramı */
+        .anatomy-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .tok-sel { color: #38bdf8; font-weight: 700; }
+        .tok-prop { color: #a78bfa; }
+        .tok-val { color: #4ade80; }
+        .tok-punct { color: #94a3b8; }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+            font-size: 0.88rem;
+        }
+
+        .legend span {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .page-nav a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+
+        .page-nav a:hover {
+            background: #eff6ff;
+            border-color: #3498db;
+        }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 01 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Sözdizimi (Syntax) ve Dahil Etme Yöntemleri</h1>
+            <p>Kural Seti Anatomisi, Harici/Dahili/Satır İçi CSS, At-Kuralları (@rules), Shorthand Özelliği ve Hata Toleransı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="css-nedir">
+            <h2>1. CSS Nedir ve Bir CSS Kuralının Anatomisi</h2>
+            <p>
+                <strong>CSS (Cascading Style Sheets — Basamaklı Stil Sayfaları)</strong>, HTML ile yapılandırılmış belgelerin
+                ekranlarda, yazıcılarda veya diğer ortamlarda nasıl görüneceğini tanımlayan bildirimsel (declarative) bir stil dilidir.
+                HTML <em>ne olduğunu</em> (yapı ve anlam), CSS ise <em>nasıl görüneceğini</em> (sunum ve düzen) belirler.
+            </p>
+            <p>
+                Her CSS kuralı (<strong>ruleset</strong>) bir <strong>seçici (selector)</strong> ve süslü parantezler içine alınmış
+                <strong>bildirim bloğundan (declaration block)</strong> oluşur.
+            </p>
+
+            <div class="demo-container">
+                <h3>CSS Kural Seti Anatomisi</h3>
+                <div class="anatomy-box">
+                    <span class="tok-sel">.kart-baslik</span> <span class="tok-punct">{</span><br>
+                    &nbsp;&nbsp;<span class="tok-prop">color</span><span class="tok-punct">:</span> <span class="tok-val">#1e40af</span><span class="tok-punct">;</span><br>
+                    &nbsp;&nbsp;<span class="tok-prop">font-size</span><span class="tok-punct">:</span> <span class="tok-val">1.25rem</span><span class="tok-punct">;</span><br>
+                    &nbsp;&nbsp;<span class="tok-prop">margin-bottom</span><span class="tok-punct">:</span> <span class="tok-val">12px</span><span class="tok-punct">;</span><br>
+                    <span class="tok-punct">}</span>
+                </div>
+                <div class="legend">
+                    <span><strong style="color:#0284c7;">Seçici:</strong> <code>.kart-baslik</code></span>
+                    <span><strong style="color:#7c3aed;">Özellik (Property):</strong> <code>color</code></span>
+                    <span><strong style="color:#16a34a;">Değer (Value):</strong> <code>#1e40af</code></span>
+                    <span><strong>Bildirim (Declaration):</strong> <code>color: #1e40af;</code></span>
+                </div>
+            </div>
+
+            <ul>
+                <li><strong>Büyük/Küçük Harf Duyarlılığı:</strong> CSS özellik adları ve anahtar kelimeleri büyük/küçük harfe duyarsızdır (<code>COLOR</code> = <code>color</code>), ancak <strong>HTML sınıf/id adları</strong> (<code>.Kart</code> vs <code>.kart</code>) ve <strong>CSS değişkenleri</strong> (<code>--anaRenk</code>) duyarlıdır. Standart olarak her zaman küçük harf ve tire (<code>kebab-case</code>) kullanılır.</li>
+                <li><strong>Noktalı Virgül (<code>;</code>):</strong> Her bildirimin sonuna konur. Bloğun son bildiriminde teknik olarak isteğe bağlı olsa da, yeni satır eklerken hata yapmamak için <strong>her zaman</strong> koymak en iyi pratiktir.</li>
+                <li><strong>Yorum Satırları:</strong> CSS'te yalnızca <code>/* yorum */</code> sözdizimi geçerlidir. JavaScript'teki <code>//</code> yorumları CSS'te geçersizdir ve takip eden kuralı bozabilir!</li>
+            </ul>
+        </section>
+
+        <section id="dahil-etme">
+            <h2>2. CSS'i HTML Belgesine Dahil Etme Yöntemleri</h2>
+            <p>
+                Bir HTML sayfasına CSS eklemenin üç temel yolu vardır. Modern projelerde bakım kolaylığı ve tarayıcı önbellekleme
+                (caching) avantajı nedeniyle <strong>Harici (External) CSS</strong> standarttır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yöntem</th>
+                        <th>Kullanım Şekli</th>
+                        <th>Avantaj / Dezavantaj</th>
+                        <th>Ne Zaman Kullanılır?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Harici (External)</strong></td>
+                        <td><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code> (<code>&lt;head&gt;</code> içinde)</td>
+                        <td>Tarayıcı tarafından önbelleğe alınır, birden fazla sayfada paylaşılır, HTML temiz kalır.</td>
+                        <td>Tüm gerçek web siteleri ve uygulamalarda (varsayılan tercih).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Dahili (Internal)</strong></td>
+                        <td><code>&lt;style&gt; ... &lt;/style&gt;</code> (<code>&lt;head&gt;</code> içinde)</td>
+                        <td>Ekstra HTTP isteği yapmaz, ancak başka sayfalarda paylaşılamaz ve önbelleklenmez.</td>
+                        <td>Tek dosyalık rehberler, e-posta şablonları veya kritik üst-kat (Critical CSS) enjeksiyonu.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Satır İçi (Inline)</strong></td>
+                        <td><code>&lt;p style="color: red;"&gt;</code></td>
+                        <td>Çok yüksek özgüllüğe (specificity) sahiptir, tekrara yol açar, medya sorgusu/hover desteklemez.</td>
+                        <td>Sadece JavaScript ile dinamik olarak hesaplanan anlık değerlerde (ör. <code>--progress: 40%</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong><code>@import</code> Neden Genellikle Önerilmez?</strong></p>
+                <p>
+                    CSS dosyası içinde <code>@import url("extra.css");</code> kullanmak, tarayıcının ikinci dosyayı ancak ilk dosya
+                    indirilip ayrıştırıldıktan sonra keşfetmesine neden olur (istek zinciri / waterfall). Bu durum sayfanın ilk boyama
+                    (First Contentful Paint) süresini geciktirir. Mümkünse HTML içinde paralel yüklenen <code>&lt;link&gt;</code> etiketlerini
+                    veya derleme aşamasında (Vite/PostCSS) tek dosyada birleştirmeyi tercih edin.
+                </p>
+            </div>
+        </section>
+
+        <section id="at-kurallari-ve-shorthand">
+            <h2>3. At-Kuralları (@rules) ve Shorthand (Kısayol) Özellikler</h2>
+            <p>
+                CSS yalnızca seçici bloklarından ibaret değildir. <code>@</code> işaretiyle başlayan <strong>At-Kuralları</strong>,
+                tarayıcıya stil sayfasının nasıl davranacağını söyler:
+            </p>
+            <pre><code>@charset "UTF-8";                    /* Dosya karakter kodlaması (ilk satırda olmalı) */
+@layer reset, base, components;      /* Cascade katman sırası */
+@media (min-width: 768px) { ... }    /* Ekran/ortam koşulu */
+@container (min-width: 400px) { ... }/* Kapsayıcı genişlik koşulu */
+@supports (display: grid) { ... }    /* Özellik desteği sorgusu */
+@keyframes fadeIn { ... }            /* Animasyon kareleri */
+@font-face { ... }                   /* Özel yazı tipi tanımı */</code></pre>
+
+            <h3>Shorthand (Kısayol) Özellikler ve Sıfırlama Tuzağı</h3>
+            <p>
+                <code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code> ve <code>font</code> gibi
+                kısayol özellikler, birden fazla uzun (longhand) özelliği tek satırda yazmanızı sağlar. Ancak kritik bir kuralı vardır:
+                <strong>Shorthand içinde belirtmediğiniz alt özellikler varsayılan (initial) değerlerine sıfırlanır!</strong>
+            </p>
+
+            <div class="comparison-grid">
+                <div class="comparison-col">
+                    <strong>Dikkat Edilmesi Gereken Shorthand Sıfırlaması:</strong>
+                    <pre><code>.banner {
+  background-color: #1e293b;
+  /* Aşağıdaki satır background-color'ı
+     transparent değerine SIFIRLAR! */
+  background: url("desen.svg") no-repeat;
+}</code></pre>
+                </div>
+                <div class="comparison-col">
+                    <strong>Güvenli Kullanım (Longhand veya Tam Shorthand):</strong>
+                    <pre><code>.banner {
+  background-color: #1e293b;
+  background-image: url("desen.svg");
+  background-repeat: no-repeat;
+}
+/* Veya hepsi tek seferde: */
+/* background: #1e293b url("desen.svg") no-repeat; */</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="hata-toleransi">
+            <h2>4. CSS'in Hata Toleransı ve İlerici Geliştirme (Progressive Enhancement)</h2>
+            <p>
+                JavaScript'in aksine CSS <strong>hata toleranslıdır (forgiving)</strong>. Tarayıcı anlamadığı bir özellik adı,
+                geçersiz bir değer veya desteklemediği yeni bir fonksiyonla karşılaştığında tüm stil dosyasını çökertmez; yalnızca
+                o tek bildirimi yok sayar ve sonraki satırdan devam eder.
+            </p>
+            <pre><code>.buton {
+  /* Eski tarayıcılar bunu kullanır: */
+  background-color: #2563eb;
+  /* OKLCH destekleyen modern tarayıcılar üsttekini ezer;
+     desteklemeyenler bu satırı sessizce yok sayar: */
+  background-color: oklch(55% 0.22 260);
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu — <code>@supports</code> ile Özellik Kontrolü:</strong></p>
+                <p>
+                    Yalnızca tek satırlık yedek yetmediğinde, tarayıcının bir CSS özelliğini destekleyip desteklemediğini
+                    <code>@supports (backdrop-filter: blur(8px)) { ... }</code> bloğuyla güvenli biçimde sorgulayabilirsiniz.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>5. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>Sözdizimi Hataları Tüm Kuralı Etkileyebilir!</strong></p>
+                <p>
+                    Bir bildirimde noktalı virgülü unutmak bir sonraki satırı da bozar. Benzer şekilde kapatılmamış bir
+                    <code>{</code> süslü parantez veya kapatılmamış <code>/*</code> yorum bloğu, dosyanın geri kalanındaki
+                    tüm CSS kurallarının çalışmasını durdurabilir.
+                </p>
+            </div>
+            <ol>
+                <li><strong>Sayı ile Birim Arasına Boşluk Koymak:</strong> <code>margin: 16 px;</code> geçersizdir; <code>margin: 16px;</code> bitişik yazılmalıdır. (İstisna: <code>0</code> değeri birimsiz yazılabilir.)</li>
+                <li><strong><code>//</code> Tek Satır Yorum Kullanmak:</strong> Saf CSS'te <code>//</code> geçersizdir. Sadece Sass/SCSS gibi ön işleyicilerde çalışır; saf CSS'te her zaman <code>/* ... */</code> kullanın.</li>
+                <li><strong><code>&lt;link&gt;</code> Etiketinde <code>rel="stylesheet"</code> Unutmak:</strong> <code>rel</code> niteliği eksikse tarayıcı dosyayı CSS olarak uygulamaz.</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="index.html">&larr; Dizin</a>
+            <a href="selectors.html">Modül 02: Seçiciler &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

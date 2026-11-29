@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Listeler, ::marker, @counter-style ve CSS Sayaçları Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .demo-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+        .demo-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            color: #1e293b;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        /* Demo 1: list-style-position */
+        .demo-pos-outside {
+            list-style-type: disc;
+            list-style-position: outside;
+            padding-inline-start: 24px;
+            margin: 0;
+        }
+        .demo-pos-inside {
+            list-style-type: disc;
+            list-style-position: inside;
+            padding-inline-start: 0;
+            margin: 0;
+        }
+        .demo-pos-outside li,
+        .demo-pos-inside li {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 6px 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Demo 2: ::marker stillendirme */
+        .demo-marker-ol {
+            padding-inline-start: 30px;
+            margin: 0;
+        }
+        .demo-marker-ol li {
+            padding-inline-start: 6px;
+            margin-bottom: 6px;
+            transition: color 0.15s ease;
+        }
+        .demo-marker-ol li::marker {
+            color: #2980b9;
+            font-weight: 700;
+            font-size: 1.05em;
+            font-variant-numeric: tabular-nums;
+            content: counter(list-item, decimal-leading-zero) ". ";
+        }
+        .demo-marker-ol li:hover::marker {
+            color: #e11d48;
+        }
+
+        .demo-marker-ul {
+            padding-inline-start: 24px;
+            margin: 0;
+        }
+        .demo-marker-ul li {
+            padding-inline-start: 6px;
+            margin-bottom: 6px;
+        }
+        .demo-marker-ul li::marker {
+            content: "▸ ";
+            color: #16a085;
+            font-size: 1.15em;
+        }
+        .demo-marker-ul li.done::marker {
+            content: "✓ ";
+            color: #16a34a;
+            font-weight: 700;
+        }
+
+        /* Demo 3: Özel Madde İşaretleri (::before ile kutu modeli) */
+        .demo-badge-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            counter-reset: adim;
+        }
+        .demo-badge-list li {
+            counter-increment: adim;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.93rem;
+        }
+        .demo-badge-list li::before {
+            content: counter(adim);
+            flex: 0 0 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2980b9;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .demo-svg-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .demo-svg-list li {
+            position: relative;
+            padding-inline-start: 26px;
+            margin-bottom: 8px;
+            font-size: 0.93rem;
+        }
+        .demo-svg-list li::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            box-sizing: border-box;
+        }
+        .demo-svg-list li::after {
+            content: "";
+            position: absolute;
+            inset-inline-start: 5px;
+            top: 7px;
+            width: 4px;
+            height: 8px;
+            border: solid #15803d;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* Demo 4: @counter-style */
+        @counter-style oncelik-ikonlari {
+            system: cyclic;
+            symbols: "🔴" "🟠" "🟢";
+            suffix: " ";
+        }
+
+        @counter-style parantezli-sifirli {
+            system: extends decimal;
+            pad: 2 "0";
+            prefix: "[";
+            suffix: "] ";
+        }
+
+        .demo-cs-cyclic {
+            list-style-type: disc;
+            list-style-type: oncelik-ikonlari;
+            padding-inline-start: 28px;
+            margin: 0;
+        }
+        .demo-cs-cyclic li {
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+        }
+
+        .demo-cs-padded {
+            list-style-type: decimal-leading-zero;
+            list-style-type: parantezli-sifirli;
+            padding-inline-start: 42px;
+            margin: 0;
+        }
+        .demo-cs-padded li {
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+        }
+        .demo-cs-padded li::marker {
+            color: #0f766e;
+            font-weight: 700;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        /* Demo 5: counters() ile iç içe numaralandırma (1.1, 1.2, 1.2.1) */
+        .demo-nested-ol,
+        .demo-nested-ol ol {
+            counter-reset: bolum;
+            list-style: none;
+            padding-inline-start: 22px;
+            margin: 6px 0;
+        }
+        .demo-nested-ol {
+            padding-inline-start: 0;
+        }
+        .demo-nested-ol li {
+            counter-increment: bolum;
+            margin-bottom: 6px;
+            font-size: 0.94rem;
+        }
+        .demo-nested-ol li::before {
+            content: counters(bolum, ".") ". ";
+            font-weight: 700;
+            color: #2980b9;
+            font-variant-numeric: tabular-nums;
+            margin-inline-end: 4px;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 09 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Listeler, <code>::marker</code>, <code>@counter-style</code> ve CSS Sayaçları</h1>
+            <p>list-style Özellikleri, Özel Madde İşaretleri, İç İçe Numaralandırma (1.1, 1.2) ve Safari VoiceOver Liste Erişilebilirliği</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="list-style-temelleri">
+            <h2>1. Liste Stilleri: <code>list-style-type</code>, <code>list-style-position</code> ve <code>list-style-image</code></h2>
+            <p>
+                HTML'deki <code>&lt;li&gt;</code> öğeleri tarayıcı varsayılan stilinde (User-Agent Stylesheet) <code>display: list-item;</code> değerine sahiptir.
+                Bu display modu, öğenin ana içerik kutusunun (principal box) yanında ek bir <strong>işaretçi kutusu (marker box)</strong> üretir.
+                Bu işaretçinin görünümünü, konumunu veya görselini üç temel CSS özelliğiyle (veya bunların kısaltması olan <code>list-style</code> ile) kontrol ederiz.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>CSS Özelliği</th>
+                        <th>Yaygın Değerler</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>list-style-type</code></td>
+                        <td><code>disc</code>, <code>circle</code>, <code>square</code>, <code>decimal</code>, <code>decimal-leading-zero</code>, <code>lower-roman</code>, <code>upper-alpha</code>, <code>none</code>, <code>"→ "</code> (string)</td>
+                        <td>Madde işaretinin veya numaralandırma sisteminin türünü belirler. Özel <code>@counter-style</code> adları ve tırnak içinde doğrudan metin/emoji de kabul eder.</td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style-position</code></td>
+                        <td><code>outside</code> (varsayılan), <code>inside</code></td>
+                        <td>İşaretçinin <code>&lt;li&gt;</code> kutusunun <strong>dışında</strong> mı (asılmış girinti / hanging indent) yoksa ilk satırın <strong>içinde</strong> mi yer alacağını belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style-image</code></td>
+                        <td><code>none</code> (varsayılan), <code>url("ikon.svg")</code>, <code>linear-gradient(...)</code></td>
+                        <td>Madde işareti yerine bir görsel veya CSS gradyanı kullanır. Görsel yüklenemezse <code>list-style-type</code> yedek (fallback) olarak devreye girer.</td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style</code></td>
+                        <td><code>square inside url("dot.svg")</code></td>
+                        <td>Üç özelliğin tek satırda birleştirilmiş kısaltmasıdır (shorthand). Belirtilmeyen alt özellikler başlangıç değerine sıfırlanır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* Kısaltma ve bireysel özellik kullanımı */
+ul.ozet-liste {
+    list-style-type: square;
+    list-style-position: outside;
+    padding-inline-start: 1.5rem; /* Mantıksal özellik: RTL dillerde de doğru çalışır */
+}
+
+/* Yedekli (fallback) görsel işaretçi */
+ul.ikon-liste {
+    list-style: disc outside url("check.svg");
+}
+
+/* Doğrudan metin/sembol kullanımı (tüm modern tarayıcılarda desteklenir) */
+ul.ok-liste {
+    list-style-type: "→ ";
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>list-style-position: outside</code> vs <code>inside</code></h3>
+                <p style="margin-top: 0; font-size: 0.92rem; color: #475569;">
+                    Her <code>&lt;li&gt;</code> öğesine mavi kenarlık ve arka plan verilmiştir; işaretçinin kutu sınırına göre konumuna dikkat edin:
+                </p>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4><code>list-style-position: outside</code> (Varsayılan)</h4>
+                        <ul class="demo-pos-outside">
+                            <li>İşaretçi kutunun dışındadır. Metin ikinci satıra taştığında alt satır doğrudan metin hizasından başlar (okunaklılık yüksektir).</li>
+                            <li>Arka plan ve kenarlık yalnızca içerik kutusunu sarar.</li>
+                        </ul>
+                    </div>
+                    <div class="demo-card">
+                        <h4><code>list-style-position: inside</code></h4>
+                        <ul class="demo-pos-inside">
+                            <li>İşaretçi ilk satırın bir parçası gibi kutunun içindedir. Metin ikinci satıra taştığında işaretçinin tam altına hizalanır.</li>
+                            <li>Arka plan ve kenarlık işaretçiyi de içine alır.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="marker-sozde-ogesi">
+            <h2>2. <code>::marker</code> Sözde Öğesi (Pseudo-Element) ile İşaretçi Stillendirme</h2>
+            <p>
+                Eskiden bir listenin yalnızca madde işaretini renklendirmek veya kalınlaştırmak için <code>list-style: none</code> yapıp
+                <code>::before</code> ile sahte işaretçi üretmek gerekiyordu. Modern CSS'te <strong><code>::marker</code></strong> sözde öğesi,
+                <code>display: list-item</code> olan her öğenin (ör. <code>&lt;li&gt;</code> ve <code>&lt;summary&gt;</code>) doğal işaretçi kutusunu doğrudan hedeflemenizi sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Durum</th>
+                        <th><code>::marker</code> Üzerindeki CSS Özellikleri</th>
+                        <th>Not</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>İzin Verilenler</strong></td>
+                        <td><code>color</code>, <code>font-*</code> (<code>font-size</code>, <code>font-weight</code>, <code>font-family</code>, <code>font-variant-numeric</code>), <code>white-space</code>, <code>content</code>, <code>unicode-bidi</code>, <code>direction</code>, <code>text-combine-upright</code>, <code>animation</code> / <code>transition</code></td>
+                        <td>CSS Pseudo-Elements Level 4 spesifikasyonu işaretçi kutusunun düzeni bozmaması için yalnızca tipografi ve içerik odaklı özelliklere izin verir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Desteklenmeyenler</strong></td>
+                        <td><code>background</code>, <code>border</code>, <code>padding</code>, <code>margin</code>, <code>width</code>, <code>height</code>, <code>display</code>, <code>box-shadow</code></td>
+                        <td>Yuvarlak rozet (badge) veya kenarlıklı kutu işaretçileri için <code>::marker</code> yerine <code>::before</code> kullanılmalıdır.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>ol.modern-liste li {
+    padding-inline-start: 0.4rem; /* İşaretçi ile metin arasına boşluk eklemenin doğru yolu */
+}
+
+ol.modern-liste li::marker {
+    color: #2980b9;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums; /* Rakamların genişliğini eşitleyip dikey hizalar */
+    content: counter(list-item, decimal-leading-zero) ". ";
+}
+
+ol.modern-liste li:hover::marker {
+    color: #e11d48;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>::marker</code> ile Numaralı ve Sembollü Listeler</h3>
+                <p style="margin-top: 0; font-size: 0.92rem; color: #475569;">
+                    Soldaki listenin maddelerinin üzerine fareyle gelin (<code>li:hover::marker</code>); sağda ise <code>::marker { content }</code> ile durum bazlı sembol değişimini inceleyin:
+                </p>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4><code>&lt;ol&gt;</code> + <code>tabular-nums</code> + <code>:hover::marker</code></h4>
+                        <ol class="demo-marker-ol">
+                            <li>Gereksinimleri analiz et</li>
+                            <li>Semantik HTML iskeletini kur</li>
+                            <li>CSS düzenini ve tipografiyi uygula</li>
+                            <li>Erişilebilirlik (a11y) testlerini tamamla</li>
+                        </ol>
+                    </div>
+                    <div class="demo-card">
+                        <h4><code>&lt;ul&gt;</code> + Koşullu <code>::marker</code> İçeriği</h4>
+                        <ul class="demo-marker-ul">
+                            <li class="done">Doğal liste semantiği korunur</li>
+                            <li class="done">Ekstra HTML veya <code>::before</code> gerekmez</li>
+                            <li>Duruma göre <code>.done::marker</code> özelleştirilebilir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Tarayıcı Desteği ve Safari Notu (<code>::marker</code>):</strong></p>
+                <p>
+                    <code>::marker</code> tüm modern tarayıcılarda (Chrome 86+, Edge 86+, Firefox 68+, Safari 11.1+) desteklenir.
+                    Ancak Safari, <code>::marker</code> üzerinde <code>content</code> ve <code>font-size</code> dışındaki bazı
+                    <code>transition</code>/<code>animation</code> özelliklerini veya karmaşık <code>content</code> ifadelerini sınırlı destekleyebilir.
+                    Ayrıca işaretçi ile metin arasına boşluk koymak için <code>::marker { margin-right }</code> çalışmaz; bunun yerine <code>li { padding-inline-start }</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="ozel-madde-isaretleri">
+            <h2>3. Özel Madde İşaretleri (Custom Bullets) Tasarlama Stratejileri</h2>
+            <p>
+                Tasarım sisteminiz basit bir renkli noktadan fazlasını (örneğin yuvarlak numaralı rozetler, özel SVG onay kutuları veya dikey hizalı ikonlar)
+                gerektirdiğinde üç ana yaklaşımdan birini seçebilirsiniz:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yöntem</th>
+                        <th>Avantajları</th>
+                        <th>Sınırlamaları</th>
+                        <th>Ne Zaman Seçilmeli?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>::marker { content: "✓ "; }</code></td>
+                        <td>Doğal liste semantiğini korur, kod tekrarı azdır, hizalama otomatiktir.</td>
+                        <td>Arka plan, kenarlık, boyutlandırma (kutu modeli) uygulanamaz.</td>
+                        <td>Metin, Unicode sembol, emoji veya renkli/kalın sayılar için.</td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style-image: url(...)</code></td>
+                        <td>Hızlıdır, HTML yapısına dokunmaz.</td>
+                        <td>Görsel boyutu (<code>width</code>/<code>height</code>) ve dikey hizası CSS ile hassas biçimde kontrol edilemez.</td>
+                        <td>Yalnızca sabit piksel boyutlu basit ikonlar (genellikle modern projelerde pek tercih edilmez).</td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style: none</code> + <code>::before</code> (veya Flexbox/Grid)</td>
+                        <td>Tam kutu modeli, SVG <code>mask-image</code>, rozet arka planı, kusursuz hizalama.</td>
+                        <td>Safari VoiceOver'da liste semantiği kaybolur &rarr; <code>role="list"</code> eklemek gerekir!</td>
+                        <td>Yuvarlak adım rozetleri, özel tasarım onay kutuları ve zengin UI listeleri için.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>::before</code> ile Rozetli Adım Listesi ve CSS Onay Kutuları</h3>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4>Dairesel Numara Rozetleri (<code>counter</code> + <code>flex</code>)</h4>
+                        <ol class="demo-badge-list" role="list">
+                            <li><code>list-style: none</code> ve <code>role="list"</code> ile semantiği koru.</li>
+                            <li><code>::before</code> içine <code>counter(adim)</code> yerleştirip yuvarlak rozet çiz.</li>
+                            <li><code>display: flex</code> ile çok satırlı metinlerde bile dikey hizayı sabit tut.</li>
+                        </ol>
+                    </div>
+                    <div class="demo-card">
+                        <h4>Saf CSS Onay İkonlu Liste (<code>::before</code> + <code>::after</code>)</h4>
+                        <ul class="demo-svg-list" role="list">
+                            <li>Görsel isteği (HTTP request) gerektirmez.</li>
+                            <li><code>currentColor</code> veya CSS değişkenleriyle anında temalanabilir.</li>
+                            <li>Yüksek DPI (Retina) ekranlarda keskin görünür.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="counter-style-kurali">
+            <h2>4. <code>@counter-style</code> Kuralı ile Kendi Numaralandırma Sisteminizi Tanımlama</h2>
+            <p>
+                Tarayıcının yerleşik <code>decimal</code>, <code>lower-roman</code> veya <code>upper-alpha</code> stilleri yetmediğinde
+                <strong><code>@counter-style</code></strong> kuralı ile sıfırdan kendi numaralandırma veya sembol algoritmanızı tanımlayabilirsiniz.
+                Tanımladığınız kuralın adını doğrudan <code>list-style-type</code> içinde veya <code>counter(sayac, ozel-stil)</code> fonksiyonunda kullanabilirsiniz.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanımlayıcı (Descriptor)</th>
+                        <th>Olası Değerler / Örnek</th>
+                        <th>Görevi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>system</code></td>
+                        <td><code>cyclic</code>, <code>fixed</code>, <code>symbolic</code>, <code>alphabetic</code>, <code>numeric</code>, <code>additive</code>, <code>extends &lt;stil&gt;</code></td>
+                        <td>Sayaç değerinin sembollere nasıl dönüştürüleceğini belirler. Örneğin <code>cyclic</code> sembolleri döngüsel tekrarlar; <code>extends decimal</code> mevcut bir stili miras alır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>symbols</code> / <code>additive-symbols</code></td>
+                        <td><code>"★" "☆"</code> veya <code>10 "X", 5 "V", 1 "I"</code></td>
+                        <td>Kullanılacak karakter veya görsellerin listesini verir (<code>additive</code> sisteminde sayısal ağırlıklarla eşleştirilir).</td>
+                    </tr>
+                    <tr>
+                        <td><code>prefix</code> / <code>suffix</code></td>
+                        <td><code>prefix: "["; suffix: "] ";</code></td>
+                        <td>Üretilen işaretçinin başına ve sonuna eklenecek metinleri belirler (varsayılan <code>suffix</code> genellikle <code>". "</code> olur).</td>
+                    </tr>
+                    <tr>
+                        <td><code>pad</code></td>
+                        <td><code>2 "0"</code></td>
+                        <td>İşaretçi belirli bir karakter uzunluğundan kısaysa başına dolgu karakteri ekler (ör. <code>1</code> &rarr; <code>01</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>range</code> / <code>fallback</code></td>
+                        <td><code>range: 1 10; fallback: decimal;</code></td>
+                        <td>Stilin geçerli olduğu sayı aralığını ve aralık dışına çıkıldığında kullanılacak yedek stili belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>speak-as</code></td>
+                        <td><code>auto</code>, <code>bullets</code>, <code>numbers</code>, <code>words</code>, <code>spell-out</code></td>
+                        <td>Ekran okuyucuların bu özel işaretçiyi nasıl seslendirmesi gerektiğini önerir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>/* 1) Döngüsel (cyclic) özel ikon listesi */
+@counter-style oncelik-ikonlari {
+    system: cyclic;
+    symbols: "🔴" "🟠" "🟢";
+    suffix: " ";
+    speak-as: bullets;
+}
+
+/* 2) Mevcut decimal sistemini genişletip sıfır dolgulu ve köşeli parantezli yapma */
+@counter-style parantezli-sifirli {
+    system: extends decimal;
+    pad: 2 "0";
+    prefix: "[";
+    suffix: "] ";
+}
+
+.oncelik-listesi {
+    list-style-type: disc;              /* Eski tarayıcı yedeği */
+    list-style-type: oncelik-ikonlari;
+}
+
+.parantezli-liste {
+    list-style-type: decimal-leading-zero;
+    list-style-type: parantezli-sifirli;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>@counter-style</code> ile Çalışan Özel Listeler</h3>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4><code>system: cyclic</code> (Döngüsel Semboller)</h4>
+                        <ul class="demo-cs-cyclic">
+                            <li>Kritik güvenlik yaması (1. sembol)</li>
+                            <li>Performans iyileştirmesi (2. sembol)</li>
+                            <li>Dokümantasyon güncellemesi (3. sembol)</li>
+                            <li>Yeni döngü başlar (tekrar 1. sembol)</li>
+                        </ul>
+                    </div>
+                    <div class="demo-card">
+                        <h4><code>system: extends decimal</code> + <code>pad: 2 "0"</code></h4>
+                        <ol class="demo-cs-padded">
+                            <li>Giriş ve Kurulum</li>
+                            <li>Temel Kavramlar</li>
+                            <li>İleri Düzey Desenler</li>
+                            <li>Üretim Ortamına Çıkış</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (<code>@counter-style</code>):</strong></p>
+                <p>
+                    <code>@counter-style</code>, Safari 17 (Eylül 2023) ile birlikte <strong>Baseline</strong> statüsüne ulaşmıştır
+                    (Chrome 91+, Edge 91+, Firefox 33+, Safari 17+). Eski tarayıcılar için yukarıdaki örnekteki gibi bir üst satıra
+                    standart bir <code>list-style-type</code> (ör. <code>decimal</code> veya <code>disc</code>) yazmak güvenlidir;
+                    tarayıcı tanımadığı <code>@counter-style</code> adını yok sayıp bir önceki geçerli kuralı uygular.
+                    <em>Not:</em> <code>speak-as</code> tanımlayıcısının ekran okuyucu desteği tarayıcılar arasında hâlâ tutarsız olabilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="css-sayaclari">
+            <h2>5. CSS Sayaçları (CSS Counters): <code>counter-reset</code>, <code>counter-increment</code>, <code>counter()</code> ve <code>counters()</code></h2>
+            <p>
+                <strong>CSS Sayaçları (CSS Counters)</strong>, JavaScript yazmadan DOM ağacındaki öğeleri otomatik olarak saymanıza ve
+                numaralandırmanıza olanak tanıyan yerleşik değişkenlerdir. Yalnızca <code>&lt;ol&gt;</code>/<code>&lt;ul&gt;</code> listelerinde değil;
+                teknik dokümantasyon başlıklarında (<code>Bölüm 1</code>, <code>Bölüm 2</code>), şekil alt yazılarında (<code>Şekil 1</code>) ve
+                sözleşme maddelerinde (<code>1.1</code>, <code>1.2.1</code>) yaygın olarak kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Fonksiyon</th>
+                        <th>Söz Dizimi (Syntax)</th>
+                        <th>Ne Yapar?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>counter-reset</code></td>
+                        <td><code>counter-reset: bolum 0;</code></td>
+                        <td>Belirtilen adda yeni bir sayaç kapsamı (scope) oluşturur ve başlangıç değerini atar (varsayılan <code>0</code>). Ters sayım için <code>reversed(bolum)</code> (CSS Lists 3 — tarayıcı desteği sınırlı) tanımlanmıştır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>counter-increment</code></td>
+                        <td><code>counter-increment: bolum 1;</code></td>
+                        <td>Belirtilen sayacı her eşleşen öğede verilen adım kadar artırır (varsayılan <code>1</code>; negatif değerle azaltabilir).</td>
+                    </tr>
+                    <tr>
+                        <td><code>counter-set</code></td>
+                        <td><code>counter-set: bolum 5;</code></td>
+                        <td>Yeni kapsam oluşturmadan mevcut sayacın değerini doğrudan belirtilen sayıya atlar (<code>&lt;li value="5"&gt;</code> benzeri).</td>
+                    </tr>
+                    <tr>
+                        <td><code>counter()</code></td>
+                        <td><code>content: counter(bolum, upper-roman);</code></td>
+                        <td>En içteki kapsamdaki sayacın tekil değerini metin olarak döndürür. İkinci parametre isteğe bağlı <code>list-style-type</code> veya <code>@counter-style</code> adıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>counters()</code></td>
+                        <td><code>content: counters(bolum, ".") ". ";</code></td>
+                        <td>Aynı ada sahip <strong>tüm iç içe kapsamların</strong> değerlerini verilen ayırıcı (ör. <code>"."</code>) ile birleştirir: <code>1.1</code>, <code>1.2</code>, <code>1.2.1</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>list-item</code> (Yerleşik)</td>
+                        <td><code>counter(list-item)</code></td>
+                        <td>Her <code>display: list-item</code> öğesi için tarayıcının otomatik yönettiği yerleşik sayaçtır. <code>&lt;ol start="5"&gt;</code> ve <code>&lt;ol reversed&gt;</code> ile doğrudan uyumludur.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3><code>counter()</code> ile <code>counters()</code> Arasındaki Temel Fark</h3>
+            <p>
+                İç içe <code>&lt;ol&gt;</code> listeleri oluşturduğunuzda her <code>&lt;ol&gt;</code> üzerinde <code>counter-reset: bolum;</code>
+                tanımlamak, her alt seviye için <strong>aynı adda yeni bir iç kapsam</strong> açar.
+                <code>counter(bolum)</code> yalnızca içinde bulunduğu en yakın sayacı (<code>1</code>, <code>2</code>) döndürürken,
+                <strong><code>counters(bolum, ".")</code></strong> dıştan içe tüm aktif <code>bolum</code> sayaçlarını nokta ile birleştirerek
+                otomatik olarak <code>1.1</code>, <code>1.2</code>, <code>1.2.1</code> çıktısını üretir.
+            </p>
+
+            <pre><code>/* İç içe hukuki / teknik doküman numaralandırması (1., 1.1., 1.2.1.) */
+.ic-ice-liste,
+.ic-ice-liste ol {
+    counter-reset: bolum;     /* Her &lt;ol&gt; seviyesinde yeni bir "bolum" kapsamı aç */
+    list-style: none;
+    padding-inline-start: 1.4rem;
+}
+
+.ic-ice-liste li {
+    counter-increment: bolum; /* Her maddede mevcut seviyenin sayacını 1 artır */
+}
+
+.ic-ice-liste li::before {
+    content: counters(bolum, ".") ". "; /* Tüm seviyeleri "." ile birleştir */
+    font-weight: 700;
+    color: #2980b9;
+    font-variant-numeric: tabular-nums;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: <code>counters(bolum, ".")</code> ile Çok Seviyeli İç İçe Numaralandırma</h3>
+                <div class="demo-card">
+                    <ol class="demo-nested-ol" role="list">
+                        <li>
+                            Genel Hükümler
+                            <ol role="list">
+                                <li>Amaç ve Kapsam</li>
+                                <li>
+                                    Temel Tanımlar
+                                    <ol role="list">
+                                        <li>Kullanıcı Hesabı</li>
+                                        <li>Hizmet Düzeyi Anlaşması (SLA)</li>
+                                    </ol>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>
+                            Gizlilik ve Veri Güvenliği
+                            <ol role="list">
+                                <li>Kişisel Verilerin İşlenmesi</li>
+                                <li>Saklama Süreleri</li>
+                            </ol>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Performans ve Erişilebilirlik Notu:</strong></p>
+                <p>
+                    CSS sayaçları tarayıcı tarafından stil ve düzen (layout) aşamasında DOM sırasına göre hesaplanır; tipik doküman ve listelerde
+                    maliyeti ihmal edilebilir düzeydedir. Ancak <code>::before</code> ile üretilen <code>counters()</code> metni bazı ekran okuyucularda
+                    doğal <code>&lt;ol&gt;</code> numaralandırmasından farklı telaffuz edilebilir veya kopyala-yapıştır işleminde seçilen metne dahil olmaz.
+                    Sözleşme veya akademik belge gibi madde numaralarının kopyalanabilir olması kritikse numarayı doğrudan HTML içeriğine yazmak daha güvenlidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="safari-voiceover-erisilebilirlik">
+            <h2>6. Erişilebilirlik (a11y): <code>list-style: none</code> ve Safari VoiceOver Semantik Kaybı</h2>
+            <p>
+                CSS geliştiricilerinin en sık gözden kaçırdığı erişilebilirlik tuzaklarından biri <strong>WebKit (Safari)</strong> motorunun
+                özel bir sezgisel (heuristic) davranışıdır: Bir <code>&lt;ul&gt;</code> veya <code>&lt;ol&gt;</code> öğesine
+                <code>list-style: none;</code> (veya <code>list-style-type: none;</code>) uyguladığınızda,
+                <strong>Safari bu öğenin örtük ARIA <code>list</code> rolünü erişilebilirlik ağacından (Accessibility Tree) kaldırır!</strong>
+            </p>
+
+            <div class="danger-box">
+                <p><strong>Neden Böyle Bir Davranış Var ve Ne Bozulur?</strong></p>
+                <p>
+                    WebKit geliştiricileri, web'de çok fazla geliştiricinin yalnızca görsel düzen (layout) için <code>&lt;ul&gt;</code> kullanıp
+                    madde işaretini gizlemesi nedeniyle VoiceOver kullanıcılarının gereksiz <em>"liste, 3 öğe"</em> anonslarına boğulmasını engellemek amacıyla
+                    bu kuralı eklemiştir. Ancak gerçek bir içerik listesini (ör. ürün özellikleri, adım listesi, navigasyon menüsü) özel tasarımla
+                    stillendirmek için <code>list-style: none</code> yazdığınızda, VoiceOver kullanıcıları listenin kaç öğeden oluştuğunu duyamaz ve
+                    ekran okuyucunun liste içi hızlı gezinme kısayollarını kaybeder.
+                </p>
+            </div>
+
+            <h3>Çözüm Yöntemlerinin Karşılaştırması</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Çözüm</th>
+                        <th>Kod</th>
+                        <th>Değerlendirme</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong><code>role="list"</code> Eklemek (Önerilen)</strong></td>
+                        <td><code>&lt;ul class="kart-listesi" role="list"&gt;</code></td>
+                        <td>Safari + VoiceOver'da liste semantiğini açıkça geri kazandırır. Chrome, Firefox, NVDA ve JAWS için tamamen geçerli ve zararsızdır. En temiz, standart çözümdür.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sıfır Genişlikli Boşluk (Zero-Width Space)</strong></td>
+                        <td><code>li::before { content: "\200B"; position: absolute; }</code></td>
+                        <td>HTML'e müdahale edemediğiniz durumlarda (ör. Markdown çıktısı) yalnızca CSS ile WebKit'in liste semantiğini korumasını sağlar; ancak hile (hack) niteliğindedir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>::marker</code> Kullanmak</strong></td>
+                        <td><code>list-style: none</code> hiç yazmadan <code>::marker</code> stillendirmek</td>
+                        <td>Tasarımınız <code>::marker</code> ile çözülebiliyorsa <code>list-style: none</code> kullanmanıza hiç gerek kalmaz ve semantik doğal olarak korunur.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>&lt;!-- ✅ DOĞRU: list-style: none kullanılan gerçek listelerde role="list" ekleyin --&gt;
+&lt;ul class="ozellik-listesi" role="list"&gt;
+    &lt;li&gt;Uçtan uca şifreleme&lt;/li&gt;
+    &lt;li&gt;Otomatik günlük yedekleme&lt;/li&gt;
+    &lt;li&gt;7/24 teknik destek&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+            <pre><code>/* CSS tarafında güvenle list-style: none uygulayabilirsiniz */
+.ozellik-listesi {
+    list-style: none;
+    padding: 0;
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Linter / Doğrulayıcı Uyarısı Hakkında:</strong></p>
+                <p>
+                    Bazı HTML doğrulayıcıları veya ESLint <code>jsx-a11y</code> kuralları <code>&lt;ul role="list"&gt;</code> için
+                    <em>"The list role is unnecessary for element ul"</em> (gereksiz rol) uyarısı verebilir.
+                    Bu uyarı, Safari VoiceOver davranışını hesaba katmayan genel bir kuraldan kaynaklanır; <code>list-style: none</code>
+                    kullandığınız durumlarda <code>role="list"</code> bilinçli ve önerilen bir erişilebilirlik pratiğidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>1. <code>counter-reset</code> Kuralını Kapsayıcı Yerine <code>&lt;li&gt;</code> Öğesine Yazmak:</strong></p>
+                <p>
+                    <code>li { counter-reset: adim; counter-increment: adim; }</code> yazdığınızda her liste öğesi kendi sayacını sıfırlar ve
+                    tüm maddeler <code>1.</code> olarak görünür. <code>counter-reset</code> her zaman üst kapsayıcıya (<code>ol</code>, <code>ul</code> veya <code>article</code>) verilmelidir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>2. <code>padding: 0</code> Yapıp <code>outside</code> İşaretçilerini Ekran Dışına Taşırmak:</strong></p>
+                <p>
+                    Tarayıcılar <code>&lt;ul&gt;</code> ve <code>&lt;ol&gt;</code> öğelerine varsayılan olarak <code>padding-inline-start: 40px</code> verir
+                    çünkü <code>outside</code> konumundaki işaretçiler bu boşlukta yaşar. <code>ul { padding: 0; }</code> yaptığınızda işaretçiler
+                    kapsayıcının solundan dışarı taşar; üst kutuda <code>overflow: hidden</code> varsa tamamen kaybolur.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>3. <code>::marker</code> İçinde Kutu Modeli Özellikleri Kullanmaya Çalışmak:</strong></p>
+                <p>
+                    <code>li::marker { background: #2980b9; border-radius: 50%; padding: 4px; }</code> kuralı hiçbir tarayıcıda çalışmaz;
+                    spesifikasyon gereği tarayıcı bu özellikleri sessizce yok sayar. Rozet veya kutulu işaretçi gerekiyorsa <code>::before</code> kullanın.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>4. İç İçe Listelerde <code>counters()</code> Yerine <code>counter()</code> Kullanmak:</strong></p>
+                <p>
+                    <code>content: counter(bolum) ". ";</code> yalnızca en içteki seviyenin numarasını gösterir (<code>1.</code>, <code>2.</code>).
+                    Hiyerarşik <code>1.1</code>, <code>1.2.1</code> formatı için çoğul olan <code>counters(bolum, ".")</code> fonksiyonunu kullanmalısınız.
+                </p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>5. <code>list-style: none</code> Uygulayıp Safari VoiceOver'ı Unutmak:</strong></p>
+                <p>
+                    Görsel olarak madde işaretini kaldırdığınız her anlamlı listede (kart ızgarası, kontrol listesi, navigasyon listesi)
+                    <code>&lt;ul role="list"&gt;</code> veya <code>&lt;ol role="list"&gt;</code> ekleyerek Safari kullanıcılarının liste semantiğini koruyun.
+                </p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="typography.html">&larr; Modül 08: Tipografi</a>
+            <a href="index.html">Dizin</a>
+            <a href="borders-shadows-effects.html">Modül 10: Kenarlıklar, Gölgeler &amp; Efektler &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

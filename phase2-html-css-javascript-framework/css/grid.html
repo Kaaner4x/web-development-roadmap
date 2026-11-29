@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid (Izgara Düzeni) Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-label { font-size: 0.85rem; font-weight: 700; color: #475569; margin: 12px 0 6px; }
+
+        /* Ortak ızgara öğesi */
+        .gi { background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #2563eb; border-radius: 6px; padding: 10px; font-weight: 600; text-align: center; font-size: 0.88rem; }
+
+        /* Demo 1: Sabit + fr sütunları */
+        .tracks-demo {
+            display: grid;
+            grid-template-columns: 120px 1fr 2fr;
+            grid-template-rows: 50px auto;
+            gap: 10px;
+        }
+
+        /* Demo 2: auto-fit vs auto-fill (yeniden boyutlandırılabilir kutu) */
+        .resizer { resize: horizontal; overflow: auto; border: 2px dashed #94a3b8; border-radius: 6px; padding: 10px; min-width: 200px; max-width: 100%; background: #ffffff; }
+        .fit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+        .fill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+
+        /* Auto-fit Responsive Kart Izgarası (RAM) */
+        .ram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+            gap: 12px;
+        }
+        .ram-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 4px solid #2563eb;
+            border-radius: 6px;
+            padding: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Demo 3: Satır numaraları ve adlı çizgiler */
+        .lines-demo {
+            display: grid;
+            grid-template-columns: [full-start] 1fr [content-start] 2fr [content-end] 1fr [full-end];
+            grid-auto-rows: 48px;
+            gap: 8px;
+        }
+        .l-a { grid-column: 1 / -1; background: #dbeafe; }
+        .l-b { grid-column: content-start / content-end; background: #dcfce7; }
+        .l-c { grid-column: 1 / span 2; background: #fef3c7; }
+        .l-d { grid-column: -2 / -1; grid-row: 2 / 4; background: #fce7f3; }
+        .l-e { grid-column: full-start / content-end; background: #e0e7ff; }
+
+        /* Grid Template Areas Demosu */
+        .holy-grail {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            grid-template-areas:
+                "hdr hdr"
+                "nav main"
+                "ftr ftr";
+            gap: 10px;
+        }
+        @media (max-width: 600px) {
+            .holy-grail {
+                grid-template-columns: 1fr;
+                grid-template-areas: "hdr" "nav" "main" "ftr";
+            }
+        }
+        .hg-box {
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        /* Demo 5: grid-auto-flow: row vs row dense */
+        .flow-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+        .flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 44px; gap: 6px; }
+        .flow-grid.dense { grid-auto-flow: row dense; }
+        .flow-grid .wide { grid-column: span 3; background: #fef3c7; border-top-color: #d97706; }
+        .flow-grid .tall { grid-row: span 2; background: #dcfce7; border-top-color: #16a34a; }
+
+        /* Demo 6: subgrid */
+        .sg-fallback { display: block; }
+        .sg-supported { display: none; }
+        .sg-parent { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; }
+        .sg-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+        .sg-card h4 { margin: 0; color: #1e40af; }
+        .sg-card p { margin: 0; font-size: 0.86rem; }
+        .sg-card button { padding: 6px 10px; border: 0; border-radius: 4px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+        @supports (grid-template-rows: subgrid) {
+            .sg-fallback { display: none; }
+            .sg-supported { display: block; }
+            .sg-card { grid-row: span 3; grid-template-rows: subgrid; }
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 15 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Grid (İki Boyutlu Izgara Düzeni) Kapsamlı Rehberi</h1>
+            <p>fr Birimi, repeat() &amp; minmax(), auto-fit vs auto-fill, Satır Numaraları ve Adlı Çizgiler, grid-template-areas, Implicit Grid, subgrid ve Flexbox vs Grid</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="grid-temelleri">
+            <h2>1. CSS Grid Nedir? Satır ve Sütunları Aynı Anda Yönetmek</h2>
+            <p>
+                CSS Grid, hem <strong>satırları (rows)</strong> hem de <strong>sütunları (columns)</strong> aynı anda tanımlamanızı
+                sağlayan <strong>iki boyutlu (2D)</strong> düzen motorudur. Bir öğeye <code>display: grid</code> (veya satır içi
+                davranış için <code>display: inline-grid</code>) verdiğinizde o öğe <strong>ızgara kapsayıcısı (grid container)</strong>,
+                doğrudan çocukları ise <strong>ızgara öğesi (grid item)</strong> olur. Torunlar ızgaraya katılmaz (bunun istisnası
+                aşağıda göreceğimiz <code>subgrid</code>'dir).
+            </p>
+
+            <h3>Temel Terminoloji</h3>
+            <table>
+                <thead>
+                    <tr><th>Terim</th><th>Açıklama</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Izgara çizgisi (grid line)</td><td>Sütun ve satırları ayıran yatay/dikey çizgiler. 3 sütunlu ızgarada 4 sütun çizgisi vardır (1'den başlar, sondan <code>-1</code>).</td></tr>
+                    <tr><td>İz (track)</td><td>İki komşu çizgi arasındaki satır veya sütun.</td></tr>
+                    <tr><td>Hücre (cell)</td><td>Bir satır izi ile bir sütun izinin kesişimi; ızgaranın en küçük birimi.</td></tr>
+                    <tr><td>Alan (area)</td><td>Dört çizgiyle çevrili, bir veya daha fazla hücreden oluşan dikdörtgen bölge.</td></tr>
+                    <tr><td>Boşluk (gap / gutter)</td><td>İzler arasındaki boşluk: <code>row-gap</code>, <code>column-gap</code> veya kısa yolu <code>gap</code>.</td></tr>
+                </tbody>
+            </table>
+
+            <h3><code>grid-template-columns</code>, <code>grid-template-rows</code> ve <code>fr</code> Birimi</h3>
+            <p>
+                <code>fr</code> (fraction, kesir) birimi; sabit izler (<code>px</code>, <code>rem</code>) ve <code>gap</code> alanları çıkarıldıktan
+                sonra <strong>kalan kullanılabilir boşluğu</strong> oranlara göre paylaştırır. Yüzdelerden farkı, <code>gap</code>'i hesaba katması
+                sayesinde taşmaya yol açmamasıdır.
+            </p>
+            <table>
+                <thead>
+                    <tr><th>Değer</th><th>Anlamı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>200px</code>, <code>10rem</code>, <code>25%</code></td><td>Sabit veya yüzdesel iz boyutu.</td></tr>
+                    <tr><td><code>1fr</code></td><td>Kalan boşluktan bir pay (aslında <code>minmax(auto, 1fr)</code>).</td></tr>
+                    <tr><td><code>auto</code></td><td>İçeriğe göre boyut; kalan boşluk varsa genişleyebilir.</td></tr>
+                    <tr><td><code>min-content</code> / <code>max-content</code></td><td>İçeriğin en dar / en geniş doğal boyutu.</td></tr>
+                    <tr><td><code>fit-content(300px)</code></td><td>İçerik kadar, ama en fazla 300px.</td></tr>
+                </tbody>
+            </table>
+            <pre><code>.layout {
+  display: grid;
+  grid-template-columns: 120px 1fr 2fr; /* sabit + kalan alanın 1/3'ü + 2/3'ü */
+  grid-template-rows: 50px auto;        /* ilk satır 50px, ikincisi içeriğe göre */
+  gap: 10px;                            /* row-gap ve column-gap birlikte */
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>120px 1fr 2fr</code> Sütunları</h3>
+                <div class="tracks-demo">
+                    <div class="gi">120px</div>
+                    <div class="gi">1fr</div>
+                    <div class="gi">2fr</div>
+                    <div class="gi">auto satır</div>
+                    <div class="gi">Pencereyi daraltın: sabit sütun korunur, <code>fr</code> sütunları 1:2 oranında küçülür.</div>
+                    <div class="gi">&nbsp;</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="repeat-minmax">
+            <h2>2. <code>repeat()</code>, <code>minmax()</code> ve <code>auto-fit</code> vs <code>auto-fill</code></h2>
+            <p>
+                <code>repeat(n, iz)</code> aynı iz tanımını tekrar yazmanızı engeller: <code>repeat(4, 1fr)</code> = <code>1fr 1fr 1fr 1fr</code>.
+                Desen de tekrarlanabilir: <code>repeat(2, 100px 1fr)</code>. <code>minmax(min, max)</code> ise bir izin alt ve üst sınırını tanımlar.
+                İkisi, sayı yerine <code>auto-fit</code> veya <code>auto-fill</code> anahtar kelimesiyle birleşince <strong>medya sorgusu
+                gerektirmeyen</strong> duyarlı ızgaralar ortaya çıkar (RAM deseni: Repeat, Auto, Minmax).
+            </p>
+            <pre><code>/* Medya sorgusu yazmadan tamamen responsive kart ızgarası (RAM deseni) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Medya Sorgusuz <code>repeat(auto-fit, minmax(170px, 1fr))</code></h3>
+                <p style="margin-top:0;">Pencere genişliği değiştikçe sütun sayısı otomatik 4 &rarr; 3 &rarr; 2 &rarr; 1 olarak uyum sağlar:</p>
+                <div class="ram-grid">
+                    <div class="ram-card">Kart 1</div>
+                    <div class="ram-card">Kart 2</div>
+                    <div class="ram-card">Kart 3</div>
+                    <div class="ram-card">Kart 4</div>
+                </div>
+            </div>
+
+            <h3><code>auto-fit</code> ile <code>auto-fill</code> Arasındaki Fark</h3>
+            <table>
+                <thead>
+                    <tr><th>Anahtar kelime</th><th>Davranış</th><th>Ne zaman?</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>auto-fill</code></td><td>Satıra sığabilecek kadar iz oluşturur; öğe yoksa bile <strong>boş izleri korur</strong>.</td><td>Öğelerin sabit bir genişlik ritmine sahip olmasını istediğinizde (ör. ürün kataloğu).</td></tr>
+                    <tr><td><code>auto-fit</code></td><td>Aynı sayıda iz oluşturur, ama <strong>boş izleri 0'a çökertir</strong>; mevcut öğeler <code>1fr</code> ile tüm genişliğe yayılır.</td><td>Az sayıdaki öğenin satırı tamamen doldurmasını istediğinizde.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>auto-fit</code> vs <code>auto-fill</code> Karşılaştırması</h3>
+                <p style="margin-top:0;">Kesikli kutunun sağ alt köşesinden sürükleyerek genişliği değiştirin (yalnızca 3 öğe var):</p>
+                <div class="resizer">
+                    <p class="demo-label">repeat(auto-fit, minmax(110px, 1fr)) — öğeler genişler</p>
+                    <div class="fit-grid">
+                        <div class="gi">A</div><div class="gi">B</div><div class="gi">C</div>
+                    </div>
+                    <p class="demo-label">repeat(auto-fill, minmax(110px, 1fr)) — sağda boş izler kalır</p>
+                    <div class="fill-grid">
+                        <div class="gi">A</div><div class="gi">B</div><div class="gi">C</div>
+                    </div>
+                </div>
+            </div>
+            <div class="note-box">
+                <p><strong>İpucu:</strong> Tarayıcı geliştirici araçlarındaki (DevTools) <em>Grid</em> rozetine tıklayarak boş izleri ve çizgi numaralarını
+                    görselleştirebilirsiniz. Chrome, Edge, Firefox ve Safari'nin hepsinde ızgara katmanı (grid overlay) bulunur.</p>
+            </div>
+        </section>
+
+        <section id="yerlestirme">
+            <h2>3. Öğe Yerleştirme: Satır Numaraları, Adlı Çizgiler ve <code>grid-template-areas</code></h2>
+            <h3>Çizgi Numaralarıyla Yerleştirme</h3>
+            <p>
+                Bir öğenin nereden başlayıp nerede biteceğini <code>grid-column</code> / <code>grid-row</code> ile çizgi numarası vererek belirtirsiniz.
+                Negatif numaralar sondan sayar (<code>-1</code> = son çizgi); <code>span n</code> ise "n iz boyunca uzan" demektir.
+            </p>
+            <table>
+                <thead>
+                    <tr><th>Yazım</th><th>Anlamı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>grid-column: 1 / 3</code></td><td>1. çizgiden 3. çizgiye (2 sütun).</td></tr>
+                    <tr><td><code>grid-column: 1 / -1</code></td><td>Açık (explicit) ızgaranın tamamı boyunca.</td></tr>
+                    <tr><td><code>grid-column: 2 / span 2</code></td><td>2. çizgiden başla, 2 iz uzan.</td></tr>
+                    <tr><td><code>grid-row: 2 / 4</code></td><td>2. satır çizgisinden 4.'ye (2 satır).</td></tr>
+                    <tr><td><code>grid-area: 1 / 2 / 3 / 4</code></td><td>Sıra: row-start / column-start / row-end / column-end.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Adlı Çizgiler (Named Lines)</h3>
+            <p>Çizgilere köşeli parantez içinde ad verebilirsiniz; bu, numaraları ezberlemekten çok daha okunaklıdır:</p>
+            <pre><code>.page {
+  display: grid;
+  grid-template-columns:
+    [full-start] 1fr [content-start] 2fr [content-end] 1fr [full-end];
+}
+.hero    { grid-column: full-start / full-end; }       /* = 1 / -1 */
+.article { grid-column: content-start / content-end; } /* ortadaki sütun */</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: Çizgi Numaraları, <code>span</code> ve Adlı Çizgiler</h3>
+                <div class="lines-demo">
+                    <div class="gi l-a">grid-column: 1 / -1</div>
+                    <div class="gi l-b">content-start / content-end</div>
+                    <div class="gi l-d">-2 / -1 · row 2 / 4</div>
+                    <div class="gi l-c">1 / span 2</div>
+                    <div class="gi l-e">full-start / content-end</div>
+                </div>
+            </div>
+
+            <h3><code>grid-template-areas</code> ile Görsel Sayfa İskeleti</h3>
+            <p>
+                <code>grid-template-areas</code>, sayfa düzenini doğrudan CSS içinde ASCII haritası gibi çizmenizi sağlar. Her dize bir satırdır;
+                alanlar dikdörtgen olmalıdır, boş hücreler için nokta (<code>.</code>) kullanılır. Alan adları otomatik olarak
+                <code>header-start</code> / <code>header-end</code> gibi adlı çizgiler de üretir.
+            </p>
+            <pre><code>.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  gap: 12px;
+}
+.site-header { grid-area: header; }
+
+@media (max-width: 600px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "header" "sidebar" "main" "footer";
+  }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: <code>grid-template-areas</code> Sayfa İskeleti</h3>
+                <div class="holy-grail">
+                    <div class="hg-box" style="grid-area: hdr; background:#1e40af;">header</div>
+                    <div class="hg-box" style="grid-area: nav; background:#0d9488;">sidebar</div>
+                    <div class="hg-box" style="grid-area: main; background:#2563eb; min-height:70px; display:grid; place-items:center;">main (place-items: center)</div>
+                    <div class="hg-box" style="grid-area: ftr; background:#334155;">footer</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="implicit-grid">
+            <h2>4. Örtük Izgara (Implicit Grid) ve <code>grid-auto-flow: dense</code></h2>
+            <p>
+                <code>grid-template-*</code> ile tanımladığınız izler <strong>açık ızgarayı (explicit grid)</strong> oluşturur. Öğe sayısı bu
+                hücreleri aşarsa veya bir öğeyi tanımlı alanın dışına yerleştirirseniz, tarayıcı otomatik olarak yeni izler ekler: bu
+                <strong>örtük ızgaradır (implicit grid)</strong>. Örtük izlerin boyutu <code>grid-auto-rows</code> / <code>grid-auto-columns</code> ile belirlenir.
+            </p>
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>Değerler</th><th>Açıklama</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>grid-auto-rows</code></td><td><code>auto</code>, <code>100px</code>, <code>minmax(100px, auto)</code></td><td>Otomatik eklenen satırların boyutu.</td></tr>
+                    <tr><td><code>grid-auto-columns</code></td><td>Aynı</td><td>Otomatik eklenen sütunların boyutu.</td></tr>
+                    <tr><td><code>grid-auto-flow</code></td><td><code>row</code> (varsayılan), <code>column</code>, <code>row dense</code>, <code>column dense</code></td><td>Otomatik yerleştirme algoritmasının yönü ve boşluk doldurma davranışı.</td></tr>
+                </tbody>
+            </table>
+            <pre><code>.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(100px, auto); /* yeni satırlar en az 100px */
+  grid-auto-flow: row dense;           /* geride kalan boşlukları doldur */
+}
+.gallery .wide { grid-column: span 3; }
+.gallery .tall { grid-row: span 2; }</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 6: <code>row</code> vs <code>row dense</code></h3>
+                <p style="margin-top:0;">Aynı öğeler, aynı sıra. Soldaki ızgarada geniş öğe sığmayınca boşluk kalır; sağdakinde küçük öğeler geri dönüp boşluğu doldurur.</p>
+                <div class="flow-pair">
+                    <div>
+                        <p class="demo-label">grid-auto-flow: row</p>
+                        <div class="flow-grid">
+                            <div class="gi">1</div><div class="gi">2</div>
+                            <div class="gi wide">3 (span 3)</div>
+                            <div class="gi">4</div><div class="gi tall">5</div>
+                            <div class="gi wide">6 (span 3)</div>
+                            <div class="gi">7</div><div class="gi">8</div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="demo-label">grid-auto-flow: row dense</p>
+                        <div class="flow-grid dense">
+                            <div class="gi">1</div><div class="gi">2</div>
+                            <div class="gi wide">3 (span 3)</div>
+                            <div class="gi">4</div><div class="gi tall">5</div>
+                            <div class="gi wide">6 (span 3)</div>
+                            <div class="gi">7</div><div class="gi">8</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="danger-box">
+                <p><strong>Erişilebilirlik Uyarısı:</strong> <code>dense</code>, <code>order</code> ve elle çizgi yerleştirme yalnızca <em>görsel</em>
+                    sırayı değiştirir; klavye Tab sırası ve ekran okuyucu sırası hâlâ DOM sırasını izler. Bağlantı/buton içeren
+                    öğelerde görsel sıra ile DOM sırasının ayrışması WCAG 1.3.2 (Anlamlı Sıra) ve 2.4.3 (Odak Sırası) ihlaline yol açabilir.
+                    <code>dense</code>'i yalnızca sıranın anlam taşımadığı görsel galerilerde kullanın.</p>
+            </div>
+        </section>
+
+        <section id="hizalama-subgrid">
+            <h2>5. Hizalama ve Modern <code>subgrid</code></h2>
+            <h3>Hizalama Özellikleri</h3>
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>Uygulandığı yer</th><th>Etkisi</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>justify-items</code> / <code>align-items</code></td><td>Kapsayıcı</td><td>Tüm öğeleri kendi hücreleri içinde yatay / dikey hizalar.</td></tr>
+                    <tr><td><code>place-items</code></td><td>Kapsayıcı</td><td>Kısa yol: <code>place-items: center</code> = iki eksende ortala.</td></tr>
+                    <tr><td><code>justify-content</code> / <code>align-content</code></td><td>Kapsayıcı</td><td>İzlerin toplamı kapsayıcıdan küçükse ızgaranın bütününü hizalar.</td></tr>
+                    <tr><td><code>justify-self</code> / <code>align-self</code></td><td>Öğe</td><td>Tek bir öğenin hücre içi hizasını geçersiz kılar.</td></tr>
+                </tbody>
+            </table>
+
+            <h3><code>subgrid</code>: Çocukların Ebeveyn İzlerini Paylaşması</h3>
+            <p>
+                Yan yana duran kartların içindeki başlık, açıklama ve buton satırlarının her kartta aynı yatay çizgide
+                hizalanması eskiden çok zordu. <code>grid-template-rows: subgrid</code> (veya <code>grid-template-columns: subgrid</code>) ile iç içe
+                bir ızgara, kendi izlerini tanımlamak yerine <strong>ebeveyn ızgaranın izlerini</strong> kullanır.
+            </p>
+            <pre><code>.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+.card {
+  display: grid;
+  grid-row: span 3;               /* ebeveynde 3 satır kapla */
+  grid-template-rows: subgrid;    /* başlık / metin / buton satırlarını paylaş */
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .card { grid-template-rows: auto 1fr auto; } /* geri dönüş (fallback) */
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 7: <code>subgrid</code> ile Hizalı Kart İçerikleri (<code>@supports</code> korumalı)</h3>
+                <p class="sg-supported" style="margin-top:0;">&#9989; Tarayıcınız <code>subgrid</code> destekliyor: açıklama uzunlukları farklı olsa da tüm butonlar aynı çizgide.</p>
+                <p class="sg-fallback" style="margin-top:0;">&#9888;&#65039; Tarayıcınız <code>subgrid</code> desteklemiyor; kartlar normal ızgara olarak gösteriliyor.</p>
+                <div class="sg-parent">
+                    <article class="sg-card">
+                        <h4>Kısa Başlık</h4>
+                        <p>Tek satırlık açıklama.</p>
+                        <button type="button">İncele</button>
+                    </article>
+                    <article class="sg-card">
+                        <h4>Çok Daha Uzun, İki Satıra Taşan Bir Kart Başlığı</h4>
+                        <p>Bu açıklama diğerlerinden belirgin biçimde uzundur; subgrid olmadan butonlar farklı yüksekliklerde kalırdı.</p>
+                        <button type="button">İncele</button>
+                    </article>
+                    <article class="sg-card">
+                        <h4>Orta Başlık</h4>
+                        <p>Orta uzunlukta bir açıklama metni.</p>
+                        <button type="button">İncele</button>
+                    </article>
+                </div>
+            </div>
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği:</strong> <code>subgrid</code>; Firefox 71 (2019), Safari 16 (2022) ve Chrome/Edge 117 (Eylül 2023) ile
+                    tüm büyük tarayıcılarda desteklenir ve <em>Baseline 2023</em> kapsamındadır. Eski tarayıcılar için yine de
+                    <code>@supports</code> ile bir geri dönüş tanımlamak iyi bir uygulamadır. Temel CSS Grid ise 2017'den beri evrenseldir.</p>
+            </div>
+        </section>
+
+        <section id="grid-vs-flexbox">
+            <h2>6. Grid mi, Flexbox mı? Karar Tablosu ve Performans</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th>CSS Flexbox</th>
+                        <th>CSS Grid</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Boyut</td><td>Tek boyutlu (satır VEYA sütun)</td><td>İki boyutlu (satır VE sütun birlikte)</td></tr>
+                    <tr><td>Yaklaşım</td><td>İçerik odaklı (content-first): öğe boyutları düzeni belirler</td><td>Düzen odaklı (layout-first): ızgara öğe boyutlarını belirler</td></tr>
+                    <tr><td>Satırlar arası hizalama</td><td>Sarılan (wrap) satırlar birbirinden bağımsızdır</td><td>Sütunlar tüm satırlarda hizalı kalır</td></tr>
+                    <tr><td>Öğeleri üst üste bindirme</td><td>Zor (position gerekir)</td><td>Kolay: aynı <code>grid-area</code>'ya iki öğe yerleştirin</td></tr>
+                    <tr><td>Bilinmeyen sayıda öğe, değişken genişlik</td><td>&#9989; Çok uygun (etiketler, rozetler)</td><td>Uygun, ama izler sabit ritim dayatır</td></tr>
+                    <tr><td>En İyi Kullanım</td><td>Navbar, buton grupları, rozet dizilimi, tek satır hizalama</td><td>Sayfa iskeleti, kart galerileri, dashboard panelleri, form ızgaraları</td></tr>
+                    <tr><td>Birlikte Kullanım?</td><td colspan="2"><strong>Evet!</strong> Sayfa iskeletini Grid ile, her bileşenin iç hizalamasını Flexbox ile kurmak en güçlü yaklaşımdır.</td></tr>
+                </tbody>
+            </table>
+            <div class="note-box">
+                <p><strong>Basit Karar Kuralı:</strong> "Öğeleri bir yöne dizip aralarına boşluk dağıtacağım" diyorsanız Flexbox; "Önce satır ve
+                    sütunları çizip öğeleri o hücrelere yerleştireceğim" diyorsanız Grid.</p>
+            </div>
+            <h3>Performans Notları</h3>
+            <ul>
+                <li>Grid düzen hesabı modern tarayıcılarda son derece optimize edilmiştir; tipik sayfalarda Flexbox ile arasında anlamlı fark yoktur.</li>
+                <li>Çok büyük ızgaralarda (binlerce öğe) <code>auto</code>, <code>min-content</code> gibi içerik tabanlı izler her içerik değişiminde
+                    yeniden ölçüm gerektirir. Sabit veya <code>fr</code> tabanlı izler daha ucuzdur.</li>
+                <li>Uzun listelerde ekran dışı öğeler için <code>content-visibility: auto</code> düzen maliyetini düşürebilir.</li>
+                <li><code>grid-template-columns</code> değerini animasyonla değiştirmek her karede düzen (layout) tetikler; Chrome 107+, Firefox 66+ ve
+                    Safari 16+ bu geçişi destekler, ancak sık animasyonlarda <code>transform</code> tercih edin.</li>
+            </ul>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar</h2>
+            <div class="warning-box">
+                <p><strong><code>1fr</code> vs <code>minmax(0, 1fr)</code>:</strong></p>
+                <p>
+                    <code>1fr</code> aslında <code>minmax(auto, 1fr)</code> anlamına gelir. İçinde çok uzun <code>&lt;pre&gt;</code>
+                    kodu veya geniş bir tablo bulunan bir Grid sütunu, <code>1fr</code> kullanıldığında sütunu şişirip sayfayı
+                    yatay olarak taşırabilir. Taşmayı önlemek için <code>minmax(0, 1fr)</code> kullanın!
+                </p>
+            </div>
+            <ul>
+                <li><strong><code>auto-fit</code> vs <code>auto-fill</code> Farkı:</strong> Sütun sayısı az olduğunda <code>auto-fit</code> boş sütunları çökerterek mevcut kartları tüm genişliğe yayar; <code>auto-fill</code> boş izleri korur.</li>
+                <li><strong>Küçük Ekranlarda <code>minmax(300px, 1fr)</code> Taşması:</strong> 280px genişlikli bir ekranda taşmayı önlemek için <code>minmax(min(300px, 100%), 1fr)</code> yazın.</li>
+                <li><strong>Torunları ızgaraya yerleştirmeye çalışmak:</strong> <code>grid-column</code> yalnızca doğrudan çocuklarda çalışır. İç içe öğeler için iç öğeyi de ızgara yapın veya <code>subgrid</code> kullanın.</li>
+                <li><strong>Dikdörtgen olmayan <code>grid-template-areas</code>:</strong> L şeklinde bir alan tanımlarsanız tüm bildirim geçersiz sayılır ve sessizce yok sayılır.</li>
+                <li><strong>Çizgi ile iz numarasını karıştırmak:</strong> 3 sütunlu ızgarada son çizgi 4'tür; <code>grid-column: 1 / 3</code> yalnızca 2 sütun kaplar.</li>
+                <li><strong><code>1 / -1</code>'in örtük izleri kapsadığını sanmak:</strong> <code>-1</code> yalnızca <em>açık</em> ızgaranın son çizgisidir; <code>grid-auto-rows</code> ile eklenen satırlar dahil değildir.</li>
+                <li><strong>Margin ile boşluk vermek:</strong> Öğeler arası boşluk için <code>gap</code> kullanın; margin kenar öğelerde fazladan boşluk bırakır.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="flexbox.html">&larr; Modül 14: Flexbox</a>
+            <a href="index.html">Dizin</a>
+            <a href="responsive-and-queries.html">Modül 16: Duyarlı Tasarım &amp; Sorgular &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

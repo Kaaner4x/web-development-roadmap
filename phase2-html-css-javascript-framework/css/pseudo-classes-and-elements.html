@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Sözde Sınıflar (Pseudo-Classes) ve Sözde Öğeler (Pseudo-Elements) Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        h1 { color: #2c3e50; }
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code {
+            background-color: #f1f5f9;
+            color: #e11d48;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .demo-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        /* Canlı :nth-child ve :focus-visible Demoları */
+        .zebra-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .zebra-list li {
+            padding: 8px 14px;
+            background: #ffffff;
+        }
+
+        .zebra-list li:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        .zebra-list li:first-child {
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .interactive-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .interactive-btn:hover { background: #1d4ed8; }
+        .interactive-btn:active { transform: scale(0.97); }
+        .interactive-btn:focus-visible {
+            outline: 3px solid #f97316;
+            outline-offset: 3px;
+        }
+
+        /* Canlı ::before / ::after / ::selection Demosu */
+        .ribbon-badge {
+            position: relative;
+            display: inline-block;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 8px 14px 8px 34px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .ribbon-badge::before {
+            content: "";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+        }
+
+        .selection-demo::selection {
+            background: #fef08a;
+            color: #854d0e;
+        }
+
+        .marker-demo li::marker {
+            color: #e11d48;
+            font-weight: 700;
+            content: "▸ ";
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .page-nav a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 04 / 23
+        </div>
+        <hgroup>
+            <h1>Sözde Sınıflar (Pseudo-Classes) ve Sözde Öğeler (Pseudo-Elements)</h1>
+            <p>Tek İki Nokta (:) vs Çift İki Nokta (::), Etkileşim ve Form Durumları, :nth-child Matematiği ve ::before / ::after Üretilen İçerik</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="fark-nedir">
+            <h2>1. Sözde Sınıf (<code>:</code>) vs Sözde Öğe (<code>::</code>) Farkı</h2>
+            <ul>
+                <li><strong>Sözde Sınıf (Pseudo-class, tek <code>:</code>):</strong> Mevcut bir HTML öğesinin <em>belirli bir durumunu</em> (fare üzerinde, klavye odaklı, 3. çocuk, işaretli) seçer. Özgüllükte <strong>sınıf</strong> <code>(0, 1, 0)</code> puanı alır.</li>
+                <li><strong>Sözde Öğe (Pseudo-element, çift <code>::</code>):</strong> HTML'de bulunmayan <em>sanal bir alt parçayı</em> (öğenin öncesi, sonrası, ilk satırı, liste işareti, seçili metin) hedefleyip stillendirir. Özgüllükte <strong>etiket</strong> <code>(0, 0, 1)</code> puanı alır.</li>
+            </ul>
+        </section>
+
+        <section id="pseudo-classes">
+            <h2>2. En Önemli Sözde Sınıflar</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Sözde Sınıflar</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Etkileşim</strong></td>
+                        <td><code>:hover</code>, <code>:active</code>, <code>:focus</code>, <code>:focus-visible</code>, <code>:focus-within</code></td>
+                        <td>Fare, tıklama ve klavye odak durumları. Bağlantılarda <strong>LVHA</strong> sırası (<code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>) korunmalıdır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Form Durumları</strong></td>
+                        <td><code>:checked</code>, <code>:disabled</code>, <code>:required</code>, <code>:valid</code>, <code>:user-invalid</code>, <code>:placeholder-shown</code></td>
+                        <td>Form doğrulama ve etkileşim durumlarını JavaScript yazmadan stillendirmeyi sağlar.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yapısal</strong></td>
+                        <td><code>:first-child</code>, <code>:last-child</code>, <code>:nth-child(An+B)</code>, <code>:nth-of-type()</code>, <code>:empty</code></td>
+                        <td>Kardeş sırasına göre hedefleme. Ör: <code>:nth-child(3n+1)</code> (1, 4, 7...), <code>:nth-child(even)</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>:focus-visible</code> ve <code>:nth-child(even)</code></h3>
+                <p style="margin-top:0;">Butonun üzerine gelin, tıklayın ve ardından <kbd>Tab</kbd> tuşuyla odaklanın (<code>:focus-visible</code> yalnızca klavye odağında turuncu çerçeve gösterir):</p>
+                <p><button type="button" class="interactive-btn">Etkileşimli Buton</button></p>
+                <ul class="zebra-list">
+                    <li>1. Öğe — <code>:first-child</code> ile kalın mavi</li>
+                    <li>2. Öğe — <code>:nth-child(even)</code> ile açık gri</li>
+                    <li>3. Öğe — Tek sıra (beyaz)</li>
+                    <li>4. Öğe — <code>:nth-child(even)</code> ile açık gri</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="pseudo-elements">
+            <h2>3. En Önemli Sözde Öğeler</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sözde Öğe</th>
+                        <th>Görev ve Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>::before</code> &amp; <code>::after</code></td>
+                        <td>Öğenin içeriğinin başına/sonuna dekoratif sanal kutu ekler. <strong><code>content</code> özelliği olmadan görünmez!</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>::first-letter</code> / <code>::first-line</code></td>
+                        <td>Paragrafın ilk harfini (drop cap) veya ilk satırını özel olarak biçimlendirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>::selection</code></td>
+                        <td>Kullanıcının fareyle seçtiği (vurguladığı) metnin arka plan ve yazı rengini değiştirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>::placeholder</code></td>
+                        <td><code>&lt;input&gt;</code> ve <code>&lt;textarea&gt;</code> içindeki yer tutucu metni stillendirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>::marker</code></td>
+                        <td><code>&lt;li&gt;</code> ve <code>&lt;summary&gt;</code> öğelerinin madde işaretini/sayısını özelleştirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>::backdrop</code></td>
+                        <td><code>&lt;dialog&gt;</code> veya Popover açıldığında arkasındaki karartma katmanını stillendirir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>::before</code>, <code>::selection</code> ve <code>::marker</code></h3>
+                <p><span class="ribbon-badge">Sistem Çevrimiçi</span> &larr; Yeşil nokta saf <code>::before</code> ile üretildi.</p>
+                <p class="selection-demo">Bu paragraftaki metni fareyle seçmeyi deneyin — <code>::selection</code> sayesinde sarı vurgu göreceksiniz.</p>
+                <ul class="marker-demo">
+                    <li><code>::marker</code> ile özelleştirilmiş liste öğesi 1</li>
+                    <li><code>::marker</code> ile özelleştirilmiş liste öğesi 2</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>4. Erişilebilirlik Notları ve Sık Yapılan Hatalar</h2>
+            <div class="warning-box">
+                <p><strong><code>::before</code> / <code>::after</code> İçine Kritik Metin Koymayın!</strong></p>
+                <p>
+                    CSS <code>content: "Uyarı!"</code> ile eklenen metinler DOM'da gerçek metin değildir; kopyalanamaz, çeviri araçları
+                    tarafından her zaman çevrilmez ve bazı ekran okuyucularda tutarsız okunur. Anlam taşıyan her metin HTML'de olmalıdır.
+                    Dekoratif simgelerde ekran okuyucu gürültüsünü önlemek için modern <code>content: "★" / "";</code> sözdizimi kullanılabilir.
+                </p>
+            </div>
+            <div class="danger-box">
+                <p><strong><code>::before</code> / <code>::after</code> Boş (Void) Etiketlerde Çalışmaz!</strong></p>
+                <p>
+                    <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;br&gt;</code> ve <code>&lt;hr&gt;</code> gibi
+                    kendi içeriği olmayan (replaced/void) öğelerde <code>::before</code> ve <code>::after</code> tarayıcılar tarafından
+                    oluşturulmaz. Bu durumlarda öğeyi bir kapsayıcı ile sarmalısınız.
+                </p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="cascade-specificity-inheritance.html">&larr; Modül 03: Kaskad, Özgüllük &amp; Kalıtım</a>
+            <a href="index.html">Dizin</a>
+            <a href="box-model.html">Modül 05: Kutu Modeli &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Kutu Modeli (Box Model) Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 15px 0; }
+        .comparison-col { background: #ffffff; border: 1px solid #cbd5e1; padding: 15px; border-radius: 6px; overflow-x: auto; }
+
+        /* Görsel Kutu Modeli Diyagramı */
+        .bm-margin {
+            background: #fed7aa;
+            border: 2px dashed #ea580c;
+            padding: 18px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .bm-border {
+            background: #fef08a;
+            border: 4px solid #ca8a04;
+            padding: 18px;
+            border-radius: 4px;
+        }
+        .bm-padding {
+            background: #bbf7d0;
+            border: 2px dashed #16a34a;
+            padding: 18px;
+            border-radius: 4px;
+        }
+        .bm-content {
+            background: #bfdbfe;
+            border: 2px solid #2563eb;
+            padding: 16px;
+            font-weight: 700;
+            color: #1e3a8a;
+            border-radius: 4px;
+        }
+        .bm-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        /* content-box vs border-box Canlı Karşılaştırma */
+        .box-content {
+            box-sizing: content-box;
+            width: 220px;
+            padding: 20px;
+            border: 8px solid #ef4444;
+            background: #fee2e2;
+            font-size: 0.88rem;
+        }
+        .box-border {
+            box-sizing: border-box;
+            width: 220px;
+            padding: 20px;
+            border: 8px solid #16a34a;
+            background: #dcfce7;
+            font-size: 0.88rem;
+        }
+
+        /* Margin Collapse Canlı Demo */
+        .mc-stage {
+            background: #fff7ed;
+            border: 1px dashed #fb923c;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .mc-block-top {
+            background: #dbeafe;
+            border: 1px solid #3b82f6;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 0;
+            margin-bottom: 32px;
+            font-size: 0.86rem;
+        }
+        .mc-block-bottom {
+            background: #dcfce7;
+            border: 1px solid #16a34a;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            font-size: 0.86rem;
+        }
+        .mc-flex-stage {
+            display: flex;
+            flex-direction: column;
+            background: #f0fdf4;
+            border: 1px dashed #22c55e;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .mc-parent-wrapper {
+            background: #e2e8f0;
+            padding: 1px 10px 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .mc-parent-leak {
+            background: #fecaca;
+            /* border veya padding yok: çocuğun margin-top'u dışarı sızar */
+        }
+        .mc-parent-bfc {
+            background: #bbf7d0;
+            display: flow-root; /* Yeni BFC: çocuğun margin-top'u içeride kalır */
+        }
+        .mc-child {
+            margin-top: 24px;
+            background: #ffffff;
+            border: 1px solid #64748b;
+            padding: 8px 10px;
+            font-size: 0.84rem;
+            border-radius: 4px;
+        }
+
+        /* min/max-width ve aspect-ratio Canlı Demo */
+        .minmax-bar {
+            box-sizing: border-box;
+            width: 65%;
+            min-width: 240px;
+            max-width: 480px;
+            background: #e0f2fe;
+            border: 2px solid #0284c7;
+            color: #0c4a6e;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 10px 0 18px;
+            font-size: 0.9rem;
+        }
+        .ratio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            align-items: start;
+        }
+        .ratio-card {
+            box-sizing: border-box;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .ratio-16-9 { aspect-ratio: 16 / 9; background: #dbeafe; border: 2px solid #2563eb; }
+        .ratio-4-3  { aspect-ratio: 4 / 3;  background: #fef3c7; border: 2px solid #d97706; }
+        .ratio-1-1  { aspect-ratio: 1 / 1;  background: #dcfce7; border: 2px solid #16a34a; }
+
+        /* Outline vs Border Demo */
+        .focus-demo-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+        .btn-border-shift {
+            padding: 10px 18px;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-border-shift:hover,
+        .btn-border-shift:focus-visible {
+            border-width: 4px;
+            outline: none;
+        }
+        .btn-outline-clean {
+            padding: 10px 18px;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #16a34a;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-outline-clean:hover,
+        .btn-outline-clean:focus-visible {
+            outline: 3px solid #16a34a;
+            outline-offset: 3px;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 05 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Kutu Modeli (Box Model) Kapsamlı Rehberi</h1>
+            <p>Content, Padding, Border, Margin Katmanları, box-sizing, Margin Collapsing, min/max Boyutlandırma, aspect-ratio ve Kısayollar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="kutu-katmanlari">
+            <h2>1. Her HTML Öğesi Bir Dikdörtgen Kutudur</h2>
+            <p>
+                CSS düzen motoru (layout engine) her HTML öğesini iç içe geçmiş dört katmandan oluşan bir dikdörtgen kutu olarak hesaplar:
+                <strong>Content (İçerik) &rarr; Padding (İç Boşluk) &rarr; Border (Kenarlık) &rarr; Margin (Dış Boşluk)</strong>.
+                Sayfadaki her hizalama, genişlik hesabı, tıklama alanı ve taşma davranışı bu dört katmanın etkileşimine dayanır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Görsel Diyagram: Kutu Modeli Katmanları</h3>
+                <div class="bm-margin">
+                    <span class="bm-label">Margin (Dış Boşluk — Arka plan rengini almaz, saydamdır)</span>
+                    <div class="bm-border">
+                        <span class="bm-label">Border (Kenarlık — Kutunun çerçevesi)</span>
+                        <div class="bm-padding">
+                            <span class="bm-label">Padding (İç Boşluk — Arka plan rengini alır)</span>
+                            <div class="bm-content">Content (İçerik: Metin, Görsel, Alt Öğeler)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Katman</th>
+                        <th>Arka Plan Rengi Alır mı?</th>
+                        <th>Negatif Değer Alır mı?</th>
+                        <th>Tıklama Alanına Dahil mi?</th>
+                        <th>Kutu Genişliğine Etkisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>content</code></td><td>Evet</td><td>Hayır</td><td>Evet</td><td>Doğrudan <code>width</code> / <code>height</code> alanını oluşturur.</td></tr>
+                    <tr><td><code>padding</code></td><td>Evet</td><td>Hayır</td><td>Evet</td><td>İçerik ile kenarlık arasına nefes alma alanı ekler.</td></tr>
+                    <tr><td><code>border</code></td><td>Kendi rengi / arka plan altı</td><td>Hayır</td><td>Evet</td><td>Kutunun görünen sınırını oluşturur.</td></tr>
+                    <tr><td><code>margin</code></td><td>Hayır (her zaman saydam)</td><td><strong>Evet</strong> (öğeleri çeker/üst üste bindirir)</td><td>Hayır</td><td>Diğer öğelerle dış mesafeyi belirler; <code>box-sizing</code> içine girmez.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik İpucu (Tıklama Hedefi Boyutu):</strong></p>
+                <p>
+                    WCAG 2.2 (2.5.8 Target Size) etkileşimli öğeler için en az <strong>24&times;24px</strong>, dokunmatik arayüzlerde ise
+                    <strong>44&times;44px</strong> hedef alanı önerir. <code>margin</code> tıklama alanına dahil değildir; küçük bir ikonu veya
+                    bağlantıyı kolay tıklanır yapmak için dış boşluk (<code>margin</code>) yerine iç boşluk (<code>padding</code>) kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="box-sizing">
+            <h2>2. <code>box-sizing: content-box</code> vs <code>border-box</code></h2>
+            <p>
+                Tarayıcıların varsayılan değeri <code>box-sizing: content-box</code>'tır. Bu modda <code>width: 220px</code>
+                verdiğinizde <code>padding</code> ve <code>border</code> bu 220px'in <em>dışına</em> eklenir ve kutu beklenenden
+                büyük çıkar (220 + 40 + 16 = <strong>276px</strong>).
+            </p>
+            <p>
+                <code>box-sizing: border-box</code> ise <code>padding</code> ve <code>border</code> değerlerini <code>width</code>
+                ve <code>height</code> içine dahil eder; içerik alanı otomatik daralır ve kutu her zaman tam <strong>220px</strong> kalır.
+                Unutmayın: <code>margin</code> her iki modda da <code>width</code> ve <code>height</code> dışındadır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Karşılaştırma: Her İki Kutuda da <code>width: 220px; padding: 20px; border: 8px;</code></h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong><code>content-box</code> (Varsayılan — Gerçek genişlik: 276px):</strong>
+                        <div class="box-content" style="margin-top: 10px;">Toplam genişlik: 220 + 40 + 16 = <strong>276px</strong></div>
+                    </div>
+                    <div class="comparison-col">
+                        <strong><code>border-box</code> (Önerilen — Gerçek genişlik: 220px):</strong>
+                        <div class="box-border" style="margin-top: 10px;">Toplam genişlik: tam <strong>220px</strong> (içerik: 164px)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Altın Standart Reset Kuralı:</strong></p>
+                <p>
+                    Modern projelerin en başına <code>border-box</code> sıfırlaması eklenir. Üçüncü parti bileşenler farklı bir
+                    <code>box-sizing</code> isterse onu bozmamak için <code>inherit</code> kalıbı da yaygın olarak tercih edilir:
+                </p>
+                <pre><code>/* Standart Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Alternatif: Üçüncü parti bileşenlerle uyumlu kalıtım (inherit) kalıbı */
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="margin-collapse">
+            <h2>3. Margin Collapsing (Dikey Dış Boşluk Çökmesi)</h2>
+            <p>
+                Normal blok akışında (Normal Flow) dikeyde birbirine değen iki blok öğenin dış boşlukları (<code>margin-top</code> ve
+                <code>margin-bottom</code>) toplanmaz; bunun yerine tek bir boşluğa <strong>çöker (collapse)</strong>.
+                Bu davranış bir hata değil, paragraflar ve başlıklar arasında tutarlı tipografik ritim sağlamak için tasarlanmış bir CSS özelliğidir.
+            </p>
+
+            <h3>Margin Çökmesinin Gerçekleştiği 3 Senaryo</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Senaryo</th>
+                        <th>Ne Olur?</th>
+                        <th>Örnek Sonuç</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Bitişik Kardeş Öğeler (Adjacent Siblings)</strong></td>
+                        <td>Üstteki öğenin <code>margin-bottom</code>'u ile alttakinin <code>margin-top</code>'u birleşir.</td>
+                        <td><code>32px</code> ve <code>20px</code> &rarr; aradaki boşluk 52px değil <strong>32px</strong> olur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Ebeveyn ve İlk/Son Çocuk (Parent &ndash; First/Last Child)</strong></td>
+                        <td>Ebeveyn ile ilk çocuk arasında <code>border</code>, <code>padding</code>, satır içi içerik veya yeni bir BFC yoksa çocuğun <code>margin-top</code>'u ebeveynin dışına taşar.</td>
+                        <td>Çocuğun <code>margin-top: 24px</code> değeri, ebeveyn kutuyu aşağı iter; ebeveynin üstünde boşluk oluşur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Boş Blok Öğeler (Empty Blocks)</strong></td>
+                        <td>İçeriği, yüksekliği, <code>padding</code>'i ve <code>border</code>'ı olmayan bir bloğun kendi <code>margin-top</code> ve <code>margin-bottom</code>'u birbiriyle çöker.</td>
+                        <td><code>margin: 20px 0 30px</code> verilen boş bir <code>&lt;div&gt;</code> toplamda sadece <strong>30px</strong> yer kaplar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Negatif Margin Çökme Kuralları</h3>
+            <ul>
+                <li><strong>İki pozitif değer:</strong> Büyük olan kazanır &rarr; <code>max(32px, 20px) = 32px</code>.</li>
+                <li><strong>Biri pozitif, biri negatif:</strong> Değerler toplanır &rarr; <code>32px + (-12px) = 20px</code>.</li>
+                <li><strong>İki negatif değer:</strong> Mutlak değeri büyük (en negatif) olan kazanır &rarr; <code>min(-10px, -24px) = -24px</code>.</li>
+            </ul>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Margin Çökmesi ve Önleme Yolları</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <strong>A) Bitişik Kardeşler — Normal Akış (Çökme Var):</strong>
+                        <p style="font-size: 0.84rem; margin: 4px 0 0; color: #475569;">Üst kutu <code>margin-bottom: 32px</code>, alt kutu <code>margin-top: 20px</code> &rarr; Aradaki gerçek boşluk <strong>32px</strong>.</p>
+                        <div class="mc-stage">
+                            <div class="mc-block-top">Üst Blok (<code>margin-bottom: 32px</code>)</div>
+                            <div class="mc-block-bottom">Alt Blok (<code>margin-top: 20px</code>)</div>
+                        </div>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>B) Aynı Kardeşler — Flexbox İçinde (Çökme Yok):</strong>
+                        <p style="font-size: 0.84rem; margin: 4px 0 0; color: #475569;"><code>display: flex; flex-direction: column;</code> içinde margin'ler toplanır &rarr; Aradaki boşluk <strong>52px</strong>.</p>
+                        <div class="mc-flex-stage">
+                            <div class="mc-block-top">Üst Blok (<code>margin-bottom: 32px</code>)</div>
+                            <div class="mc-block-bottom">Alt Blok (<code>margin-top: 20px</code>)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-grid" style="margin-top: 16px;">
+                    <div class="comparison-col">
+                        <strong>C) Ebeveyn-Çocuk Sızması (Çökme Var):</strong>
+                        <p style="font-size: 0.84rem; margin: 4px 0 0; color: #475569;">Kırmızı ebeveynde <code>padding</code>/<code>border</code> yok; çocuğun <code>margin-top: 24px</code> değeri kırmızı kutunun <em>dışına</em> (gri alana) sızar.</p>
+                        <div class="mc-parent-wrapper">
+                            <div class="mc-parent-leak">
+                                <div class="mc-child">Çocuk (<code>margin-top: 24px</code>) &rarr; Ebeveyni aşağı itti!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>D) <code>display: flow-root</code> ile Çözüm (BFC):</strong>
+                        <p style="font-size: 0.84rem; margin: 4px 0 0; color: #475569;">Yeşil ebeveyne <code>display: flow-root</code> verildi; çocuğun <code>24px</code> margin'i artık ebeveynin <em>içinde</em> kalır.</p>
+                        <div class="mc-parent-wrapper">
+                            <div class="mc-parent-bfc">
+                                <div class="mc-child">Çocuk (<code>margin-top: 24px</code>) &rarr; Yeşil kutunun içinde kaldı.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Margin Çökmesini Ne Durdurur?</strong></p>
+                <ul style="margin-bottom: 0;">
+                    <li>Yatay (<code>margin-left</code> / <code>margin-right</code>) margin'ler <strong>asla</strong> çökmez.</li>
+                    <li><strong>Flexbox</strong> ve <strong>CSS Grid</strong> kapsayıcılarının çocuklarında margin çökmesi <strong>olmaz</strong> (modern düzenlerde boşluk için <code>gap</code> tercih edin).</li>
+                    <li>Ebeveyne <code>display: flow-root</code> (yeni Block Formatting Context), en az <code>1px</code> <code>padding</code>/<code>border</code> veya <code>overflow: auto/hidden</code> vermek ebeveyn-çocuk çökmesini keser.</li>
+                    <li><code>position: absolute</code>, <code>position: fixed</code> veya <code>float</code> uygulanan öğelerde margin çökmesi oluşmaz.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="boyutlandirma-ve-aspect-ratio">
+            <h2>4. <code>min/max-width</code>, <code>min/max-height</code> ve <code>aspect-ratio</code></h2>
+            <p>
+                Duyarlı (responsive) tasarımlarda kutulara sabit piksel genişliği veya yüksekliği vermek yerine sınır aralıkları
+                tanımlamak çok daha güvenlidir. CSS bu amaçla <code>min-*</code>, <code>max-*</code> ve <code>aspect-ratio</code> özelliklerini sunar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Görevi</th>
+                        <th>Tipik Kullanım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>min-width</code></td><td>Kutunun küçülebileceği alt sınırı belirler.</td><td>Butonların veya kartların aşırı daralıp okunmaz olmasını önlemek.</td></tr>
+                    <tr><td><code>max-width</code></td><td>Kutunun genişleyebileceği üst sınırı belirler.</td><td><code>max-width: 100%;</code> (görsel taşmasını önleme), <code>max-width: 65ch;</code> (okuma genişliği).</td></tr>
+                    <tr><td><code>min-height</code></td><td>Kutunun en az ne kadar yüksek olacağını belirler; içerik artarsa büyümeye izin verir.</td><td>Hero bölümleri (<code>min-height: 100svh</code>), metin içeren kartlar.</td></tr>
+                    <tr><td><code>max-height</code></td><td>Kutunun üst yükseklik sınırı (genellikle <code>overflow: auto</code> ile kullanılır).</td><td>Açılır menüler, kaydırılabilir modal içerikleri.</td></tr>
+                    <tr><td><code>aspect-ratio</code></td><td>Kutunun <code>genişlik / yükseklik</code> oranını korur (ör. <code>16 / 9</code>, <code>1 / 1</code>).</td><td>Video oynatıcılar, kart kapak görselleri, kare avatarlar ve CLS önleme.</td></tr>
+                </tbody>
+            </table>
+
+            <p>
+                <strong>Öncelik Kuralı:</strong> Aynı öğede üç özellik birden varsa CSS şu hiyerarşiyi uygular:
+                <code>min-width</code> &gt; <code>max-width</code> &gt; <code>width</code>. Yani <code>min-width: 400px</code> ve
+                <code>max-width: 300px</code> çakışırsa kazanan her zaman <strong><code>min-width</code> (400px)</strong> olur.
+                Ayrıca <code>width: fit-content</code>, <code>min-content</code> ve <code>max-content</code> anahtar sözcükleriyle
+                içeriğe duyarlı (intrinsic) boyutlandırma yapabilirsiniz.
+            </p>
+
+            <pre><code>/* Responsive görsel kapsayıcı — CLS (düzen kayması) sıfır */
+.video-card {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;   /* Yükseklik otomatik olarak genişliğin 9/16'sı olur */
+  overflow: hidden;
+}
+
+.video-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* Görsel bozulmadan (stretch olmadan) kutuyu doldurur */
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: <code>min/max-width</code> Sınırlı Kutu ve <code>aspect-ratio</code> Kartları</h3>
+                <div class="minmax-bar">
+                    <strong><code>width: 65%; min-width: 240px; max-width: 480px;</code></strong><br>
+                    Pencereyi daraltıp genişletin: bu kutu asla 240px'ten dar ve 480px'ten geniş olmaz.
+                </div>
+
+                <div class="ratio-grid">
+                    <div class="ratio-card ratio-16-9">
+                        <code>aspect-ratio: 16 / 9</code>
+                        <small style="font-weight:400; margin-top:4px;">Video / Geniş Ekran</small>
+                    </div>
+                    <div class="ratio-card ratio-4-3">
+                        <code>aspect-ratio: 4 / 3</code>
+                        <small style="font-weight:400; margin-top:4px;">Klasik Fotoğraf / Kart</small>
+                    </div>
+                    <div class="ratio-card ratio-1-1">
+                        <code>aspect-ratio: 1 / 1</code>
+                        <small style="font-weight:400; margin-top:4px;">Tam Kare / Avatar</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong><code>aspect-ratio</code> Ne Zaman Etkisiz Kalır?</strong></p>
+                <p>
+                    Bir öğeye <strong>hem <code>width</code> hem de <code>height</code></strong> değerini sabit olarak verirseniz
+                    (ör. <code>width: 300px; height: 200px; aspect-ratio: 1 / 1;</code>), tarayıcı açıkça belirtilen boyutlara uyar ve
+                    <code>aspect-ratio</code> devre dışı kalır. Oranın çalışması için boyutlardan en az biri <code>auto</code> bırakılmalıdır.
+                    <em>Tarayıcı desteği:</em> <code>aspect-ratio</code> tüm modern tarayıcılarda (Chrome 88+, Firefox 89+, Safari 15+)
+                    tamamen desteklenir (Baseline Widely Available).
+                </p>
+            </div>
+        </section>
+
+        <section id="shorthand-ve-outline">
+            <h2>5. Padding/Margin Kısayolları, Mantıksal Özellikler ve <code>outline</code></h2>
+            <p>
+                <code>padding</code> ve <code>margin</code> kısayol (shorthand) özellikleri saat yönünde
+                <strong>Üst &rarr; Sağ &rarr; Alt &rarr; Sol (TRBL: Top, Right, Bottom, Left)</strong> sırasını izler:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Değer Sayısı</th>
+                        <th>Sözdizimi Örneği</th>
+                        <th>Hangi Kenarlara Uygulanır?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>1 Değer</strong></td><td><code>padding: 16px;</code></td><td>Tüm 4 kenar: <code>16px</code></td></tr>
+                    <tr><td><strong>2 Değer</strong></td><td><code>padding: 12px 24px;</code></td><td>Üst &amp; Alt: <code>12px</code> | Sağ &amp; Sol: <code>24px</code></td></tr>
+                    <tr><td><strong>3 Değer</strong></td><td><code>padding: 10px 20px 16px;</code></td><td>Üst: <code>10px</code> | Sağ &amp; Sol: <code>20px</code> | Alt: <code>16px</code></td></tr>
+                    <tr><td><strong>4 Değer</strong></td><td><code>padding: 8px 16px 12px 24px;</code></td><td>Üst: <code>8px</code> | Sağ: <code>16px</code> | Alt: <code>12px</code> | Sol: <code>24px</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3>Modern Mantıksal Özellikler (Logical Properties) ve Yatay Ortalama</h3>
+            <p>
+                Arapça/İbranice gibi sağdan sola (RTL) dilleri ve dikey yazım modlarını desteklemek için fiziksel yönler
+                (<code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>) yerine akış yönüne duyarlı
+                <strong>Mantıksal Özellikler</strong> kullanmak modern CSS standardıdır (Baseline Widely Available):
+            </p>
+            <pre><code>/* Fiziksel vs Mantıksal karşılıklar (LTR yatay yazım modunda) */
+.card {
+  padding-inline: 24px;       /* padding-left + padding-right */
+  padding-block: 16px;        /* padding-top + padding-bottom */
+  margin-block-end: 20px;     /* margin-bottom */
+}
+
+/* Bir blok öğeyi yatayda ortalamanın en temiz yolu */
+.container {
+  max-width: 900px;
+  margin-inline: auto;        /* margin-left: auto; margin-right: auto; */
+}</code></pre>
+
+            <h3><code>border</code> vs <code>outline</code> Farkı (Düzen Kayması ve Erişilebilirlik)</h3>
+            <p>
+                <code>border</code> kutu modelinin parçasıdır; kalınlığı değiştiğinde çevresindeki öğeleri iter ve
+                <strong>düzen kaymasına (layout shift)</strong> yol açar. <code>outline</code> ise kutunun dışında çizilir,
+                <strong>yer kaplamaz</strong> ve <code>outline-offset</code> ile kutudan uzaklaştırılabilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Hover veya Tab ile Odaklanın — <code>border</code> Kayması vs <code>outline</code></h3>
+                <div class="focus-demo-row">
+                    <button type="button" class="btn-border-shift">Hover / Odak: border-width değişir (Kayar!)</button>
+                    <button type="button" class="btn-outline-clean">Hover / Odak: outline + offset (Sabit kalır)</button>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Klavye Erişilebilirliği (<code>:focus-visible</code>):</strong></p>
+                <p>
+                    Odak halkasını asla alternatif koymadan <code>outline: none;</code> ile silmeyin. Fare tıklamalarında temiz görünüm,
+                    klavye (<kbd>Tab</kbd>) gezintisinde net odak göstergesi için <code>:focus-visible</code> ile <code>outline</code> ve
+                    <code>outline-offset: 2px</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <div class="danger-box">
+                <p><strong>1. Satır İçi (<code>inline</code>) Öğelere <code>width</code>, <code>height</code> veya Dikey <code>margin</code> Vermek:</strong></p>
+                <p>
+                    <code>&lt;span&gt;</code> veya <code>&lt;a&gt;</code> gibi varsayılan <code>display: inline</code> öğelerde
+                    <code>width</code>, <code>height</code>, <code>margin-top</code> ve <code>margin-bottom</code> <strong>etkisizdir</strong>.
+                    Dikey <code>padding</code> ise görsel olarak boyanır ama satır yüksekliğini itmez ve üst/alt satırların üzerine biner.
+                    Bu değerlerin düzgün çalışması için <code>display: inline-block</code>, <code>block</code> veya <code>inline-flex</code> kullanın.
+                </p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>2. <code>border-box</code> Olmadan <code>width: 100%</code> + <code>padding</code> Vermek:</strong></p>
+                <p>
+                    Varsayılan <code>content-box</code> modunda <code>width: 100%; padding: 20px;</code> yazarsanız kutunun toplam genişliği
+                    <code>100% + 40px</code> olur ve ebeveyninden dışarı taşarak yatay kaydırma çubuğu oluşturur. Global <code>box-sizing: border-box</code>
+                    reset kuralı bu hatayı kökten çözer.
+                </p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>3. Metin Kartlarına Sabit <code>height</code> Vermek ve <code>margin: auto</code> ile Dikey Ortalama Beklemek:</strong></p>
+                <p>
+                    Metin kutularında sabit <code>height</code> yerine <code>min-height</code> kullanın; kullanıcı yazı tipini büyüttüğünde
+                    metin taşmasın. Ayrıca normal blok akışında <code>margin: auto</code> yalnızca yatayda ortalar; dikey ortalama için
+                    <strong>Flexbox</strong> (<code>align-items: center</code>) veya <strong>CSS Grid</strong> (<code>place-items: center</code>) kullanın.
+                </p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="pseudo-classes-and-elements.html">&larr; Modül 04: Sözde Sınıflar &amp; Elementler</a>
+            <a href="index.html">Dizin</a>
+            <a href="units-and-values.html">Modül 06: Birimler &amp; Değerler &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox (Esnek Kutu Düzeni) Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+
+        /* Temel Flexbox Demo Kutuları */
+        .flex-stage {
+            display: flex;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px dashed #94a3b8;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .flex-item {
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-size: 0.86rem;
+        }
+        .flex-item.green { background: #16a34a; }
+        .flex-item.amber { background: #d97706; }
+        .flex-item.purple { background: #7c3aed; }
+
+        /* Demo 2: align-items & align-self & align-content */
+        .align-stage {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 110px;
+            background: #ffffff;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            padding: 12px;
+        }
+        .multi-wrap-stage {
+            display: flex;
+            flex-wrap: wrap;
+            align-content: space-between;
+            gap: 8px;
+            height: 130px;
+            background: #ffffff;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            padding: 10px;
+        }
+        .multi-wrap-stage .flex-item {
+            flex: 0 0 38%;
+            text-align: center;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Demo 4: min-width: 0 taşma karşılaştırması */
+        .minw-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        .minw-card.broken { border-color: #ef4444; overflow-x: auto; }
+        .minw-card.fixed { border-color: #16a34a; }
+        .minw-avatar {
+            flex: 0 0 38px;
+            height: 38px;
+            border-radius: 999px;
+            background: #1e40af;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .minw-body-broken {
+            flex: 1;
+            /* Varsayılan min-width: auto — uzun kesintisiz metin küçülmez! */
+        }
+        .minw-body-fixed {
+            flex: 1;
+            min-width: 0;
+        }
+        .minw-ellipsis {
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.84rem;
+        }
+
+        /* Demo 5: Gerçek dünya kalıpları */
+        .flex-navbar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .flex-navbar .logo { font-weight: 800; color: #38bdf8; }
+        .flex-navbar .spacer { margin-left: auto; }
+        .flex-navbar .cta { background: #22c55e; color: #052e16; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.86rem; }
+
+        .card-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .equal-card {
+            flex: 1 1 200px;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .equal-card p { font-size: 0.85rem; margin: 6px 0 14px; color: #475569; }
+        .equal-card .card-btn {
+            margin-top: auto;
+            display: inline-block;
+            text-align: center;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .sticky-footer-frame {
+            display: flex;
+            flex-direction: column;
+            min-height: 160px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .sf-header { background: #1e293b; color: #f8fafc; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; }
+        .sf-main { flex: 1; padding: 12px 14px; font-size: 0.84rem; color: #334155; }
+        .sf-footer { background: #e2e8f0; color: #334155; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 14 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Flexbox (Flexible Box Layout) Kapsamlı Rehberi</h1>
+            <p>Ana Eksen &amp; Çapraz Eksen, flex-flow, Hizalama ve gap, flex-grow/shrink/basis, min-width: 0 Tuzağı ve Gerçek Dünya Kalıpları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="eksen-mantigi">
+            <h2>1. Ana Eksen (Main Axis), Çapraz Eksen (Cross Axis) ve Yön Kontrolü</h2>
+            <p>
+                <strong>CSS Flexbox (Flexible Box Layout)</strong>, öğeleri tek bir eksen boyunca (satır veya sütun) hizalamak,
+                aralarındaki boşluğu dinamik olarak dağıtmak ve farklı ekran boyutlarına göre büyütüp küçültmek için tasarlanmış
+                <strong>tek boyutlu (1D)</strong> bir düzen sistemidir.
+            </p>
+            <p>
+                Flexbox'ı kavramanın anahtarı, tüm hizalama özelliklerinin "yatay/dikey" kavramına değil
+                <strong>Ana Eksen (Main Axis)</strong> ve <strong>Çapraz Eksen (Cross Axis)</strong> kavramlarına bağlı olduğunu bilmektir:
+            </p>
+            <ul>
+                <li><code>flex-direction: row</code> (varsayılan) &rarr; Ana eksen <strong>yatay</strong> (soldan sağa), çapraz eksen <strong>dikeydir</strong>.</li>
+                <li><code>flex-direction: column</code> &rarr; Ana eksen <strong>dikey</strong> (yukarıdan aşağıya), çapraz eksen <strong>yataydır</strong>!</li>
+                <li><strong><code>justify-content</code></strong> her zaman <em>Ana Eksen</em> boyunca; <strong><code>align-items</code></strong> her zaman <em>Çapraz Eksen</em> boyunca hizalar.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Değerler</th>
+                        <th>Görevi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>display</code></td>
+                        <td><code>flex</code> | <code>inline-flex</code></td>
+                        <td>Kapsayıcıyı Flex bağlamına geçirir (<code>flex</code> blok, <code>inline-flex</code> satır içi dış kutu üretir).</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex-direction</code></td>
+                        <td><code>row</code> (varsayılan) | <code>row-reverse</code> | <code>column</code> | <code>column-reverse</code></td>
+                        <td>Ana eksenin yönünü ve öğelerin dizilme sırasını belirler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex-wrap</code></td>
+                        <td><code>nowrap</code> (varsayılan) | <code>wrap</code> | <code>wrap-reverse</code></td>
+                        <td>Öğeler tek satıra sığmadığında taşsın mı (<code>nowrap</code>), yoksa yeni satıra/sütuna geçsin mi (<code>wrap</code>)?</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex-flow</code></td>
+                        <td><code>&lt;flex-direction&gt; &lt;flex-wrap&gt;</code></td>
+                        <td>İki özelliğin kısayoludur. Örnek: <code>flex-flow: row wrap;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>flex-direction: row</code> vs <code>column</code></h3>
+                <div class="demo-grid">
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>flex-flow: row wrap;</code> (Ana Eksen Yatay):</strong></p>
+                        <div class="flex-stage" style="flex-flow: row wrap;">
+                            <div class="flex-item">1</div>
+                            <div class="flex-item green">2</div>
+                            <div class="flex-item amber">3</div>
+                            <div class="flex-item purple">4</div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>flex-direction: column;</code> (Ana Eksen Dikey):</strong></p>
+                        <div class="flex-stage" style="flex-direction: column;">
+                            <div class="flex-item">1 — Üstte</div>
+                            <div class="flex-item green">2 — Ortada</div>
+                            <div class="flex-item amber">3 — Altta</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hizalama-ve-gap">
+            <h2>2. Hizalama ve Boşluk: <code>justify-content</code>, <code>align-items</code>, <code>align-content</code>, <code>align-self</code> ve <code>gap</code></h2>
+            <p>
+                Flexbox'ta hizalama özellikleri kapsamına göre ikiye ayrılır: kapsayıcıya verilen genel kurallar ve tek bir çocuğa
+                verilen özel geçersiz kılma (<code>align-self</code>). Özellikle <code>align-items</code> ile <code>align-content</code>
+                arasındaki farkı netleştirmek çok önemlidir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hedef</th>
+                        <th>Özellik</th>
+                        <th>Temel Değerler</th>
+                        <th>Etkisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kapsayıcı</td>
+                        <td><code>justify-content</code></td>
+                        <td><code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code></td>
+                        <td>Öğeleri ve aralarındaki boşluğu <strong>Ana Eksen</strong> boyunca dağıtır.</td>
+                    </tr>
+                    <tr>
+                        <td>Kapsayıcı</td>
+                        <td><code>align-items</code></td>
+                        <td><code>stretch</code> (varsayılan), <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>baseline</code></td>
+                        <td>Her bir satırdaki öğeleri <strong>Çapraz Eksen</strong> boyunca hizalar (<code>baseline</code> metin taban çizgilerini eşitler).</td>
+                    </tr>
+                    <tr>
+                        <td>Kapsayıcı</td>
+                        <td><code>align-content</code></td>
+                        <td><code>stretch</code>, <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code></td>
+                        <td><strong>Yalnızca <code>flex-wrap: wrap</code> ile çoklu satır oluştuğunda</strong> satır grupları arasındaki çapraz eksen boşluğunu dağıtır!</td>
+                    </tr>
+                    <tr>
+                        <td>Kapsayıcı</td>
+                        <td><code>gap</code></td>
+                        <td><code>16px</code> veya <code>12px 20px</code> (<code>row-gap column-gap</code>)</td>
+                        <td>Yalnızca komşu öğeler arasına boşluk ekler; dış kenarlarda gereksiz margin bırakmaz.</td>
+                    </tr>
+                    <tr>
+                        <td>Çocuk</td>
+                        <td><code>align-self</code></td>
+                        <td><code>auto</code>, <code>stretch</code>, <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>baseline</code></td>
+                        <td>Kapsayıcının <code>align-items</code> ayarını yalnızca bu çocuk için ezer.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>justify-content</code>, <code>align-items</code> + <code>align-self</code> ve Çok Satırlı <code>align-content</code></h3>
+                <div class="demo-grid">
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>align-items: center</code> + Özel <code>align-self</code>:</strong></p>
+                        <div class="align-stage">
+                            <div class="flex-item" style="align-self: flex-start;">align-self:<br>flex-start</div>
+                            <div class="flex-item green">center<br>(varsayılan)</div>
+                            <div class="flex-item amber" style="align-self: flex-end;">align-self:<br>flex-end</div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong><code>flex-wrap: wrap</code> + <code>align-content: space-between</code>:</strong></p>
+                        <div class="multi-wrap-stage">
+                            <div class="flex-item">Satır 1A</div>
+                            <div class="flex-item">Satır 1B</div>
+                            <div class="flex-item green">Satır 2A</div>
+                            <div class="flex-item green">Satır 2B</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="esneklik-matematigi">
+            <h2>3. Esneklik Matematiği: <code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code> ve <code>flex</code> Kısayolu</h2>
+            <p>
+                Flexbox'ı gerçekten "esnek" yapan üç çocuk özelliği vardır. Tarayıcı her öğeyi önce <code>flex-basis</code> boyutuna
+                yerleştirir; kapsayıcıda boş alan kalırsa <code>flex-grow</code> oranına göre büyütür, yer yetmezse <code>flex-shrink</code>
+                oranına göre küçültür.
+            </p>
+            <ul>
+                <li><strong><code>flex-basis</code> (varsayılan: <code>auto</code>):</strong> Öğenin büyüme/küçülme öncesindeki başlangıç ana eksen boyutudur. <code>row</code> yönünde genişliği, <code>column</code> yönünde yüksekliği belirler.</li>
+                <li><strong><code>flex-grow</code> (varsayılan: <code>0</code>):</strong> Pozitif boşluk paylaşım katsayısıdır. <code>0</code> olan öğe büyümez; iki kardeşten biri <code>1</code> diğeri <code>2</code> ise kalan boşluk 1:2 oranında bölüşülür.</li>
+                <li><strong><code>flex-shrink</code> (varsayılan: <code>1</code>):</strong> Kapsayıcı daraldığında küçülme katsayısıdır. Sabit kalması gereken ikonlara, avatarlara veya yan menülere <code>flex-shrink: 0</code> (veya <code>flex: 0 0 240px</code>) verin.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th><code>flex</code> Kısayolu</th>
+                        <th>Açılımı (<code>grow shrink basis</code>)</th>
+                        <th>Davranışı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>flex: initial;</code> (varsayılan)</td>
+                        <td><code>0 1 auto</code></td>
+                        <td>İçeriği kadar yer kaplar, gerekirse küçülür ama boş alana doğru büyümez.</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex: 1;</code></td>
+                        <td><code>1 1 0%</code></td>
+                        <td>İçerik uzunluğuna bakmaksızın tüm boş alanı kardeşleriyle <strong>eşit genişlikte</strong> paylaşır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex: auto;</code></td>
+                        <td><code>1 1 auto</code></td>
+                        <td>Önce içeriği kadar yer alır, sonra kalan ekstra boşluğu paylaşır (uzun metinli öğe daha geniş olur).</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex: none;</code></td>
+                        <td><code>0 0 auto</code></td>
+                        <td>Ne büyür ne küçülür; tamamen sabit içerik/boyut davranışındadır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex: 0 0 240px;</code></td>
+                        <td><code>0 0 240px</code></td>
+                        <td>Sabit <code>240px</code> genişliğinde yan menü (sidebar) veya kart kolonu.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>flex: 1</code> vs <code>flex: 2</code> ve <code>flex: 1</code> vs <code>flex: auto</code> Farkı</h3>
+                <p style="margin:0 0 8px; font-size:0.86rem;"><strong>Orantılı Büyüme (1 : 2 : 1):</strong></p>
+                <div class="flex-stage">
+                    <div class="flex-item" style="flex: 1; text-align:center;">flex: 1</div>
+                    <div class="flex-item green" style="flex: 2; text-align:center;">flex: 2 (2 kat alan)</div>
+                    <div class="flex-item" style="flex: 1; text-align:center;">flex: 1</div>
+                </div>
+
+                <p style="margin:14px 0 8px; font-size:0.86rem;"><strong><code>flex: 1</code> (<code>basis: 0%</code>) — Eşit Genişlikler:</strong></p>
+                <div class="flex-stage">
+                    <div class="flex-item purple" style="flex: 1; text-align:center;">Kısa</div>
+                    <div class="flex-item purple" style="flex: 1; text-align:center;">Çok Daha Uzun Bir Etiket</div>
+                </div>
+
+                <p style="margin:14px 0 8px; font-size:0.86rem;"><strong><code>flex: auto</code> (<code>basis: auto</code>) — İçeriğe Göre Dağılım:</strong></p>
+                <div class="flex-stage" style="margin-bottom:0;">
+                    <div class="flex-item amber" style="flex: auto; text-align:center;">Kısa</div>
+                    <div class="flex-item amber" style="flex: auto; text-align:center;">Çok Daha Uzun Bir Etiket</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="min-width-ve-order">
+            <h2>4. <code>min-width: 0</code> Taşma Sorunu ve <code>order</code> Erişilebilirlik Riski</h2>
+            <p>
+                Flexbox kullanırken karşılaşılan en kafa karıştırıcı hatalardan biri, <code>flex: 1</code> verilmiş bir çocuğun
+                içindeki uzun kesintisiz metin (ör. URL, e-posta, <code>&lt;pre&gt;</code> kod bloğu veya <code>text-overflow: ellipsis</code>)
+                yüzünden kapsayıcısını dışarı taşırmasıdır.
+            </p>
+            <p>
+                Bunun sebebi CSS belirtiminde Flex çocuklarının varsayılan <strong><code>min-width: auto</code></strong> (sütun
+                yönünde <code>min-height: auto</code>) değerine sahip olmasıdır: tarayıcı, öğeyi içeriğinin minimum genişliğinden
+                daha fazla küçültmeyi reddeder. Çözüm, o flex çocuğuna açıkça <strong><code>min-width: 0;</code></strong> vermektir.
+            </p>
+
+            <pre><code>/* Flex çocuğu içindeki uzun metni güvenle kırpma reçetesi */
+.mesaj-satiri {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mesaj-icerik {
+  flex: 1;
+  min-width: 0; /* KRİTİK: min-width: auto engelini kaldırır! */
+}
+.mesaj-metin {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>min-width: auto</code> (Taşan) vs <code>min-width: 0</code> (Düzgün Kırpılan)</h3>
+                <div class="demo-grid">
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong>Hatalı (<code>min-width: auto</code> — varsayılan):</strong></p>
+                        <div class="minw-card broken">
+                            <div class="minw-avatar">EK</div>
+                            <div class="minw-body-broken">
+                                <p class="minw-ellipsis">https://ornek-alan-adi.com/cok-uzun-kesintisiz-baglanti-flex-kutusunu-tasirir</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="margin:0 0 8px; font-size:0.86rem;"><strong>Doğru (<code>min-width: 0</code> eklendi):</strong></p>
+                        <div class="minw-card fixed">
+                            <div class="minw-avatar">EK</div>
+                            <div class="minw-body-fixed">
+                                <p class="minw-ellipsis">https://ornek-alan-adi.com/cok-uzun-kesintisiz-baglanti-flex-kutusunu-tasirir</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3><code>order</code> Özelliği ve Erişilebilirlik (Accessibility) Riski</h3>
+            <p>
+                Her flex öğesinin varsayılan <code>order</code> değeri <code>0</code>'dır. Daha küçük tam sayılar (ör. <code>-1</code>)
+                görsel olarak öne, daha büyük sayılar (ör. <code>2</code>) sona taşınır. Ancak bu özellik kritik bir erişilebilirlik tuzağı barındırır:
+            </p>
+            <div class="warning-box">
+                <p><strong>Görsel Sıra ile Klavye (<kbd>Tab</kbd>) Sırasını Koparmayın:</strong></p>
+                <p>
+                    <code>order</code>, <code>row-reverse</code> ve <code>column-reverse</code> yalnızca <em>görsel</em> sırayı değiştirir;
+                    ekran okuyucular ve klavye odağı (<kbd>Tab</kbd>) hâlâ <strong>HTML DOM sırasını</strong> izler. Form alanları,
+                    navigasyon bağlantıları veya kart butonlarında görsel sırayı değiştirmek gerekiyorsa CSS <code>order</code> yerine
+                    mümkün olduğunca HTML sırasını düzenleyin.
+                </p>
+            </div>
+        </section>
+
+        <section id="gercek-dunya-kaliplari">
+            <h2>5. Gerçek Dünya Flexbox Kalıpları (Navbar, Eşit Kartlar, Sticky Footer)</h2>
+            <p>
+                Flexbox'ta <strong><code>margin: auto</code></strong> gizli bir süper güce sahiptir: otomatik kenar boşluğu, kendi
+                yönündeki <em>tüm kalan boşluğu yutar</em>. Bu özellik sayesinde ekstra sarmalayıcı <code>&lt;div&gt;</code> açmadan
+                navbar öğelerini sağa itebilir veya kart butonlarını en alta hizalayabilirsiniz.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: Navbar, Eşit Yükseklikli Kartlar ve Mini Sticky Footer</h3>
+
+                <p style="margin:0 0 8px; font-size:0.86rem;"><strong>1) Modern Navbar (<code>margin-left: auto</code> ile Sağa İtme):</strong></p>
+                <div class="flex-navbar">
+                    <span class="logo">Marka</span>
+                    <span>Ürünler</span>
+                    <span>Belgeler</span>
+                    <span>Fiyatlar</span>
+                    <span class="spacer cta">Giriş Yap</span>
+                </div>
+
+                <p style="margin:0 0 8px; font-size:0.86rem;"><strong>2) Eşit Yükseklikli Kartlar (<code>margin-top: auto</code> ile Alt Hizalı Buton):</strong></p>
+                <div class="card-row">
+                    <article class="equal-card">
+                        <strong>Başlangıç Paketi</strong>
+                        <p>Kısa açıklama metni.</p>
+                        <a href="#gercek-dunya-kaliplari" class="card-btn">Seç</a>
+                    </article>
+                    <article class="equal-card">
+                        <strong>Profesyonel Paket</strong>
+                        <p>Bu kartta çok daha uzun bir açıklama metni olmasına rağmen her iki kartın da "Seç" butonu aynı alt çizgide hizalanır.</p>
+                        <a href="#gercek-dunya-kaliplari" class="card-btn">Seç</a>
+                    </article>
+                </div>
+
+                <p style="margin:0 0 8px; font-size:0.86rem;"><strong>3) Sticky Footer (<code>min-height</code> + <code>main { flex: 1; }</code>):</strong></p>
+                <div class="sticky-footer-frame">
+                    <div class="sf-header">&lt;header&gt; Sabit Üst Alan</div>
+                    <div class="sf-main">&lt;main style="flex: 1;"&gt; — İçerik kısa olsa bile kalan dikey boşluğu doldurur ve alt bilgiyi dibe iter.</div>
+                    <div class="sf-footer">&lt;footer&gt; Her zaman en altta duran alt bilgi</div>
+                </div>
+            </div>
+
+            <pre><code>/* 1) Kusursuz yatay + dikey ortalama */
+.ortala {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 2) Eşit yükseklikli kartta butonu dibe sabitleme */
+.kart {
+  display: flex;
+  flex-direction: column;
+}
+.kart .buton {
+  margin-top: auto;
+}
+
+/* 3) Sayfa boyunca Sticky Footer kalıbı */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh; /* Mobil tarayıcı adres çubuğu uyumlu görünüm yüksekliği */
+}
+main {
+  flex: 1;
+}</code></pre>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Tarayıcı Desteği, Performans ve Sık Yapılan Hatalar</h2>
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği ve Performans Notu:</strong></p>
+                <p>
+                    Flexbox ve Flexbox içinde <code>gap</code> desteği tüm modern tarayıcılarda (Chrome/Edge 84+, Firefox 63+, Safari 14.1+)
+                    tamamen oturmuştur. Performans açısından, 2 boyutlu karmaşık sayfa ızgaralarını iç içe 4-5 seviye Flexbox ile kurmak
+                    yerine <a href="grid.html">CSS Grid</a> kullanın; Flexbox'ı tek eksenli bileşen içi hizalamalar (navbar, buton grubu, kart gövdesi)
+                    için ayırın.
+                </p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>Taşan Yatay Listede <code>justify-content: center</code> Veri Kaybı Tuzağı:</strong></p>
+                <p>
+                    Yatay kaydırılabilir (<code>overflow-x: auto</code>) bir flex kapsayıcıya <code>justify-content: center</code> verirseniz,
+                    öğeler kapsayıcıdan geniş olduğunda <strong>sol kenardan taşan ilk öğelere kaydırma çubuğuyla ulaşılamaz!</strong>
+                    Çözüm: <code>justify-content: safe center;</code> kullanın veya ilk/son çocuğa <code>margin-inline: auto</code> verin.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>align-content</code> Çalışmıyorsa:</strong> Kapsayıcıda <code>flex-wrap: wrap</code> ve birden fazla satır yoksa <code>align-content</code> hiçbir etki yapmaz; tek satırda <code>align-items</code> kullanın.</li>
+                <li><strong><code>width: 33.33%</code> + <code>gap</code> Taşması:</strong> 3 kartı yan yana koyarken <code>width: 33.33%</code> ve <code>gap: 16px</code> birlikte kullanılırsa toplam genişlik <code>%100 + 32px</code> olur ve 3. kart alta düşer. Yerine <code>flex: 1 1 220px;</code> kullanın.</li>
+                <li><strong>İkon ve Avatarların Ezilmesi:</strong> Uzun metin yanındaki sabit ikon veya avatar kutusuna <code>flex-shrink: 0;</code> vermeyi unutursanız dar ekranlarda yumurta gibi ezilir.</li>
+                <li><strong>Flex Çocuklarında <code>min-width: 0</code> Unutmak:</strong> <code>text-overflow: ellipsis</code> veya <code>overflow-x: auto</code> içeren kod blokları çalışmıyorsa üst flex çocuğuna <code>min-width: 0;</code> ekleyin.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="positioning-and-stacking.html">&larr; Modül 13: Konumlandırma &amp; z-index</a>
+            <a href="index.html">Dizin</a>
+            <a href="grid.html">Modül 15: Grid &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

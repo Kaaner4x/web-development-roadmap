@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Tipografi ve Metin Biçimlendirme Kapsamlı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+        .three-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+        .comparison-col { background: #ffffff; border: 1px solid #cbd5e1; padding: 14px; border-radius: 6px; min-width: 0; }
+
+        /* Demo 1: Font Yığınları */
+        .stack-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        .stack-serif { font-family: Georgia, Cambria, 'Times New Roman', Times, serif; }
+        .stack-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.92rem; }
+
+        /* Demo 2: Ağırlık ve Tabular Nums */
+        .weight-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .weight-pill { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 12px; font-size: 0.95rem; }
+        .num-box { background: #ffffff; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 6px; font-size: 0.95rem; line-height: 1.5; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        /* Demo 3: line-height, letter-spacing, text-transform */
+        .eyebrow-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #1d4ed8;
+            background: #dbeafe;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        /* Demo 4: Ellipsis ve Line Clamp */
+        .truncate-single {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: #f1f5f9;
+            padding: 8px 10px;
+            border-radius: 4px;
+            margin: 8px 0 0;
+        }
+
+        .truncate-multi-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            background: #f1f5f9;
+            padding: 8px 10px;
+            border-radius: 4px;
+            margin: 8px 0 0;
+        }
+
+        .truncate-multi-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            background: #f1f5f9;
+            padding: 8px 10px;
+            border-radius: 4px;
+            margin: 8px 0 0;
+        }
+
+        /* Demo 5: ch satır uzunluğu, text-wrap ve hyphens */
+        .measure-65ch { max-width: 65ch; background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #22c55e; padding: 12px 14px; border-radius: 4px; }
+        .measure-32ch { max-width: 32ch; background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #f97316; padding: 12px 14px; border-radius: 4px; }
+
+        .wrap-balance-heading {
+            font-size: 1.18rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 8px 0 0;
+            text-wrap: balance;
+        }
+
+        .wrap-normal-heading {
+            font-size: 1.18rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 8px 0 0;
+            text-wrap: wrap;
+        }
+
+        .hyphen-col {
+            max-width: 24ch;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; CSS Rehber Dizini</a> &middot; Modül 08 / 23
+        </div>
+        <hgroup>
+            <h1>CSS Tipografi ve Metin Biçimlendirme</h1>
+            <p>Yazı Tipi Yığınları, @font-face &amp; font-display, Değişken Fontlar, Satır Yüksekliği, Ellipsis / Line Clamp, Tireleme (hyphens), text-wrap ve Okunabilir Satır Uzunluğu (ch)</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="font-stacks-ve-font-face">
+            <h2>1. Yazı Tipi Yığınları (Font Stacks), <code>@font-face</code> ve <code>font-display</code></h2>
+            <p>
+                <code>font-family</code> özelliğinde birden fazla yazı tipi virgülle sıralanır. Tarayıcı listede soldan sağa ilerler,
+                kullanıcının cihazında veya ağdan yüklenen ilk uygun fontu seçer. En sona mutlaka genel bir aile adı
+                (<code>sans-serif</code>, <code>serif</code>, <code>monospace</code> veya <code>system-ui</code>) eklenmelidir.
+            </p>
+
+            <pre><code>@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-var-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;           /* Değişken font ağırlık aralığı */
+  font-style: normal;
+  font-display: swap;             /* Font inerken sistem fontunu göster (FOIT önler) */
+  unicode-range: U+0000-00FF, U+0100-017F; /* Türkçe karakterler dahil Latin + Latin-Ext */
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}</code></pre>
+
+            <h3><code>font-display</code> Stratejileri</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><code>font-display</code> Değeri</th>
+                        <th>Engelleme (Block) Süresi</th>
+                        <th>Değiştirme (Swap) Süresi</th>
+                        <th>Ne Zaman Kullanılır?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>swap</code></td>
+                        <td>Çok kısa (~100ms)</td>
+                        <td>Sonsuz</td>
+                        <td>Gövde metinlerinde en yaygın seçim. Metin anında görünür (FOIT yok); font inince geçiş olur (FOUT).</td>
+                    </tr>
+                    <tr>
+                        <td><code>fallback</code></td>
+                        <td>Çok kısa (~100ms)</td>
+                        <td>Kısa (~3sn)</td>
+                        <td>Font 3 saniyede inmezse sayfa boyunca yedek fontta kalır; geç düzen kaymasını (CLS) azaltır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>optional</code></td>
+                        <td>Çok kısa (~100ms)</td>
+                        <td>Yok (0sn)</td>
+                        <td>Performans odaklı sitelerde sıfır CLS hedeflendiğinde; font önbellekteyse hemen kullanılır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>block</code></td>
+                        <td>Uzun (~3sn)</td>
+                        <td>Sonsuz</td>
+                        <td>Yalnızca ikon fontları gibi yedek fontla anlamsız görünecek özel durumlarda.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Sistem Yazı Tipi Yığınları (Sıfır Ağ İsteği)</h3>
+                <div class="three-grid">
+                    <div class="comparison-col stack-sans">
+                        <strong>Sans-Serif (<code>system-ui</code>)</strong>
+                        <p style="margin: 6px 0 0;">Arayüz metinleri, butonlar ve modern web uygulamaları için yüksek netlik sunar: ÇĞİÖŞÜ çğıöşü 0123.</p>
+                    </div>
+                    <div class="comparison-col stack-serif">
+                        <strong>Serif (<code>Georgia, serif</code>)</strong>
+                        <p style="margin: 6px 0 0;">Uzun makaleler, haber ve editoryal içeriklerde klasik okuma ritmi sağlar: ÇĞİÖŞÜ çğıöşü 0123.</p>
+                    </div>
+                    <div class="comparison-col stack-mono">
+                        <strong>Monospace (<code>ui-monospace</code>)</strong>
+                        <p style="margin: 6px 0 0;">Kod blokları, terminal çıktıları ve sabit sütunlu veriler için her karakter eşit genişliktedir: 0123.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Yalnızca WOFF2 Yeterlidir:</strong></p>
+                <p>
+                    Modern web için yalnızca <strong>WOFF2</strong> formatı yeterlidir (Brotli tabanlı en yüksek sıkıştırma, %97+ tarayıcı desteği).
+                    Eski <code>eot</code>, <code>ttf</code> veya <code>svg</code> font formatlarını yüklemeye gerek yoktur.
+                </p>
+            </div>
+        </section>
+
+        <section id="degisken-fontlar">
+            <h2>2. Değişken Fontlar (Variable Fonts) ve Sayısal Tipografi</h2>
+            <p>
+                Geleneksel statik fontlarda her ağırlık (400, 500, 600, 700) ayrı bir dosya indirir.
+                <strong>Değişken Fontlar (Variable Fonts)</strong> ise tüm ağırlık, genişlik ve optik boyut eksenlerini tek bir
+                <code>.woff2</code> dosyasında birleştirerek hem HTTP istek sayısını hem de toplam dosya boyutunu azaltır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kayıtlı Eksen</th>
+                        <th>Yüksek Seviye CSS Özelliği</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>wght</code> (Weight)</td>
+                        <td><code>font-weight: 100</code> – <code>900</code></td>
+                        <td>İnce ile ekstra kalın arasında <code>450</code> veya <code>620</code> gibi ara değerler bile seçilebilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>wdth</code> (Width)</td>
+                        <td><code>font-stretch: 75%</code> – <code>125%</code></td>
+                        <td>Daraltılmış (condensed) veya genişletilmiş (expanded) harf oranları.</td>
+                    </tr>
+                    <tr>
+                        <td><code>opsz</code> (Optical Size)</td>
+                        <td><code>font-optical-sizing: auto</code></td>
+                        <td>Küçük punto metinlerde harf iç boşluklarını açar, büyük başlıklarda konturları inceltir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>slnt</code> / <code>ital</code></td>
+                        <td><code>font-style: oblique 10deg</code> / <code>italic</code></td>
+                        <td>Eğim açısı veya gerçek italik glif seçimi.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong><code>font-variation-settings</code> Yerine Standart Özellikleri Kullanın:</strong></p>
+                <p>
+                    Mümkün olduğunca <code>font-variation-settings: "wght" 600;</code> yerine <code>font-weight: 600;</code> kullanın.
+                    Çünkü düşük seviyeli <code>font-variation-settings</code> alt öğede tek bir ekseni değiştirirken üst öğedeki diğer
+                    tüm eksenleri sıfırlar.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Ağırlık Skalası ve <code>font-variant-numeric: tabular-nums</code></h3>
+                <div class="weight-strip">
+                    <span class="weight-pill" style="font-weight: 300;">300 İnce</span>
+                    <span class="weight-pill" style="font-weight: 400;">400 Normal</span>
+                    <span class="weight-pill" style="font-weight: 500;">500 Orta</span>
+                    <span class="weight-pill" style="font-weight: 600;">600 Yarı Kalın</span>
+                    <span class="weight-pill" style="font-weight: 700;">700 Kalın</span>
+                    <span class="weight-pill" style="font-weight: 800;">800 Ekstra</span>
+                </div>
+                <div class="comparison-grid">
+                    <div class="num-box">
+                        <strong>Varsayılan (Orantılı Rakamlar):</strong><br>
+                        111,11 TL<br>
+                        888,88 TL<br>
+                        1.240,50 TL
+                    </div>
+                    <div class="num-box tabular-nums">
+                        <strong><code>tabular-nums</code> (Eşit Genişlik):</strong><br>
+                        111,11 TL<br>
+                        888,88 TL<br>
+                        1.240,50 TL
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="satir-harf-ve-donusum">
+            <h2>3. Satır Yüksekliği (<code>line-height</code>), Harf Aralığı ve Metin Dönüşümleri</h2>
+            <p>
+                Okunabilir bir sayfa hiyerarşisi; yalnızca doğru yazı tipine değil, satırlar ve harfler arasındaki nefes alanına bağlıdır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Önerilen Değer / Örnek</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>line-height</code></td>
+                        <td><code>1.5</code> – <code>1.7</code> (gövde), <code>1.15</code> – <code>1.25</code> (başlık)</td>
+                        <td><strong>Her zaman birimsiz sayı</strong> kullanın! Birimsiz değer, alt öğenin kendi <code>font-size</code> değerine göre yeniden hesaplanır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>letter-spacing</code></td>
+                        <td><code>-0.02em</code> (büyük başlık), <code>0.06em</code> (BÜYÜK HARF)</td>
+                        <td>Büyük başlıkları hafif daraltmak, <code>uppercase</code> rozet/etiketleri hafif açmak okunabilirliği belirgin biçimde artırır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-transform</code></td>
+                        <td><code>uppercase</code>, <code>lowercase</code>, <code>capitalize</code>, <code>none</code></td>
+                        <td>HTML'deki ham metni bozmadan görsel büyük/küçük harf dönüşümü uygular. Türkçe'de <code>i &rarr; İ</code> ve <code>I &rarr; ı</code> doğruluğu için <code>&lt;html lang="tr"&gt;</code> şarttır!</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-underline-offset</code></td>
+                        <td><code>0.2em</code> / <code>3px</code></td>
+                        <td>Bağlantı alt çizgisini harflerin alt uzantılarından (g, p, y, ç, ş) ayırarak daha temiz bir görünüm verir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>line-height</code> Karşılaştırması ve <code>letter-spacing</code> + <code>text-transform</code></h3>
+                <span class="eyebrow-badge">Yeni Sürüm &middot; Tipografi Rehberi</span>
+                <div class="three-grid">
+                    <div class="comparison-col" style="line-height: 1.15;">
+                        <strong>Sıkışık (<code>line-height: 1.15</code>)</strong>
+                        <p style="margin: 6px 0 0;">Başlıklar için idealdir ancak uzun paragraflarda satırlar birbirine fazla yaklaşarak göz takibini zorlaştırır.</p>
+                    </div>
+                    <div class="comparison-col" style="line-height: 1.6; border-color: #22c55e;">
+                        <strong>İdeal Gövde (<code>line-height: 1.6</code>)</strong>
+                        <p style="margin: 6px 0 0;">Göz bir satırdan sonraki satır başına kolayca geçer; uzun okuma deneyimi için WCAG dostu dengeli aralıktır.</p>
+                    </div>
+                    <div class="comparison-col" style="line-height: 2.2;">
+                        <strong>Aşırı Geniş (<code>line-height: 2.2</code>)</strong>
+                        <p style="margin: 6px 0 0;">Satırlar birbirinden kopuk görünür ve paragraf bütünlüğü zayıflar; yalnızca özel tasarımlarda tercih edilir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metin-kesme">
+            <h2>4. Tek Satır ve Çok Satırlı Metin Kesme (<code>ellipsis</code> ve <code>line-clamp</code>)</h2>
+            <p>
+                Kart başlıkları, tablo hücreleri veya özet açıklamalar belirli satır sayısını aşmamalıdır.
+                Tek satırlı kesme için <strong>3 özelliğin birlikte</strong> yazılması zorunludur; ayrıca Flex veya Grid çocuklarında
+                taşmanın çalışması için <code>min-width: 0;</code> unutulmamalıdır.
+            </p>
+
+            <pre><code>/* 1. Tek satırda üç nokta (...) ile kesme */
+.truncate-single {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0; /* Flex/Grid içindeki öğelerde kritik! */
+}
+
+/* 2. Çok satırda kesme (Tüm modern tarayıcılarda çalışan üretim standardı) */
+.truncate-2-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: Tek Satır, 2 Satır ve 3 Satır Kesme</h3>
+                <div class="three-grid">
+                    <div class="comparison-col">
+                        <strong>Tek Satır (<code>ellipsis</code>):</strong>
+                        <p class="truncate-single">Bu çok uzun bir kart başlığıdır ve tek satıra sığmadığında sonunda üç nokta ile zarif biçimde kesilir.</p>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>2 Satır (<code>-webkit-line-clamp: 2</code>):</strong>
+                        <p class="truncate-multi-2">Bu açıklama metni iki satırdan uzun olduğunda otomatik olarak ikinci satırın sonunda üç nokta ile kesilir. Kart yüksekliklerini eşitlemek için idealdir.</p>
+                    </div>
+                    <div class="comparison-col">
+                        <strong>3 Satır (<code>-webkit-line-clamp: 3</code>):</strong>
+                        <p class="truncate-multi-3">Blog kartları ve ürün özetlerinde genellikle iki veya üç satır sınırı kullanılır. Böylece farklı uzunluktaki açıklamalar grid hizasını bozmaz ve düzenli bir görünüm sağlar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği Notu — Standart <code>line-clamp</code> vs <code>-webkit-line-clamp</code>:</strong></p>
+                <p>
+                    CSS Overflow Level 4'teki öneksiz <code>line-clamp: 2;</code> özelliği henüz tüm tarayıcılarda tam yaygınlaşmamıştır.
+                    Buna karşın <code>-webkit-line-clamp</code> öneki Chrome, Safari, Edge ve Firefox'un tamamında standart olarak desteklenir;
+                    üretim ortamında hâlâ en güvenilir yöntemdir.
+                </p>
+            </div>
+        </section>
+
+        <section id="satir-kirma-tireleme-ve-ch">
+            <h2>5. Satır Kırma, Tireleme (<code>hyphens</code>), <code>text-wrap</code> ve Okunabilir Satır Uzunluğu (<code>ch</code>)</h2>
+            <p>
+                Tipografide bir satırdaki ideal karakter sayısı (<strong>measure</strong>) <strong>45 ile 75 karakter</strong> arasındadır.
+                Çok uzun satırlar gözün bir sonraki satır başını bulmasını zorlaştırır; çok kısa satırlar ise okuma ritmini sürekli böler.
+                CSS'teki <code>ch</code> birimi seçili fonttaki <code>0</code> karakterinin genişliğine eşittir; bu yüzden
+                <code>max-width: 65ch;</code> kuralı yazı tipi boyutu değişse bile ideal satır uzunluğunu otomatik korur.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Değerler</th>
+                        <th>Davranış ve Tarayıcı Durumu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>max-width: 65ch</code></td>
+                        <td><code>45ch</code> – <code>75ch</code></td>
+                        <td>Uzun makale paragraflarında ideal okuma genişliğini korur. Tüm tarayıcılarda tam destek.</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-wrap: balance</code></td>
+                        <td><code>wrap</code> | <code>nowrap</code> | <code>balance</code></td>
+                        <td>Başlıklarda satır uzunluklarını dengeler (genellikle en fazla 6 satıra kadar uygulanır). Baseline 2024 (Chrome, Safari, Firefox).</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-wrap: pretty</code></td>
+                        <td><code>pretty</code></td>
+                        <td>Paragraf sonunda tek kelime kalmasını (orphan) azaltır. Chrome/Safari'de desteklenir; desteklemeyen tarayıcılarda zararsızca <code>wrap</code> olarak çalışır (progressive enhancement).</td>
+                    </tr>
+                    <tr>
+                        <td><code>hyphens</code></td>
+                        <td><code>none</code> | <code>manual</code> | <code>auto</code></td>
+                        <td>Dar sütunlarda kelimeleri hece kurallarına göre tireler. <strong><code>lang="tr"</code> etiketi olmadan <code>auto</code> çalışmaz!</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>overflow-wrap</code></td>
+                        <td><code>normal</code> | <code>break-word</code> | <code>anywhere</code></td>
+                        <td>Kutu genişliğini aşan çok uzun URL veya teknik kelimeleri bölerek yatay taşmayı engeller.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 5: Okunabilir Satır Uzunluğu (<code>65ch</code>), <code>text-wrap: balance</code> ve Türkçe Tireleme</h3>
+
+                <div class="measure-65ch" style="margin-bottom: 12px;">
+                    <strong><code>max-width: 65ch</code> (İdeal Okuma Genişliği):</strong>
+                    Modern web tipografisinde satır genişliğini piksel yerine karakter birimiyle sınırlamak, kullanıcı yazı boyutunu büyüttüğünde bile konforlu okuma ritmini korur.
+                </div>
+
+                <div class="measure-32ch" style="margin-bottom: 16px;">
+                    <strong><code>max-width: 32ch</code> (Çok Dar):</strong>
+                    Satır çok kısa kaldığında göz sürekli aşağı atlar ve okuma hızı düşer.
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="comparison-col">
+                        <small><code>text-wrap: wrap</code> (Varsayılan):</small>
+                        <p class="wrap-normal-heading">Modern CSS Tipografi Kurallarıyla Daha Dengeli ve Okunabilir Başlıklar</p>
+                    </div>
+                    <div class="comparison-col">
+                        <small><code>text-wrap: balance</code> (Dengeli):</small>
+                        <p class="wrap-balance-heading">Modern CSS Tipografi Kurallarıyla Daha Dengeli ve Okunabilir Başlıklar</p>
+                    </div>
+                </div>
+
+                <div class="comparison-grid" style="margin-top: 12px;">
+                    <div class="hyphen-col" style="hyphens: none;">
+                        <strong><code>hyphens: none</code>:</strong><br>
+                        Sorumluluklarımızın sürdürülebilirleştirilmesi ve erişilebilirlik standartları.
+                    </div>
+                    <div class="hyphen-col" lang="tr" style="hyphens: auto; -webkit-hyphens: auto;">
+                        <strong><code>hyphens: auto</code> (<code>lang="tr"</code>):</strong><br>
+                        Sorumluluklarımızın sürdürülebilirleştirilmesi ve erişilebilirlik standartları.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="performans-erisebilirlik-hatalar">
+            <h2>6. Performans, Erişilebilirlik (a11y) ve Sık Yapılan Hatalar</h2>
+
+            <h3>Performans ve Erişilebilirlik Kontrol Listesi</h3>
+            <ul>
+                <li><strong>Kritik Fontları Önceden Yükleyin:</strong> Sayfanın üst kısmında (above-the-fold) kullanılan ana WOFF2 dosyasını <code>&lt;link rel="preload" as="font" type="font/woff2" crossorigin&gt;</code> ile erken isteyin (aynı kaynakta bile <code>crossorigin</code> zorunludur).</li>
+                <li><strong>Kullanıcı Font Tercihine Saygı Gösterin:</strong> Gövde metninde sabit <code>px</code> yerine <code>rem</code> kullanın ve taban metin boyutunu en az <code>1rem</code> (16px) tutun.</li>
+                <li><strong>WCAG 1.4.12 Metin Aralığı Uyumluluğu:</strong> Kullanıcı satır yüksekliğini <code>1.5</code>'e veya harf aralığını <code>0.12em</code>'e çıkardığında metinlerin sabit yükseklikli kutulardan taşmaması için <code>height</code> yerine <code>min-height</code> kullanın.</li>
+            </ul>
+
+            <h3>Sık Yapılan Hatalar (Anti-Patterns)</h3>
+
+            <div class="danger-box">
+                <p><strong>1. Web Metinlerinde <code>text-align: justify</code> Kullanmak:</strong></p>
+                <p>
+                    Tireleme (hyphenation) olmadan iki yana yaslı metin (<code>justify</code>), kelimeler arasında düzensiz
+                    "beyaz boşluk nehirleri" oluşturur ve özellikle disleksi yaşayan kullanıcılar için okumayı ciddi ölçüde zorlaştırır.
+                    Web metinlerinde başlangıca hizalı (<code>text-align: start</code>) hizalama standarttır.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>2. <code>line-height: 24px</code> veya <code>150%</code> Gibi Birimli Değer Verme Tuzağı:</strong></p>
+                <p>
+                    Üst öğeye <code>line-height: 24px</code> (veya <code>16px</code> font üzerinde <code>150%</code>) verirseniz hesaplanan
+                    <code>24px</code> değeri alt öğelere kalıtılır; içindeki <code>32px</code> boyutlu bir başlıkta satırlar üst üste biner!
+                    Her zaman birimsiz <code>line-height: 1.5;</code> kullanın.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>3. Flex/Grid İçinde <code>text-overflow: ellipsis</code> Çalışmaması:</strong></p>
+                <p>
+                    Flex ve Grid çocuklarının varsayılan <code>min-width: auto</code> değeri, öğenin içeriğinden daha küçük büzülmesini
+                    engeller. Üç nokta kesmenin çalışması için kesilen öğeye (veya üst flex kapsayıcısına) <code>min-width: 0;</code> ekleyin.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>4. <code>lang="tr"</code> Olmadan <code>text-transform</code> veya <code>hyphens: auto</code> Kullanmak:</strong></p>
+                <p>
+                    HTML belgesinde doğru dil özniteliği (<code>&lt;html lang="tr"&gt;</code>) tanımlanmadığında <code>uppercase</code>
+                    kuralı Türkçe küçük <code>i</code> harfini noktasız <code>I</code>'ya çevirebilir ve otomatik tireleme devre dışı kalır.
+                </p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="colors-and-backgrounds.html">&larr; Modül 07: Renkler &amp; Arka Planlar</a>
+            <a href="index.html">Dizin</a>
+            <a href="lists-and-counters.html">Modül 09: Listeler &amp; Sayaçlar &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>
