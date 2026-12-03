@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Formlar, Doğrulama &amp; Debounce/Throttle Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+        .demo-btn {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn-green { background-color: #16a085; }
+        .demo-btn-green:hover { background-color: #117a65; }
+        .demo-btn-muted { background-color: #64748b; }
+        .demo-btn-muted:hover { background-color: #475569; }
+
+        .demo-output {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            padding: 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .demo-output .ok { color: #a7f3d0; }
+        .demo-output .err { color: #fda4af; }
+        .demo-output .warn { color: #fde68a; }
+
+        /* Form demo helpers */
+        .demo-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 12px; }
+        .form-field { display: flex; flex-direction: column; gap: 4px; }
+        .form-field label { font-size: 0.88rem; font-weight: 600; color: #334155; }
+        .form-field input[type="text"],
+        .form-field input[type="email"],
+        .form-field input[type="password"],
+        .form-field input[type="number"],
+        .form-field select {
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 0.92rem;
+            background: #ffffff;
+            color: #1e293b;
+        }
+        .form-field input:focus, .form-field select:focus { outline: 2px solid #3498db; border-color: #3498db; }
+        .form-field input.is-valid { border-color: #16a34a; background-color: #f0fdf4; }
+        .form-field input.is-invalid { border-color: #ef4444; background-color: #fef2f2; }
+        .field-error { font-size: 0.8rem; color: #dc2626; min-height: 1.2em; }
+        .field-hint { font-size: 0.78rem; color: #64748b; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 0; font-size: 0.9rem; }
+        .checkbox-group label { font-weight: 500; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+        /* Debounce vs Throttle cards */
+        .dt-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+        .dt-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; text-align: center; }
+        .dt-card strong { display: block; font-size: 0.85rem; color: #475569; margin-bottom: 4px; }
+        .dt-count { font-size: 1.6rem; font-weight: 700; color: #0f172a; }
+        .dt-card.raw { border-top: 3px solid #64748b; }
+        .dt-card.deb { border-top: 3px solid #2980b9; }
+        .dt-card.thr { border-top: 3px solid #16a085; }
+        .dt-pad {
+            background: #ffffff;
+            border: 2px dashed #94a3b8;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+            color: #475569;
+            font-size: 0.9rem;
+            user-select: none;
+            margin-top: 10px;
+        }
+        .dt-pad:hover { border-color: #3498db; background: #eff6ff; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 19 / 24
+        </div>
+        <hgroup>
+            <h1>Formlar, Doğrulama &amp; Debounce/Throttle</h1>
+            <p>Form Olayları, FormData API, HTML5 Constraint Validation API, Gerçek Zamanlı Doğrulama ve Yüksek Frekanslı Olay Optimizasyonu</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="form-olaylari">
+            <h2>1. Form Olayları: <code>submit</code>, <code>input</code>, <code>change</code> ve <code>blur</code></h2>
+            <p>
+                Kullanıcı verisini güvenli ve akıcı biçimde yakalamak için her form olayının (form event) yaşam döngüsündeki yerini bilmek gerekir.
+                Yanlış olayı seçmek ya gereksiz ağ isteklerine ya da kullanıcıyı rahatsız eden erken hata mesajlarına yol açar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Olay (Event)</th>
+                        <th>Ne Zaman Tetiklenir?</th>
+                        <th>Kabarcıklanır mı (Bubbles)?</th>
+                        <th>İdeal Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>submit</code></td>
+                        <td>Form gönderildiğinde (buton tıklaması veya <code>Enter</code> tuşu ile) — <code>&lt;form&gt;</code> üzerinde.</td>
+                        <td>Evet</td>
+                        <td><code>e.preventDefault()</code> ile sayfa yenilemesini durdurup son doğrulama ve <code>fetch</code> gönderimi yapmak.</td>
+                    </tr>
+                    <tr>
+                        <td><code>input</code></td>
+                        <td>Girdi değeri <strong>her değiştiğinde</strong> (her tuş vuruşu, yapıştırma, sürgü hareketi).</td>
+                        <td>Evet</td>
+                        <td>Canlı arama (debounce ile), karakter sayacı, şifre güç ölçer, hatalı alanın düzeltildiğini anında bildirme.</td>
+                    </tr>
+                    <tr>
+                        <td><code>change</code></td>
+                        <td>Değer değişip odak ayrıldığında (metin kutularında); <code>&lt;select&gt;</code>, <code>checkbox</code> ve <code>radio</code> için anında.</td>
+                        <td>Evet</td>
+                        <td>Filtre seçimleri, dosya yükleme (<code>input[type="file"]</code>), onay kutuları.</td>
+                    </tr>
+                    <tr>
+                        <td><code>blur</code> / <code>focusout</code></td>
+                        <td>Öğe klavye/fare odağını kaybettiğinde (değer değişmese bile).</td>
+                        <td><code>blur</code>: Hayır<br><code>focusout</code>: Evet</td>
+                        <td>Kullanıcı alandan ayrıldığında ilk kez doğrulama yapmak ("geç cezalandır" yaklaşımı).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>const form = document.querySelector('#kayit-formu');
+
+// Form gönderimini butonun 'click' olayında değil, formun 'submit' olayında yakalayın!
+form.addEventListener('submit', (event) =&gt; {
+    event.preventDefault(); // Tarayıcının varsayılan sayfa yenileme davranışını engeller
+    console.log('Form yakalandı, doğrulama başlıyor...');
+});</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu (Neden <code>click</code> yerine <code>submit</code>?):</strong></p>
+                <p>
+                    Kullanıcı bir metin kutusundayken <code>Enter</code> tuşuna bastığında tarayıcı <code>submit</code> olayını tetikler;
+                    butona bağlanan <code>click</code> dinleyicisi ise bazı senaryolarda atlanabilir ve yerleşik HTML5 doğrulamasıyla uyumsuz çalışır.
+                </p>
+            </div>
+        </section>
+
+        <section id="formdata-api">
+            <h2>2. <code>FormData</code> API ile Form Verisi Okuma ve Dönüştürme</h2>
+            <p>
+                Her bir <code>&lt;input&gt;</code> öğesini tek tek <code>querySelector</code> ile seçip <code>.value</code> okumak yerine,
+                modern <strong><code>FormData</code> API</strong>, bir <code>&lt;form&gt;</code> içindeki <code>name</code> niteliğine sahip
+                tüm etkin (disabled olmayan) alanları tek seferde anahtar-değer (key-value) çiftleri olarak toplar.
+                Ayrıca <code>fetch()</code> çağrılarında dosya (<code>File</code>/<code>Blob</code>) içeren <code>multipart/form-data</code>
+                gövdeleri oluşturmak için standart yoldur.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metot</th>
+                        <th>Açıklama</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>new FormData(formEl)</code></td>
+                        <td>Formun o anki tüm adlandırılmış alanlarını yakalar.</td>
+                        <td><code>const fd = new FormData(form);</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fd.get(key)</code></td>
+                        <td>Verilen anahtarın <strong>ilk</strong> değerini döndürür (yoksa <code>null</code>).</td>
+                        <td><code>fd.get('eposta')</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fd.getAll(key)</code></td>
+                        <td>Aynı <code>name</code> değerine sahip tüm girdileri (ör. checkbox grubu) dizi olarak döndürür.</td>
+                        <td><code>fd.getAll('ilgi')</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fd.append(k, v)</code> / <code>fd.set(k, v)</code></td>
+                        <td><code>append</code> mevcut değerin yanına ekler; <code>set</code> var olanların üzerine yazar.</td>
+                        <td><code>fd.set('kaynak', 'web')</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fd.delete(key)</code> / <code>fd.has(key)</code></td>
+                        <td>Anahtarı siler veya varlığını kontrol eder.</td>
+                        <td><code>fd.delete('onayTekrar')</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>form.addEventListener('submit', (e) =&gt; {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+
+    // Tekil alanlar için hızlı nesne dönüşümü:
+    const payload = Object.fromEntries(fd.entries());
+
+    // DİKKAT: Çoklu checkbox'larda Object.fromEntries yalnızca SON değeri tutar!
+    // Çözüm: çoklu alanları getAll() ile açıkça ekleyin:
+    payload.ilgiAlanlari = fd.getAll('ilgi');
+
+    console.log(JSON.stringify(payload, null, 2));
+});</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>FormData</code> İnceleyici ve Çoklu Değer Farkı</h3>
+                <p>Alanları doldurup birden fazla ilgi alanı seçin. <code>Object.fromEntries()</code> ile <code>getAll()</code> arasındaki farkı canlı görün.</p>
+                <form id="fd-demo-form">
+                    <div class="demo-form-grid">
+                        <div class="form-field">
+                            <label for="fd-ad">Ad Soyad (<code>name="ad"</code>)</label>
+                            <input id="fd-ad" name="ad" type="text" value="Deniz Kaya">
+                        </div>
+                        <div class="form-field">
+                            <label for="fd-rol">Rol (<code>name="rol"</code>)</label>
+                            <select id="fd-rol" name="rol">
+                                <option value="frontend">Frontend Geliştirici</option>
+                                <option value="fullstack">Full-Stack Geliştirici</option>
+                                <option value="ui-ux">UI/UX Tasarımcı</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label>İlgi Alanları (aynı <code>name="ilgi"</code> ile çoklu seçim)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="ilgi" value="javascript" checked> JavaScript</label>
+                            <label><input type="checkbox" name="ilgi" value="css" checked> CSS</label>
+                            <label><input type="checkbox" name="ilgi" value="accessibility"> Erişilebilirlik</label>
+                            <label><input type="checkbox" name="ilgi" value="performance"> Performans</label>
+                        </div>
+                    </div>
+                    <div class="demo-controls">
+                        <button type="submit" class="demo-btn">FormData Oku</button>
+                        <button type="button" id="fd-append-btn" class="demo-btn demo-btn-green">+ Programatik Alan Ekle (append)</button>
+                        <button type="reset" class="demo-btn demo-btn-muted">Sıfırla</button>
+                    </div>
+                </form>
+                <div id="fd-output" class="demo-output">// Çıktı görmek için "FormData Oku" butonuna tıklayın...</div>
+            </div>
+        </section>
+
+        <section id="constraint-validation">
+            <h2>3. HTML5 Constraint Validation API (Yerleşik Doğrulama)</h2>
+            <p>
+                HTML5'in <code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>max</code> ve <code>pattern</code>
+                gibi doğrulama nitelikleri (validation attributes) yalnızca deklaratif işaretler değildir; tarayıcı bunları JavaScript'ten
+                tamamen denetlenebilir <strong>Constraint Validation API</strong> aracılığıyla dışa açar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Metot</th>
+                        <th>Tür</th>
+                        <th>Ne İşe Yarar?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>input.validity</code></td>
+                        <td><code>ValidityState</code></td>
+                        <td>Her kural için ayrı boolean bayrakları barındırır: <code>valid</code>, <code>valueMissing</code>, <code>typeMismatch</code>, <code>tooShort</code>, <code>patternMismatch</code>, <code>rangeUnderflow</code>, <code>customError</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>input.validationMessage</code></td>
+                        <td><code>string</code></td>
+                        <td>Alan geçersizse tarayıcının (veya <code>setCustomValidity</code>'nin) yerel hata metnini döndürür; geçerliyse boş dize (<code>""</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>el.checkValidity()</code></td>
+                        <td><code>boolean</code></td>
+                        <td>Sessizce doğrulama yapar; geçersizse <code>invalid</code> olayını tetikler ama tarayıcı balonu göstermez.</td>
+                    </tr>
+                    <tr>
+                        <td><code>el.reportValidity()</code></td>
+                        <td><code>boolean</code></td>
+                        <td><code>checkValidity()</code> ile aynıdır, ek olarak ilk hatalı alana odaklanır ve tarayıcı hata balonunu gösterir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>input.setCustomValidity(msg)</code></td>
+                        <td><code>void</code></td>
+                        <td>Özel iş kuralları (ör. şifre eşleşmesi) için özel hata tanımlar. Hata giderildiğinde mutlaka <code>setCustomValidity('')</code> ile temizlenmelidir!</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// Özel doğrulama örneği: Şifre tekrarı kontrolü
+function checkPasswordMatch(pwInput, confirmInput) {
+    if (confirmInput.value &amp;&amp; confirmInput.value !== pwInput.value) {
+        confirmInput.setCustomValidity('Şifreler birbiriyle eşleşmiyor.');
+    } else {
+        // KRİTİK: Boş string verilmezse alan sonsuza kadar geçersiz kalır!
+        confirmInput.setCustomValidity('');
+    }
+}
+
+// Kendi özel hata UI'ınızı çizmek için formda novalidate kullanın:
+// &lt;form id="signup" novalidate&gt;</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik (Accessibility) ve <code>novalidate</code> Notu:</strong></p>
+                <p>
+                    Tarayıcının varsayılan hata balonları tasarıma uymadığı için <code>&lt;form novalidate&gt;</code> kullanmak yaygındır.
+                    Ancak <code>novalidate</code> yalnızca tarayıcının <em>görsel balonunu</em> kapatır — <code>input.validity</code> ve
+                    <code>checkValidity()</code> hâlâ çalışır! Özel hata mesajı gösterirken ekran okuyucular için alana
+                    <code>aria-invalid="true"</code> ve hata metnine <code>aria-describedby</code> + <code>role="alert"</code> (veya <code>aria-live="polite"</code>) eklemeyi unutmayın.
+                </p>
+            </div>
+        </section>
+
+        <section id="gercek-zamanli-dogrulama">
+            <h2>4. Gerçek Zamanlı Form Doğrulama (Canlı Demo)</h2>
+            <p>
+                En iyi kullanıcı deneyimi <strong>"Geç Cezalandır, Erken Ödüllendir" (Punish Late, Reward Early)</strong> ilkesine dayanır:
+                Kullanıcı henüz yazmayı bitirmeden ilk harfte kırmızı hata göstermek yerine, alan ilk kez odak kaybettiğinde (<code>blur</code>)
+                doğrulama yapılır; alan bir kez hatalı işaretlendikten sonra ise kullanıcı düzeltme yaptıkça <code>input</code> olayında anında
+                yeşil onay verilir.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Constraint Validation API ile Gerçek Zamanlı Kayıt Formu</h3>
+                <p>Alanlara geçersiz değerler girip alandan çıkın (<code>blur</code>) veya formu doğrudan göndermeyi deneyin.</p>
+
+                <form id="val-form" novalidate>
+                    <div class="demo-form-grid">
+                        <div class="form-field">
+                            <label for="val-username">Kullanıcı Adı *</label>
+                            <input id="val-username" name="username" type="text" required minlength="3" maxlength="16" pattern="^[a-zA-Z0-9_]+$" placeholder="orn: emir_dev" aria-describedby="val-username-err">
+                            <span class="field-hint">3–16 karakter; yalnızca harf, rakam ve alt çizgi.</span>
+                            <span id="val-username-err" class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="val-email">E-posta *</label>
+                            <input id="val-email" name="email" type="email" required placeholder="ad@ornek.com" aria-describedby="val-email-err">
+                            <span class="field-hint">Geçerli bir e-posta adresi girin.</span>
+                            <span id="val-email-err" class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="val-pass">Şifre *</label>
+                            <input id="val-pass" name="password" type="password" required minlength="6" placeholder="En az 6 karakter" aria-describedby="val-pass-err">
+                            <span id="val-pass-err" class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="val-pass2">Şifre Tekrar *</label>
+                            <input id="val-pass2" name="passwordConfirm" type="password" required placeholder="Şifreyi tekrarlayın" aria-describedby="val-pass2-err">
+                            <span id="val-pass2-err" class="field-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <div class="demo-controls">
+                        <button type="submit" class="demo-btn demo-btn-green">Kaydı Tamamla</button>
+                        <button type="button" id="val-inspect-btn" class="demo-btn">ValidityState İncele</button>
+                        <button type="reset" class="demo-btn demo-btn-muted">Temizle</button>
+                    </div>
+                </form>
+                <div id="val-output" class="demo-output">// Form durumu ve ValidityState incelemesi burada görünecek...</div>
+            </div>
+        </section>
+
+        <section id="debounce-throttle">
+            <h2>5. Debounce ve Throttle: Yüksek Frekanslı Olayları Yönetme</h2>
+            <p>
+                <code>input</code>, <code>scroll</code>, <code>resize</code> ve <code>mousemove</code> gibi olaylar saniyede onlarca kez tetiklenebilir.
+                Her tetiklemede API isteği atmak veya ağır DOM hesaplamaları yapmak arayüzü kilitler ve sunucuyu yorar.
+                Bu sorunu çözmek için iki temel hız sınırlama (rate limiting) tekniği kullanılır: <strong>Debounce</strong> ve <strong>Throttle</strong>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Debounce (Geciktirme / Sönümleme)</th>
+                        <th>Throttle (Kısma / Sıkıştırma)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Çalışma Mantığı</strong></td>
+                        <td>Olaylar durduktan <code>delay</code> ms sonra fonksiyonu <strong>yalnızca 1 kez</strong> çalıştırır; yeni olay gelirse zamanlayıcı sıfırlanır.</td>
+                        <td>Olaylar ne kadar sık gelirse gelsin, fonksiyonu her <code>interval</code> ms'de <strong>en fazla 1 kez</strong> çalıştırır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Benzetme</strong></td>
+                        <td>Asansör kapısı: Yeni biri bindikçe kapanma sayacı baştan başlar.</td>
+                        <td>Metro seferleri: İstasyon ne kadar kalabalık olursa olsun her 5 dakikada bir tren kalkar.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İdeal Kullanım</strong></td>
+                        <td>Arama kutusu otomatik tamamlama (autocomplete), form taslağı otomatik kaydetme, pencere <code>resize</code> sonu hesaplama.</td>
+                        <td>Sonsuz kaydırma (infinite scroll), kaydırma ilerleme çubuğu, sürükle-bırak (<code>mousemove</code>), buton çift tıklama koruması.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// Debounce: Son çağrıdan `delay` ms sonra çalışır
+function debounce(fn, delay = 300) {
+    let timerId;
+    return function (...args) {
+        clearTimeout(timerId);
+        timerId = setTimeout(() =&gt; fn.apply(this, args), delay);
+    };
+}
+
+// Throttle: Her `interval` ms penceresinde en fazla bir kez çalışır
+function throttle(fn, interval = 300) {
+    let lastTime = 0;
+    return function (...args) {
+        const now = Date.now();
+        if (now - lastTime &gt;= interval) {
+            lastTime = now;
+            fn.apply(this, args);
+        }
+    };
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Debounce vs. Throttle Canlı Karşılaştırma</h3>
+                <p>
+                    Aşağıdaki arama kutusuna hızlıca yazın <strong>veya</strong> gri alanda farenizi hızlıca gezdirin.
+                    Ham (Raw) olay sayısının, Debounce (500ms) ve Throttle (500ms) ile nasıl sınırlandığını karşılaştırın.
+                </p>
+
+                <div class="demo-controls">
+                    <label for="dt-search"><strong>Arama Kutusu:</strong></label>
+                    <input id="dt-search" type="text" placeholder="Hızlıca bir şeyler yazın..." style="flex:1; min-width:200px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:5px;">
+                    <button type="button" id="dt-reset-btn" class="demo-btn demo-btn-muted">Sayaçları Sıfırla</button>
+                </div>
+
+                <div id="dt-mouse-pad" class="dt-pad" tabindex="0">
+                    Fareyi bu kutu içinde hızlıca hareket ettirin (<code>mousemove</code> testi)
+                </div>
+
+                <div class="dt-metrics">
+                    <div class="dt-card raw">
+                        <strong>Ham Olay (Raw)</strong>
+                        <span id="dt-raw-count" class="dt-count">0</span>
+                    </div>
+                    <div class="dt-card deb">
+                        <strong>Debounce (500ms)</strong>
+                        <span id="dt-deb-count" class="dt-count">0</span>
+                    </div>
+                    <div class="dt-card thr">
+                        <strong>Throttle (500ms)</strong>
+                        <span id="dt-thr-count" class="dt-count">0</span>
+                    </div>
+                </div>
+
+                <div id="dt-output" class="demo-output">// Olay günlüğü burada akacak...</div>
+            </div>
+        </section>
+
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Kritik Güvenlik Hatası: Yalnızca İstemci Tarafı (Client-Side) Doğrulamaya Güvenmek</strong></p>
+                <p>
+                    HTML5 doğrulaması ve JavaScript kontrolleri kullanıcı deneyimi (UX) içindir; güvenlik sınırı <strong>değildir</strong>.
+                    Kötü niyetli bir kullanıcı DevTools ile <code>required</code> niteliğini silebilir veya doğrudan <code>curl</code> ile API'nize
+                    geçersiz veri gönderebilir. Her kritik doğrulama mutlaka sunucu tarafında (server-side) yinelenmelidir.
+                </p>
+            </div>
+
+            <ul>
+                <li>
+                    <strong><code>setCustomValidity('')</code> ile hatayı temizlemeyi unutmak:</strong>
+                    Bir kez özel hata mesajı atandığında <code>validity.customError</code> <code>true</code> olur.
+                    Kullanıcı doğru değeri girse bile boş dize ile temizlenmezse form asla gönderilemez.
+                </li>
+                <li>
+                    <strong><code>FormData</code> alanlarında <code>name</code> niteliğini unutmak:</strong>
+                    Yalnızca <code>id</code> verilmiş, <code>name</code> niteliği olmayan (veya <code>disabled</code> olan) girdiler
+                    <code>new FormData(form)</code> tarafından tamamen yok sayılır.
+                </li>
+                <li>
+                    <strong><code>FormData</code> gönderirken <code>Content-Type: multipart/form-data</code> başlığını elle yazmak:</strong>
+                    <code>fetch(url, { method: 'POST', body: formData })</code> çağrısında tarayıcı <code>boundary</code> değerini otomatik ekler.
+                    Başlığı elle yazarsanız <code>boundary</code> bozulur ve sunucu isteği ayrıştıramaz.
+                </li>
+                <li>
+                    <strong>Her tuş vuruşunda debouncesız <code>fetch</code> atmak:</strong>
+                    Arama kutusunda debounce kullanmamak hem gereksiz ağ trafiği yaratır hem de eski isteğin yeni istekten geç dönmesiyle
+                    <strong>yarış durumu (race condition)</strong> oluşturur. Debounce + <code>AbortController</code> ikilisini birlikte kullanın.
+                </li>
+                <li>
+                    <strong>Debounce fonksiyonunu olay dinleyicisinin <em>içinde</em> oluşturmak:</strong>
+                    <code>input.addEventListener('input', () =&gt; debounce(ara, 300)())</code> yazarsanız her tuşta yepyeni bir zamanlayıcı
+                    oluşur ve debounce hiç çalışmaz! Debounce edilmiş fonksiyonu dinleyicinin <em>dışında</em> bir kez oluşturup bağlayın.
+                </li>
+            </ul>
+
+            <pre><code>// YANLIŞ: Her olayda yeni debounce örneği oluşur!
+searchInput.addEventListener('input', (e) =&gt; {
+    debounce(() =&gt; fetchResults(e.target.value), 300)();
+});
+
+// DOĞRU: Bir kez sar (wrap) ve dinleyiciye doğrudan ver
+const debouncedSearch = debounce((value) =&gt; fetchResults(value), 300);
+searchInput.addEventListener('input', (e) =&gt; debouncedSearch(e.target.value));</code></pre>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="events-and-delegation.html">&larr; Modül 18: Olaylar (Events) &amp; Event Delegation</a>
+        <a href="index.html">Dizin</a>
+        <a href="browser-storage-and-apis.html">Modül 20: Tarayıcı Depolama &amp; Modern Web API'leri &rarr;</a>
+    </nav>
+
+    <script>
+        /* Demo 1: FormData İnceleyici */
+        (() => {
+            const form = document.getElementById('fd-demo-form');
+            const output = document.getElementById('fd-output');
+            const appendBtn = document.getElementById('fd-append-btn');
+            let extraCount = 0;
+
+            function escHtml(str) {
+                return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function renderFormData(withExtra) {
+                const fd = new FormData(form);
+                if (withExtra) {
+                    extraCount += 1;
+                    fd.append('ekBilgi', 'programatik-' + extraCount);
+                    fd.set('zamanDamgasi', new Date().toLocaleTimeString('tr-TR'));
+                }
+
+                const entriesList = Array.from(fd.entries());
+                const naiveObj = Object.fromEntries(fd.entries());
+                const safeObj = { ...naiveObj, ilgi: fd.getAll('ilgi') };
+
+                output.innerHTML =
+                    '<span class="warn">// 1) Ham FormData.entries() çiftleri:</span>\n' +
+                    escHtml(JSON.stringify(entriesList, null, 2)) +
+                    '\n\n<span class="err">// 2) Sadece Object.fromEntries(fd) — çoklu "ilgi" kaybolur:</span>\n' +
+                    escHtml(JSON.stringify(naiveObj, null, 2)) +
+                    '\n\n<span class="ok">// 3) fd.getAll("ilgi") ile eksiksiz nesne:</span>\n' +
+                    escHtml(JSON.stringify(safeObj, null, 2));
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                renderFormData(false);
+            });
+
+            appendBtn.addEventListener('click', () => renderFormData(true));
+
+            form.addEventListener('reset', () => {
+                extraCount = 0;
+                output.textContent = '// Form sıfırlandı. Tekrar "FormData Oku" butonuna tıklayın.';
+            });
+        })();
+
+        /* Demo 2: Gerçek Zamanlı Constraint Validation API */
+        (() => {
+            const form = document.getElementById('val-form');
+            const output = document.getElementById('val-output');
+            const inspectBtn = document.getElementById('val-inspect-btn');
+            const passInput = document.getElementById('val-pass');
+            const pass2Input = document.getElementById('val-pass2');
+            const inputs = Array.from(form.querySelectorAll('input'));
+            const touched = new Set();
+
+            function syncPasswordMatch() {
+                if (pass2Input.value && pass2Input.value !== passInput.value) {
+                    pass2Input.setCustomValidity('Şifreler birbiriyle eşleşmiyor.');
+                } else {
+                    pass2Input.setCustomValidity('');
+                }
+            }
+
+            function getCustomMessage(input) {
+                const v = input.validity;
+                if (v.valueMissing) return 'Bu alan zorunludur.';
+                if (v.typeMismatch) return 'Lütfen geçerli bir e-posta adresi girin.';
+                if (v.tooShort) return 'En az ' + input.minLength + ' karakter girmelisiniz (şu an: ' + input.value.length + ').';
+                if (v.patternMismatch) return 'Yalnızca harf, rakam ve alt çizgi (_) kullanılabilir.';
+                if (v.customError) return input.validationMessage;
+                return '';
+            }
+
+            function validateField(input) {
+                if (input === passInput || input === pass2Input) {
+                    syncPasswordMatch();
+                }
+                const errEl = document.getElementById(input.id + '-err');
+                const isValid = input.checkValidity();
+
+                input.classList.toggle('is-valid', isValid);
+                input.classList.toggle('is-invalid', !isValid);
+                input.setAttribute('aria-invalid', String(!isValid));
+                errEl.textContent = isValid ? '' : getCustomMessage(input);
+                return isValid;
+            }
+
+            inputs.forEach((input) => {
+                // Geç cezalandır: ilk kez alandan ayrıldığında doğrula
+                input.addEventListener('blur', () => {
+                    touched.add(input.id);
+                    validateField(input);
+                });
+
+                // Erken ödüllendir: daha önce dokunulmuşsa yazarken anında güncelle
+                input.addEventListener('input', () => {
+                    if (input === passInput && touched.has(pass2Input.id)) {
+                        validateField(pass2Input);
+                    }
+                    if (touched.has(input.id)) {
+                        validateField(input);
+                    }
+                });
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                syncPasswordMatch();
+                let allValid = true;
+                let firstInvalid = null;
+
+                inputs.forEach((input) => {
+                    touched.add(input.id);
+                    const ok = validateField(input);
+                    if (!ok) {
+                        allValid = false;
+                        if (!firstInvalid) firstInvalid = input;
+                    }
+                });
+
+                if (!allValid) {
+                    firstInvalid.focus();
+                    output.innerHTML = '<span class="err">// Gönderim engellendi: Geçersiz alanlar var. İlk hatalı alana odaklanıldı (' + firstInvalid.name + ').</span>';
+                    return;
+                }
+
+                const data = Object.fromEntries(new FormData(form).entries());
+                data.password = '••••••';
+                data.passwordConfirm = '••••••';
+                const safeJson = JSON.stringify(data, null, 2).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                output.innerHTML = '<span class="ok">// Doğrulama başarılı! Sunucuya gönderilmeye hazır veri:</span>\n' + safeJson;
+            });
+
+            inspectBtn.addEventListener('click', () => {
+                syncPasswordMatch();
+                const report = {};
+                inputs.forEach((input) => {
+                    const v = input.validity;
+                    report[input.name] = {
+                        valid: v.valid,
+                        valueMissing: v.valueMissing,
+                        typeMismatch: v.typeMismatch,
+                        tooShort: v.tooShort,
+                        patternMismatch: v.patternMismatch,
+                        customError: v.customError
+                    };
+                });
+                output.innerHTML = '<span class="warn">// Anlık ValidityState Raporu:</span>\n' + JSON.stringify(report, null, 2);
+            });
+
+            form.addEventListener('reset', () => {
+                touched.clear();
+                inputs.forEach((input) => {
+                    input.setCustomValidity('');
+                    input.classList.remove('is-valid', 'is-invalid');
+                    input.removeAttribute('aria-invalid');
+                    document.getElementById(input.id + '-err').textContent = '';
+                });
+                output.textContent = '// Form temizlendi.';
+            });
+        })();
+
+        /* Demo 3: Debounce vs. Throttle Canlı Karşılaştırma */
+        (() => {
+            function debounce(fn, delay) {
+                let timerId;
+                return function (...args) {
+                    clearTimeout(timerId);
+                    timerId = setTimeout(() => fn.apply(this, args), delay);
+                };
+            }
+
+            function throttle(fn, interval) {
+                let lastTime = 0;
+                return function (...args) {
+                    const now = Date.now();
+                    if (now - lastTime >= interval) {
+                        lastTime = now;
+                        fn.apply(this, args);
+                    }
+                };
+            }
+
+            const searchInput = document.getElementById('dt-search');
+            const mousePad = document.getElementById('dt-mouse-pad');
+            const resetBtn = document.getElementById('dt-reset-btn');
+            const rawEl = document.getElementById('dt-raw-count');
+            const debEl = document.getElementById('dt-deb-count');
+            const thrEl = document.getElementById('dt-thr-count');
+            const output = document.getElementById('dt-output');
+
+            let rawCount = 0;
+            let debCount = 0;
+            let thrCount = 0;
+            const logs = [];
+
+            function pushLog(type, label, detail) {
+                const time = new Date().toLocaleTimeString('tr-TR', { hour12: false });
+                const cls = type === 'deb' ? 'warn' : (type === 'thr' ? 'ok' : '');
+                const safeDetail = String(detail).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const line = '[' + time + '] ' + label + ': ' + safeDetail;
+                logs.unshift(cls ? '<span class="' + cls + '">' + line + '</span>' : line);
+                if (logs.length > 14) logs.pop();
+                output.innerHTML = logs.join('\n');
+            }
+
+            const onDebounced = debounce((source, detail) => {
+                debCount += 1;
+                debEl.textContent = String(debCount);
+                pushLog('deb', 'DEBOUNCE (500ms)', source + ' -> ' + detail);
+            }, 500);
+
+            const onThrottled = throttle((source, detail) => {
+                thrCount += 1;
+                thrEl.textContent = String(thrCount);
+                pushLog('thr', 'THROTTLE (500ms)', source + ' -> ' + detail);
+            }, 500);
+
+            function handleHighFreq(source, detail) {
+                rawCount += 1;
+                rawEl.textContent = String(rawCount);
+                onDebounced(source, detail);
+                onThrottled(source, detail);
+            }
+
+            searchInput.addEventListener('input', (e) => {
+                handleHighFreq('input', '"' + e.target.value + '"');
+            });
+
+            mousePad.addEventListener('mousemove', (e) => {
+                handleHighFreq('mousemove', 'x:' + e.offsetX + ', y:' + e.offsetY);
+            });
+
+            resetBtn.addEventListener('click', () => {
+                rawCount = 0;
+                debCount = 0;
+                thrCount = 0;
+                rawEl.textContent = '0';
+                debEl.textContent = '0';
+                thrEl.textContent = '0';
+                logs.length = 0;
+                searchInput.value = '';
+                output.textContent = '// Sayaçlar sıfırlandı. Yazmaya veya fareyi gezdirmeye başlayın.';
+            });
+        })();
+    </script>
+</body>
+
+</html>

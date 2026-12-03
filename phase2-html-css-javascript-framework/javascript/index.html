@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern JavaScript Kapsamlı Rehber Dizini (Temellerden Mimariye 24 Modül)</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 36px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .top-links a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .top-links a:hover {
+            text-decoration: underline;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0 28px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 240px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .badge-core {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-data {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-async {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-dom {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .badge-modern {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #1e293b;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 14px 16px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: #3498db;
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .card-num {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #0369a1;
+            background: #e0f2fe;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .card code {
+            background: #f1f5f9;
+            color: #e11d48;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.84em;
+            font-weight: 600;
+        }
+
+        .card small {
+            display: block;
+            color: #475569;
+            margin-top: 4px;
+            font-size: 0.85em;
+            line-height: 1.45;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .stats {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top-links">
+            <a href="../html/index.html">&larr; HTML5 Rehber Dizini</a>
+            <a href="../css/index.html">&larr; CSS Rehber Dizini</a>
+        </div>
+        <h1>Modern JavaScript Kapsamlı Rehber Dizini</h1>
+        <p>Sözdizimi, veri yapıları, closure, prototipler, asenkron programlama (Event Loop, Promise, Fetch), DOM/Web API'leri, metaprogramlama, performans ve güvenlik konularını kapsayan 24 sıralı etkileşimli modül.</p>
+    </header>
+
+    <main>
+        <div class="stats">
+            <strong>Toplam 24 Etkileşimli Modül</strong> — Her rehber doğrudan tarayıcıda çalışan canlı JavaScript demoları, konsol çıktıları, karşılaştırma tabloları ve sık yapılan hatalar içerir.
+        </div>
+
+        <search class="search-bar">
+            <input type="search" id="moduleFilter" placeholder="Konu veya anahtar kelime ara (ör. closure, promise, fetch, proxy, dom, event loop)..." aria-label="JavaScript modülü ara">
+        </search>
+
+        <section>
+            <h2>1. Temeller ve Dil Çekirdeği (01 – 06) <span class="badge badge-core">Çekirdek</span></h2>
+            <div class="grid">
+                <a class="card" href="syntax-ve-ekleme.html">
+                    <div class="card-header"><span class="card-num">Modül 01</span></div>
+                    <span class="card-title">Sözdizimi, Script Yükleme &amp; DevTools</span>
+                    <small><code>defer</code> / <code>async</code> / <code>type="module"</code>, Strict Mode, ASI ve <code>console</code> araçları</small>
+                </a>
+                <a class="card" href="variables-and-data-types.html">
+                    <div class="card-header"><span class="card-num">Modül 02</span></div>
+                    <span class="card-title">Değişkenler &amp; Veri Tipleri</span>
+                    <small><code>var</code>/<code>let</code>/<code>const</code>, 7 primitif tip, <code>typeof</code>, değer vs referans, coercion, truthy/falsy</small>
+                </a>
+                <a class="card" href="operators-and-control-flow.html">
+                    <div class="card-header"><span class="card-num">Modül 03</span></div>
+                    <span class="card-title">Operatörler &amp; Kontrol Akışı</span>
+                    <small><code>===</code> vs <code>==</code>, <code>??</code>, <code>?.</code>, kısa devre, <code>switch</code>, <code>for...of</code> vs <code>for...in</code></small>
+                </a>
+                <a class="card" href="functions-and-scope.html">
+                    <div class="card-header"><span class="card-num">Modül 04</span></div>
+                    <span class="card-title">Fonksiyonlar, Scope &amp; Hoisting</span>
+                    <small>Declaration, Expression, Arrow, Rest/Default parametreler, Scope Chain ve Temporal Dead Zone (TDZ)</small>
+                </a>
+                <a class="card" href="closures-and-this.html">
+                    <div class="card-header"><span class="card-num">Modül 05</span></div>
+                    <span class="card-title">Closures &amp; <code>this</code> Bağlama Kuralları</span>
+                    <small>Lexical Environment, Closure desenleri, <code>call</code>/<code>apply</code>/<code>bind</code>, Arrow lexical <code>this</code>, IIFE &amp; Currying</small>
+                </a>
+                <a class="card" href="strings-numbers-math-date.html">
+                    <div class="card-header"><span class="card-num">Modül 06</span></div>
+                    <span class="card-title">String, Number, Math, Date &amp; Intl</span>
+                    <small>Template Literals, IEEE 754 hassasiyeti, <code>BigInt</code>, <code>Math</code>, <code>Date</code> ve modern <code>Intl</code> yerelleştirme</small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Veri Yapıları, Koleksiyonlar ve OOP (07 – 13) <span class="badge badge-data">Yapılar &amp; Modüller</span></h2>
+            <div class="grid">
+                <a class="card" href="arrays-and-methods.html">
+                    <div class="card-header"><span class="card-num">Modül 07</span></div>
+                    <span class="card-title">Diziler (Arrays) &amp; Modern Metodlar</span>
+                    <small><code>map</code>, <code>filter</code>, <code>reduce</code>, <code>flatMap</code> ve ES2023 değişmez metodlar (<code>toSorted</code>, <code>with</code>)</small>
+                </a>
+                <a class="card" href="objects-and-descriptors.html">
+                    <div class="card-header"><span class="card-num">Modül 08</span></div>
+                    <span class="card-title">Nesneler (Objects) &amp; Destructuring</span>
+                    <small>Destructuring, Spread/Rest, <code>Object.entries</code>/<code>freeze</code>, descriptors, getter/setter, <code>structuredClone</code></small>
+                </a>
+                <a class="card" href="collections-map-set-symbol.html">
+                    <div class="card-header"><span class="card-num">Modül 09</span></div>
+                    <span class="card-title">Map, Set, WeakMap, WeakSet &amp; Symbol</span>
+                    <small><code>Map</code> vs <code>Object</code>, <code>Set</code> küme metodları, bellek dostu <code>WeakMap</code> ve benzersiz <code>Symbol</code></small>
+                </a>
+                <a class="card" href="iterators-generators-regex.html">
+                    <div class="card-header"><span class="card-num">Modül 10</span></div>
+                    <span class="card-title">İteratörler, Generator'lar &amp; RegExp</span>
+                    <small><code>Symbol.iterator</code>, <code>function*</code> &amp; <code>yield</code>, düzenli ifadeler (<code>RegExp</code>) ve canlı test aracı</small>
+                </a>
+                <a class="card" href="prototypes-and-classes.html">
+                    <div class="card-header"><span class="card-num">Modül 11</span></div>
+                    <span class="card-title">Prototipler &amp; ES6 Sınıfları (Classes)</span>
+                    <small>Prototip zinciri, <code>class</code>, <code>extends</code>/<code>super</code>, <code>#private</code> alanlar, <code>static</code>, Composition vs Inheritance</small>
+                </a>
+                <a class="card" href="error-handling-and-debugging.html">
+                    <div class="card-header"><span class="card-num">Modül 12</span></div>
+                    <span class="card-title">Hata Yönetimi &amp; Hata Ayıklama</span>
+                    <small><code>try</code>/<code>catch</code>/<code>finally</code>, özel <code>Error</code> sınıfları, <code>cause</code>, stack trace ve global yakalayıcılar</small>
+                </a>
+                <a class="card" href="modules-and-esm.html">
+                    <div class="card-header"><span class="card-num">Modül 13</span></div>
+                    <span class="card-title">ES Modülleri (ESM) &amp; Kod Organizasyonu</span>
+                    <small><code>import</code>/<code>export</code>, dinamik <code>import()</code>, Top-Level <code>await</code>, ESM vs CommonJS ve Tree-Shaking</small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Asenkron JavaScript ve Ağ İletişimi (14 – 16) <span class="badge badge-async">Asenkron</span></h2>
+            <div class="grid">
+                <a class="card" href="event-loop-and-concurrency.html">
+                    <div class="card-header"><span class="card-num">Modül 14</span></div>
+                    <span class="card-title">Event Loop, Call Stack &amp; Görev Kuyrukları</span>
+                    <small>Call Stack, Web APIs, Microtask vs Macrotask öncelik sırası, <code>queueMicrotask</code> ve <code>requestAnimationFrame</code></small>
+                </a>
+                <a class="card" href="promises-and-async-await.html">
+                    <div class="card-header"><span class="card-num">Modül 15</span></div>
+                    <span class="card-title">Promise'ler &amp; <code>async</code>/<code>await</code></span>
+                    <small><code>Promise.all</code>/<code>allSettled</code>/<code>race</code>/<code>any</code>, sıralı vs paralel <code>await</code> ve hata yönetimi</small>
+                </a>
+                <a class="card" href="fetch-and-network-apis.html">
+                    <div class="card-header"><span class="card-num">Modül 16</span></div>
+                    <span class="card-title">Fetch API, AbortController &amp; Ağ İletişimi</span>
+                    <small><code>fetch()</code>, <code>response.ok</code>, <code>AbortController</code>, zaman aşımı, CORS, WebSockets ve SSE</small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. DOM, Olaylar ve Tarayıcı Web API'leri (17 – 20) <span class="badge badge-dom">Tarayıcı &amp; DOM</span></h2>
+            <div class="grid">
+                <a class="card" href="dom-manipulation.html">
+                    <div class="card-header"><span class="card-num">Modül 17</span></div>
+                    <span class="card-title">DOM Seçimi &amp; Manipülasyonu</span>
+                    <small><code>querySelector</code>, <code>textContent</code> vs <code>innerHTML</code>, <code>classList</code>, <code>dataset</code> ve <code>DocumentFragment</code></small>
+                </a>
+                <a class="card" href="events-and-delegation.html">
+                    <div class="card-header"><span class="card-num">Modül 18</span></div>
+                    <span class="card-title">Olaylar (Events) &amp; Event Delegation</span>
+                    <small>Capturing/Bubbling, <code>target</code> vs <code>currentTarget</code>, Event Delegation, <code>CustomEvent</code>, <code>passive</code>/<code>signal</code></small>
+                </a>
+                <a class="card" href="forms-and-validation.html">
+                    <div class="card-header"><span class="card-num">Modül 19</span></div>
+                    <span class="card-title">Formlar, Doğrulama &amp; Debounce/Throttle</span>
+                    <small><code>FormData</code>, Constraint Validation API, gerçek zamanlı doğrulama, Debounce ve Throttle farkı</small>
+                </a>
+                <a class="card" href="browser-storage-and-apis.html">
+                    <div class="card-header"><span class="card-num">Modül 20</span></div>
+                    <span class="card-title">Tarayıcı Depolama &amp; Modern Web API'leri</span>
+                    <small><code>localStorage</code>/<code>sessionStorage</code>, Cookies, <code>IndexedDB</code>, <code>URL</code>, <code>Clipboard</code>, <code>IntersectionObserver</code></small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Modern JavaScript, Performans, Güvenlik &amp; Mimari (21 – 24) <span class="badge badge-modern">İleri Seviye</span></h2>
+            <div class="grid">
+                <a class="card" href="functional-programming-and-immutability.html">
+                    <div class="card-header"><span class="card-num">Modül 21</span></div>
+                    <span class="card-title">Fonksiyonel Programlama &amp; Değişmezlik</span>
+                    <small>Pure Functions, Immutability, Higher-Order Functions, Composition (<code>pipe</code>) ve Memoization</small>
+                </a>
+                <a class="card" href="metaprogramming-proxy-reflect.html">
+                    <div class="card-header"><span class="card-num">Modül 22</span></div>
+                    <span class="card-title">Metaprogramlama: <code>Proxy</code> &amp; <code>Reflect</code></span>
+                    <small>Proxy tuzakları, <code>Reflect</code> uyumu, mini Reactive State ve doğrulama/loglama desenleri</small>
+                </a>
+                <a class="card" href="performance-memory-and-workers.html">
+                    <div class="card-header"><span class="card-num">Modül 23</span></div>
+                    <span class="card-title">Performans, Bellek Yönetimi &amp; Web Workers</span>
+                    <small>Garbage Collection, Memory Leak tuzakları, Layout Thrashing, Web Workers ve <code>performance.now()</code></small>
+                </a>
+                <a class="card" href="security-testing-and-architecture.html">
+                    <div class="card-header"><span class="card-num">Modül 24</span></div>
+                    <span class="card-title">Güvenlik, Test, Mimari &amp; TypeScript'e Geçiş</span>
+                    <small>XSS/CSRF, Prototype Pollution, tasarım desenleri (Observer, Module), birim test ve TypeScript yol haritası</small>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const input = document.getElementById('moduleFilter');
+        const cards = document.querySelectorAll('.card');
+        input.addEventListener('input', () => {
+            const q = input.value.trim().toLowerCase();
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.classList.toggle('hidden', q !== '' && !text.includes(q));
+            });
+        });
+    </script>
+</body>
+
+</html>

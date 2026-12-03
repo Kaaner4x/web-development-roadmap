@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES Modülleri (ESM) ve Kod Organizasyonu Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #117a65; }
+        .demo-btn.warn { background-color: #d97706; }
+        .demo-btn.warn:hover { background-color: #b45309; }
+        .demo-select { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #ffffff; color: #2c3e50; font-size: 0.9rem; }
+        .demo-check-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; font-size: 0.92rem; }
+        .demo-check-group label { display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px; min-height: 84px; white-space: pre-wrap; overflow-x: auto; }
+        .demo-output .out-info { color: #38bdf8; }
+        .demo-output .out-warn { color: #fbbf24; }
+        .demo-output .out-err { color: #f87171; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 13 / 24
+        </div>
+        <hgroup>
+            <h1>ES Modülleri (ESM) &amp; Kod Organizasyonu</h1>
+            <p>Named &amp; Default Export/Import, Yeniden Adlandırma (<code>as</code>), Namespace (<code>* as</code>), Barrel Re-export, Dinamik <code>import()</code>, Top-Level <code>await</code>, CommonJS Karşılaştırması, Tree-Shaking ve Döngüsel Bağımlılıklar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="esm-temelleri">
+            <h2>1. ES Modülleri (ESM) Temelleri: Named ve Default Export/Import</h2>
+            <p>
+                <strong>ECMAScript Modules (ESM)</strong>, JavaScript'in ES2015 (ES6) ile dile yerleşik olarak kazandırılan standart modül sistemidir.
+                Her dosya kendi izole kapsamına (<em>module scope</em>) sahiptir; modül içinde tanımlanan değişkenler global <code>window</code> veya
+                <code>globalThis</code> nesnesini kirletmez. Ayrıca ESM dosyaları <code>"use strict"</code> yazılmasa bile otomatik olarak
+                <strong>katı mod (strict mode)</strong> altında çalışır ve tarayıcıda <code>&lt;script type="module"&gt;</code> etiketi
+                varsayılan olarak <code>defer</code> davranışıyla (HTML ayrıştırmasını engellemeden) yürütülür.
+            </p>
+            <p>
+                ESM iki temel dışa aktarma biçimi sunar: bir dosyadan birden fazla değer dışa aktarmaya yarayan <strong>Named Export (Adlandırılmış Dışa Aktarım)</strong>
+                ve modülün ana çıktısını temsil eden, dosya başına en fazla bir kez kullanılabilen <strong>Default Export (Varsayılan Dışa Aktarım)</strong>.
+            </p>
+
+            <pre><code>// math.js — Named ve Default export bir arada
+export const KDV_ORANI = 0.20;
+
+export function kdvEkle(tutar) {
+    return Number((tutar * (1 + KDV_ORANI)).toFixed(2));
+}
+
+export default class FiyatHesaplayici {
+    constructor(paraBirimi = 'TRY') {
+        this.paraBirimi = paraBirimi;
+    }
+    formatla(tutar) {
+        return `${tutar.toFixed(2)} ${this.paraBirimi}`;
+    }
+}
+
+// app.js — İçe aktarma (Import)
+import FiyatHesaplayici, { KDV_ORANI, kdvEkle } from './math.js';
+
+const hesap = new FiyatHesaplayici('TRY');
+console.log(KDV_ORANI, hesap.formatla(kdvEkle(250)));</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>Named Export / Import</th><th>Default Export / Import</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Dosya başına adet</td><td>Sınırsız (0 veya daha fazla)</td><td>En fazla 1 adet</td></tr>
+                    <tr><td>İçe aktarma sözdizimi</td><td><code>import { a, b } from './mod.js'</code></td><td><code>import HerhangiBirAd from './mod.js'</code></td></tr>
+                    <tr><td>İsim tutarlılığı</td><td>Dışa aktarılan isimle birebir eşleşmelidir</td><td>İçe aktaran dosya dilediği ismi verebilir</td></tr>
+                    <tr><td>IDE yeniden adlandırma (Refactor)</td><td>Çok güvenilir (statik isim bağı)</td><td>Dosyalar arası farklı isimler karışıklık yaratabilir</td></tr>
+                    <tr><td>En iyi kullanım alanı</td><td>Yardımcı fonksiyonlar, sabitler, tipler, bileşen kütüphaneleri</td><td>Dosyanın tek ana sınıfı/bileşeni veya yapılandırma nesnesi</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Canlı Bağlantı (Live Binding) ve Singleton Önbellek:</strong></p>
+                <p>
+                    ESM <code>import</code> bildirimleri değerin kopyasını değil, dışa aktaran modüldeki değişkene <strong>salt okunur canlı bir referans (read-only live binding)</strong> oluşturur.
+                    Kaynak modül bir <code>export let sayac</code> değişkenini güncellediğinde, onu içe aktaran tüm modüller yeni değeri anında görür.
+                    Ayrıca bir modül kaç kez <code>import</code> edilirse edilsin yalnızca <strong>bir kez</strong> değerlendirilir (singleton cache).
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="as-namespace-barrel">
+            <h2>2. Yeniden Adlandırma (<code>as</code>), Namespace (<code>* as</code>) ve Barrel (Re-export)</h2>
+            <p>
+                Büyük projelerde farklı modüllerden gelen aynı isimli fonksiyonlar çakışabilir (örneğin iki farklı <code>formatla</code> fonksiyonu).
+                <code>as</code> anahtar sözcüğü hem <code>export</code> hem de <code>import</code> aşamasında takma ad (<em>alias</em>) vermenizi sağlar.
+                Tüm dışa aktarımları tek bir salt okunur modül nesnesi altında toplamak için ise <strong>Namespace Import (<code>* as</code>)</strong> kullanılır.
+            </p>
+
+            <pre><code>// 1) İsim çakışmasını 'as' ile çözme
+import { formatla as tarihFormatla } from './date.js';
+import { formatla as paraFormatla } from './currency.js';
+
+// 2) Namespace Import — tüm export'lar tek nesnede toplanır
+import * as TarihAraclari from './date.js';
+console.log(TarihAraclari.formatla(new Date()));
+
+// 3) Barrel dosyası (components/index.js) — Re-export desenleri
+export { Button } from './Button.js';
+export { default as Modal } from './Modal.js';
+export * from './icons.js';            // default export'u AKTARMAZ!
+export * as FormTools from './form.js'; // ES2020 namespace re-export</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Barrel Dosya (<code>index.js</code>) Performans Uyarısı:</strong></p>
+                <p>
+                    Barrel dosyalar içe aktarma satırlarını kısaltır (<code>import { Button } from './ui'</code>), ancak yüzlerce modülü tek bir
+                    <code>index.js</code> üzerinden <code>export *</code> ile toplamak geliştirme sunucusunun (Vite, Jest, Vitest) açılış süresini
+                    ciddi biçimde yavaşlatabilir ve bundler'ların Tree-Shaking analizini zorlaştırabilir. Modül sayısı arttıkça doğrudan dosya yoluna
+                    import yapmak veya <code>package.json</code> içinde <code>"sideEffects": false</code> tanımlamak daha sağlıklıdır.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: ESM Import Modları &amp; Live Binding (Canlı Bağlantı) Testi</h3>
+                <p>
+                    Aşağıdaki butonlarla aynı kaynak modülün (<code>pricing.js</code>) farklı ESM sözdizimleriyle nasıl göründüğünü ve
+                    ESM'deki <strong>canlı bağlantının</strong> CommonJS tarzı değer kopyalamasından nasıl ayrıştığını gözlemleyin.
+                </p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="esm-btn-named">Named Import</button>
+                    <button type="button" class="demo-btn" id="esm-btn-alias">Alias (<code>as</code>)</button>
+                    <button type="button" class="demo-btn secondary" id="esm-btn-ns">Namespace (<code>* as</code>)</button>
+                    <button type="button" class="demo-btn warn" id="esm-btn-inc">sayaciArtir() &rarr; Live Binding vs CJS</button>
+                </div>
+                <div class="demo-output" id="esm-demo1-out" aria-live="polite">Bir import senaryosu seçin...</div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="dinamik-import-tla">
+            <h2>3. Dinamik <code>import()</code> ile Tembel Yükleme ve Top-Level <code>await</code></h2>
+            <p>
+                Standart <code>import ... from '...'</code> bildirimleri <strong>statiktir</strong>: yalnızca dosyanın en üst düzeyinde yer alabilir
+                ve yol (<em>specifier</em>) bir sabit metin (string literal) olmak zorundadır. Oysa <strong>Dinamik <code>import(specifier)</code></strong>
+                bir fonksiyon çağrısına benzeyen bir ifadedir; çalışma zamanında (<em>runtime</em>) koşullu olarak çağrılabilir ve modül nesnesine
+                çözümlenen bir <code>Promise</code> döndürür.
+            </p>
+            <p>
+                Bu mekanizma <strong>Kod Bölme (Code Splitting)</strong> ve <strong>Tembel Yükleme (Lazy Loading)</strong> için temeldir:
+                örneğin ağır bir grafik kütüphanesi veya PDF dışa aktarıcı yalnızca kullanıcı ilgili sekmeye tıkladığında indirilir.
+            </p>
+
+            <pre><code>// Dinamik import() — yalnızca ihtiyaç anında yükle
+const grafikBtn = document.querySelector('#grafik-ac');
+
+grafikBtn.addEventListener('click', async () => {
+    try {
+        const { renderChart } = await import('./heavy-chart.js');
+        renderChart('#canvas', [12, 24, 18, 35]);
+    } catch (hata) {
+        console.error('Modül yüklenemedi:', hata);
+    }
+});
+
+// Top-Level await (ES2022) — ESM modülünün en üst düzeyinde async fonksiyon olmadan await
+// config.js
+const yanit = await fetch('/api/config.json');
+export const APP_CONFIG = await yanit.json();</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği:</strong></p>
+                <p>
+                    Statik ESM tüm modern tarayıcılarda (Chrome 61+, Firefox 60+, Safari 11+) desteklenir.
+                    Dinamik <code>import()</code> Chrome 63+, Firefox 67+, Safari 11.1+ sürümlerinde;
+                    <strong>Top-Level <code>await</code></strong> ise ES2022 ile Chrome 89+, Firefox 89+, Safari 15+ ve Node.js 14.8+ sürümlerinde yerleşiktir.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Top-Level <code>await</code> Bloklama Riski:</strong></p>
+                <p>
+                    Bir modülde üst düzey <code>await</code> kullanıldığında, o modülü <code>import</code> eden tüm üst modüllerin yürütülmesi
+                    <code>Promise</code> çözümlenene kadar bekletilir. Yavaş bir ağ isteğini veya uzun bir zaman aşımını üst düzeyde beklemek
+                    uygulamanın açılışını (<em>Time to Interactive</em>) ciddi biçimde geciktirebilir.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Dinamik <code>import()</code>, Modül Önbelleği ve Tembel Yükleme</h3>
+                <p>
+                    Bir özellik modülü seçip yükleyin. İlk çağrıda modül dinamik olarak oluşturulup (gerçek tarayıcı <code>import(blobUrl)</code> ile)
+                    yüklenir; ikinci çağrıda ESM <strong>singleton önbelleği</strong> sayesinde anında 0 ms gecikmeyle döndürülür.
+                </p>
+                <div class="demo-controls">
+                    <label for="esm-mod-select" style="font-weight: 600;">Modül:</label>
+                    <select id="esm-mod-select" class="demo-select">
+                        <option value="chart">chart-engine.js (Grafik Motoru ~140 KB)</option>
+                        <option value="pdf">pdf-exporter.js (PDF Dışa Aktarıcı ~210 KB)</option>
+                        <option value="i18n">i18n-tr.js (Yerelleştirme Paketi ~18 KB)</option>
+                    </select>
+                    <button type="button" class="demo-btn" id="esm-btn-dynload">Dinamik import() Çalıştır</button>
+                    <button type="button" class="demo-btn secondary" id="esm-btn-dynclear">Önbelleği Sıfırla</button>
+                </div>
+                <div class="demo-output" id="esm-demo2-out" aria-live="polite">Henüz dinamik modül yüklenmedi. Bir modül seçip "Dinamik import() Çalıştır" butonuna basın.</div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="esm-vs-cjs">
+            <h2>4. ESM vs CommonJS (CJS) Karşılaştırması</h2>
+            <p>
+                Node.js ekosistemi uzun yıllar <strong>CommonJS (<code>require</code> / <code>module.exports</code>)</strong> standardını kullandı.
+                Günümüzde Node.js her iki sistemi de destekler; ancak <code>package.json</code> içine <code>"type": "module"</code> eklemek veya
+                <code>.mjs</code> uzantısı kullanmak modern projelerde standart haline gelmiştir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Kriter</th><th>ES Modules (ESM)</th><th>CommonJS (CJS)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Sözdizimi</td><td><code>import</code> / <code>export</code></td><td><code>require()</code> / <code>module.exports</code></td></tr>
+                    <tr><td>Analiz zamanı</td><td><strong>Statik</strong> (kod çalışmadan önce grafik çıkarılır)</td><td><strong>Dinamik</strong> (çalışma zamanında koşullu <code>require</code>)</td></tr>
+                    <tr><td>Yükleme modeli</td><td>Asenkron (tarayıcı ağıyla uyumlu)</td><td>Senkron (yerel disk okuması için tasarlandı)</td></tr>
+                    <tr><td>Bağlantı türü</td><td>Canlı, salt okunur referans (<em>Live Binding</em>)</td><td>Değer kopyası (ilkel tiplerde sonradan değişmez)</td></tr>
+                    <tr><td>Tree-Shaking</td><td>Tam destek (statik yapı sayesinde)</td><td>Çok sınırlı / güvenilmez</td></tr>
+                    <tr><td>Top-Level <code>await</code></td><td>Desteklenir (ES2022)</td><td>Desteklenmez</td></tr>
+                    <tr><td>Dosya uzantısı &amp; <code>this</code></td><td>Tarayıcı/Node ESM'de uzantı zorunlu (<code>.js</code>); üst düzey <code>this === undefined</code></td><td><code>.js</code> uzantısı atlanabilir; üst düzey <code>this === module.exports</code></td></tr>
+                    <tr><td><code>__dirname</code> / <code>__filename</code></td><td>Yok; <code>import.meta.dirname</code> veya <code>import.meta.url</code> kullanılır</td><td>Yerleşik olarak mevcut</td></tr>
+                </tbody>
+            </table>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik ve Tarayıcı Kısıtı (CORS &amp; <code>file://</code>):</strong></p>
+                <p>
+                    Tarayıcılar <code>&lt;script type="module"&gt;</code> dosyalarını her zaman <strong>CORS (Cross-Origin Resource Sharing)</strong>
+                    kurallarıyla yükler. Bir HTML dosyasını doğrudan <code>file:///...</code> protokolüyle çift tıklayıp açtığınızda harici ESM
+                    modülleri güvenlik nedeniyle engellenir. Yerel geliştirmede her zaman bir geliştirme sunucusu
+                    (<code>npx vite</code>, <code>npx serve</code> veya <code>python -m http.server</code>) kullanın.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="tree-shaking-circular">
+            <h2>5. Tree-Shaking (Ölü Kod Ayıklama) ve Döngüsel Bağımlılık Riskleri</h2>
+            <h3>Tree-Shaking Nasıl Çalışır?</h3>
+            <p>
+                <strong>Tree-Shaking</strong> (Ölü Kod Ayıklama), Rollup, Vite, Webpack ve esbuild gibi derleyicilerin (<em>bundler</em>)
+                ESM'in statik bağımlılık grafiğini inceleyerek <strong>hiç içe aktarılmayan dışa aktarımları üretim paketinden (bundle) atmasıdır</strong>.
+                Tree-Shaking'in etkili çalışması için modüllerin <strong>yan etkisiz (pure / side-effect free)</strong> olması gerekir.
+                Dosya yüklenir yüklenmez global durumu değiştiren (örneğin <code>window.foo = 1</code> veya <code>console.log()</code>) kodlar,
+                hiçbir fonksiyonu kullanılmasa bile pakette kalabilir.
+            </p>
+
+            <pre><code>// package.json — Paketleyicilere bu kütüphanenin yan etkisiz olduğunu bildirir
+{
+  "name": "my-utils",
+  "type": "module",
+  "sideEffects": false
+}
+
+// KÖTÜ (Tree-shaking'i bozar): tüm modülü dinamik anahtarlarla tek default nesneye koymak
+export default { topla, cikar, carp, bol };
+
+// İYİ (Tree-shaking dostu): bağımsız named export'lar
+export function topla(a, b) { return a + b; }
+export function cikar(a, b) { return a - b; }</code></pre>
+
+            <h3>Döngüsel Bağımlılık (Circular Dependency) Riskleri</h3>
+            <p>
+                <code>a.js</code> dosyası <code>b.js</code>'i, <code>b.js</code> de <code>a.js</code>'i içe aktardığında
+                <strong>döngüsel bağımlılık (circular dependency)</strong> oluşur. ESM bunu sonsuz döngüye girmeden çözebilir, ancak değerlendirme
+                sırasında henüz başlatılmamış <code>const</code>, <code>let</code> veya <code>class</code> bağlamlarına erişildiğinde
+                <strong>Temporal Dead Zone (TDZ)</strong> nedeniyle çalışma zamanında <code>ReferenceError</code> fırlatılır.
+            </p>
+
+            <pre><code>// a.js                                  // b.js
+import { B_DEGER } from './b.js';        import { A_DEGER } from './a.js';
+export const A_DEGER = 'A';              // HATA! A_DEGER henüz başlatılmadı (TDZ):
+console.log('a:', B_DEGER);              export const B_DEGER = A_DEGER + '_B';</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Tree-Shaking Paket Analizörü &amp; Döngüsel Bağımlılık Simülatörü</h3>
+                <p>
+                    Bir barrel dosyasından hangi modülleri içe aktardığınızı seçip üretim paketinin (<em>bundle</em>) nasıl küçüldüğünü görün
+                    veya döngüsel bağımlılıkta <code>const</code> (TDZ hatası) ile <code>function</code> (hoisting) farkını test edin.
+                </p>
+                <div class="demo-check-group" id="esm-ts-checks">
+                    <label><input type="checkbox" value="formatDate" checked> <code>formatDate</code> (4 KB)</label>
+                    <label><input type="checkbox" value="calculateTax"> <code>calculateTax</code> (6 KB)</label>
+                    <label><input type="checkbox" value="legacyParser"> <code>legacyParser</code> (42 KB)</label>
+                    <label><input type="checkbox" value="polySideEffect"> <code>sideEffectLogger</code> (12 KB &middot; yan etkili)</label>
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="esm-btn-shake">Tree-Shaking Analizini Çalıştır</button>
+                    <button type="button" class="demo-btn warn" id="esm-btn-circ-err">Döngüsel Bağımlılık (const &rarr; TDZ Hatası)</button>
+                    <button type="button" class="demo-btn secondary" id="esm-btn-circ-ok">Döngüsel Bağımlılık (Ortak Modüle Ayırma)</button>
+                </div>
+                <div class="demo-output" id="esm-demo3-out" aria-live="polite">Seçenekleri işaretleyip bir analiz çalıştırın...</div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns) ve İyi Pratikler</h2>
+            <table>
+                <thead>
+                    <tr><th>Anti-Pattern (Kaçınılması Gereken)</th><th>Neden Sorunludur?</th><th>Doğru Yaklaşım</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>export default { fn1, fn2, fn3 }</code></td><td>Tek bir nesne dışa aktarıldığı için bundler kullanılmayan metotları ayıklayamaz (Tree-Shaking bozulur).</td><td>Her işlevi ayrı <code>export function fn1() {}</code> olarak dışa aktarın.</td></tr>
+                    <tr><td>İçe aktarılan değişkeni yeniden atamak (<code>sayac++</code>)</td><td>ESM bağlantıları salt okunurdur; <code>TypeError: Assignment to constant variable</code> hatası verir.</td><td>Değeri değiştiren bir setter/eylem fonksiyonunu (<code>sayaciArtir()</code>) kaynak modülden dışa aktarın.</td></tr>
+                    <tr><td>Her klasöre devasa <code>index.js</code> barrel koymak</td><td>Döngüsel bağımlılık riskini artırır, test/dev açılışını ve HMR'yi yavaşlatır.</td><td>Yalnızca kütüphane sınırlarında (public API) barrel kullanın; dahili import'ları doğrudan dosya yolundan yapın.</td></tr>
+                    <tr><td>Tarayıcı ESM'de dosya uzantısını unutmak (<code>'./utils'</code>)</td><td>Bundler olmadan tarayıcı ve Node.js ESM uzantıyı tahmin etmez; <code>404 Not Found</code> veya <code>ERR_MODULE_NOT_FOUND</code> verir.</td><td>Göreli yollarda tam uzantı yazın (<code>'./utils.js'</code>) veya <code>importmap</code> kullanın.</td></tr>
+                    <tr><td>Ağır üst düzey yan etkiler / Top-Level <code>await</code></td><td>Modülü içe aktaran tüm bağımlılık ağacını bloklar ve birim testlerini zorlaştırır.</td><td>Başlatma işlemini açık bir <code>async function init()</code> içine alın.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="danger-box">
+                <p><strong>Çalışma Zamanı İpucu — Salt Okunur İçe Aktarım Kuralı:</strong></p>
+                <p>
+                    <code>import { kullanici } from './store.js'</code> ifadesinde <code>kullanici = {}</code> yeniden ataması yasaktır.
+                    Ancak <code>kullanici</code> bir nesneyse <code>kullanici.ad = 'Yeni'</code> özelliği değiştirilebilir — bu da öngörülemeyen
+                    durum mutasyonlarına yol açar. Paylaşılan modül durumlarını <code>Object.freeze()</code> veya kapsüllenmiş setter fonksiyonlarıyla koruyun.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="error-handling-and-debugging.html">&larr; Modül 12: Hata Yönetimi &amp; Hata Ayıklama</a>
+        <a href="index.html">Dizin</a>
+        <a href="event-loop-and-concurrency.html">Modül 14: Event Loop, Call Stack &amp; Görev Kuyrukları &rarr;</a>
+    </nav>
+
+    <script>
+        /* === DEMO 1: Named, Alias, Namespace & Live Binding vs CJS === */
+        (function () {
+            const out = document.getElementById('esm-demo1-out');
+            if (!out) return;
+
+            // Kaynak modülün dahili durumu (pricing.js simülasyonu)
+            let dahiliSayac = 1;
+            const KDV_ORANI = 0.20;
+            function kdvEkle(tutar) {
+                return Number((tutar * (1 + KDV_ORANI)).toFixed(2));
+            }
+            function sayaciArtir() {
+                dahiliSayac += 1;
+                return dahiliSayac;
+            }
+
+            // ESM Live Binding nesnesi (getter ile canlı referans)
+            const esmNamespace = Object.freeze({
+                get sayac() { return dahiliSayac; },
+                KDV_ORANI,
+                kdvEkle,
+                sayaciArtir,
+                default: function FiyatEtiketi(tutar) {
+                    return `${kdvEkle(tutar).toFixed(2)} TRY`;
+                }
+            });
+
+            // CommonJS tarzı değer kopyası (modül ilk yüklendiği andaki değer donar)
+            const cjsKopyaSayac = dahiliSayac;
+
+            function yaz(html) {
+                out.innerHTML = html;
+            }
+
+            document.getElementById('esm-btn-named').addEventListener('click', function () {
+                yaz(
+                    '<span class="out-info">// Named Import sözdizimi:</span>\n' +
+                    "import { KDV_ORANI, kdvEkle, sayac } from './pricing.js';\n\n" +
+                    `KDV_ORANI     => ${esmNamespace.KDV_ORANI}\n` +
+                    `kdvEkle(100)  => ${esmNamespace.kdvEkle(100)}\n` +
+                    `sayac (live)  => ${esmNamespace.sayac}`
+                );
+            });
+
+            document.getElementById('esm-btn-alias').addEventListener('click', function () {
+                yaz(
+                    '<span class="out-info">// Yeniden Adlandırma (as) ile isim çakışmasını önleme:</span>\n' +
+                    "import Etiket, { kdvEkle as vergiDahilHesapla } from './pricing.js';\n\n" +
+                    `vergiDahilHesapla(250) => ${esmNamespace.kdvEkle(250)}\n` +
+                    `Etiket(250)            => "${esmNamespace.default(250)}"`
+                );
+            });
+
+            document.getElementById('esm-btn-ns').addEventListener('click', function () {
+                const anahtarlar = Object.keys(esmNamespace).join(', ');
+                yaz(
+                    '<span class="out-info">// Namespace Import (* as) — salt okunur Module nesnesi:</span>\n' +
+                    "import * as Pricing from './pricing.js';\n\n" +
+                    `Object.keys(Pricing) => [ ${anahtarlar} ]\n` +
+                    `Object.isFrozen(Pricing) => ${Object.isFrozen(esmNamespace)}\n` +
+                    `Pricing.default(150) => "${esmNamespace.default(150)}"`
+                );
+            });
+
+            document.getElementById('esm-btn-inc').addEventListener('click', function () {
+                esmNamespace.sayaciArtir();
+                yaz(
+                    '<span class="out-info">// sayaciArtir() çağrıldı — Live Binding vs CommonJS kopyası:</span>\n' +
+                    `ESM Live Binding (import { sayac }):  ${esmNamespace.sayac}  <-- güncel değeri görür!\n` +
+                    `<span class="out-warn">CJS Kopyası (const { sayac } = req): ${cjsKopyaSayac}  <-- ilk kopyalanan değerde kalır!</span>\n\n` +
+                    'Not: ESM tarafında "sayac = 99" yazmak TypeError fırlatır; değişiklik yalnızca\n' +
+                    'kaynak modülün dışa aktardığı sayaciArtir() üzerinden yapılabilir.'
+                );
+            });
+        })();
+
+        /* === DEMO 2: Dinamik import() & Singleton Modül Önbelleği === */
+        (function () {
+            const out = document.getElementById('esm-demo2-out');
+            const selectEl = document.getElementById('esm-mod-select');
+            if (!out || !selectEl) return;
+
+            const modSpecs = {
+                chart: {
+                    name: 'chart-engine.js',
+                    sizeKb: 140,
+                    delayMs: 320,
+                    code: "export const ad = 'chart-engine.js'; export function calistir() { return 'Bar grafiği çizildi: [12, 28, 19, 44]'; }"
+                },
+                pdf: {
+                    name: 'pdf-exporter.js',
+                    sizeKb: 210,
+                    delayMs: 420,
+                    code: "export const ad = 'pdf-exporter.js'; export function calistir() { return 'rapor-2026.pdf oluşturuldu (3 sayfa).'; }"
+                },
+                i18n: {
+                    name: 'i18n-tr.js',
+                    sizeKb: 18,
+                    delayMs: 140,
+                    code: "export const ad = 'i18n-tr.js'; export function calistir() { return 'Türkçe sözlük yüklendi: { welcome: \"Hoş geldiniz\" }'; }"
+                }
+            };
+
+            const moduleCache = new Map();
+            const blobUrls = [];
+
+            async function dinamikYukle(key) {
+                const spec = modSpecs[key];
+                const t0 = performance.now();
+
+                if (moduleCache.has(key)) {
+                    const cached = moduleCache.get(key);
+                    const elapsed = (performance.now() - t0).toFixed(2);
+                    return { cached: true, elapsed, mode: cached.mode, result: cached.mod.calistir(), spec };
+                }
+
+                // Ağ gecikmesi simülasyonu
+                await new Promise(function (resolve) { setTimeout(resolve, spec.delayMs); });
+
+                let mod;
+                let mode = 'Gerçek Blob ESM import()';
+                try {
+                    const blob = new Blob([spec.code], { type: 'text/javascript' });
+                    const url = URL.createObjectURL(blob);
+                    blobUrls.push(url);
+                    mod = await import(url);
+                } catch (_err) {
+                    // Katı CSP veya file:// kısıtı durumunda güvenli geri dönüş
+                    mode = 'Fallback Async Modül Yükleyici';
+                    mod = {
+                        ad: spec.name,
+                        calistir: function () {
+                            if (key === 'chart') return 'Bar grafiği çizildi: [12, 28, 19, 44]';
+                            if (key === 'pdf') return 'rapor-2026.pdf oluşturuldu (3 sayfa).';
+                            return 'Türkçe sözlük yüklendi: { welcome: "Hoş geldiniz" }';
+                        }
+                    };
+                }
+
+                moduleCache.set(key, { mod, mode });
+                const elapsed = (performance.now() - t0).toFixed(1);
+                return { cached: false, elapsed, mode, result: mod.calistir(), spec };
+            }
+
+            document.getElementById('esm-btn-dynload').addEventListener('click', async function () {
+                const key = selectEl.value;
+                out.innerHTML = `<span class="out-info">await import('./${modSpecs[key].name}') başlatıldı...</span>`;
+                const info = await dinamikYukle(key);
+                const cacheStatus = info.cached
+                    ? '<span class="out-info">CACHE HIT (ESM Singleton — ağ isteği yapılmadı)</span>'
+                    : `<span class="out-warn">İLK YÜKLEME (${info.spec.sizeKb} KB indirildi)</span>`;
+
+                out.innerHTML =
+                    `Modül:   ${info.spec.name}\n` +
+                    `Durum:   ${cacheStatus}\n` +
+                    `Yöntem:  ${info.mode}\n` +
+                    `Süre:    ${info.elapsed} ms\n` +
+                    `Çıktı:   ${info.result}\n\n` +
+                    `Önbellekteki modüller: [ ${Array.from(moduleCache.keys()).map(k => modSpecs[k].name).join(', ')} ]`;
+            });
+
+            document.getElementById('esm-btn-dynclear').addEventListener('click', function () {
+                moduleCache.clear();
+                while (blobUrls.length) {
+                    URL.revokeObjectURL(blobUrls.pop());
+                }
+                out.innerHTML = '<span class="out-info">Önbellek temizlendi. Bir sonraki import() çağrısı modülü yeniden yükleyecek.</span>';
+            });
+        })();
+
+        /* === DEMO 3: Tree-Shaking & Döngüsel Bağımlılık Analizörü === */
+        (function () {
+            const out = document.getElementById('esm-demo3-out');
+            const checksWrap = document.getElementById('esm-ts-checks');
+            if (!out || !checksWrap) return;
+
+            const catalog = {
+                formatDate: { kb: 4, sideEffect: false },
+                calculateTax: { kb: 6, sideEffect: false },
+                legacyParser: { kb: 42, sideEffect: false },
+                polySideEffect: { kb: 12, sideEffect: true }
+            };
+
+            document.getElementById('esm-btn-shake').addEventListener('click', function () {
+                const selected = new Set(
+                    Array.from(checksWrap.querySelectorAll('input[type="checkbox"]:checked')).map(el => el.value)
+                );
+
+                const totalKb = Object.values(catalog).reduce((acc, item) => acc + item.kb, 0);
+                const kept = [];
+                const shaken = [];
+                let bundleKb = 0;
+
+                Object.keys(catalog).forEach(function (name) {
+                    const item = catalog[name];
+                    if (selected.has(name)) {
+                        kept.push(`${name} (${item.kb} KB — import edildi)`);
+                        bundleKb += item.kb;
+                    } else if (item.sideEffect) {
+                        kept.push(`${name} (${item.kb} KB — KULLANILMASA DA YAN ETKİLİ OLDUĞU İÇİN KALDI!)`);
+                        bundleKb += item.kb;
+                    } else {
+                        shaken.push(`${name} (${item.kb} KB)`);
+                    }
+                });
+
+                const savedKb = totalKb - bundleKb;
+                const ratio = Math.round((savedKb / totalKb) * 100);
+
+                out.innerHTML =
+                    '<span class="out-info">=== Tree-Shaking Paket Raporu ===</span>\n' +
+                    `Toplam kaynak boyutu : ${totalKb} KB\n` +
+                    `Üretim paketi boyutu : ${bundleKb} KB\n` +
+                    `Ayıklanan (tasarruf) : ${savedKb} KB (%${ratio})\n\n` +
+                    `Pakette kalanlar:\n  - ${kept.length ? kept.join('\n  - ') : '(yok)'}\n\n` +
+                    `Ayıklanan ölü kod:\n  - ${shaken.length ? shaken.join('\n  - ') : '(hiçbiri ayıklanamadı)'}`;
+            });
+
+            document.getElementById('esm-btn-circ-err').addEventListener('click', function () {
+                out.innerHTML =
+                    '<span class="out-info">=== Döngüsel Bağımlılık (a.js &harr; b.js) Adım Adım ===</span>\n' +
+                    '1. main.js -> a.js yükleniyor...\n' +
+                    '2. a.js en üstte b.js\'i import ediyor; a.js gövdesi duraklatıldı (A_DEGER TDZ içinde).\n' +
+                    '3. b.js çalışıyor ve A_DEGER değerini hemen okumaya çalışıyor...\n' +
+                    '<span class="out-err">4. ReferenceError: Cannot access \'A_DEGER\' before initialization</span>\n\n' +
+                    '<span class="out-warn">Çözüm:</span> Üst düzeyde birbirinin const değerini okuyan modüllerde ortak bağımlılığı\n' +
+                    'üçüncü bir shared.js dosyasına taşıyın veya değeri bir fonksiyon içinde tembel okuyun.';
+            });
+
+            document.getElementById('esm-btn-circ-ok').addEventListener('click', function () {
+                out.innerHTML =
+                    '<span class="out-info">=== Yeniden Düzenlenmiş Mimari (Döngüsüz DAG) ===</span>\n' +
+                    '  shared.js  (export const TEMEL_KOD = "A")\n' +
+                    '     /   \\\n' +
+                    '   a.js  b.js  (her ikisi de yalnızca shared.js\'i import eder)\n\n' +
+                    '1. shared.js tek sefer değerlendirilir -> TEMEL_KOD = "A"\n' +
+                    '2. b.js -> B_DEGER = "A_B" (TDZ riski yok!)\n' +
+                    '3. a.js -> b.js ve shared.js hazır, hatasız tamamlandı.';
+            });
+        })();
+    </script>
+</body>
+
+</html>

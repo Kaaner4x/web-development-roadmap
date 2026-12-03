@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Operatörler ve Kontrol Akışı Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-controls label { font-size: 0.9rem; font-weight: 600; color: #334155; }
+        .demo-controls select, .demo-controls input { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; background: #ffffff; color: #1e293b; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6696; }
+        .demo-btn-alt { background-color: #16a085; }
+        .demo-btn-alt:hover { background-color: #12806a; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px; white-space: pre-wrap; min-height: 54px; margin: 0; }
+        .demo-output .hl { color: #38bdf8; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 03 / 24
+        </div>
+        <hgroup>
+            <h1>Operatörler ve Kontrol Akışı (Operators &amp; Control Flow)</h1>
+            <p>Aritmetik, Katı Karşılaştırma (===), Kısa Devre (&amp;&amp;, ||), Nullish Coalescing (??), Optional Chaining (?.), Mantıksal Atama, Koşullar ve Döngüler</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="aritmetik-ve-karsilastirma">
+            <h2>1. Aritmetik ve Karşılaştırma Operatörleri (<code>===</code> vs <code>==</code>)</h2>
+            <p>
+                JavaScript'te <strong>aritmetik operatörler (arithmetic operators)</strong> sayısal hesaplamalar yapar:
+                <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, mod/kalan (<code>%</code>) ve üs alma (<code>**</code>).
+                Önemli bir ayrım <code>+</code> operatöründedir: işlenenlerden (operands) biri bile <code>string</code> ise
+                toplama yerine <strong>metin birleştirme (string concatenation)</strong> yapılır.
+                <code>++x</code> (prefix) değeri önce artırıp yeni değeri döndürürken, <code>x++</code> (postfix) önce mevcut değeri döndürüp sonra artırır.
+            </p>
+
+<pre><code>let a = 5;
+console.log(2 ** 3);      // 8 (üs alma - ES2016)
+console.log(10 % 3);      // 1 (kalan / modulo)
+console.log("5" + 2);     // "52" (string birleştirme)
+console.log("5" - 2);     // 3 (diğer aritmetik operatörler sayıya çevirir)
+console.log(a++, a);      // 5, 6 (önce döndür, sonra artır)
+console.log(++a, a);      // 7, 7 (önce artır, sonra döndür)</code></pre>
+
+            <h3>Gevşek (<code>==</code>) vs Katı (<code>===</code>) Eşitlik ve <code>Object.is()</code></h3>
+            <p>
+                <strong>Gevşek eşitlik (loose equality, <code>==</code>)</strong> karşılaştırma öncesinde farklı tipleri birbirine zorla dönüştürür
+                (<em>implicit type coercion</em>). Bu durum <code>"" == 0</code> veya <code>"0" == false</code> gibi sezgisel olmayan sonuçlara yol açar.
+                <strong>Katı eşitlik (strict equality, <code>===</code>)</strong> ise tip dönüşümü yapmaz; hem tip hem değer aynı olmalıdır.
+                <code>Object.is(a, b)</code> ise <code>===</code> ile neredeyse aynıdır ancak <code>NaN</code> değerini kendisine eşit sayar ve <code>+0</code> ile <code>-0</code>'ı ayırır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İfade</th>
+                        <th><code>==</code> (Gevşek)</th>
+                        <th><code>===</code> (Katı)</th>
+                        <th><code>Object.is()</code></th>
+                        <th>Neden?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>5</code> ve <code>"5"</code></td>
+                        <td><code>true</code></td>
+                        <td><code>false</code></td>
+                        <td><code>false</code></td>
+                        <td><code>==</code> string'i sayıya çevirir; tipler farklı.</td>
+                    </tr>
+                    <tr>
+                        <td><code>null</code> ve <code>undefined</code></td>
+                        <td><code>true</code></td>
+                        <td><code>false</code></td>
+                        <td><code>false</code></td>
+                        <td><code>==</code> için özel kural; <code>===</code> tipleri ayırır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>0</code> ve <code>false</code></td>
+                        <td><code>true</code></td>
+                        <td><code>false</code></td>
+                        <td><code>false</code></td>
+                        <td><code>false</code> sayısal bağlamda <code>0</code>'a zorlanır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>NaN</code> ve <code>NaN</code></td>
+                        <td><code>false</code></td>
+                        <td><code>false</code></td>
+                        <td><code>true</code></td>
+                        <td>IEEE 754 gereği <code>NaN === NaN</code> yanlıştır; <code>Number.isNaN()</code> kullanın.</td>
+                    </tr>
+                    <tr>
+                        <td><code>+0</code> ve <code>-0</code></td>
+                        <td><code>true</code></td>
+                        <td><code>true</code></td>
+                        <td><code>false</code></td>
+                        <td><code>Object.is</code> işaretli sıfırları ayırt eder.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Eşitlik Karşılaştırma Laboratuvarı</h3>
+                <div class="demo-controls">
+                    <label for="demo1-left">Sol Değer:</label>
+                    <select id="demo1-left">
+                        <option value="num0">0 (number)</option>
+                        <option value="str0">"0" (string)</option>
+                        <option value="empty">"" (boş string)</option>
+                        <option value="false">false (boolean)</option>
+                        <option value="null">null</option>
+                        <option value="undefined">undefined</option>
+                        <option value="nan">NaN</option>
+                        <option value="neg0">-0 (number)</option>
+                        <option value="arr">[] (boş dizi)</option>
+                    </select>
+                    <label for="demo1-right">Sağ Değer:</label>
+                    <select id="demo1-right">
+                        <option value="str0">"0" (string)</option>
+                        <option value="num0">0 (number)</option>
+                        <option value="empty">"" (boş string)</option>
+                        <option value="false" selected>false (boolean)</option>
+                        <option value="null">null</option>
+                        <option value="undefined">undefined</option>
+                        <option value="nan">NaN</option>
+                        <option value="neg0">-0 (number)</option>
+                        <option value="arr">[] (boş dizi)</option>
+                    </select>
+                    <button type="button" class="demo-btn" id="demo1-run">Karşılaştır</button>
+                    <button type="button" class="demo-btn demo-btn-alt" id="demo1-preset">NaN vs NaN</button>
+                </div>
+                <pre class="demo-output" id="demo1-out">Değerleri seçip "Karşılaştır" butonuna tıklayın.</pre>
+            </div>
+        </section>
+
+        <section id="mantiksal-kisa-devre">
+            <h2>2. Mantıksal Kısa Devre (Short-Circuit Evaluation) ve Truthy/Falsy</h2>
+            <p>
+                JavaScript'te <code>&amp;&amp;</code> (VE) ve <code>||</code> (VEYA) operatörleri yalnızca <code>true</code>/<code>false</code>
+                döndürmez; sonucun kesinleştiği <strong>işlenenin kendi değerini</strong> döndürür ve sağ tarafı hiç çalıştırmaz.
+                Buna <strong>kısa devre değerlendirmesi (short-circuit evaluation)</strong> denir.
+            </p>
+            <ul>
+                <li><strong>Falsy (yanlış kabul edilen) 8 değer:</strong> <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>.</li>
+                <li><strong>Truthy:</strong> Yukarıdakiler dışındaki her şey (<code>"0"</code>, <code>"false"</code>, <code>[]</code>, <code>{}</code> dahil!).</li>
+                <li><code>A &amp;&amp; B</code>: <code>A</code> falsy ise <code>A</code>'yı döndürür; truthy ise <code>B</code>'yi değerlendirip döndürür.</li>
+                <li><code>A || B</code>: <code>A</code> truthy ise <code>A</code>'yı döndürür; falsy ise <code>B</code>'yi değerlendirip döndürür.</li>
+            </ul>
+
+<pre><code>const isLoggedIn = true;
+const userName = "";
+
+// &amp;&amp; ile koşullu çalıştırma (sol taraf true ise sağ çalışır)
+isLoggedIn &amp;&amp; console.log("Hoş geldin!");
+
+// || ile varsayılan değer (dikkat: 0 ve "" da falsy sayılır!)
+const displayName = userName || "Misafir"; // "Misafir"
+const count = 0 || 10;                     // 10 (beklenmeyen hata olabilir!)</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Dikkat (<code>||</code> ile Geçerli Falsy Değerler):</strong></p>
+                <p>
+                    Bir kullanıcının skoru <code>0</code>, indirim oranı <code>0</code> veya ayarı <code>false</code> olabilir.
+                    <code>score || 100</code> yazdığınızda <code>0</code> falsy olduğu için <code>100</code> ile ezilir.
+                    Varsayılan değer atamak için modern JavaScript'te <code>??</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="modern-operatorler">
+            <h2>3. Nullish Coalescing (<code>??</code>), Optional Chaining (<code>?.</code>) ve Mantıksal Atama</h2>
+            <p>
+                ES2020 ve ES2021 ile dile eklenen üç operatör grubu, eksik veri (<code>null</code> / <code>undefined</code>) yönetimini
+                hem daha güvenli hem de çok daha okunabilir hale getirir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operatör</th>
+                        <th>Adı</th>
+                        <th>Davranışı</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>a ?? b</code></td>
+                        <td>Nullish Coalescing</td>
+                        <td>Yalnızca <code>a</code> <code>null</code> veya <code>undefined</code> ise <code>b</code> döner. <code>0</code>, <code>""</code>, <code>false</code> korunur.</td>
+                        <td><code>0 ?? 42</code> &rarr; <code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>obj?.prop</code></td>
+                        <td>Optional Chaining</td>
+                        <td><code>obj</code> nullish ise hata fırlatmak yerine <code>undefined</code> döner. <code>arr?.[0]</code> ve <code>fn?.()</code> biçimleri de vardır.</td>
+                        <td><code>user?.address?.city</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>x ??= y</code></td>
+                        <td>Nullish Assignment</td>
+                        <td>Yalnızca <code>x</code> nullish ise <code>x = y</code> atamasını yapar.</td>
+                        <td><code>cfg.port ??= 3000</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>x ||= y</code></td>
+                        <td>Logical OR Assignment</td>
+                        <td><code>x</code> falsy ise <code>x = y</code> atamasını yapar.</td>
+                        <td><code>title ||= "Adsız"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>x &amp;&amp;= y</code></td>
+                        <td>Logical AND Assignment</td>
+                        <td><code>x</code> truthy ise <code>x = y</code> atamasını yapar.</td>
+                        <td><code>user.role &amp;&amp;= "admin"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+<pre><code>const apiResponse = {
+    user: { name: "Ada", score: 0, settings: null },
+    getBadge: null
+};
+
+const score = apiResponse.user?.score ?? 100;        // 0 (korundu!)
+const theme = apiResponse.user?.settings?.theme ?? "light"; // "light"
+const badge = apiResponse.getBadge?.();              // undefined (TypeError yok)
+
+// Mantıksal atama operatörleri (ES2021)
+const config = { retries: 0, host: "" };
+config.retries ??= 3;       // 0 kalır (nullish değil)
+config.host ||= "localhost"; // "localhost" olur ("" falsy)
+config.timeout ??= 5000;    // 5000 atanır (undefined idi)</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (ES2020–ES2021):</strong></p>
+                <p>
+                    <code>??</code> ve <code>?.</code> (Chrome 80+, Firefox 74+, Safari 13.1+) ile mantıksal atama operatörleri
+                    <code>??=</code>, <code>||=</code>, <code>&amp;&amp;=</code> (Chrome 85+, Firefox 79+, Safari 14+) tüm modern tarayıcılarda
+                    ve Node.js 15+ sürümlerinde yerel olarak desteklenir. Not: <code>a || b ?? c</code> doğrudan birlikte yazılamaz; parantez zorunludur.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>||</code> vs <code>??</code>, <code>?.</code> ve <code>??=</code> Simülatörü</h3>
+                <div class="demo-controls">
+                    <label for="demo2-scenario">API Profili Seç:</label>
+                    <select id="demo2-scenario">
+                        <option value="zero">Skor = 0, Tema = null, Adres eksik</option>
+                        <option value="empty">İsim = "", Bildirim = false, Şehir = "İzmir"</option>
+                        <option value="nullUser">Kullanıcı tamamen null</option>
+                    </select>
+                    <button type="button" class="demo-btn" id="demo2-run">Değerlendir</button>
+                </div>
+                <pre class="demo-output" id="demo2-out">Bir senaryo seçip "Değerlendir" butonuna basın.</pre>
+            </div>
+        </section>
+
+        <section id="kosullu-akıs">
+            <h2>4. Koşullu Dallanma: <code>if/else</code>, <code>switch</code> ve Ternary</h2>
+            <p>
+                Program akışını koşullara göre yönlendirmek için üç temel yapı kullanılır:
+                karmaşık aralık ve mantıksal ifadeler için <code>if / else if / else</code>,
+                tek bir değerin birden fazla sabit seçenekle katı (<code>===</code>) karşılaştırması için <code>switch</code>,
+                kısa ifade-tabanlı (expression) seçimler için <strong>üçlü operatör (ternary operator: <code>koşul ? a : b</code>)</strong>.
+            </p>
+
+<pre><code>// 1. Guard Clause (Erken Dönüş) ile düz ve okunabilir if yapısı
+function getDiscount(user) {
+    if (!user) return 0;
+    if (user.isVip) return 0.25;
+    return user.orders &gt;= 5 ? 0.10 : 0; // Ternary ifade
+}
+
+// 2. switch (=== ile karşılaştırır; break unutulursa fall-through olur)
+function getRoleLabel(role) {
+    switch (role) {
+        case "admin":
+        case "owner": // Kasıtlı fall-through: iki rol aynı bloğu paylaşır
+            return "Tam Yetkili";
+        case "editor":
+            return "İçerik Editörü";
+        default:
+            return "Standart Kullanıcı";
+    }
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu (<code>switch</code> vs Nesne Haritası / Lookup Object):</strong></p>
+                <p>
+                    Sadece anahtar &rarr; değer eşleştirmesi yapıyorsanız uzun <code>switch</code> blokları yerine bir
+                    nesne haritası (<code>const labels = { admin: "Yönetici", editor: "Editör" }; labels[role] ?? "Misafir"</code>)
+                    hem daha kısa hem de <em>O(1)</em> erişimle daha temizdir.
+                </p>
+            </div>
+        </section>
+
+        <section id="donguler">
+            <h2>5. Döngüler, <code>break</code>/<code>continue</code> ve Etiketli Döngüler</h2>
+            <p>
+                JavaScript farklı yineleme (iteration) ihtiyaçları için beş döngü türü sunar. Doğru döngüyü seçmek hem okunabilirliği
+                hem de performansı doğrudan etkiler.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Döngü</th>
+                        <th>Ne Zaman Kullanılır?</th>
+                        <th>Önemli Özellik / Uyarı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>for (let i = 0; i &lt; n; i++)</code></td>
+                        <td>İndeks gereken veya adım sayısı bilinen yinelemeler.</td>
+                        <td>En yüksek ham performans; <code>i</code> değerini serbestçe kontrol edebilirsiniz.</td>
+                    </tr>
+                    <tr>
+                        <td><code>while (koşul)</code></td>
+                        <td>Tekrar sayısı baştan bilinmeyen, koşula bağlı döngüler.</td>
+                        <td>Koşul baştan yanlışsa gövde hiç çalışmaz.</td>
+                    </tr>
+                    <tr>
+                        <td><code>do { ... } while (koşul)</code></td>
+                        <td>Gövdenin en az 1 kez çalışması gereken durumlar (örn. girdi doğrulama).</td>
+                        <td>Koşul her zaman iterasyon sonunda kontrol edilir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>for (const item of iterable)</code></td>
+                        <td>Dizi (Array), String, Map, Set, NodeList değerlerini gezmek.</td>
+                        <td>Modern ve güvenli; doğrudan <strong>değerleri</strong> verir, <code>break</code> destekler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>for (const key in obj)</code></td>
+                        <td>Düz nesnelerin (plain object) sayılabilir anahtarlarını gezmek.</td>
+                        <td>Prototip zincirindeki anahtarları da gezebilir; dizilerde kullanmayın!</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3><code>break</code>, <code>continue</code> ve Etiketli Döngüler (Labeled Loops)</h3>
+            <p>
+                <code>continue</code> yalnızca mevcut adımı atlayıp bir sonraki iterasyona geçerken, <code>break</code> içinde bulunduğu
+                en yakın döngüyü sonlandırır. İç içe (nested) döngülerde tek hamlede dış döngüden çıkmak için
+                <strong>etiketli döngü (labeled statement)</strong> kullanılır.
+            </p>
+
+<pre><code>const matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+];
+
+outerLoop: for (let row = 0; row &lt; matrix.length; row++) {
+    for (let col = 0; col &lt; matrix[row].length; col++) {
+        if (matrix[row][col] === 5) {
+            console.log(`5 bulundu: [${row}, ${col}]`);
+            break outerLoop; // Hem iç hem dış döngüden anında çık!
+        }
+    }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>for...of</code> vs <code>for...in</code> ve Etiketli Matris Tarayıcı</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="demo3-loops">for...of vs for...in</button>
+                    <button type="button" class="demo-btn demo-btn-alt" id="demo3-break">Normal break (5'te dur)</button>
+                    <button type="button" class="demo-btn" id="demo3-labeled">Etiketli break outerLoop</button>
+                    <button type="button" class="demo-btn demo-btn-alt" id="demo3-continue">continue (çiftleri atla)</button>
+                </div>
+                <pre class="demo-output" id="demo3-out">Bir döngü senaryosu seçip çalışma adımlarını izleyin.</pre>
+            </div>
+        </section>
+
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik ve Hata Riski — Sonsuz Döngü ve Ana İş Parçacığını (Main Thread) Kilitleme:</strong></p>
+                <p>
+                    Tarayıcıda JavaScript tek iş parçacıklıdır (single-threaded). Çıkış koşulu güncellenmeyen bir <code>while</code>
+                    döngüsü sekmenin tamamen donmasına, klavye/ekran okuyucu etkileşiminin kesilmesine yol açar. Kullanıcı girdisine bağlı
+                    döngülerde mutlaka üst sınır (max iterations) koyun.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Dizilerde <code>for...in</code> kullanmak:</strong> <code>for...in</code> indeksleri <code>string</code> olarak (<code>"0"</code>, <code>"1"</code>) verir ve diziye eklenen özel özellikleri de gezer. Diziler için her zaman <code>for...of</code> veya klasik <code>for</code> kullanın.</li>
+                <li><strong><code>switch</code> içinde <code>break</code> unutmak:</strong> Kasıtlı değilse eksik <code>break</code>, sonraki <code>case</code> bloklarının da sessizce çalışmasına (unintended fall-through) neden olur.</li>
+                <li><strong>İç içe (nested) ternary zincirleri kurmak:</strong> <code>a ? b : c ? d : e ? f : g</code> biçimi okunabilirliği yok eder; 2'den fazla dalda <code>if/else</code> veya yardımcı fonksiyon tercih edin.</li>
+                <li><strong><code>if (x = 5)</code> atama hatası:</strong> Karşılaştırma (<code>===</code>) yerine yanlışlıkla atama (<code>=</code>) yazmak koşulu her zaman truthy yapar ve değişkeni sessizce değiştirir.</li>
+                <li><strong><code>NaN === NaN</code> kontrolü yapmak:</strong> Bu ifade her zaman <code>false</code> döner; her zaman <code>Number.isNaN(deger)</code> kullanın.</li>
+                <li><strong><code>||</code> yerine <code>??</code> kullanmamak:</strong> <code>0</code>, <code>""</code> ve <code>false</code> gibi geçerli değerlerin varsayılan değerle ezilmesine yol açar.</li>
+            </ul>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="variables-and-data-types.html">&larr; Modül 02: Değişkenler &amp; Veri Tipleri</a>
+        <a href="index.html">Dizin</a>
+        <a href="functions-and-scope.html">Modül 04: Fonksiyonlar, Scope &amp; Hoisting &rarr;</a>
+    </nav>
+
+    <script>
+        /* Demo 1: === vs == ve Object.is() Laboratuvarı */
+        (() => {
+            const leftEl = document.getElementById("demo1-left");
+            const rightEl = document.getElementById("demo1-right");
+            const outEl = document.getElementById("demo1-out");
+
+            const valueMap = {
+                num0: { label: "0", val: 0 },
+                str0: { label: '"0"', val: "0" },
+                empty: { label: '""', val: "" },
+                false: { label: "false", val: false },
+                null: { label: "null", val: null },
+                undefined: { label: "undefined", val: undefined },
+                nan: { label: "NaN", val: NaN },
+                neg0: { label: "-0", val: -0 },
+                arr: { label: "[]", val: [] }
+            };
+
+            function compare() {
+                const a = valueMap[leftEl.value];
+                const b = valueMap[rightEl.value];
+                // İki ayrı [] seçilirse farklı referans olmaları için yeni dizi üret
+                const valA = leftEl.value === "arr" ? [] : a.val;
+                const valB = rightEl.value === "arr" ? [] : b.val;
+
+                const loose = (valA == valB);
+                const strict = (valA === valB);
+                const objIs = Object.is(valA, valB);
+
+                let note = "Tip ve değer birebir uyuşuyor.";
+                if (Number.isNaN(valA) && Number.isNaN(valB)) {
+                    note = "IEEE 754 gereği NaN kendisine eşit değildir; sadece Object.is() true döner.";
+                } else if (valA === 0 && valB === 0 && !objIs) {
+                    note = "+0 ve -0 yalnızca Object.is() ile ayırt edilir.";
+                } else if (leftEl.value === "arr" && rightEl.value === "arr") {
+                    note = "İki ayrı [] nesnesi bellekte farklı referanslara sahiptir.";
+                } else if (loose !== strict) {
+                    note = "Gevşek (==) eşitlik tip dönüşümü (coercion) yaptığı için true döndü; === tipleri korudu.";
+                } else if (!strict) {
+                    note = "Her iki karşılaştırmada da eşit değil.";
+                }
+
+                outEl.textContent =
+                    `Karşılaştırılan: ${a.label} (${typeof valA})  vs  ${b.label} (${typeof valB})\n` +
+                    `--------------------------------------------------\n` +
+                    `${a.label} ==  ${b.label}        => ${loose}\n` +
+                    `${a.label} === ${b.label}        => ${strict}\n` +
+                    `Object.is(${a.label}, ${b.label}) => ${objIs}\n` +
+                    `Açıklama: ${note}`;
+            }
+
+            document.getElementById("demo1-run").addEventListener("click", compare);
+            document.getElementById("demo1-preset").addEventListener("click", () => {
+                leftEl.value = "nan";
+                rightEl.value = "nan";
+                compare();
+            });
+            compare();
+        })();
+
+        /* Demo 2: || vs ??, ?. ve ??= Simülatörü */
+        (() => {
+            const selectEl = document.getElementById("demo2-scenario");
+            const outEl = document.getElementById("demo2-out");
+
+            const scenarios = {
+                zero: { user: { name: "Deniz", score: 0, notify: true, settings: { theme: null } } },
+                empty: { user: { name: "", score: 45, notify: false, address: { city: "İzmir" } } },
+                nullUser: { user: null }
+            };
+
+            function runScenario() {
+                const raw = scenarios[selectEl.value];
+                const data = JSON.parse(JSON.stringify(raw));
+
+                const scoreOr = data.user?.score || 100;
+                const scoreNullish = data.user?.score ?? 100;
+                const nameOr = data.user?.name || "Misafir";
+                const nameNullish = data.user?.name ?? "Misafir";
+                const citySafe = data.user?.address?.city ?? "Bilinmiyor";
+
+                const cfg = {
+                    theme: data.user?.settings?.theme,
+                    notify: data.user?.notify
+                };
+                cfg.theme ??= "light";
+                cfg.notify ??= true;
+
+                outEl.textContent =
+                    `Girdi JSON: ${JSON.stringify(raw)}\n` +
+                    `--------------------------------------------------\n` +
+                    `score || 100              => ${JSON.stringify(scoreOr)}\n` +
+                    `score ?? 100              => ${JSON.stringify(scoreNullish)}\n` +
+                    `name  || "Misafir"        => ${JSON.stringify(nameOr)}\n` +
+                    `name  ?? "Misafir"        => ${JSON.stringify(nameNullish)}\n` +
+                    `user?.address?.city ?? …  => ${JSON.stringify(citySafe)}\n` +
+                    `cfg.theme ??= "light"     => ${JSON.stringify(cfg.theme)}\n` +
+                    `cfg.notify ??= true       => ${JSON.stringify(cfg.notify)}`;
+            }
+
+            document.getElementById("demo2-run").addEventListener("click", runScenario);
+            runScenario();
+        })();
+
+        /* Demo 3: Döngüler ve Etiketli break/continue Matris Tarayıcı */
+        (() => {
+            const outEl = document.getElementById("demo3-out");
+            const matrix = [
+                [1, 2, 3],
+                [4, 5, 6],
+                [7, 8, 9]
+            ];
+
+            document.getElementById("demo3-loops").addEventListener("click", () => {
+                const langs = ["JS", "TS", "CSS"];
+                langs.customTag = "ekstra";
+
+                const ofItems = [];
+                for (const val of langs) ofItems.push(val);
+
+                const inKeys = [];
+                for (const key in langs) inKeys.push(`${key} (${typeof key})`);
+
+                outEl.textContent =
+                    `Dizi: ["JS", "TS", "CSS"] + langs.customTag = "ekstra"\n` +
+                    `--------------------------------------------------\n` +
+                    `for...of (değerler)  => ${JSON.stringify(ofItems)}\n` +
+                    `for...in (anahtarlar)=> ${JSON.stringify(inKeys)}\n` +
+                    `Not: for...in hem string indeks döndürür hem de customTag'i dahil eder!`;
+            });
+
+            document.getElementById("demo3-break").addEventListener("click", () => {
+                const visited = [];
+                for (let r = 0; r < matrix.length; r++) {
+                    for (let c = 0; c < matrix[r].length; c++) {
+                        const val = matrix[r][c];
+                        visited.push(val);
+                        if (val === 5) break; // Sadece iç döngüden çıkar
+                    }
+                }
+                outEl.textContent =
+                    `Matris: [1,2,3], [4,5,6], [7,8,9] | Normal break (5'te dur)\n` +
+                    `--------------------------------------------------\n` +
+                    `Ziyaret sırası => ${visited.join(" -> ")}\n` +
+                    `Sonuç: 6 atlandı ama dış döngü devam ettiği için 7, 8, 9 yine gezildi.`;
+            });
+
+            document.getElementById("demo3-labeled").addEventListener("click", () => {
+                const visited = [];
+                outerLoop: for (let r = 0; r < matrix.length; r++) {
+                    for (let c = 0; c < matrix[r].length; c++) {
+                        const val = matrix[r][c];
+                        visited.push(val);
+                        if (val === 5) break outerLoop; // Dış döngüden de çıkar
+                    }
+                }
+                outEl.textContent =
+                    `Matris: [1,2,3], [4,5,6], [7,8,9] | Etiketli break outerLoop\n` +
+                    `--------------------------------------------------\n` +
+                    `Ziyaret sırası => ${visited.join(" -> ")}\n` +
+                    `Sonuç: 5 bulunduğu anda her iki döngü de tamamen sonlandı.`;
+            });
+
+            document.getElementById("demo3-continue").addEventListener("click", () => {
+                const odds = [];
+                for (let n = 1; n <= 9; n++) {
+                    if (n % 2 === 0) continue; // Çift sayıları atla
+                    odds.push(n);
+                }
+                outEl.textContent =
+                    `1..9 arası döngü | if (n % 2 === 0) continue;\n` +
+                    `--------------------------------------------------\n` +
+                    `İşlenen tek sayılar => ${odds.join(", ")}`;
+            });
+        })();
+    </script>
+</body>
+
+</html>

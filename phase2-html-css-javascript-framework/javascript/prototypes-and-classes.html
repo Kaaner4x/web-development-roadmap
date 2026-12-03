@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Prototipler ve ES6 Sınıfları (Classes) Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+        .demo-btn { background-color: #2563eb; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+        .demo-btn:hover { background-color: #1d4ed8; }
+        .demo-btn.secondary { background-color: #059669; }
+        .demo-btn.secondary:hover { background-color: #047857; }
+        .demo-btn.neutral { background-color: #475569; }
+        .demo-btn.neutral:hover { background-color: #334155; }
+        .demo-input, .demo-select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; background: #ffffff; color: #1e293b; }
+        .demo-check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 5px; }
+        .demo-output {
+            background-color: #0f172a;
+            color: #a7f3d0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            padding: 14px;
+            border-radius: 6px;
+            min-height: 84px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 11 / 24
+        </div>
+        <hgroup>
+            <h1>Prototipler &amp; ES6 Sınıfları (Classes)</h1>
+            <p>Prototip Zinciri (<code>[[Prototype]]</code>), <code>Object.create</code>, <code>class</code>, <code>extends</code>/<code>super</code>, <code>#private</code> Alanlar, <code>static</code> Bloklar, Getter/Setter, <code>instanceof</code> ve Bileşim vs Kalıtım</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="prototip-zinciri">
+            <h2>1. Prototip Zinciri (Prototype Chain) ve <code>Object.create</code></h2>
+            <p>
+                JavaScript sınıf tabanlı değil, <strong>prototip tabanlı (prototype-based)</strong> bir dildir. Her nesnenin
+                içsel bir <code>[[Prototype]]</code> yuvası (internal slot) vardır ve bu yuva başka bir nesneyi veya zincirin
+                sonunu gösteren <code>null</code> değerini işaret eder. Bir nesnede okunan özellik (property) kendi üzerinde
+                bulunamazsa motor <code>[[Prototype]]</code> bağlantısını izleyerek zincir boyunca yukarı çıkar; bu mekanizmaya
+                <strong>Prototip Zinciri (Prototype Chain)</strong> denir.
+            </p>
+            <p>
+                Alt nesnede aynı adla yeni bir özellik tanımlamak üst prototipteki özelliği değiştirmez, yalnızca gölgeler
+                (<strong>property shadowing</strong>). Modern JavaScript'te prototip okumak için
+                <code>Object.getPrototypeOf(obj)</code>, belirli bir prototiple temiz nesne üretmek için
+                <code>Object.create(proto)</code> kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Kavram / API</th><th>Ne İşe Yarar?</th><th>Önerilen Kullanım</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>[[Prototype]]</code></td><td>Nesnenin içsel prototip bağlantısı (ECMAScript belirtimi).</td><td>Doğrudan erişilemez; <code>Object.getPrototypeOf()</code> ile okunur.</td></tr>
+                    <tr><td><code>Fn.prototype</code></td><td>Yapıcı fonksiyon veya sınıfın, <code>new</code> ile üretilen örneklere atayacağı prototip.</td><td>Paylaşılan metodların yaşadığı yerdir.</td></tr>
+                    <tr><td><code>Object.getPrototypeOf(o)</code></td><td>Bir nesnenin mevcut <code>[[Prototype]]</code> referansını döndürür.</td><td>Standart ve güvenli prototip okuma yöntemidir.</td></tr>
+                    <tr><td><code>Object.create(proto)</code></td><td><code>[[Prototype]]</code> bağlantısı <code>proto</code> olan yeni nesne oluşturur.</td><td>Sınıf olmadan delegasyon veya <code>Object.create(null)</code> ile saf sözlük üretmek için idealdir.</td></tr>
+                    <tr><td><code>obj.__proto__</code></td><td><code>[[Prototype]]</code> için tarihsel getter/setter erişimcisi.</td><td>Eski (legacy) özelliktir; üretim kodunda kullanılmamalıdır.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const aracProto = {
+    calistir() { return `${this.ad} çalıştırıldı.`; }
+};
+
+const bisiklet = Object.create(aracProto);
+bisiklet.ad = "Yol Bisikleti";
+
+console.log(bisiklet.calistir());                           // "Yol Bisikleti çalıştırıldı."
+console.log(Object.getPrototypeOf(bisiklet) === aracProto); // true
+console.log(Object.hasOwn(bisiklet, "ad"));                 // true (kendi özelliği)
+console.log(Object.hasOwn(bisiklet, "calistir"));           // false (prototipten miras)
+
+// Prototipsiz saf sözlük (toString vb. çakışması olmaz)
+const sozluk = Object.create(null);
+console.log(Object.getPrototypeOf(sozluk));                 // null</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Prototip Zinciri Gezgini (Prototype Chain Inspector)</h3>
+                <p>Farklı JavaScript nesnelerinin <code>Object.getPrototypeOf()</code> ile <code>null</code>'a kadar uzanan zincirini inceleyin.</p>
+                <div class="demo-controls">
+                    <label for="proto-select"><strong>Nesne Seçin:</strong></label>
+                    <select id="proto-select" class="demo-select">
+                        <option value="custom">Object.create(aracProto)</option>
+                        <option value="array">Dizi ([10, 20, 30])</option>
+                        <option value="date">new Date()</option>
+                        <option value="nullProto">Object.create(null)</option>
+                        <option value="classInst">new ElektrikliArac("Togg")</option>
+                    </select>
+                    <button type="button" id="proto-inspect-btn" class="demo-btn">Zinciri Çözümle</button>
+                </div>
+                <pre id="proto-output" class="demo-output" aria-live="polite">Bir nesne seçip "Zinciri Çözümle" butonuna tıklayın...</pre>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Performans Uyarısı — <code>Object.setPrototypeOf()</code> ve <code>__proto__</code> Ataması:</strong></p>
+                <p>
+                    Mevcut bir nesnenin prototipini çalışma zamanında değiştirmek, V8 ve SpiderMonkey gibi motorların gizli sınıf
+                    (hidden class) ve inline cache optimizasyonlarını bozar. Nesneyi baştan <code>Object.create(proto)</code> veya
+                    <code>class</code> ile doğru prototiple oluşturun.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="es6-classes">
+            <h2>2. ES6 <code>class</code> Sözdizimi, <code>constructor</code> ve Kalıtım (<code>extends</code> &amp; <code>super</code>)</h2>
+            <p>
+                ES6 (ECMAScript 2015) ile gelen <code>class</code> sözdizimi, JavaScript'in prototip modeli üzerine kurulmuş
+                temiz bir katmandır (syntactic sugar). Ancak önemli farklar içerir: sınıf gövdesi otomatik olarak
+                <strong>katı modda (strict mode)</strong> çalışır, sınıf bildirimleri <strong>TDZ (Temporal Dead Zone)</strong>
+                içindedir, <code>new</code> olmadan çağrılamaz ve sınıf metodları varsayılan olarak <code>enumerable: false</code> olur.
+            </p>
+            <p>
+                Kalıtım için <code>extends</code> kullanılır. Alt sınıfın (derived class) <code>constructor</code> metodunda
+                <code>this</code>'e erişmeden önce mutlaka <code>super(...)</code> çağrılmalıdır; çünkü <code>this</code>
+                nesnesini üst sınıf oluşturur. Metodlar içinde <code>super.metod()</code> ile üst sınıfın metodu çağrılabilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>ES5 Yapıcı Fonksiyon (<code>function Foo()</code>)</th><th>ES6 Sınıf (<code>class Foo</code>)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Yukarı Taşıma (Hoisting)</td><td>Bildirim tamamen yukarı taşınır.</td><td>TDZ içindedir; tanımdan önce <code>ReferenceError</code> fırlatır.</td></tr>
+                    <tr><td><code>new</code> Olmadan Çağırma</td><td>Hata vermez (<code>this</code> global veya <code>undefined</code> olur).</td><td>Her zaman <code>TypeError</code> fırlatır.</td></tr>
+                    <tr><td>Metod Numaralandırma</td><td>Prototipe eklenen metodlar <code>for...in</code> içinde görünür.</td><td>Metodlar <code>enumerable: false</code> olarak tanımlanır.</td></tr>
+                    <tr><td>Yerleşik Sınıftan Kalıtım</td><td><code>Array</code>, <code>Error</code> gibi türlerden türetmek zordur.</td><td><code>class CustomError extends Error</code> doğal olarak çalışır.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>class Arac {
+    constructor(marka, hiz = 0) {
+        this.marka = marka;
+        this.hiz = hiz;
+    }
+    hizlan(artis) {
+        this.hiz += artis;
+        return `${this.marka} hızı: ${this.hiz} km/s`;
+    }
+}
+
+class ElektrikliArac extends Arac {
+    constructor(marka, bataryaKwh) {
+        super(marka, 0); // this kullanımından önce zorunlu!
+        this.bataryaKwh = bataryaKwh;
+    }
+    hizlan(artis) {
+        return `${super.hizlan(artis)} (Sessiz sürüş, ${this.bataryaKwh} kWh)`;
+    }
+}
+
+const arac = new ElektrikliArac("Togg T10X", 88.5);
+console.log(arac.hizlan(60));
+console.log(typeof ElektrikliArac); // "function"</code></pre>
+
+            <div class="note-box">
+                <p><strong>Arka Planda Hâlâ Prototip Var:</strong></p>
+                <p>
+                    <code>typeof ElektrikliArac</code> ifadesi <code>"function"</code> döndürür. <code>extends</code> ifadesi
+                    hem <code>ElektrikliArac.prototype</code> nesnesini <code>Arac.prototype</code>'a (örnek metodları),
+                    hem de <code>ElektrikliArac</code> kurucusunu <code>Arac</code>'a (<code>static</code> metod kalıtımı) bağlar.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="private-static-accessors">
+            <h2>3. Özel Alanlar (<code>#private</code>), <code>static</code> Üyeler ve Getter / Setter</h2>
+            <p>
+                ES2022 ile standartlaşan <strong>özel alanlar ve metodlar (<code>#field</code>, <code>#method()</code>)</strong>,
+                gerçek kapsülleme (encapsulation) sağlar. Geleneksel <code>_bakiye</code> alt çizgi alışkanlığının aksine,
+                <code>#</code> ile başlayan üyelere sınıf dışından erişmek doğrudan <code>SyntaxError</code> üretir ve
+                <code>Object.keys()</code> ya da <code>JSON.stringify()</code> çıktısında görünmez.
+            </p>
+            <ul>
+                <li><strong><code>static</code> Alanlar ve Metodlar:</strong> Sınıf örneklerine değil, doğrudan sınıfın kendisine aittir (ör. <code>Array.from</code> veya fabrika metodları).</li>
+                <li><strong><code>static { ... }</code> Başlatma Blokları (ES2022):</strong> Sınıf tanımlandığı anda bir kez çalışır; karmaşık statik kurulum veya özel statik alanlara erişim için kullanılır.</li>
+                <li><strong>Getter (<code>get</code>) ve Setter (<code>set</code>):</strong> Özellik okuma/yazma sözdizimiyle hesaplanan değerler döndürmeyi ve atama sırasında doğrulama (validation) yapmayı sağlar.</li>
+                <li><strong>Ergonomik Marka Kontrolü (<code>#alan in nesne</code>):</strong> Bir nesnenin ilgili sınıfın gerçek örneği olup olmadığını hata fırlatmadan kontrol eder.</li>
+            </ul>
+
+            <pre><code>class BankaHesabi {
+    static #toplamHesap = 0;
+    static paraBirimi;
+    static { this.paraBirimi = "TRY"; } // Sınıf yüklendiğinde bir kez çalışır
+
+    #bakiye = 0;
+    #sahip;
+
+    constructor(sahip, baslangicBakiye = 0) {
+        this.sahip = sahip; // setter'ı tetikler
+        if (baslangicBakiye &lt; 0) throw new RangeError("Başlangıç bakiyesi negatif olamaz.");
+        this.#bakiye = baslangicBakiye;
+        BankaHesabi.#toplamHesap++;
+    }
+
+    get bakiye() { return `${this.#bakiye.toFixed(2)} ${BankaHesabi.paraBirimi}`; }
+    get sahip() { return this.#sahip; }
+    set sahip(yeniAd) {
+        const temiz = String(yeniAd).trim();
+        if (temiz.length &lt; 2) throw new Error("Hesap sahibi adı en az 2 karakter olmalıdır.");
+        this.#sahip = temiz;
+    }
+
+    yatir(tutar) {
+        if (tutar &lt;= 0) throw new RangeError("Yatırılacak tutar pozitif olmalıdır.");
+        this.#bakiye += tutar;
+    }
+
+    static gecerliHesapMi(nesne) { return #bakiye in nesne; }
+    static get toplamHesapSayisi() { return BankaHesabi.#toplamHesap; }
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>#private</code> Alanlı Banka Hesabı &amp; Getter/Setter Simülatörü</h3>
+                <p>Gerçek bir ES2022 <code>BankaHesabi</code> örneği üzerinde para yatırma, çekme, setter doğrulaması ve <code>#bakiye in nesne</code> kontrolünü test edin.</p>
+                <div class="demo-controls">
+                    <label for="bank-amount"><strong>Tutar:</strong></label>
+                    <input type="number" id="bank-amount" class="demo-input" value="250" style="width: 100px;">
+                    <button type="button" id="bank-deposit-btn" class="demo-btn secondary">Para Yatır</button>
+                    <button type="button" id="bank-withdraw-btn" class="demo-btn">Para Çek</button>
+                    <button type="button" id="bank-keys-btn" class="demo-btn neutral">Object.keys() &amp; JSON</button>
+                    <button type="button" id="bank-brand-btn" class="demo-btn neutral">Brand Check (#bakiye in)</button>
+                </div>
+                <div class="demo-controls">
+                    <label for="bank-owner"><strong>Hesap Sahibi (Setter):</strong></label>
+                    <input type="text" id="bank-owner" class="demo-input" value="Ayşe Yılmaz" style="width: 160px;">
+                    <button type="button" id="bank-rename-btn" class="demo-btn">Sahibi Güncelle</button>
+                </div>
+                <pre id="bank-output" class="demo-output" aria-live="polite">Hesap hazır. Bir işlem seçin...</pre>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği ve TypeScript Farkı:</strong></p>
+                <p>
+                    <code>#private</code> alanlar ve <code>static {}</code> blokları Chrome 94+, Firefox 93+, Safari 16.4+ ve
+                    Node.js 16.11+ sürümlerinde yerel olarak desteklenir. TypeScript'in <code>private</code> anahtar sözcüğü
+                    yalnızca derleme zamanında (compile-time) kontrol sağlar; çalışma zamanında gerçek gizlilik için JavaScript'in
+                    <code>#</code> sözdizimi gerekir.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="instanceof">
+            <h2>4. <code>instanceof</code> Operatörü ve Tür Doğrulama</h2>
+            <p>
+                <code>nesne instanceof Kurucu</code> ifadesi, <code>Kurucu.prototype</code> nesnesinin <code>nesne</code>'nin
+                prototip zincirinde herhangi bir yerde bulunup bulunmadığını kontrol eder. ES6 ile birlikte sınıf üzerinde
+                <code>static [Symbol.hasInstance](instance)</code> metodu tanımlayarak bu davranışı özelleştirebilirsiniz.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Yöntem</th><th>En İyi Kullanım Alanı</th><th>Dikkat Edilmesi Gereken Nokta</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>typeof x</code></td><td>İlkel türler (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>function</code>)</td><td><code>typeof null === "object"</code> ve tüm nesneler <code>"object"</code> döner.</td></tr>
+                    <tr><td><code>x instanceof C</code></td><td>Özel sınıflar, <code>Error</code> alt türleri, <code>Date</code>, <code>Map</code></td><td>Farklı <code>iframe</code> / realm sınırlarında başarısız olabilir.</td></tr>
+                    <tr><td><code>Array.isArray(x)</code></td><td>Dizi kontrolü</td><td>Realm'ler arası güvenlidir; <code>x instanceof Array</code> yerine bunu kullanın.</td></tr>
+                    <tr><td><code>#alan in x</code></td><td>Sınıf içi kesin örnek (brand) kontrolü</td><td>Prototip manipülasyonuna karşı bağışıktır; yalnızca sınıf gövdesi içinde yazılır.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>class PozitifCiftSayi {
+    static [Symbol.hasInstance](deger) {
+        return typeof deger === "number" &amp;&amp; deger &gt; 0 &amp;&amp; deger % 2 === 0;
+    }
+}
+
+console.log(8 instanceof PozitifCiftSayi);   // true
+console.log(7 instanceof PozitifCiftSayi);   // false
+console.log(-4 instanceof PozitifCiftSayi);  // false</code></pre>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="composition-vs-inheritance">
+            <h2>5. Bileşim vs Kalıtım (Composition vs Inheritance)</h2>
+            <p>
+                Kalıtım (<strong>"is-a"</strong> ilişkisi — <em>ElektrikliArac bir Arac'tır</em>), net ve sığ hiyerarşilerde
+                oldukça kullanışlıdır. Ancak derin kalıtım ağaçları kırılgan hale gelir: üst sınıfta yapılan küçük değişiklik
+                beklenmedik alt sınıfları bozabilir (<strong>Fragile Base Class</strong>) veya tek bir metod için koca bir üst
+                sınıfı miras almak zorunda kalırsınız (<em>Gorilla-Banana problemi</em>).
+            </p>
+            <p>
+                <strong>Bileşim (Composition — "has-a" / "can-do" ilişkisi)</strong>, nesneleri küçük ve bağımsız yetenek
+                parçalarını bir araya getirerek oluşturur. JavaScript'te fabrika fonksiyonları (factory functions) ile bileşim
+                son derece doğal ve esnektir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Kriter</th><th>Kalıtım (<code>extends</code>)</th><th>Bileşim (Composition)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>İlişki Türü</td><td>"Bir türüdür" (is-a)</td><td>"Sahiptir / Yapabilir" (has-a / can-do)</td></tr>
+                    <tr><td>Bağımlılık (Coupling)</td><td>Sıkı bağlı; üst sınıf değişikliği tüm alt sınıfları etkiler.</td><td>Gevşek bağlı; her yetenek bağımsız test edilir ve değiştirilir.</td></tr>
+                    <tr><td>Esneklik</td><td>JavaScript tekli kalıtımı destekler (tek üst sınıf).</td><td>İstenen sayıda yetenek serbestçe birleştirilebilir.</td></tr>
+                    <tr><td>Bellek / Performans</td><td>Metodlar tek prototipte paylaşılır (çok sayıda örnekte avantajlı).</td><td>Fabrika başına yeni kapanışlar oluşturabilir; prototip delegasyonuyla optimize edilebilir.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const yuruyebilir = (durum) =&gt; ({ yuru: () =&gt; `${durum.ad} yürüyor.` });
+const ucabilir = (durum) =&gt; ({ uc: () =&gt; `${durum.ad} ${durum.irtifa}m irtifada uçuyor.` });
+const sarjOlabilir = (durum) =&gt; ({
+    sarjEt: () =&gt; { durum.pil = 100; return `${durum.ad} şarj edildi (%${durum.pil}).`; }
+});
+
+// Bileşim ile Drone üretimi (kalıtım zinciri yok!)
+function droneOlustur(ad) {
+    const durum = { ad, irtifa: 120, pil: 40 };
+    return { ...ucabilir(durum), ...sarjOlabilir(durum), bilgi: () =&gt; `${durum.ad} | Pil: %${durum.pil}` };
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Bileşim (Composition) ile Dinamik Robot Oluşturucu</h3>
+                <p>Yetenekleri işaretleyip yeni bir robot oluşturun; kalıtım ağacı kurmadan farklı davranışların nasıl birleştiğini görün.</p>
+                <div class="demo-controls">
+                    <label for="comp-name"><strong>Robot Adı:</strong></label>
+                    <input type="text" id="comp-name" class="demo-input" value="Atlas-7" style="width: 130px;">
+                    <label class="demo-check"><input type="checkbox" id="cap-walk" checked> Yürüme</label>
+                    <label class="demo-check"><input type="checkbox" id="cap-fly" checked> Uçma</label>
+                    <label class="demo-check"><input type="checkbox" id="cap-log" checked> Loglama</label>
+                    <label class="demo-check"><input type="checkbox" id="cap-charge"> Şarj Etme</label>
+                    <button type="button" id="comp-build-btn" class="demo-btn secondary">Oluştur &amp; Çalıştır</button>
+                </div>
+                <pre id="comp-output" class="demo-output" aria-live="polite">Yetenekleri seçip "Oluştur &amp; Çalıştır" butonuna tıklayın...</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns), Performans ve Güvenlik</h2>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Riski — Prototip Kirliliği (Prototype Pollution):</strong></p>
+                <p>
+                    Kullanıcıdan gelen güvensiz JSON verisini (ör. <code>{"__proto__": {"admin": true}}</code>) derin birleştirme
+                    (deep merge) fonksiyonundan geçirmek, <code>Object.prototype</code> nesnesine yeni özellik enjekte ederek
+                    uygulamadaki <strong>tüm nesneleri</strong> etkileyebilir. Anahtar kopyalarken <code>__proto__</code>,
+                    <code>constructor</code> ve <code>prototype</code> anahtarlarını engelleyin veya sözlükler için
+                    <code>Object.create(null)</code> / <code>Map</code> kullanın.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Yerleşik Prototipleri Değiştirmeyin (Monkey Patching):</strong></p>
+                <p>
+                    <code>Array.prototype.son = function() { ... }</code> gibi yerleşik prototiplere özel metod eklemek,
+                    üçüncü parti kütüphanelerle ve gelecekteki ECMAScript standartlarıyla isim çakışmasına yol açar. Bunun
+                    yerine saf yardımcı fonksiyonlar (<code>sonEleman(dizi)</code>) yazın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Sınıf Metodunu Callback Olarak Geçerken <code>this</code> Kaybı:</strong> <code>btn.addEventListener("click", nesne.tikla)</code> yazdığınızda <code>this</code> sınıf örneğini değil butonu gösterir. Çözüm: <code>() =&gt; nesne.tikla()</code> sarmalayıcısı veya <code>.bind(nesne)</code> kullanın.</li>
+                <li><strong><code>super()</code> Öncesi <code>this</code> Kullanımı:</strong> <code>extends</code> kullanan bir alt sınıfın <code>constructor</code> bloğunda <code>super()</code> çağrılmadan <code>this</code>'e erişmek <code>ReferenceError</code> fırlatır.</li>
+                <li><strong><code>#private</code> Alanları <code>JSON.stringify()</code> İçinde Beklemek:</strong> Özel alanlar serileştirilmez; JSON çıktısı gerekiyorsa sınıfa özel bir <code>toJSON()</code> metodu ekleyin.</li>
+                <li><strong>3+ Seviyeli Derin Kalıtım Ağaçları Kurmak:</strong> Kalıtım 1–2 seviyeyi aşmaya başladığında davranışları bileşime (composition) ayırın.</li>
+                <li><strong><code>Object.hasOwn()</code> Yerine <code>in</code> ile Kendi Özelliğini Kontrol Etmek:</strong> <code>"toString" in obj</code> prototip zincirine baktığı için <code>true</code> döner; yalnızca kendi özellikleri için <code>Object.hasOwn(obj, anahtar)</code> (ES2022) kullanın.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="iterators-generators-regex.html">&larr; Modül 10: İteratörler, Generator'lar &amp; RegExp</a>
+            <a href="index.html">Dizin</a>
+            <a href="error-handling-and-debugging.html">Modül 12: Hata Yönetimi &amp; Hata Ayıklama &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* === CANLI DEMO 1: Prototip Zinciri Gezgini === */
+        (function () {
+            const selectEl = document.getElementById("proto-select");
+            const btnEl = document.getElementById("proto-inspect-btn");
+            const outEl = document.getElementById("proto-output");
+
+            const aracProto = { tur: "Kara Aracı", calistir() { return "Çalıştı"; } };
+            class Arac {
+                constructor(ad) { this.ad = ad; }
+                sur() { return `${this.ad} sürülüyor`; }
+            }
+            class ElektrikliArac extends Arac {
+                constructor(ad, kwh) { super(ad); this.kwh = kwh; }
+                sarjEt() { return `${this.ad} şarj ediliyor`; }
+            }
+
+            function ornekUret(secim) {
+                if (secim === "custom") {
+                    const o = Object.create(aracProto);
+                    o.ad = "Yol Bisikleti";
+                    return { etiket: "Object.create(aracProto)", nesne: o };
+                }
+                if (secim === "array") return { etiket: "[10, 20, 30]", nesne: [10, 20, 30] };
+                if (secim === "date") return { etiket: "new Date()", nesne: new Date() };
+                if (secim === "nullProto") {
+                    const dict = Object.create(null);
+                    dict.anahtar = "değer";
+                    return { etiket: "Object.create(null)", nesne: dict };
+                }
+                return { etiket: 'new ElektrikliArac("Togg", 88)', nesne: new ElektrikliArac("Togg", 88) };
+            }
+
+            function zinciriIncele() {
+                const { etiket, nesne } = ornekUret(selectEl.value);
+                const satirlar = [
+                    `Hedef: ${etiket}`,
+                    `Kendi özellikleri: [${Object.getOwnPropertyNames(nesne).join(", ") || "yok"}]`,
+                    `Object.hasOwn(nesne, "toString"): ${Object.hasOwn(nesne, "toString")}`,
+                    `"toString" in nesne: ${"toString" in nesne}`,
+                    "\n--- Prototip Zinciri ---"
+                ];
+
+                let guncel = nesne;
+                let seviye = 0;
+                while (guncel !== null) {
+                    const ad = seviye === 0
+                        ? etiket
+                        : (guncel.constructor && guncel.constructor.name ? `${guncel.constructor.name}.prototype` : "Özel Prototip Nesnesi");
+                    const tum = Object.getOwnPropertyNames(guncel);
+                    satirlar.push(`  [${seviye}] ${ad}  ->  üyeler: ${tum.slice(0, 6).join(", ")}${tum.length > 6 ? ", ..." : ""}`);
+                    guncel = Object.getPrototypeOf(guncel);
+                    seviye++;
+                }
+                satirlar.push(`  [${seviye}] null (Zincir sonu)`);
+                outEl.textContent = satirlar.join("\n");
+            }
+
+            btnEl.addEventListener("click", zinciriIncele);
+            zinciriIncele();
+        })();
+
+        /* === CANLI DEMO 2: #private Alanlı Banka Hesabı === */
+        (function () {
+            class DemoHesap {
+                static #hesapSayisi = 0;
+                static paraBirimi;
+                static { this.paraBirimi = "TRY"; }
+
+                #bakiye = 0;
+                #sahip = "";
+
+                constructor(sahip, baslangic) {
+                    this.sahip = sahip;
+                    this.#bakiye = baslangic;
+                    DemoHesap.#hesapSayisi++;
+                }
+
+                get bakiye() { return `${this.#bakiye.toFixed(2)} ${DemoHesap.paraBirimi}`; }
+                get sahip() { return this.#sahip; }
+                set sahip(yeniAd) {
+                    const temiz = String(yeniAd).trim();
+                    if (temiz.length < 2) throw new Error("Hesap sahibi adı en az 2 karakter olmalıdır.");
+                    this.#sahip = temiz;
+                }
+
+                yatir(tutar) {
+                    if (!Number.isFinite(tutar) || tutar <= 0) throw new RangeError("Yatırılacak tutar 0'dan büyük olmalıdır.");
+                    this.#bakiye += tutar;
+                }
+
+                cek(tutar) {
+                    if (!Number.isFinite(tutar) || tutar <= 0) throw new RangeError("Çekilecek tutar 0'dan büyük olmalıdır.");
+                    if (tutar > this.#bakiye) throw new RangeError(`Yetersiz bakiye! Mevcut: ${this.bakiye}`);
+                    this.#bakiye -= tutar;
+                }
+
+                static gecerliMi(obj) { return obj !== null && typeof obj === "object" && #bakiye in obj; }
+                static get toplamHesap() { return DemoHesap.#hesapSayisi; }
+            }
+
+            const hesap = new DemoHesap("Ayşe Yılmaz", 1000);
+            const amountEl = document.getElementById("bank-amount");
+            const ownerEl = document.getElementById("bank-owner");
+            const outEl = document.getElementById("bank-output");
+
+            function yaz(mesaj) {
+                outEl.textContent = `${mesaj}\n\n[Durum] Sahip: ${hesap.sahip} | Bakiye: ${hesap.bakiye} | Toplam Hesap (static): ${DemoHesap.toplamHesap}`;
+            }
+
+            document.getElementById("bank-deposit-btn").addEventListener("click", () => {
+                try {
+                    const tutar = Number(amountEl.value);
+                    hesap.yatir(tutar);
+                    yaz(`+ ${tutar.toFixed(2)} TRY yatırıldı.`);
+                } catch (err) { yaz(`HATA (${err.name}): ${err.message}`); }
+            });
+
+            document.getElementById("bank-withdraw-btn").addEventListener("click", () => {
+                try {
+                    const tutar = Number(amountEl.value);
+                    hesap.cek(tutar);
+                    yaz(`- ${tutar.toFixed(2)} TRY çekildi.`);
+                } catch (err) { yaz(`HATA (${err.name}): ${err.message}`); }
+            });
+
+            document.getElementById("bank-rename-btn").addEventListener("click", () => {
+                try {
+                    hesap.sahip = ownerEl.value;
+                    yaz(`Setter çalıştı -> Hesap sahibi "${hesap.sahip}" olarak güncellendi.`);
+                } catch (err) { yaz(`Setter Doğrulama Hatası: ${err.message}`); }
+            });
+
+            document.getElementById("bank-keys-btn").addEventListener("click", () => {
+                yaz(`Object.keys(hesap): ${JSON.stringify(Object.keys(hesap))}\nJSON.stringify(hesap): ${JSON.stringify(hesap)}\nNot: #bakiye ve #sahip özel alanları dışarıya sızmaz!`);
+            });
+
+            document.getElementById("bank-brand-btn").addEventListener("click", () => {
+                const sahte = { bakiye: 99999, sahip: "Taklit" };
+                yaz(`DemoHesap.gecerliMi(hesap) [#bakiye in hesap]: ${DemoHesap.gecerliMi(hesap)}\nDemoHesap.gecerliMi(sahte) [#bakiye in sahte]: ${DemoHesap.gecerliMi(sahte)}`);
+            });
+
+            yaz("Başlangıç hesabı oluşturuldu.");
+        })();
+
+        /* === CANLI DEMO 3: Bileşim (Composition) ile Robot Oluşturucu === */
+        (function () {
+            const yuruyebilir = (s) => ({ yuru: () => `[Yürüme] ${s.ad} saatte ${s.hiz} km hızla ilerliyor.` });
+            const ucabilir = (s) => ({ uc: () => `[Uçma] ${s.ad} 150m yüksekliğe çıktı.` });
+            const loglayabilir = (s) => ({ logla: (msg) => `[Log] ${new Date().toLocaleTimeString("tr-TR")} | ${s.ad}: ${msg}` });
+            const sarjOlabilir = (s) => ({
+                sarjEt: () => { s.pil = 100; return `[Şarj] ${s.ad} bataryası %${s.pil} seviyesine dolduruldu.`; }
+            });
+
+            const nameEl = document.getElementById("comp-name");
+            const walkEl = document.getElementById("cap-walk");
+            const flyEl = document.getElementById("cap-fly");
+            const logEl = document.getElementById("cap-log");
+            const chargeEl = document.getElementById("cap-charge");
+            const outEl = document.getElementById("comp-output");
+
+            function olusturVeCalistir() {
+                const ad = nameEl.value.trim() || "İsimsiz-Bot";
+                const durum = { ad, hiz: 12, pil: 35 };
+                const robot = Object.assign(
+                    { ad: durum.ad },
+                    walkEl.checked ? yuruyebilir(durum) : null,
+                    flyEl.checked ? ucabilir(durum) : null,
+                    logEl.checked ? loglayabilir(durum) : null,
+                    chargeEl.checked ? sarjOlabilir(durum) : null
+                );
+
+                const metodlar = Object.keys(robot).filter((k) => typeof robot[k] === "function");
+                const satirlar = [
+                    `Oluşturulan nesne: ${robot.ad}`,
+                    `Birleştirilen yetenekler (${metodlar.length}): [${metodlar.join(", ") || "hiçbiri"}]`,
+                    ""
+                ];
+
+                if (robot.yuru) satirlar.push(robot.yuru());
+                if (robot.uc) satirlar.push(robot.uc());
+                if (robot.sarjEt) satirlar.push(robot.sarjEt());
+                if (robot.logla) satirlar.push(robot.logla("Görev kontrolü tamamlandı."));
+                if (metodlar.length === 0) satirlar.push("En az bir yetenek seçerek bileşimi test edin.");
+
+                outEl.textContent = satirlar.join("\n");
+            }
+
+            document.getElementById("comp-build-btn").addEventListener("click", olusturVeCalistir);
+            olusturVeCalistir();
+        })();
+    </script>
+</body>
+
+</html>

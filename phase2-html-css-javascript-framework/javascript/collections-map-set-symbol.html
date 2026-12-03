@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map, Set, WeakMap, WeakSet &amp; Symbol Rehberi — JavaScript Modül 09</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+        .demo-controls label { font-size: 0.85rem; font-weight: 600; color: #475569; }
+        .demo-controls input[type="text"] {
+            flex: 1 1 180px; padding: 7px 10px; border: 1px solid #cbd5e1;
+            border-radius: 5px; font-size: 0.9rem; color: #1e293b; background: #ffffff;
+        }
+        .demo-btn {
+            background-color: #2980b9; color: #ffffff; border: none; border-radius: 5px;
+            padding: 8px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn:focus-visible { outline: 2px solid #0ea5e9; outline-offset: 2px; }
+        .demo-btn-alt { background-color: #16a085; }
+        .demo-btn-alt:hover { background-color: #117a65; }
+        .demo-btn-muted { background-color: #475569; }
+        .demo-btn-muted:hover { background-color: #334155; }
+        .demo-output {
+            background-color: #0f172a; color: #a7f3d0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem; line-height: 1.55; padding: 14px; border-radius: 6px;
+            min-height: 74px; white-space: pre-wrap; overflow-x: auto; margin: 0;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 09 / 24
+        </div>
+        <hgroup>
+            <h1>Map, Set, WeakMap, WeakSet &amp; Symbol</h1>
+            <p>Anahtarlı Koleksiyonlar (Keyed Collections), Modern ES2025 Küme Metodları, Bellek Dostu Zayıf Referanslar ve Well-Known Symbols</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="map-vs-object">
+            <h2>1. <code>Map</code> ve <code>Object</code> Karşılaştırması</h2>
+            <p>
+                JavaScript'te düz nesneler (<code>Object</code>) yapılandırılmış veri kaydı (record) için idealdir; ancak
+                dinamik anahtar-değer sözlükleri (dictionary / hash map) için ES6 ile gelen <strong><code>Map</code></strong>
+                çok daha güvenli ve esnektir. <code>Map</code>, nesneler ve fonksiyonlar dâhil her veri türünü anahtar
+                olarak kabul eder ve ekleme sırasını (insertion order) kesin biçimde korur.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th><code>Map</code></th><th><code>Object</code> (<code>{}</code>)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Anahtar Türleri</strong></td><td>Herhangi bir değer (nesne, fonksiyon, ilkel tür)</td><td>Yalnızca <code>string</code> ve <code>symbol</code> (sayılar metne çevrilir)</td></tr>
+                    <tr><td><strong>Anahtar Eşitliği</strong></td><td><code>SameValueZero</code> (<code>NaN === NaN</code> kabul edilir)</td><td>Metin dönüşümü (<code>1</code> ve <code>"1"</code> aynı anahtardır)</td></tr>
+                    <tr><td><strong>Eleman Sayısı</strong></td><td>Doğrudan <code>map.size</code> — <code>O(1)</code></td><td><code>Object.keys(obj).length</code> — <code>O(n)</code></td></tr>
+                    <tr><td><strong>Sıralama</strong></td><td>Tam ekleme sırası (insertion order)</td><td>Tamsayı indeksler önce, ardından string ve symbol sırası</td></tr>
+                    <tr><td><strong>Prototip Çakışması</strong></td><td>Yok (temiz başlangıç)</td><td><code>toString</code>, <code>constructor</code>, <code>__proto__</code> riski</td></tr>
+                    <tr><td><strong>Sık Ekleme / Silme</strong></td><td>Sık güncelleme ve <code>delete</code> için optimize</td><td>Sık <code>delete</code>, motorun hidden class optimizasyonunu bozar</td></tr>
+                    <tr><td><strong>İterasyon</strong></td><td>Doğrudan iterable (<code>for...of</code>, <code>[...map]</code>)</td><td><code>Object.entries()</code> / <code>Object.keys()</code> gerekir</td></tr>
+                    <tr><td><strong>JSON Desteği</strong></td><td>Doğrudan yok (<code>Object.fromEntries(map)</code> gerekir)</td><td>Doğrudan <code>JSON.stringify()</code> / <code>JSON.parse()</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const roller = new Map();
+const admin = { id: 1, ad: "Ayşe" };
+
+roller.set(admin, "super-admin");
+roller.set(1, "sayısal-anahtar");
+roller.set("1", "metin-anahtar");
+
+console.log(roller.size);       // 3
+console.log(roller.get(admin)); // "super-admin"
+for (const [k, v] of roller) {
+    console.log(k, "=&gt;", v);
+}</code></pre>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Uyarısı — Prototip Kirliliği (Prototype Pollution):</strong></p>
+                <p>
+                    Kullanıcıdan gelen güvenilmez anahtarları düz bir <code>{}</code> nesnesinde saklarken
+                    <code>"__proto__"</code>, <code>"constructor"</code> veya <code>"toString"</code> gibi girdiler
+                    beklenmedik hatalara ve güvenlik açıklarına yol açabilir. Dinamik sözlükler için
+                    <strong><code>new Map()</code></strong> (veya <code>Object.create(null)</code>) tercih edin.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>Map</code> vs <code>Object</code> Anahtar Davranışı</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d1-add-types">Farklı Tür Anahtarları Ekle</button>
+                    <button type="button" class="demo-btn demo-btn-alt" id="d1-test-proto">Prototip Testi ("toString")</button>
+                    <button type="button" class="demo-btn demo-btn-muted" id="d1-reset">Sıfırla</button>
+                </div>
+                <pre class="demo-output" id="d1-output" aria-live="polite">Başlamak için bir butona tıklayın...</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="set-ve-kume-metodlari">
+            <h2>2. <code>Set</code> ve Modern Küme Metodları (ES2025 Set Methods)</h2>
+            <p>
+                <strong><code>Set</code></strong>, her değerin yalnızca bir kez bulunabildiği sıralı benzersiz koleksiyondur
+                (unique collection). Eşitliği <code>SameValueZero</code> ile kontrol eder: <code>NaN</code> kendisiyle eşit
+                sayılır, <code>+0</code> ile <code>-0</code> aynıdır. Dizi içinde <code>includes()</code> araması
+                <code>O(n)</code> iken, <code>set.has()</code> ortalama <code>O(1)</code> sürede çalışır.
+            </p>
+            <p>
+                Modern ES2025 küme metodları, iki küme arasında matematiksel işlemleri tek satırda ve orijinal kümeleri
+                değiştirmeden (immutable) gerçekleştirir:
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Metod</th><th>Matematiksel Karşılık</th><th>Dönüş Değeri</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>a.union(b)</code></td><td>Birleşim (A &cup; B)</td><td>Her iki kümedeki tüm benzersiz elemanlar (yeni <code>Set</code>)</td></tr>
+                    <tr><td><code>a.intersection(b)</code></td><td>Kesişim (A &cap; B)</td><td>Yalnızca her iki kümede ortak olan elemanlar</td></tr>
+                    <tr><td><code>a.difference(b)</code></td><td>Fark (A \ B)</td><td><code>a</code> içinde olup <code>b</code> içinde olmayan elemanlar</td></tr>
+                    <tr><td><code>a.symmetricDifference(b)</code></td><td>Simetrik Fark (A &Delta; B)</td><td>İkisinden yalnızca birinde bulunan (ortak olmayan) elemanlar</td></tr>
+                    <tr><td><code>a.isSubsetOf(b)</code></td><td>Alt Küme (A &sube; B)</td><td><code>a</code>'nın tüm elemanları <code>b</code>'de varsa <code>true</code></td></tr>
+                    <tr><td><code>a.isSupersetOf(b)</code></td><td>Üst Küme (A &supe; B)</td><td><code>b</code>'nin tüm elemanları <code>a</code>'da varsa <code>true</code></td></tr>
+                    <tr><td><code>a.isDisjointFrom(b)</code></td><td>Ayrık Küme (A &cap; B = &empty;)</td><td>Hiç ortak eleman yoksa <code>true</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const frontend = new Set(["HTML", "CSS", "JavaScript", "TypeScript"]);
+const backend  = new Set(["JavaScript", "TypeScript", "Node.js", "PostgreSQL"]);
+
+const tumBeceriler  = frontend.union(backend);                // 6 benzersiz öğe
+const ortaklar      = frontend.intersection(backend);         // Set {"JavaScript", "TypeScript"}
+const sadeceFront   = frontend.difference(backend);           // Set {"HTML", "CSS"}
+const ozgunBeceriler = frontend.symmetricDifference(backend); // Set {"HTML", "CSS", "Node.js", "PostgreSQL"}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (ES2025 Set Metodları — Baseline 2024):</strong></p>
+                <p>
+                    <code>union</code>, <code>intersection</code>, <code>difference</code>, <code>symmetricDifference</code>,
+                    <code>isSubsetOf</code>, <code>isSupersetOf</code> ve <code>isDisjointFrom</code> metodları
+                    Chrome/Edge 122+, Firefox 127+, Safari 17+ ve Node.js 22+ sürümlerinde yerel olarak desteklenir.
+                    Aşağıdaki canlı demo, eski tarayıcılarda otomatik güvenli fallback kullanır.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Etkileşimli <code>Set</code> Küme İşlemleri</h3>
+                <div class="demo-controls">
+                    <label for="d2-set-a">Küme A:</label>
+                    <input type="text" id="d2-set-a" value="HTML, CSS, JS, TS, CSS">
+                    <label for="d2-set-b">Küme B:</label>
+                    <input type="text" id="d2-set-b" value="JS, TS, Node, SQL">
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" data-set-op="union">union (A &cup; B)</button>
+                    <button type="button" class="demo-btn" data-set-op="intersection">intersection (A &cap; B)</button>
+                    <button type="button" class="demo-btn" data-set-op="difference">difference (A \ B)</button>
+                    <button type="button" class="demo-btn" data-set-op="symmetricDifference">symmetricDifference (A &Delta; B)</button>
+                    <button type="button" class="demo-btn demo-btn-alt" data-set-op="relations">Alt / Ayrık Küme Kontrolü</button>
+                </div>
+                <pre class="demo-output" id="d2-output" aria-live="polite">Bir küme işlemi seçin (virgülle ayrılmış değerleri düzenleyebilirsiniz)...</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="weakmap-weakset">
+            <h2>3. <code>WeakMap</code> ve <code>WeakSet</code> ile Bellek Dostu Önbellekleme</h2>
+            <p>
+                Standart <code>Map</code> ve <code>Set</code> içindeki nesnelere <strong>güçlü referans (strong reference)</strong>
+                tutulur; koleksiyondan elle silinmedikçe <strong>Çöp Toplayıcı (Garbage Collector — GC)</strong> belleği
+                serbest bırakamaz ve bellek sızıntısı (memory leak) oluşur. <strong><code>WeakMap</code></strong> ve
+                <strong><code>WeakSet</code></strong> ise <strong>zayıf referans (weak reference)</strong> kullanır: nesneye
+                dışarıdan başka referans kalmadığında, ilgili önbellek veya meta veri GC tarafından otomatik temizlenir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th><code>Map</code> / <code>Set</code></th><th><code>WeakMap</code> / <code>WeakSet</code></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Anahtar / Eleman Türü</strong></td><td>Tüm JavaScript değerleri</td><td>Yalnızca nesneler ve kayıt dışı <code>Symbol</code> (ES2023+)</td></tr>
+                    <tr><td><strong>Çöp Toplama (GC)</strong></td><td>Referansı canlı tutar (elle <code>delete</code> gerekir)</td><td>Nesne erişilemez olunca otomatik temizlenir</td></tr>
+                    <tr><td><strong>İterasyon &amp; <code>.size</code></strong></td><td>Var (<code>for...of</code>, <code>.keys()</code>, <code>.size</code>)</td><td>Yok (GC zamanlaması deterministik değildir)</td></tr>
+                    <tr><td><strong>Tipik Kullanım</strong></td><td>Genel sözlükler, benzersiz listeler</td><td>DOM düğüm meta verisi, nesne bazlı memoization, özel durum</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const onbellek = new WeakMap();
+
+function agirAnaliz(belge) {
+    if (onbellek.has(belge)) return { sonuc: onbellek.get(belge), kaynak: "HIT" };
+    const sonuc = belge.metin.trim().split(/\s+/).length;
+    onbellek.set(belge, sonuc);
+    return { sonuc, kaynak: "MISS" };
+}
+
+const islenenler = new WeakSet();
+function tekSeferlikIsle(nesne) {
+    if (islenenler.has(nesne)) return "Zaten işlendi";
+    islenenler.add(nesne);
+    return "İlk kez işlendi";
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Neden <code>WeakMap</code> İçinde <code>.size</code> veya <code>for...of</code> Yoktur?</strong></p>
+                <p>
+                    Çöp toplayıcının ne zaman çalışacağı motorun iç optimizasyonlarına bağlıdır ve öngörülemez.
+                    <code>weakMap.size</code> olsaydı kodun farklı anlarda rastgele sonuçlar üretmesine yol açardı.
+                    Bu yüzden yalnızca <code>get</code>, <code>set</code>, <code>has</code> ve <code>delete</code> sunulur.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>WeakMap</code> Önbellekleme (Memoization) &amp; <code>WeakSet</code></h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d3-run-active">Aktif Nesneyi Analiz Et</button>
+                    <button type="button" class="demo-btn demo-btn-alt" id="d3-replace-obj">Yeni Nesne Oluştur (Eskisini Bırak)</button>
+                    <button type="button" class="demo-btn demo-btn-muted" id="d3-weakset-check">WeakSet Tekil İşlem Testi</button>
+                </div>
+                <pre class="demo-output" id="d3-output" aria-live="polite">Aktif belge nesnesini analiz ederek MISS &rarr; HIT geçişini gözlemleyin...</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="symbol-temelleri">
+            <h2>4. <code>Symbol</code> ile Çakışmayan Anahtarlar ve Global Kayıt Defteri</h2>
+            <p>
+                <strong><code>Symbol</code></strong>, her çağrıldığında benzersiz (unique) bir kimlik üreten ilkel (primitive)
+                veri türüdür. Aynı açıklamayı (description) verseniz bile iki yerel sembol asla eşit olmaz:
+                <code>Symbol("id") !== Symbol("id")</code>. Bu sayede farklı modüller veya kütüphaneler aynı nesneye
+                özellik adı çakışması (property collision) olmadan meta veri ekleyebilir. Sembol anahtarlar
+                <code>for...in</code>, <code>Object.keys()</code> ve <code>JSON.stringify()</code> tarafından yok sayılır.
+            </p>
+
+            <pre><code>// 1. Yerel (benzersiz) semboller
+const gizliId = Symbol("kullaniciId");
+const baskaId = Symbol("kullaniciId");
+console.log(gizliId === baskaId);               // false
+
+const uye = { ad: "Deniz", [gizliId]: "USR-9042" };
+console.log(Object.keys(uye));                  // ["ad"]
+console.log(JSON.stringify(uye));               // '{"ad":"Deniz"}'
+console.log(Object.getOwnPropertySymbols(uye)); // [Symbol(kullaniciId)]
+
+// 2. Global Sembol Kayıt Defteri (farklı iframe / realm'ler arasında paylaşım)
+const g1 = Symbol.for("uygulama.tema");
+const g2 = Symbol.for("uygulama.tema");
+console.log(g1 === g2, Symbol.keyFor(g1));      // true "uygulama.tema"</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Dikkat — Semboller Gerçek Gizlilik (Hard Privacy) Değildir:</strong></p>
+                <p>
+                    Sembol anahtarlar kazara çakışmayı ve JSON çıktısına sızmayı önler; ancak
+                    <code>Object.getOwnPropertySymbols(obj)</code> veya <code>Reflect.ownKeys(obj)</code> ile okunabilir.
+                    Sınıflarda kesin gizlilik için özel alanlar (<code>#gizliAlan</code>) veya <code>WeakMap</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="well-known-symbols">
+            <h2>5. Well-Known Symbols (İyi Bilinen Semboller)</h2>
+            <p>
+                JavaScript motorunun yerleşik davranışlarını (döngü, tür dönüşümü, <code>instanceof</code> vb.)
+                özelleştirmek için önceden tanımlanmış statik sembollere <strong>Well-Known Symbols</strong> denir.
+                Bu semboller, nesnelerin dil protokollerine (meta-programming) doğrudan katılmasını sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Well-Known Symbol</th><th>Özelleştirdiği Dil Davranışı</th><th>Tetikleyen İfade</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Symbol.iterator</code></td><td>Nesnenin varsayılan yineleyicisini (iterator) tanımlar</td><td><code>for...of</code>, <code>[...obj]</code>, destructuring</td></tr>
+                    <tr><td><code>Symbol.asyncIterator</code></td><td>Asenkron yineleyici tanımlar</td><td><code>for await...of</code></td></tr>
+                    <tr><td><code>Symbol.toPrimitive</code></td><td>Nesnenin <code>"number"</code>, <code>"string"</code> veya <code>"default"</code> dönüşümü</td><td><code>+obj</code>, <code>`${obj}`</code>, <code>obj + 10</code></td></tr>
+                    <tr><td><code>Symbol.toStringTag</code></td><td><code>Object.prototype.toString.call(obj)</code> etiketini belirler</td><td><code>"[object OzelSinif]"</code></td></tr>
+                    <tr><td><code>Symbol.hasInstance</code></td><td><code>instanceof</code> operatörünün mantığını özelleştirir</td><td><code>deger instanceof OzelTip</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>class FiyatAraligi {
+    constructor(min, max, paraBirimi = "TRY") {
+        this.min = min; this.max = max; this.paraBirimi = paraBirimi;
+    }
+    get [Symbol.toStringTag]() { return "FiyatAraligi"; }
+    [Symbol.toPrimitive](hint) {
+        return hint === "number" ? (this.min + this.max) / 2 : `${this.min}-${this.max} ${this.paraBirimi}`;
+    }
+    *[Symbol.iterator]() {
+        yield this.min; yield (this.min + this.max) / 2; yield this.max;
+    }
+}
+
+const aralik = new FiyatAraligi(100, 300);
+console.log(+aralik, `${aralik}`, [...aralik]); // 200 "100-300 TRY" [100, 200, 300]</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: <code>Symbol</code> İzolasyonu &amp; Well-Known Symbols Deneyi</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d4-symbol-keys">Symbol vs Object.keys()</button>
+                    <button type="button" class="demo-btn" id="d4-global-reg">Symbol.for() Kayıt Defteri</button>
+                    <button type="button" class="demo-btn demo-btn-alt" id="d4-well-known">Well-Known Symbols Çalıştır</button>
+                </div>
+                <pre class="demo-output" id="d4-output" aria-live="polite">Sembol özelliklerini ve dil protokollerini test etmek için bir buton seçin...</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <h3>1. <code>Map</code> Üzerinde Köşeli Parantez (<code>map[key] = val</code>) Kullanmak</h3>
+            <p>
+                <code>map["ad"] = "Ali"</code> yazmak hata fırlatmaz ama veriyi <code>Map</code> koleksiyonuna değil düz
+                nesne özelliği olarak ekler: <code>map.size</code> artmaz ve <code>map.get("ad")</code>
+                <code>undefined</code> döner. Daima <code>.set()</code> ve <code>.get()</code> kullanın.
+            </p>
+
+            <h3>2. Nesne Anahtarını Yeni Bir Referansla Aramak</h3>
+            <pre><code>const m = new Map();
+m.set({ id: 1 }, "Veri");
+console.log(m.get({ id: 1 })); // undefined (farklı bellek referansı!)
+
+const anahtar = { id: 1 };
+m.set(anahtar, "Veri");
+console.log(m.get(anahtar));   // "Veri" (aynı referans)</code></pre>
+
+            <h3>3. <code>WeakMap</code> Anahtarı Olarak İlkel Değer veya <code>Symbol.for()</code> Vermek</h3>
+            <p>
+                <code>weakMap.set("anahtar", 1)</code> veya <code>weakMap.set(Symbol.for("g"), 1)</code> çağrısı
+                <code>TypeError</code> fırlatır. Global kayıt defterindeki semboller çöp toplanamadığı için ES2023 yalnızca
+                nesnelere ve kayıt dışı (<code>Symbol()</code>) sembollere izin verir.
+            </p>
+
+            <h3>4. <code>new Symbol()</code> Şeklinde Kurucu Çağrısı Yapmak</h3>
+            <p>
+                <code>Symbol</code> bir kurucu (constructor) değildir; <code>new Symbol("x")</code> ifadesi
+                <code>TypeError: Symbol is not a constructor</code> hatası verir. Her zaman <code>Symbol("x")</code> yazın.
+            </p>
+
+            <div class="note-box">
+                <p><strong>Performans ve Erişilebilirlik Özeti:</strong></p>
+                <p>
+                    Büyük listelerde tekrarları temizlemek için <code>arr.filter((v, i) =&gt; arr.indexOf(v) === i)</code>
+                    (<code>O(n&sup2;)</code>) yerine <code>[...new Set(arr)]</code> (<code>O(n)</code>) kullanın. DOM öğelerine
+                    durum bağlarken <code>data-*</code> özniteliklerini şişirmek veya erişilebilirlik özniteliklerini
+                    (<code>aria-*</code>) kirletmek yerine öğe referansını bir <code>WeakMap</code> anahtarı olarak saklayın.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="objects-and-descriptors.html">&larr; Modül 08: Nesneler (Objects) &amp; Destructuring</a>
+        <a href="index.html">Dizin</a>
+        <a href="iterators-generators-regex.html">Modül 10: İteratörler, Generator'lar &amp; RegExp &rarr;</a>
+    </nav>
+
+    <script>
+        /* Demo 1: Map vs Object Anahtar Davranışı */
+        (() => {
+            const out = document.getElementById("d1-output");
+            document.getElementById("d1-add-types").addEventListener("click", () => {
+                const map = new Map(), obj = {};
+                const keyA = { name: "A" }, keyB = { name: "B" };
+
+                map.set(1, "Sayısal 1").set("1", "Metin '1'").set(keyA, "Nesne A").set(keyB, "Nesne B").set(NaN, "NaN anahtarı");
+                obj[1] = "Sayısal 1";
+                obj["1"] = "Metin '1' (1'in üzerine yazdı!)";
+                obj[keyA] = "Nesne A";
+                obj[keyB] = "Nesne B (A'nın üzerine yazdı!)";
+
+                out.textContent = [
+                    "=== Map (size: " + map.size + ") ===",
+                    "  map.get(1)     => " + map.get(1),
+                    "  map.get('1')   => " + map.get("1"),
+                    "  map.get(keyA)  => " + map.get(keyA),
+                    "  map.get(keyB)  => " + map.get(keyB),
+                    "  map.get(NaN)   => " + map.get(NaN),
+                    "",
+                    "=== Object (keys: " + Object.keys(obj).length + ") ===",
+                    "  obj[1]         => " + obj[1],
+                    "  obj[keyA]      => " + obj[keyA],
+                    "  Gerçek anahtar => " + JSON.stringify(Object.keys(obj))
+                ].join("\n");
+            });
+
+            document.getElementById("d1-test-proto").addEventListener("click", () => {
+                const map = new Map(), obj = {}, key = "toString";
+                out.textContent = [
+                    'Aranan anahtar: "' + key + '" (hiç eklenmedi)',
+                    "  map.has('toString') => " + map.has(key) + " (Temiz sözlük)",
+                    "  'toString' in obj   => " + (key in obj) + "  (Object.prototype üzerinden sızdı!)",
+                    "  typeof obj[key]     => " + typeof obj[key]
+                ].join("\n");
+            });
+
+            document.getElementById("d1-reset").addEventListener("click", () => {
+                out.textContent = "Sıfırlandı. Başlamak için bir butona tıklayın...";
+            });
+        })();
+
+        /* Demo 2: Modern Set Küme İşlemleri */
+        (() => {
+            const inputA = document.getElementById("d2-set-a");
+            const inputB = document.getElementById("d2-set-b");
+            const out = document.getElementById("d2-output");
+            const parseSet = (raw) => new Set(raw.split(",").map((s) => s.trim()).filter(Boolean));
+
+            function runOp(op, a, b) {
+                const native = typeof a[op] === "function";
+                if (native) return { res: a[op](b), native };
+                if (op === "union") return { res: new Set([...a, ...b]), native };
+                if (op === "intersection") return { res: new Set([...a].filter((x) => b.has(x))), native };
+                if (op === "difference") return { res: new Set([...a].filter((x) => !b.has(x))), native };
+                return { res: new Set([...[...a].filter((x) => !b.has(x)), ...[...b].filter((x) => !a.has(x))]), native };
+            }
+
+            document.querySelectorAll("[data-set-op]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const op = btn.getAttribute("data-set-op");
+                    const setA = parseSet(inputA.value), setB = parseSet(inputB.value);
+
+                    if (op === "relations") {
+                        const sub = typeof setA.isSubsetOf === "function" ? setA.isSubsetOf(setB) : [...setA].every((x) => setB.has(x));
+                        const sup = typeof setA.isSupersetOf === "function" ? setA.isSupersetOf(setB) : [...setB].every((x) => setA.has(x));
+                        const disj = typeof setA.isDisjointFrom === "function" ? setA.isDisjointFrom(setB) : [...setA].every((x) => !setB.has(x));
+                        out.textContent = [
+                            "Set A (" + setA.size + "): " + JSON.stringify([...setA]),
+                            "Set B (" + setB.size + "): " + JSON.stringify([...setB]),
+                            "A.isSubsetOf(B)     => " + sub,
+                            "A.isSupersetOf(B)   => " + sup,
+                            "A.isDisjointFrom(B) => " + disj
+                        ].join("\n");
+                        return;
+                    }
+
+                    const { res, native } = runOp(op, setA, setB);
+                    out.textContent = [
+                        "Set A (" + setA.size + " benzersiz): " + JSON.stringify([...setA]),
+                        "Set B (" + setB.size + " benzersiz): " + JSON.stringify([...setB]),
+                        "İşlem : A." + op + "(B) [" + (native ? "Yerel ES2025" : "Fallback") + "]",
+                        "Sonuç : Set(" + res.size + ") " + JSON.stringify([...res])
+                    ].join("\n");
+                });
+            });
+        })();
+
+        /* Demo 3: WeakMap Önbellekleme & WeakSet Takibi */
+        (() => {
+            const out = document.getElementById("d3-output");
+            const cache = new WeakMap(), processed = new WeakSet();
+            let seq = 1, hits = 0, misses = 0;
+            let activeDoc = { id: seq, text: "JavaScript WeakMap bellek dostu önbellekleme sağlar" };
+
+            document.getElementById("d3-run-active").addEventListener("click", () => {
+                let data, src;
+                if (cache.has(activeDoc)) {
+                    hits += 1; data = cache.get(activeDoc); src = "WeakMap Önbelleği (CACHE HIT)";
+                } else {
+                    misses += 1;
+                    data = { words: activeDoc.text.trim().split(/\s+/).length, chars: activeDoc.text.length };
+                    cache.set(activeDoc, data); src = "Yeni Hesaplama (CACHE MISS)";
+                }
+                out.textContent = [
+                    "Aktif Nesne : Belge #" + activeDoc.id,
+                    "Kaynak      : " + src,
+                    "Sonuç       : " + data.words + " kelime, " + data.chars + " karakter",
+                    "Sayaç       : " + hits + " HIT / " + misses + " MISS"
+                ].join("\n");
+            });
+
+            document.getElementById("d3-replace-obj").addEventListener("click", () => {
+                const oldId = activeDoc.id;
+                seq += 1;
+                activeDoc = { id: seq, text: "Yeni belge #" + seq + " oluşturuldu ve eski referans serbest bırakıldı" };
+                out.textContent = [
+                    "Belge #" + oldId + " referansı bırakıldı -> GC hem nesneyi hem WeakMap girdisini temizleyebilir.",
+                    "Yeni Aktif Nesne     : Belge #" + activeDoc.id,
+                    "cache.has(activeDoc) => " + cache.has(activeDoc) + " (henüz hesaplanmadı)"
+                ].join("\n");
+            });
+
+            document.getElementById("d3-weakset-check").addEventListener("click", () => {
+                const seen = processed.has(activeDoc);
+                if (!seen) processed.add(activeDoc);
+                out.textContent = "WeakSet (Belge #" + activeDoc.id + "): " +
+                    (seen ? "ZATEN İŞLENDİ (tekrarlı işlem engellendi)." : "İLK KEZ İŞLENDİ ve WeakSet'e eklendi.");
+            });
+        })();
+
+        /* Demo 4: Symbol & Well-Known Symbols */
+        (() => {
+            const out = document.getElementById("d4-output");
+
+            document.getElementById("d4-symbol-keys").addEventListener("click", () => {
+                const s1 = Symbol("gizliAnahtar"), s2 = Symbol("gizliAnahtar");
+                const rec = { ad: "Elif", rol: "Geliştirici", [s1]: "token-123" };
+                out.textContent = [
+                    "Symbol('gizliAnahtar') === Symbol('gizliAnahtar') => " + (s1 === s2),
+                    "Object.keys(rec)                  => " + JSON.stringify(Object.keys(rec)),
+                    "JSON.stringify(rec)               => " + JSON.stringify(rec),
+                    "Object.getOwnPropertySymbols(rec) => [" + Object.getOwnPropertySymbols(rec).map(String).join(", ") + "]",
+                    "rec[s1]                           => " + rec[s1]
+                ].join("\n");
+            });
+
+            document.getElementById("d4-global-reg").addEventListener("click", () => {
+                const g1 = Symbol.for("app.session.id"), g2 = Symbol.for("app.session.id");
+                const local = Symbol("app.session.id");
+                out.textContent = [
+                    "Symbol.for('app.session.id') === Symbol.for('app.session.id') => " + (g1 === g2),
+                    "Symbol.for('app.session.id') === Symbol('app.session.id')     => " + (g1 === local),
+                    "Symbol.keyFor(g1)    => " + JSON.stringify(Symbol.keyFor(g1)),
+                    "Symbol.keyFor(local) => " + String(Symbol.keyFor(local))
+                ].join("\n");
+            });
+
+            document.getElementById("d4-well-known").addEventListener("click", () => {
+                class FiyatAraligi {
+                    constructor(min, max, birim) { this.min = min; this.max = max; this.birim = birim; }
+                    get [Symbol.toStringTag]() { return "FiyatAraligi"; }
+                    [Symbol.toPrimitive](hint) {
+                        return hint === "number" ? (this.min + this.max) / 2 : this.min + "-" + this.max + " " + this.birim;
+                    }
+                    *[Symbol.iterator]() { yield this.min; yield (this.min + this.max) / 2; yield this.max; }
+                }
+                const aralik = new FiyatAraligi(100, 300, "TRY");
+                out.textContent = [
+                    "Object.prototype.toString.call(aralik) => " + Object.prototype.toString.call(aralik),
+                    "Sayısal bağlam (+aralik)               => " + (+aralik),
+                    "Metin bağlamı (`${aralik}`)            => " + `${aralik}`,
+                    "Spread iterasyonu ([...aralik])        => " + JSON.stringify([...aralik])
+                ].join("\n");
+            });
+        })();
+    </script>
+</body>
+
+</html>

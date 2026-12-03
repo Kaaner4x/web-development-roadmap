@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closures ve this Bağlama Kuralları — JavaScript Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-controls label { font-size: 0.9rem; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+        .demo-controls input, .demo-controls select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; background: #ffffff; color: #1e293b; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn--green { background-color: #16a085; }
+        .demo-btn--green:hover { background-color: #117a65; }
+        .demo-btn--muted { background-color: #475569; }
+        .demo-btn--muted:hover { background-color: #334155; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px; min-height: 54px; white-space: pre-wrap; overflow-x: auto; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 05 / 24
+        </div>
+        <hgroup>
+            <h1>Closures &amp; <code>this</code> Bağlama Kuralları</h1>
+            <p>Lexical Environment, Closure Mekanizması ve Encapsulation, Döngü Tuzağı, <code>this</code> Bağlama Hiyerarşisi (<code>call</code>/<code>apply</code>/<code>bind</code>, <code>new</code>, Arrow Function), IIFE ve Currying</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="lexical-environment">
+            <h2>1. Lexical Environment ve Scope Zinciri</h2>
+            <p>
+                JavaScript <strong>sözcüksel kapsam (lexical scoping)</strong> kullanan bir dildir. Bu, bir fonksiyonun hangi değişkenlere erişebileceğinin
+                fonksiyonun <em>nerede çağrıldığına</em> değil, kaynak kodda <em>nerede tanımlandığına</em> göre belirlendiği anlamına gelir.
+            </p>
+            <p>
+                Her kod bloğu, fonksiyon çağrısı ve global betik çalıştırıldığında JavaScript motoru bellekte bir
+                <strong>Lexical Environment</strong> (Sözcüksel Ortam) nesnesi oluşturur. Bu yapının iki temel bileşeni vardır:
+            </p>
+            <ul>
+                <li><strong>Environment Record:</strong> O kapsam içindeki tüm yerel değişkenleri, parametreleri ve fonksiyon bildirimlerini tutan kayıt tablosudur.</li>
+                <li><strong>Outer Lexical Environment Reference:</strong> Bir üst (dış) sözcüksel ortama işaret eden referanstır. Global ortamda bu değer <code>null</code> olur.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ortam Türü</th>
+                        <th>Ne Zaman Oluşur?</th>
+                        <th>Kapsadığı Bildirimler</th>
+                        <th>Bellekten Ne Zaman Silinir?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Global Environment</td>
+                        <td>Betik yüklendiğinde bir kez</td>
+                        <td>En üst düzey değişkenler ve fonksiyonlar</td>
+                        <td>Sekme veya süreç kapanana kadar kalır</td>
+                    </tr>
+                    <tr>
+                        <td>Function Environment</td>
+                        <td>Fonksiyon her çağrıldığında</td>
+                        <td>Parametreler, <code>var</code>/<code>let</code>/<code>const</code>, <code>arguments</code></td>
+                        <td>Çağrı bitince; ancak bir closure referans tutuyorsa yaşar</td>
+                    </tr>
+                    <tr>
+                        <td>Block Environment</td>
+                        <td><code>{ ... }</code> bloğuna girildiğinde</td>
+                        <td>Yalnızca <code>let</code>, <code>const</code> ve <code>class</code></td>
+                        <td>Blok bitince; içindeki bir fonksiyon dışarı taşındıysa yaşar</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>const seviye = "Global";
+
+function disFonksiyon() {
+    const seviye = "Dış Fonksiyon";
+
+    function icFonksiyon() {
+        // Önce kendi Environment Record'una, bulamazsa Outer referansına bakar
+        console.log(seviye);
+    }
+
+    return icFonksiyon;
+}
+
+const calistir = disFonksiyon();
+calistir(); // "Dış Fonksiyon" — çağrıldığı yer değil, tanımlandığı yer belirler!</code></pre>
+
+            <div class="note-box">
+                <p><strong>Motor Optimizasyonu ve Çöp Toplama (Garbage Collection):</strong></p>
+                <p>
+                    Modern JavaScript motorları (V8, SpiderMonkey, JavaScriptCore), bir fonksiyonun dış ortamındaki tüm değişkenleri değil,
+                    yalnızca iç fonksiyon tarafından <em>gerçekten başvurulan</em> değişkenleri bellekte tutacak şekilde kapsam analizi yapar.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="closure-nedir">
+            <h2>2. Closure Nedir ve Nasıl Çalışır?</h2>
+            <p>
+                <strong>Closure (Kapanış)</strong>, bir fonksiyonun kendi tanımlandığı <strong>Lexical Environment</strong>'ı hatırlaması ve
+                dış fonksiyon çalışmasını bitirmiş olsa bile o ortamdaki değişkenlere erişmeye devam edebilmesidir. JavaScript'te her fonksiyon,
+                oluşturulduğu anda gizli bir <code>[[Environment]]</code> iç bağlantısı taşır.
+            </p>
+
+            <h3>Özel Durum (Encapsulation) ve Sayaç Deseni</h3>
+            <p>
+                Closure'ların en güçlü kullanım alanlarından biri, dışarıdan doğrudan değiştirilemeyen <strong>özel durum (private state)</strong>
+                üretmektir. Dış dünyaya yalnızca kontrollü bir arayüz (metotlar) açılır; ham veri dışarı sızdırılmaz.
+            </p>
+
+            <pre><code>function hesapOlustur(baslangicBakiye) {
+    let bakiye = baslangicBakiye; // Dışarıdan erişilemez (private)
+
+    return {
+        yatir(tutar) {
+            if (tutar &gt; 0) bakiye += tutar;
+            return bakiye;
+        },
+        cek(tutar) {
+            if (tutar &gt; 0 &amp;&amp; tutar &lt;= bakiye) bakiye -= tutar;
+            return bakiye;
+        },
+        bakiyeGoster() {
+            return bakiye;
+        }
+    };
+}
+
+const hesap = hesapOlustur(1000);
+hesap.yatir(250);        // 1250
+hesap.bakiye;            // undefined (doğrudan erişim engelli)</code></pre>
+
+            <h3>Döngüde <code>var</code> vs <code>let</code> Tuzağı</h3>
+            <p>
+                Asenkron geri çağırmalar (<code>setTimeout</code>, olay dinleyicileri) bir <code>for</code> döngüsü içinde oluşturulduğunda,
+                <code>var</code> fonksiyon kapsamlı olduğu için tüm iterasyonlar <em>aynı tek değişkeni</em> paylaşır.
+                <code>let</code> ise her iterasyon için ayrı bir blok ortamı oluşturur.
+            </p>
+
+            <pre><code>// YANLIŞ: var tüm iterasyonlarda tek bir 'i' paylaşır
+for (var i = 0; i &lt; 3; i++) {
+    setTimeout(() =&gt; console.log("var:", i), 10);
+}
+// Çıktı: var: 3, var: 3, var: 3
+
+// DOĞRU: let her turda yeni bir Lexical Environment açar
+for (let j = 0; j &lt; 3; j++) {
+    setTimeout(() =&gt; console.log("let:", j), 10);
+}
+// Çıktı: let: 0, let: 1, let: 2</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Bağımsız Closure Sayaçları ve <code>var</code> / <code>let</code> Döngüsü</h3>
+                <p>Aynı fabrika fonksiyonundan üretilen iki sayacın birbirinden bağımsız özel durumunu ve döngü tuzağını canlı test edin:</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="cl-inc-a">Sayaç A (+1)</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="cl-inc-b">Sayaç B (+1)</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="cl-reset">Sayaçları Sıfırla</button>
+                    <button type="button" class="demo-btn" id="cl-loop-var">for (var) Çalıştır</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="cl-loop-let">for (let) Çalıştır</button>
+                </div>
+                <div class="demo-output" id="cl-output">Bir düğmeye tıklayarak closure davranışını gözlemleyin.</div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Bellek Sızıntısı (Memory Leak) Uyarısı:</strong></p>
+                <p>
+                    Bir closure uzun ömürlü bir yere (örneğin <code>window</code> olay dinleyicisi veya global önbellek) bağlandığında,
+                    yakaladığı büyük diziler veya DOM düğümleri çöp toplayıcı tarafından temizlenemez. İşiniz bittiğinde dinleyicileri
+                    <code>removeEventListener</code> ile kaldırın veya büyük referansları <code>null</code> yapın.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="this-baglama">
+            <h2>3. <code>this</code> Bağlama Kuralları (Binding Rules)</h2>
+            <p>
+                Lexical scope'un aksine, klasik fonksiyonlarda <code>this</code> değeri fonksiyonun tanımlandığı yere göre değil,
+                <strong>çağrıldığı noktaya (call-site)</strong> göre belirlenir. JavaScript'te <code>this</code> değerini belirleyen
+                5 temel kural vardır ve bunlar kesin bir öncelik sırasına sahiptir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Öncelik</th>
+                        <th>Bağlama Kuralı</th>
+                        <th>Çağrı Biçimi</th>
+                        <th><code>this</code> Değeri</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1 (En Yüksek)</td>
+                        <td><strong><code>new</code> Binding</strong></td>
+                        <td><code>new Kullanici("Ali")</code></td>
+                        <td>Yeni oluşturulan nesne örneği</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Explicit Binding</strong></td>
+                        <td><code>fn.call(obj)</code>, <code>apply</code>, <code>bind</code></td>
+                        <td>İlk argüman olarak verilen <code>obj</code></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>Implicit Binding</strong></td>
+                        <td><code>obj.selamla()</code></td>
+                        <td>Noktanın (<code>.</code>) solundaki nesne (<code>obj</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>4 (En Düşük)</td>
+                        <td><strong>Default Binding</strong></td>
+                        <td><code>selamla()</code></td>
+                        <td><code>strict mode</code>: <code>undefined</code>; aksi halde <code>globalThis</code></td>
+                    </tr>
+                    <tr>
+                        <td>Özel</td>
+                        <td><strong>Lexical <code>this</code> (Arrow)</strong></td>
+                        <td><code>const f = () =&gt; this</code></td>
+                        <td>Kendi <code>this</code>'i yoktur; tanımlandığı dış kapsamın <code>this</code>'ini alır</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>"use strict";
+
+function tanit(selam) {
+    return `${selam}, ben ${this ? this.ad : "undefined"}`;
+}
+
+const kisi = { ad: "Deniz", tanit };
+
+// 1. Default Binding (strict mode)
+tanit("Merhaba");                   // "Merhaba, ben undefined"
+
+// 2. Implicit Binding
+kisi.tanit("Selam");                // "Selam, ben Deniz"
+
+// 3. Implicit Loss (Bağlam Kaybı!)
+const kopukFn = kisi.tanit;
+kopukFn("Hey");                     // "Hey, ben undefined"
+
+// 4. Explicit Binding
+tanit.call({ ad: "Mert" }, "Hoş geldin"); // "Hoş geldin, ben Mert"
+
+// 5. new Binding
+function Gelistirici(ad) {
+    this.ad = ad;
+}
+const dev = new Gelistirici("Ece"); // dev.ad === "Ece"</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>this</code> Bağlama Laboratuvarı</h3>
+                <p>Aynı fonksiyonu 5 farklı kuralla çalıştırarak çalışma zamanındaki gerçek <code>this</code> değerini karşılaştırın:</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="this-default">1. Default (strict)</button>
+                    <button type="button" class="demo-btn" id="this-implicit">2. Implicit (obj.fn)</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="this-explicit">3. call / apply / bind</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="this-new">4. new Binding</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="this-arrow">5. Arrow Lexical this</button>
+                </div>
+                <div class="demo-output" id="this-output">Bir bağlama kuralı seçin...</div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="call-apply-bind-arrow">
+            <h2>4. <code>call</code>, <code>apply</code>, <code>bind</code> ve Arrow Function</h2>
+            <p>
+                JavaScript'te tüm fonksiyonlar <code>Function.prototype</code> üzerinden <code>call</code>, <code>apply</code> ve
+                <code>bind</code> metotlarını miras alır. Bu üç metot, bir fonksiyonun <code>this</code> bağlamını açıkça (explicit)
+                kontrol etmemizi sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metot</th>
+                        <th>Hemen Çalışır mı?</th>
+                        <th>Argüman Biçimi</th>
+                        <th>Dönüş Değeri</th>
+                        <th>Tipik Kullanım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>fn.call(ctx, a, b)</code></td>
+                        <td>Evet</td>
+                        <td>Virgülle ayrılmış tekil argümanlar</td>
+                        <td>Fonksiyonun dönüş değeri</td>
+                        <td>Metot ödünç alma (method borrowing)</td>
+                    </tr>
+                    <tr>
+                        <td><code>fn.apply(ctx, [a, b])</code></td>
+                        <td>Evet</td>
+                        <td>Tek bir dizi (veya array-like)</td>
+                        <td>Fonksiyonun dönüş değeri</td>
+                        <td>Dinamik argüman dizisi ile çağrı</td>
+                    </tr>
+                    <tr>
+                        <td><code>fn.bind(ctx, a)</code></td>
+                        <td>Hayır</td>
+                        <td>Virgülle ayrılmış (kısmi uygulama destekler)</td>
+                        <td><code>this</code>'i kalıcı bağlanmış <strong>yeni fonksiyon</strong></td>
+                        <td>Olay dinleyicileri, callback'ler, partial application</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Arrow Function'da Lexical <code>this</code></h3>
+            <p>
+                Ok fonksiyonları (<code>=&gt;</code>) kendi <code>this</code>, <code>arguments</code> veya <code>prototype</code> bağlamını
+                oluşturmaz. Bunun yerine, tıpkı normal bir değişken gibi dış sözcüksel ortamdaki <code>this</code> değerini yakalarlar.
+                Bu nedenle <code>call</code>, <code>apply</code> veya <code>bind</code> ile bir ok fonksiyonunun <code>this</code> değeri
+                <strong>değiştirilemez</strong> ve <code>new</code> ile çağrılamazlar.
+            </p>
+
+            <pre><code>const zamanlayici = {
+    saniye: 0,
+    baslat() {
+        // Ok fonksiyonu, baslat() metodunun this değerini (zamanlayici) miras alır
+        setInterval(() =&gt; {
+            this.saniye++;
+        }, 1000);
+    }
+};</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği ve <code>globalThis</code>:</strong></p>
+                <p>
+                    <code>Function.prototype.bind</code> ES5'ten beri tüm tarayıcılarda, Arrow Functions ES6 (2015) ile tüm modern tarayıcılarda
+                    desteklenir. Global nesneye hem tarayıcıda (<code>window</code>) hem Node.js'te (<code>global</code>) güvenli biçimde erişmek için
+                    ES2020 standardı olan <code>globalThis</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="iife-ve-currying">
+            <h2>5. IIFE ve Currying</h2>
+
+            <h3>IIFE (Immediately Invoked Function Expression)</h3>
+            <p>
+                Tanımlandığı anda hemen çalıştırılan fonksiyon ifadelerine <strong>IIFE</strong> denir. ES Modules (<code>import</code>/<code>export</code>)
+                ve <code>let</code>/<code>const</code> öncesinde global kapsamı kirletmemek için temel modül desenini oluştururdu.
+                Günümüzde hâlâ klasik betiklerde (module olmayan ortamlarda) üst düzey <code>async/await</code> başlatmak veya tek seferlik
+                kurulum mantığını izole etmek için kullanılır.
+            </p>
+
+            <pre><code>// Klasik IIFE (izole kapsam)
+const yapilandirma = (() =&gt; {
+    const gizliAnahtar = "v2.4";
+    return { surum: gizliAnahtar };
+})();
+
+// Asenkron IIFE (module dışı betiklerde top-level await yerine)
+(async () =&gt; {
+    // await veriGetir();
+})();</code></pre>
+
+            <h3>Currying ve Kısmi Uygulama (Partial Application)</h3>
+            <p>
+                <strong>Currying</strong>, birden fazla parametre alan bir fonksiyonu <code>f(a, b, c)</code>, her seferinde tek parametre
+                alan iç içe fonksiyon zincirine <code>f(a)(b)(c)</code> dönüştürme tekniğidir. Her ara fonksiyon, bir önceki parametreyi
+                <strong>closure</strong> sayesinde bellekte saklar. Bu sayede yeniden kullanılabilir, özelleştirilmiş fonksiyon fabrikaları üretilir.
+            </p>
+
+            <pre><code>// Curried fonksiyon: KDV -&gt; İndirim -&gt; Tutar
+const fiyatHesapla = (kdvOrani) =&gt; (indirimOrani) =&gt; (tabanFiyat) =&gt; {
+    const indirimli = tabanFiyat * (1 - indirimOrani / 100);
+    return indirimli * (1 + kdvOrani / 100);
+};
+
+// Kısmi uygulama ile uzmanlaşmış fonksiyonlar türetme
+const kdv20 = fiyatHesapla(20);
+const kdv20VeYuzde15Indirim = kdv20(15);
+
+kdv20VeYuzde15Indirim(1000); // 1020 TL</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Currying ile Canlı Fiyat &amp; İndirim Fabrikası</h3>
+                <p>Her parametre ayrı bir closure katmanında yakalanır. Değerleri değiştirip curried çağrı zincirini çalıştırın:</p>
+                <div class="demo-controls">
+                    <label>
+                        KDV:
+                        <select id="cur-kdv">
+                            <option value="10">%10</option>
+                            <option value="20" selected>%20</option>
+                        </select>
+                    </label>
+                    <label>
+                        İndirim:
+                        <select id="cur-indirim">
+                            <option value="0">%0</option>
+                            <option value="15" selected>%15</option>
+                            <option value="25">%25</option>
+                        </select>
+                    </label>
+                    <label>
+                        Taban Fiyat (TL):
+                        <input type="number" id="cur-fiyat" value="1000" min="0" step="50" style="width: 100px;">
+                    </label>
+                    <button type="button" class="demo-btn demo-btn--green" id="cur-run">Zinciri Hesapla</button>
+                </div>
+                <div class="demo-output" id="cur-output">Değerleri seçip "Zinciri Hesapla" düğmesine tıklayın.</div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <ul>
+                <li>
+                    <strong>Nesne metodunu Arrow Function ile yazmak:</strong>
+                    <code>const user = { ad: "Can", selam: () =&gt; this.ad }</code> yazdığınızda <code>this</code>, <code>user</code> nesnesini
+                    değil dış kapsamı (<code>window</code> veya <code>undefined</code>) gösterir. Nesne metotlarında kısayol sözdizimi
+                    <code>selam() { return this.ad; }</code> kullanın.
+                </li>
+                <li>
+                    <strong>Metodu referans olarak aktarırken <code>this</code> bağlamını kaybetmek:</strong>
+                    <code>btn.addEventListener("click", app.kaydet)</code> veya <code>setTimeout(app.kaydet, 500)</code> çağrısında
+                    <code>this</code> artık <code>app</code> değildir. Çözüm: <code>app.kaydet.bind(app)</code> veya
+                    <code>() =&gt; app.kaydet()</code> kullanın.
+                </li>
+                <li>
+                    <strong>DOM olay dinleyicisinde <code>this</code> beklerken Arrow Function kullanmak:</strong>
+                    Klasik <code>function()</code> dinleyicisinde <code>this</code> tıklanan öğeyi gösterir; ancak ok fonksiyonunda göstermez.
+                    Modern kodda her iki durumda da güvenilir olan <code>event.currentTarget</code> özelliğini tercih edin.
+                </li>
+                <li>
+                    <strong>Döngü içinde <code>var</code> ile asenkron closure kurmak:</strong>
+                    Her iterasyonda ayrı bağlama için daima <code>let</code> veya <code>const</code> (<code>for...of</code> içinde) kullanın.
+                </li>
+            </ul>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik ve Performans Uyarısı:</strong></p>
+                <p>
+                    Closure ile oluşturulan özel değişkenler (private state) yalnızca <em>kod mimarisi ve kapsülleme</em> sağlar;
+                    bir <strong>güvenlik duvarı değildir</strong>. Tarayıcı DevTools hata ayıklayıcısı (debugger) üzerinden bir fonksiyonun
+                    <code>[[Scopes]]</code> içeriği incelenebilir. API gizli anahtarlarını veya hassas kimlik bilgilerini asla istemci tarafı
+                    closure'ları içinde saklamayın; sunucu tarafında tutun.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="functions-and-scope.html">&larr; Modül 04: Fonksiyonlar, Scope &amp; Hoisting</a>
+        <a href="index.html">Dizin</a>
+        <a href="strings-numbers-math-date.html">Modül 06: String, Number, Math, Date &amp; Intl &rarr;</a>
+    </nav>
+
+    <script>
+        /* Demo 1: Closure Sayaçları + var/let Döngü Simülatörü */
+        (() => {
+            function createCounter(ad) {
+                let deger = 0;
+                return {
+                    artir() { deger += 1; return `${ad} → özel değer: ${deger}`; },
+                    oku() { return deger; }
+                };
+            }
+            let sayacA = createCounter("Sayaç A");
+            let sayacB = createCounter("Sayaç B");
+            const out = document.getElementById("cl-output");
+
+            document.getElementById("cl-inc-a").addEventListener("click", () => {
+                out.textContent = `${sayacA.artir()}\n(Sayaç B hâlâ ${sayacB.oku()} — bağımsız Lexical Environment!)`;
+            });
+            document.getElementById("cl-inc-b").addEventListener("click", () => {
+                out.textContent = `${sayacB.artir()}\n(Sayaç A hâlâ ${sayacA.oku()} — bağımsız Lexical Environment!)`;
+            });
+            document.getElementById("cl-reset").addEventListener("click", () => {
+                sayacA = createCounter("Sayaç A");
+                sayacB = createCounter("Sayaç B");
+                out.textContent = "Yeni closure örnekleri oluşturuldu: Sayaç A = 0, Sayaç B = 0.";
+            });
+            document.getElementById("cl-loop-var").addEventListener("click", () => {
+                const sonuclar = [];
+                for (var i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        sonuclar.push(`var i = ${i}`);
+                        if (sonuclar.length === 3) {
+                            out.textContent = `for (var i = 0; i < 3; i++) asenkron çıktısı:\n${sonuclar.join(" | ")}\n→ Tüm callback'ler aynı tek 'i' değişkenini paylaştı!`;
+                        }
+                    }, 10);
+                }
+            });
+            document.getElementById("cl-loop-let").addEventListener("click", () => {
+                const sonuclar = [];
+                for (let j = 0; j < 3; j++) {
+                    setTimeout(() => {
+                        sonuclar.push(`let j = ${j}`);
+                        if (sonuclar.length === 3) {
+                            out.textContent = `for (let j = 0; j < 3; j++) asenkron çıktısı:\n${sonuclar.join(" | ")}\n→ Her iterasyon kendi blok Lexical Environment'ını oluşturdu.`;
+                        }
+                    }, 10);
+                }
+            });
+        })();
+
+        /* Demo 2: this Bağlama Laboratuvarı */
+        (() => {
+            "use strict";
+            const out = document.getElementById("this-output");
+            function kimlikBildir(etiket, ek) {
+                const baglam = this === undefined ? "undefined" : `${this.ad} (${this.rol})`;
+                return `[${etiket}] this → ${baglam}${ek ? " | " + ek : ""}`;
+            }
+            const kullanici = { ad: "Ayşe", rol: "Frontend Geliştirici", bildir: kimlikBildir };
+
+            document.getElementById("this-default").addEventListener("click", () => {
+                const kopuk = kullanici.bildir;
+                out.textContent = `${kopuk("Default / Strict")}\n→ Bağımsız çağrıda strict mode olduğu için this = undefined.`;
+            });
+            document.getElementById("this-implicit").addEventListener("click", () => {
+                out.textContent = `${kullanici.bildir("Implicit")}\n→ Noktanın solundaki 'kullanici' nesnesi this olarak bağlandı.`;
+            });
+            document.getElementById("this-explicit").addEventListener("click", () => {
+                const misafir = { ad: "Kerem", rol: "Tasarımcı" };
+                const c = kimlikBildir.call(misafir, "call", "tekil arg");
+                const a = kimlikBildir.apply(misafir, ["apply", "dizi arg"]);
+                const b = kimlikBildir.bind(misafir, "bind")("kalıcı bağ");
+                out.textContent = `${c}\n${a}\n${b}`;
+            });
+            document.getElementById("this-new").addEventListener("click", () => {
+                function Uye(ad, rol) { this.ad = ad; this.rol = rol; }
+                const yeniUye = new Uye("Zeynep", "Mimari Lider");
+                out.textContent = `[new Binding] yeni nesne → ${JSON.stringify(yeniUye)}\n→ 'new' operatörü boş bir nesne oluşturup this'i ona bağladı.`;
+            });
+            document.getElementById("this-arrow").addEventListener("click", () => {
+                const ekip = {
+                    ad: "Çekirdek Ekip",
+                    rol: "Mühendislik",
+                    arrowOlustur() { return () => `${this.ad} (${this.rol})`; }
+                };
+                const deneme = ekip.arrowOlustur().call({ ad: "Başka Nesne", rol: "Yoksayılır" });
+                out.textContent = `[Arrow Lexical this] okFn.call({ ad: "Başka Nesne" }) → ${deneme}\n→ Arrow function'ın this değeri call/apply/bind ile değiştirilemez!`;
+            });
+        })();
+
+        /* Demo 3: Currying Fiyat & İndirim Hesaplayıcı */
+        (() => {
+            const fiyatHesapla = (kdvOrani) => (indirimOrani) => (tabanFiyat) => {
+                const indirimli = tabanFiyat * (1 - indirimOrani / 100);
+                const kdvTutari = indirimli * (kdvOrani / 100);
+                const toplam = indirimli + kdvTutari;
+                return { indirimli, kdvTutari, toplam };
+            };
+
+            const kdvEl = document.getElementById("cur-kdv");
+            const indirimEl = document.getElementById("cur-indirim");
+            const fiyatEl = document.getElementById("cur-fiyat");
+            const out = document.getElementById("cur-output");
+
+            document.getElementById("cur-run").addEventListener("click", () => {
+                const kdv = Number(kdvEl.value);
+                const indirim = Number(indirimEl.value);
+                const fiyat = Math.max(0, Number(fiyatEl.value) || 0);
+
+                const adim1 = fiyatHesapla(kdv);
+                const adim2 = adim1(indirim);
+                const sonuc = adim2(fiyat);
+
+                out.textContent = [
+                    `Çağrı Zinciri: fiyatHesapla(${kdv})(${indirim})(${fiyat})`,
+                    `1. Closure (kdvOrani = %${kdv}) → yeni fonksiyon döndü`,
+                    `2. Closure (indirimOrani = %${indirim}) → indirimli tutar: ${sonuc.indirimli.toFixed(2)} TL`,
+                    `3. Nihai Sonuç (+${sonuc.kdvTutari.toFixed(2)} TL KDV): ${sonuc.toplam.toFixed(2)} TL`
+                ].join("\n");
+            });
+        })();
+    </script>
+</body>
+
+</html>

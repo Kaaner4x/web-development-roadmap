@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metaprogramlama: Proxy &amp; Reflect Rehberi — JavaScript Modül 22</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        header p { margin-top: 6px; color: #475569; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; margin-top: 24px; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #117a65; }
+        .demo-btn.danger { background-color: #dc2626; }
+        .demo-btn.danger:hover { background-color: #b91c1c; }
+        .demo-btn.muted { background-color: #64748b; }
+        .demo-btn.muted:hover { background-color: #475569; }
+        .demo-input { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; color: #1e293b; background: #ffffff; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; padding: 14px; border-radius: 6px; min-height: 90px; max-height: 230px; overflow-y: auto; white-space: pre-wrap; line-height: 1.5; }
+        .demo-output .log-info { color: #38bdf8; }
+        .demo-output .log-ok { color: #a7f3d0; }
+        .demo-output .log-warn { color: #fbbf24; }
+        .demo-output .log-err { color: #f87171; }
+        .reactive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .reactive-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; }
+        .reactive-card strong { display: block; font-size: 0.82rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
+        .reactive-val { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+        .reactive-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: #dbeafe; color: #1d4ed8; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb"><a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 22 / 24</div>
+        <hgroup>
+            <h1>Metaprogramlama: Proxy &amp; Reflect</h1>
+            <p>Nesne davranışlarını çalışma zamanında yakalama, doğrulama, loglama ve modern reaktif (reactive) durum yönetimi temelleri.</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="metaprogramlama-nedir">
+            <h2>1. Metaprogramlama ve <code>Proxy</code> Mimarisi</h2>
+            <p>
+                <strong>Metaprogramlama (Metaprogramming)</strong>, kodun başka kodları veya dilin kendi temel işlemlerini (özellik okuma, yazma, silme, fonksiyon çağırma gibi) çalışma zamanında inceleyip değiştirebilmesidir. ES6 (ECMAScript 2015) ile gelen <code>Proxy</code> ve <code>Reflect</code> API'leri, JavaScript'te nesnelerin dahili operasyonlarını (<em>internal methods</em>) doğrudan yakalamamızı sağlar.
+            </p>
+            <p>
+                Bir <code>Proxy</code> üç temel bileşenden oluşur:
+            </p>
+            <ul>
+                <li><strong>Target (Hedef Nesne):</strong> Sarmalanan asıl nesne, dizi veya fonksiyon.</li>
+                <li><strong>Handler (İşleyici):</strong> Hangi işlemlerin yakalanacağını tanımlayan <strong>tuzakları (traps)</strong> barındıran nesne.</li>
+                <li><strong>Trap (Tuzak):</strong> <code>get</code>, <code>set</code>, <code>has</code> gibi belirli bir dil operasyonunu yakalayan metot.</li>
+            </ul>
+
+            <pre><code>const target = { name: 'Ada', role: 'Admin' };
+
+const handler = {
+    get(target, prop, receiver) {
+        console.log(`Okuma: ${String(prop)}`);
+        return Reflect.get(target, prop, receiver);
+    }
+};
+
+const userProxy = new Proxy(target, handler);
+userProxy.name; // Konsol: "Okuma: name" -&gt; "Ada"</code></pre>
+
+            <div class="note-box">
+                <strong>İptal Edilebilir Proxy (<code>Proxy.revocable</code>):</strong> Geçici erişim yetkisi vermek istediğinizde <code>const { proxy, revoke } = Proxy.revocable(target, handler)</code> kullanabilirsiniz. <code>revoke()</code> çağrıldıktan sonra proxy üzerindeki her işlem <code>TypeError</code> fırlatır ve bellek çöp toplayıcısının (GC) hedef nesneyi serbest bırakmasına yardımcı olur.
+            </div>
+        </section>
+
+        <section id="proxy-tuzaklari">
+            <h2>2. Temel Proxy Tuzakları (Traps)</h2>
+            <p>
+                JavaScript spesifikasyonu 13 farklı tuzak tanımlar; ancak gerçek dünya uygulamalarının büyük çoğunluğu aşağıdaki 5 temel tuzak üzerine kurulur. Özellikle <code>set</code> ve <code>deleteProperty</code> tuzaklarının katı modda (<code>'use strict'</code>) işlemin başarısını belirtmek için <code>boolean</code> döndürmesi zorunludur.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tuzak (Trap)</th>
+                        <th>Tetikleyen İşlem</th>
+                        <th>İmza (Signature)</th>
+                        <th>Beklenen Dönüş</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>get</code></td>
+                        <td><code>proxy.x</code>, <code>proxy['x']</code></td>
+                        <td><code>get(target, prop, receiver)</code></td>
+                        <td>Özellik değeri (herhangi bir tip)</td>
+                    </tr>
+                    <tr>
+                        <td><code>set</code></td>
+                        <td><code>proxy.x = 10</code></td>
+                        <td><code>set(target, prop, value, receiver)</code></td>
+                        <td><code>boolean</code> (<code>false</code> strict modda <code>TypeError</code> fırlatır)</td>
+                    </tr>
+                    <tr>
+                        <td><code>has</code></td>
+                        <td><code>'x' in proxy</code></td>
+                        <td><code>has(target, prop)</code></td>
+                        <td><code>boolean</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>deleteProperty</code></td>
+                        <td><code>delete proxy.x</code></td>
+                        <td><code>deleteProperty(target, prop)</code></td>
+                        <td><code>boolean</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>apply</code></td>
+                        <td><code>proxy(...args)</code>, <code>.call()</code>, <code>.apply()</code></td>
+                        <td><code>apply(target, thisArg, argsList)</code></td>
+                        <td>Fonksiyonun dönüş değeri</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Doğrulama (Validation) ve Loglama Örneği</h3>
+            <p>
+                Aşağıdaki kalıp, bir nesneye geçersiz tip veya aralık dışı değer yazılmasını engellerken, alt çizgi (<code>_</code>) ile başlayan dahili alanları <code>in</code> ve <code>delete</code> operatörlerinden gizler. Fonksiyonlar ise <code>apply</code> tuzağı ile şeffaf biçimde ölçülüp loglanabilir.
+            </p>
+
+            <pre><code>const createValidatedUser = (initial) =&gt; new Proxy(initial, {
+    set(target, prop, value, receiver) {
+        if (prop === 'age' &amp;&amp; (typeof value !== 'number' || value &lt; 0 || value &gt; 120)) {
+            throw new RangeError('Yaş 0 ile 120 arasında bir sayı olmalıdır.');
+        }
+        if (prop === 'email' &amp;&amp; !String(value).includes('@')) {
+            throw new TypeError('Geçerli bir e-posta adresi giriniz.');
+        }
+        return Reflect.set(target, prop, value, receiver);
+    },
+    has(target, prop) {
+        if (String(prop).startsWith('_')) return false; // Gizli alanları sakla
+        return Reflect.has(target, prop);
+    },
+    deleteProperty(target, prop) {
+        if (String(prop).startsWith('_')) return false; // Silmeye izin verme
+        return Reflect.deleteProperty(target, prop);
+    }
+});</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Doğrulama, Gizli Alan Koruması &amp; <code>apply</code> Loglayıcı</h3>
+                <p style="margin-top:0; font-size:0.92rem; color:#475569;">
+                    Aşağıdaki kontrollerle <code>set</code>, <code>get</code>, <code>has</code>, <code>deleteProperty</code> ve <code>apply</code> tuzaklarını canlı olarak tetikleyin.
+                </p>
+                <div class="demo-controls">
+                    <input type="number" id="d1-age-input" class="demo-input" value="28" style="width:85px;" aria-label="Yaş">
+                    <button type="button" class="demo-btn" id="d1-set-age">Yaş Ata (set)</button>
+                    <input type="text" id="d1-email-input" class="demo-input" value="ada@ornek.com" style="width:170px;" aria-label="E-posta">
+                    <button type="button" class="demo-btn" id="d1-set-email">E-posta Ata (set)</button>
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn secondary" id="d1-check-has">'_secret' in user (has)</button>
+                    <button type="button" class="demo-btn danger" id="d1-try-delete">delete user._secret</button>
+                    <button type="button" class="demo-btn secondary" id="d1-call-apply">İndirim Hesapla (apply)</button>
+                    <button type="button" class="demo-btn muted" id="d1-clear">Konsolu Temizle</button>
+                </div>
+                <div id="d1-output" class="demo-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="reflect-api">
+            <h2>3. <code>Reflect</code> API: Neden <code>Proxy</code> ile Birlikte Kullanılır?</h2>
+            <p>
+                <code>Reflect</code>, yapıcı (constructor) olmayan yerleşik bir nesnedir ve <strong>her Proxy tuzağına birebir karşılık gelen</strong> 13 statik metot sunar (<code>Reflect.get</code>, <code>Reflect.set</code>, <code>Reflect.has</code> vb.). Peki tuzak içinde doğrudan <code>target[prop]</code> yazmak yerine neden <code>Reflect.get(target, prop, receiver)</code> kullanmalıyız?
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriter</th>
+                        <th>Doğrudan <code>target[prop]</code> / Operatör</th>
+                        <th><code>Reflect</code> API (Önerilen)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>this</code> Bağlamı (<code>receiver</code>)</td>
+                        <td><code>getter</code>/<code>setter</code> içindeki <code>this</code> hedef nesneye (<code>target</code>) bağlanır; kalıtımda kırılır.</td>
+                        <td><code>receiver</code> parametresi ile <code>this</code> doğru Proxy/alt nesneye yönlendirilir.</td>
+                    </tr>
+                    <tr>
+                        <td>Dönüş Değeri Sözleşmesi</td>
+                        <td>Atama ifadesi değeri döndürür; manuel <code>return true</code> gerekir.</td>
+                        <td><code>Reflect.set</code> ve <code>Reflect.deleteProperty</code> doğrudan <code>boolean</code> döndürür.</td>
+                    </tr>
+                    <tr>
+                        <td>Hata Yönetimi</td>
+                        <td><code>Object.defineProperty</code> başarısız olursa istisna fırlatır.</td>
+                        <td><code>Reflect.defineProperty</code> istisna yerine <code>false</code> döndürür.</td>
+                    </tr>
+                    <tr>
+                        <td>Fonksiyonel Kullanım</td>
+                        <td><code>delete</code> ve <code>in</code> operatördür; fonksiyon olarak aktarılamaz.</td>
+                        <td><code>Reflect.deleteProperty</code> ve <code>Reflect.has</code> birinci sınıf fonksiyondur.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3><code>receiver</code> Parametresinin Kritik Rolü</h3>
+            <p>
+                Bir nesnenin <code>getter</code>'ı kendi içindeki başka bir özelliğe <code>this._name</code> üzerinden erişiyorsa ve bu nesneden türetilmiş bir alt nesne (<code>Object.create(proxy)</code>) varsa, <code>target[prop]</code> kullanımı <code>this</code>'i yanlışlıkla üst nesneye bağlar. <code>Reflect.get(target, prop, receiver)</code> ise <code>this</code>'i erişimi başlatan gerçek nesneye (<code>receiver</code>) bağlar.
+            </p>
+
+            <pre><code>const base = {
+    _name: 'Üst Nesne',
+    get label() { return this._name; }
+};
+
+const brokenProxy = new Proxy(base, {
+    get(target, prop) {
+        return target[prop]; // HATA: receiver yok, this === base olur!
+    }
+});
+
+const correctProxy = new Proxy(base, {
+    get(target, prop, receiver) {
+        return Reflect.get(target, prop, receiver); // DOĞRU: this === child olur!
+    }
+});
+
+const child1 = { __proto__: brokenProxy, _name: 'Alt Nesne' };
+const child2 = { __proto__: correctProxy, _name: 'Alt Nesne' };
+
+console.log(child1.label); // "Üst Nesne" (Beklenmeyen!)
+console.log(child2.label); // "Alt Nesne" (Doğru!)</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>receiver</code> Kalıtım Farkı &amp; <code>Proxy.revocable()</code></h3>
+                <p style="margin-top:0; font-size:0.92rem; color:#475569;">
+                    <code>Reflect</code> olmadan prototip kalıtımının nasıl bozulduğunu ve iptal edilebilir (revocable) Proxy'nin erişimi nasıl kestiğini test edin.
+                </p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn danger" id="d2-run-broken">target[prop] ile Oku (Bozuk)</button>
+                    <button type="button" class="demo-btn secondary" id="d2-run-reflect">Reflect.get + receiver (Doğru)</button>
+                    <button type="button" class="demo-btn" id="d2-revoke-read">Revocable Oku</button>
+                    <button type="button" class="demo-btn danger" id="d2-revoke-kill">Erişimi İptal Et (revoke)</button>
+                    <button type="button" class="demo-btn muted" id="d2-revoke-reset">Sıfırla</button>
+                </div>
+                <div id="d2-output" class="demo-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="reactive-state-demo">
+            <h2>4. Canlı Mini Reactive State (Otomatik UI Güncelleyen Proxy)</h2>
+            <p>
+                Vue 3, MobX ve Valtio gibi modern kütüphanelerin kalbinde <strong>Proxy tabanlı reaktivite (reactivity)</strong> yatar. Mantık oldukça sadedir:
+            </p>
+            <ol>
+                <li>Durum nesnesi (<code>state</code>) bir <code>Proxy</code> ile sarmalanır.</li>
+                <li>UI'ı güncelleyen fonksiyonlar (<em>subscriber / effect</em>) bir abonelik kümesine (<code>Set</code>) kaydedilir.</li>
+                <li><code>state.count++</code> gibi herhangi bir yazma işlemi <code>set</code> tuzağını tetikler.</li>
+                <li>Yeni değer eskisinden farklıysa (<code>!Object.is(oldVal, newVal)</code>) abonelere haber verilir ve yalnızca ilgili DOM otomatik güncellenir.</li>
+            </ol>
+
+            <pre><code>function createReactiveState(initialState, onChange) {
+    return new Proxy(initialState, {
+        set(target, prop, value, receiver) {
+            const oldValue = Reflect.get(target, prop, receiver);
+            if (Object.is(oldValue, value)) return true; // Değişiklik yoksa render etme
+
+            const ok = Reflect.set(target, prop, value, receiver);
+            if (ok) onChange(prop, oldValue, value, target);
+            return ok;
+        }
+    });
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Sıfır Kütüphane ile Reaktif Durum &amp; Otomatik DOM Güncelleme</h3>
+                <p style="margin-top:0; font-size:0.92rem; color:#475569;">
+                    Aşağıdaki butonlar DOM'a doğrudan dokunmaz; yalnızca <code>state</code> nesnesinin özelliklerini değiştirir. <code>Proxy</code>'nin <code>set</code> tuzağı değişikliği yakalayıp arayüzü otomatik yeniler.
+                </p>
+
+                <div class="reactive-grid">
+                    <div class="reactive-card">
+                        <strong>Sayaç (<code>state.count</code>)</strong>
+                        <div class="reactive-val" id="d3-ui-count">0</div>
+                    </div>
+                    <div class="reactive-card">
+                        <strong>Kullanıcı (<code>state.user</code>)</strong>
+                        <div class="reactive-val" id="d3-ui-user">Ziyaretçi</div>
+                    </div>
+                    <div class="reactive-card">
+                        <strong>Sepet Tutarı (<code>state.count * state.price</code>)</strong>
+                        <div class="reactive-val" id="d3-ui-total">0 TL</div>
+                    </div>
+                    <div class="reactive-card">
+                        <strong>Durum &amp; Render Sayısı</strong>
+                        <div class="reactive-val">
+                            <span class="reactive-badge" id="d3-ui-status">Aktif</span>
+                            <small style="font-size:0.8rem; color:#64748b; margin-left:6px;">Render: <span id="d3-ui-renders">1</span></small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d3-inc">state.count++</button>
+                    <button type="button" class="demo-btn" id="d3-dec">state.count--</button>
+                    <button type="button" class="demo-btn secondary" id="d3-toggle-status">Durum Değiştir</button>
+                    <button type="button" class="demo-btn muted" id="d3-noop">Aynı Değeri Ata (No-Op)</button>
+                </div>
+                <div class="demo-controls">
+                    <input type="text" id="d3-user-input" class="demo-input" placeholder="Yeni kullanıcı adı..." value="Ada Lovelace" aria-label="Kullanıcı adı">
+                    <button type="button" class="demo-btn secondary" id="d3-set-user">state.user Güncelle</button>
+                </div>
+                <div id="d3-output" class="demo-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="performans-ve-destek">
+            <h2>5. Performans Notları, Güvenlik ve Tarayıcı Desteği</h2>
+            <p>
+                <code>Proxy</code> son derece güçlüdür ancak sıfır maliyetli (<em>zero-cost</em>) bir soyutlama değildir. Modern JavaScript motorları (V8, SpiderMonkey, JavaScriptCore) sıradan nesne erişimlerini <strong>Inline Cache (IC)</strong> ve <strong>Hidden Classes (Shapes)</strong> ile makine koduna yakın hızda çalıştırır. Bir <code>Proxy</code> araya girdiğinde motor her erişimde tuzak kontrolü yapmak zorundadır.
+            </p>
+
+            <ul>
+                <li><strong>Sıcak Döngüler (Hot Loops):</strong> Saniyede milyonlarca kez çalışan oyun fiziği, canvas piksel işleme veya büyük matris hesaplamalarında Proxy sarmalanmış nesneler yerine ham (<em>raw</em>) diziler/TypedArray kullanın.</li>
+                <li><strong>Önbellekleme (Memoization):</strong> Derin (nested) Proxy oluştururken aynı alt nesneyi her <code>get</code> çağrısında yeniden <code>new Proxy(...)</code> ile sarmalamak yerine bir <code>WeakMap</code> içinde önbellekleyin. Bu hem hızı artırır hem de referans eşitliğini (<code>proxy.a === proxy.a</code>) korur.</li>
+                <li><strong>Tarayıcı Desteği:</strong> <code>Proxy</code> ve <code>Reflect</code> tüm modern tarayıcılarda (Chrome 49+, Firefox 18+, Safari 10+, Edge 12+) ve Node.js 6+ sürümlerinde tam desteklenir.</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>Polyfill Edilemezlik:</strong> <code>Proxy</code>, dilin temel semantiğini değiştirdiği için Babel veya core-js ile tam olarak <em>polyfill</em> edilemez (IE11 gibi eski ortamlarda çalışmaz). Desteklemeyen ortamları hedeflemeniz gerekiyorsa <code>Object.defineProperty</code> tabanlı alternatifler düşünülmelidir.
+            </div>
+
+            <div class="danger-box">
+                <strong>Güvenlik ve Gizlilik Uyarısı:</strong> <code>Proxy</code> tuzakları (<code>has</code>, <code>ownKeys</code>) bir özelliği geliştirici ergonomisi için gizleyebilir; ancak gerçek bir güvenlik sınırı (<em>security boundary</em>) değildir. Kritik sırları istemci tarafında korumak için yalnızca Proxy gizlemesine güvenmeyin; gerçek kapsülleme için sınıf özel alanlarını (<code>#privateField</code>) veya kapanışları (closures) tercih edin.
+            </div>
+        </section>
+
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <h3>1. <code>set</code> Tuzağında <code>boolean</code> Döndürmeyi Unutmak</h3>
+            <p>
+                ES modüllerinde ve <code>'use strict'</code> altında <code>set</code> tuzağı <code>undefined</code> (falsy) döndürürse JavaScript otomatik olarak <code>TypeError: 'set' on proxy: trap returned falsish</code> fırlatır. Her zaman <code>return Reflect.set(...)</code> kullanın.
+            </p>
+
+            <h3>2. Dahili Slot (<code>[[InternalSlot]]</code>) Kullanan Yerleşik Nesneleri Doğrudan Sarmalamak</h3>
+            <p>
+                <code>Map</code>, <code>Set</code>, <code>Date</code> ve özel sınıf alanları (<code>#field</code>), veriyi normal özellikler yerine dahili slotlarda tutar. Proxy üzerinden <code>mapProxy.get('k')</code> çağrıldığında <code>this</code> Proxy olur ve <code>TypeError: Method Map.prototype.get called on incompatible receiver</code> hatası oluşur.
+            </p>
+            <pre><code>const map = new Map([['dil', 'JavaScript']]);
+const safeMapProxy = new Proxy(map, {
+    get(target, prop, receiver) {
+        const value = Reflect.get(target, prop, target);
+        // Metotları orijinal hedefe (target) bağla!
+        return typeof value === 'function' ? value.bind(target) : value;
+    }
+});
+console.log(safeMapProxy.get('dil')); // "JavaScript" (Hatasız)</code></pre>
+
+            <h3>3. Tuzak İçinde Sonsuz Özyineleme (Infinite Recursion)</h3>
+            <p>
+                <code>get</code> veya <code>set</code> tuzağının içinde <code>target</code> yerine <code>receiver</code> (yani Proxy'nin kendisi) üzerinde doğrudan okuma/yazma yapmak aynı tuzağı tekrar tetikler ve <code>RangeError: Maximum call stack size exceeded</code> hatasına yol açar. İşlemi her zaman <code>target</code> üzerine <code>Reflect</code> ile yönlendirin.
+            </p>
+
+            <h3>4. Referans Kimliği (Identity) Tuzağı</h3>
+            <p>
+                <code>target === proxy</code> her zaman <code>false</code> döner. Proxy'yi bir <code>Set</code> veya <code>Map</code> anahtarı olarak hem ham haliyle hem de sarılmış haliyle karıştırırsanız beklenmedik ikiz kayıtlar oluşur; tüm kod tabanında tutarlı olarak yalnızca Proxy referansını kullanın.
+            </p>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="functional-programming-and-immutability.html">&larr; Modül 21: Fonksiyonel Programlama &amp; Değişmezlik</a>
+        <a href="index.html">Dizin</a>
+        <a href="performance-memory-and-workers.html">Modül 23: Performans, Bellek Yönetimi &amp; Web Workers &rarr;</a>
+    </nav>
+
+    <script>
+        /* DEMO 1: Doğrulama, Gizli Alan Koruması & apply Loglayıcı */
+        (() => {
+            'use strict';
+            const output = document.getElementById('d1-output');
+            const ageInput = document.getElementById('d1-age-input');
+            const emailInput = document.getElementById('d1-email-input');
+            const appendLog = (type, text) => {
+                const line = document.createElement('div');
+                line.className = `log-${type}`;
+                line.textContent = `[${new Date().toLocaleTimeString('tr-TR')}] ${text}`;
+                output.appendChild(line);
+                output.scrollTop = output.scrollHeight;
+            };
+
+            const userProxy = new Proxy({ age: 28, email: 'ada@ornek.com', _secret: 'API-KEY-991' }, {
+                get(target, prop, receiver) {
+                    if (String(prop).startsWith('_')) {
+                        appendLog('warn', `TRAP [get]: "${String(prop)}" gizli alanına erişim engellendi.`);
+                        return undefined;
+                    }
+                    const val = Reflect.get(target, prop, receiver);
+                    appendLog('info', `TRAP [get]: user.${String(prop)} -> ${JSON.stringify(val)}`);
+                    return val;
+                },
+                set(target, prop, value, receiver) {
+                    if (prop === 'age' && (typeof value !== 'number' || Number.isNaN(value) || value < 0 || value > 120)) {
+                        throw new RangeError(`Geçersiz yaş (${value}): 0–120 arası sayı olmalı.`);
+                    }
+                    if (prop === 'email' && !String(value).includes('@')) {
+                        throw new TypeError(`Geçersiz e-posta ("${value}"): "@" karakteri içermeli.`);
+                    }
+                    const ok = Reflect.set(target, prop, value, receiver);
+                    appendLog('ok', `TRAP [set]: user.${String(prop)} = ${JSON.stringify(value)} (başarılı)`);
+                    return ok;
+                },
+                has(target, prop) {
+                    if (String(prop).startsWith('_')) {
+                        appendLog('warn', `TRAP [has]: "${String(prop)}" gizli olduğu için false döndü.`);
+                        return false;
+                    }
+                    return Reflect.has(target, prop);
+                },
+                deleteProperty(target, prop) {
+                    if (String(prop).startsWith('_')) {
+                        appendLog('err', `TRAP [deleteProperty]: "${String(prop)}" silinemez! (false döndü)`);
+                        return false;
+                    }
+                    return Reflect.deleteProperty(target, prop);
+                }
+            });
+
+            const loggedDiscount = new Proxy((price, rate) => +(price * (1 - rate)).toFixed(2), {
+                apply(target, thisArg, args) {
+                    const result = Reflect.apply(target, thisArg, args);
+                    appendLog('info', `TRAP [apply]: calcDiscount(${args.join(', ')}) => ${result} TL`);
+                    return result;
+                }
+            });
+
+            appendLog('info', 'Hazır: Geçersiz yaş (ör. -5 veya 200) veya "@" içermeyen e-posta deneyin.');
+            document.getElementById('d1-set-age').addEventListener('click', () => {
+                try { userProxy.age = Number(ageInput.value); }
+                catch (err) { appendLog('err', `HATA [${err.name}]: ${err.message}`); }
+            });
+            document.getElementById('d1-set-email').addEventListener('click', () => {
+                try { userProxy.email = emailInput.value.trim(); }
+                catch (err) { appendLog('err', `HATA [${err.name}]: ${err.message}`); }
+            });
+            document.getElementById('d1-check-has').addEventListener('click', () => {
+                appendLog('info', `Sonuç: ('_secret' in userProxy) === ${'_secret' in userProxy}`);
+            });
+            document.getElementById('d1-try-delete').addEventListener('click', () => {
+                try { delete userProxy._secret; }
+                catch (err) { appendLog('err', `Strict Mode Hatası [${err.name}]: ${err.message}`); }
+            });
+            document.getElementById('d1-call-apply').addEventListener('click', () => {
+                loggedDiscount(Math.floor(Math.random() * 400) + 100, 0.2);
+            });
+            document.getElementById('d1-clear').addEventListener('click', () => { output.textContent = ''; });
+        })();
+
+        /* DEMO 2: Reflect receiver Kalıtım Farkı & Revocable Proxy */
+        (() => {
+            'use strict';
+            const output = document.getElementById('d2-output');
+            const log = (type, msg) => {
+                const el = document.createElement('div');
+                el.className = `log-${type}`;
+                el.textContent = msg;
+                output.appendChild(el);
+                output.scrollTop = output.scrollHeight;
+            };
+
+            const base = { _title: 'Üst Nesne (base)', get title() { return this._title; } };
+            const brokenParent = new Proxy(base, { get(target, prop) { return target[prop]; } });
+            const correctParent = new Proxy(base, { get(target, prop, receiver) { return Reflect.get(target, prop, receiver); } });
+            const brokenChild = Object.assign(Object.create(brokenParent), { _title: 'Alt Nesne (child)' });
+            const correctChild = Object.assign(Object.create(correctParent), { _title: 'Alt Nesne (child)' });
+
+            let revocable = null;
+            const initRevocable = () => {
+                revocable = Proxy.revocable({ token: 'TMP-42-XYZ', scope: 'read-only' }, {
+                    get(target, prop, receiver) { return Reflect.get(target, prop, receiver); }
+                });
+            };
+            initRevocable();
+            log('info', 'Kalıtım ve Revocable Proxy testleri için butonları kullanın.');
+
+            document.getElementById('d2-run-broken').addEventListener('click', () => {
+                log('err', `[Bozuk] brokenChild.title => "${brokenChild.title}" (this yanlışlıkla base oldu!)`);
+            });
+            document.getElementById('d2-run-reflect').addEventListener('click', () => {
+                log('ok', `[Doğru] correctChild.title => "${correctChild.title}" (receiver korundu!)`);
+            });
+            document.getElementById('d2-revoke-read').addEventListener('click', () => {
+                try { log('ok', `[Revocable] proxy.token => "${revocable.proxy.token}"`); }
+                catch (err) { log('err', `[Revocable] Erişim reddedildi -> ${err.name}: ${err.message}`); }
+            });
+            document.getElementById('d2-revoke-kill').addEventListener('click', () => {
+                revocable.revoke();
+                log('warn', '[Revocable] revoke() çağrıldı. Artık bu proxy kullanılamaz.');
+            });
+            document.getElementById('d2-revoke-reset').addEventListener('click', () => {
+                initRevocable();
+                output.textContent = '';
+                log('info', 'Yeni bir Revocable Proxy oluşturuldu.');
+            });
+        })();
+
+        /* DEMO 3: Canlı Mini Reactive State (Otomatik UI Güncelleme) */
+        (() => {
+            'use strict';
+            const uiCount = document.getElementById('d3-ui-count');
+            const uiUser = document.getElementById('d3-ui-user');
+            const uiTotal = document.getElementById('d3-ui-total');
+            const uiStatus = document.getElementById('d3-ui-status');
+            const uiRenders = document.getElementById('d3-ui-renders');
+            const userInput = document.getElementById('d3-user-input');
+            const output = document.getElementById('d3-output');
+            let renderCount = 0;
+
+            const log = (type, msg) => {
+                const el = document.createElement('div');
+                el.className = `log-${type}`;
+                el.textContent = msg;
+                output.appendChild(el);
+                output.scrollTop = output.scrollHeight;
+            };
+
+            const createReactive = (initial, subscriber) => new Proxy(initial, {
+                set(target, prop, value, receiver) {
+                    const oldValue = Reflect.get(target, prop, receiver);
+                    if (Object.is(oldValue, value)) {
+                        log('warn', `NO-OP [set]: state.${String(prop)} zaten ${JSON.stringify(value)} — render atlandı.`);
+                        return true;
+                    }
+                    const ok = Reflect.set(target, prop, value, receiver);
+                    if (ok) subscriber(prop, oldValue, value, target);
+                    return ok;
+                }
+            });
+
+            function render(s) {
+                renderCount += 1;
+                uiCount.textContent = s.count;
+                uiUser.textContent = s.user;
+                uiTotal.textContent = `${s.count * s.price} TL`;
+                uiStatus.textContent = s.active ? 'Aktif' : 'Beklemede';
+                uiStatus.style.background = s.active ? '#dbeafe' : '#fef3c7';
+                uiStatus.style.color = s.active ? '#1d4ed8' : '#b45309';
+                uiRenders.textContent = renderCount;
+            }
+
+            const state = createReactive({ count: 1, price: 150, user: 'Ziyaretçi', active: true }, (prop, oldVal, newVal, target) => {
+                render(target);
+                log('ok', `REACTIVE [set]: state.${String(prop)}: ${JSON.stringify(oldVal)} -> ${JSON.stringify(newVal)} (Render #${renderCount})`);
+            });
+
+            render(state);
+            log('info', 'İlk render tamamlandı. Birim fiyat: 150 TL. State değişiklikleri UI\'ı otomatik günceller.');
+
+            document.getElementById('d3-inc').addEventListener('click', () => { state.count += 1; });
+            document.getElementById('d3-dec').addEventListener('click', () => {
+                if (state.count > 0) state.count -= 1;
+                else log('warn', 'Sayaç zaten 0, daha fazla azaltılmadı.');
+            });
+            document.getElementById('d3-toggle-status').addEventListener('click', () => { state.active = !state.active; });
+            document.getElementById('d3-noop').addEventListener('click', () => { state.count = state.count; });
+            document.getElementById('d3-set-user').addEventListener('click', () => {
+                const val = userInput.value.trim();
+                if (val) state.user = val;
+            });
+        })();
+    </script>
+</body>
+
+</html>

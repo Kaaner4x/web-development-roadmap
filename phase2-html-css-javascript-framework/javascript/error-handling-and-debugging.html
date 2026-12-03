@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Hata Yönetimi ve Hata Ayıklama (Error Handling &amp; Debugging) Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .demo-btn:hover { background-color: #1d4ed8; }
+        .demo-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #13856f; }
+        .demo-btn.danger { background-color: #dc2626; }
+        .demo-btn.danger:hover { background-color: #b91c1c; }
+
+        .demo-input, .demo-select {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+        .demo-output {
+            background-color: #0f172a;
+            color: #a7f3d0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            padding: 14px 16px;
+            border-radius: 6px;
+            min-height: 92px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 12 / 24
+        </div>
+        <hgroup>
+            <h1>Hata Yönetimi ve Hata Ayıklama (Error Handling &amp; Debugging)</h1>
+            <p>try / catch / finally Akışı, throw, Yerleşik Hata Tipleri, Özel Error Sınıfları ve ES2022 error.cause, Stack Trace Okuma, Global Yakalayıcılar ve DevTools Debugger</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="try-catch-finally">
+            <h2>1. <code>try / catch / finally</code> Akışı ve <code>throw</code> Deyimi</h2>
+            <p>
+                Gerçek dünya uygulamalarında ağ kesintileri, bozuk JSON yanıtları veya geçersiz kullanıcı girdileri kaçınılmazdır.
+                JavaScript'te <strong>istisna yönetimi (exception handling)</strong>, uygulamanın çökmesini önlemek ve hatalardan kontrollü
+                biçimde kurtulmak için <code>try</code>, <code>catch</code> ve <code>finally</code> bloklarını kullanır.
+            </p>
+            <ul>
+                <li><code>try</code>: Hata fırlatma olasılığı olan kodu sarmalar. İlk hata anında bloğun geri kalanı atlanır.</li>
+                <li><code>catch (err)</code>: Yalnızca <code>try</code> içinde bir istisna fırlatıldığında çalışır. ES2019'dan itibaren hata nesnesine ihtiyacınız yoksa parametresiz <code>catch { ... }</code> yazabilirsiniz (<em>optional catch binding</em>).</li>
+                <li><code>finally</code>: Hata oluşsa da oluşmasa da, hatta <code>try</code> veya <code>catch</code> içinde <code>return</code> kullanılsa bile <strong>her zaman</strong> çalışır. Dosya/bağlantı kapatma, yükleniyor (loading) durumunu sıfırlama gibi temizlik işleri için idealdir.</li>
+                <li><code>throw</code>: Kendi çalışma zamanı hatalarınızı bilinçli olarak fırlatmanızı sağlar. Daima <code>new Error(...)</code> veya alt sınıflarını fırlatın; böylece <code>name</code>, <code>message</code> ve <code>stack</code> bilgileri korunur.</li>
+            </ul>
+
+            <pre><code>function parseUserConfig(rawJson) {
+    let timerStarted = true;
+    try {
+        if (typeof rawJson !== "string" || rawJson.trim() === "") {
+            throw new TypeError("Yapılandırma metni boş olamaz.");
+        }
+        const data = JSON.parse(rawJson);
+        if (!data.theme) {
+            throw new RangeError("Eksik alan: 'theme' zorunludur.");
+        }
+        return { ok: true, config: data };
+    } catch (err) {
+        if (err instanceof SyntaxError) {
+            return { ok: false, reason: "Geçersiz JSON sözdizimi" };
+        }
+        // Bilinmeyen veya üst katmana iletilmesi gereken hatayı yeniden fırlat (rethrow)
+        throw err;
+    } finally {
+        timerStarted = false; // Hata olsa da return edilse de mutlaka çalışır
+    }
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Kritik Akış Kuralı (<code>finally</code> ve <code>return</code>):</strong></p>
+                <p>
+                    <code>finally</code> bloğu içine <code>return</code> veya <code>throw</code> yazarsanız, <code>try</code> ya da
+                    <code>catch</code> içindeki bekleyen <code>return</code> değerini veya fırlatılmış hatayı <strong>sessizce ezer</strong>.
+                    <code>finally</code> bloklarını yalnızca yan etki (temizlik) için kullanın.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>try / catch / finally</code> Yürütme Akışı Simülatörü</h3>
+                <p>Farklı senaryoları tetikleyerek blokların hangi sırayla çalıştığını ve <code>finally</code> içinde <code>return</code> kullanımının sonucu nasıl değiştirdiğini gözlemleyin.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d1-normal">Başarılı Akış</button>
+                    <button type="button" class="demo-btn secondary" id="d1-caught">Hata Fırlat &amp; Yakala</button>
+                    <button type="button" class="demo-btn danger" id="d1-override">finally İçinde return (Tuzak)</button>
+                </div>
+                <pre class="demo-output" id="d1-output" aria-live="polite">Bir senaryo seçin...</pre>
+            </div>
+        </section>
+
+        <section id="yerlesik-hata-tipleri">
+            <h2>2. Yerleşik Hata Tipleri (Built-in Error Types)</h2>
+            <p>
+                JavaScript motoru farklı hata sınıflarını ayırt edebilmeniz için <code>Error</code> temel sınıfından türeyen yerleşik tipler sunar.
+                <code>catch</code> bloğunda <code>err instanceof TypeError</code> gibi kontrollerle her hataya özel kurtarma stratejisi uygulayabilirsiniz.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hata Tipi</th>
+                        <th>Ne Zaman Fırlatılır?</th>
+                        <th>Tipik Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Error</code></td><td>Genel amaçlı temel hata sınıfı; özel hatalar buradan türetilir.</td><td><code>throw new Error("Zaman aşımı")</code></td></tr>
+                    <tr><td><code>TypeError</code></td><td>Değer beklenen tipte olmadığında veya <code>null</code>/<code>undefined</code> üzerinden özellik okunduğunda.</td><td><code>const x = null; x.name;</code> veya <code>(42)()</code></td></tr>
+                    <tr><td><code>ReferenceError</code></td><td>Tanımlanmamış bir değişkene veya TDZ (Temporal Dead Zone) içindeki <code>let</code>/<code>const</code>'a erişildiğinde.</td><td><code>console.log(tanimsizDegisken);</code></td></tr>
+                    <tr><td><code>RangeError</code></td><td>Sayısal değer izin verilen aralık dışında olduğunda veya çağrı yığını taştığında.</td><td><code>new Array(-1)</code>, <code>(1.5).toFixed(200)</code></td></tr>
+                    <tr><td><code>SyntaxError</code></td><td>Kod ayrıştırma (parsing) hatasında veya <code>JSON.parse</code> başarısız olduğunda.</td><td><code>JSON.parse("{bozuk}")</code></td></tr>
+                    <tr><td><code>URIError</code></td><td><code>decodeURI</code> / <code>encodeURIComponent</code> işlevlerine geçersiz URI verildiğinde.</td><td><code>decodeURIComponent("%E0%A4%A")</code></td></tr>
+                    <tr><td><code>AggregateError</code></td><td>Birden fazla hatayı tek bir nesnede toplamak gerektiğinde (ES2021).</td><td><code>Promise.any([])</code> tüm promise'ler reddedildiğinde</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Derleme Zamanı vs. Çalışma Zamanı <code>SyntaxError</code>:</strong></p>
+                <p>
+                    Dosya içindeki yazım hataları (ör. kapanmamış süslü parantez) kod henüz çalışmadan önce ayrıştırma aşamasında fırlatıldığı için
+                    aynı betik içindeki <code>try / catch</code> tarafından yakalanamaz. Buna karşın <code>JSON.parse()</code> veya <code>new RegExp("[")</code>
+                    gibi çalışma zamanında üretilen <code>SyntaxError</code>'lar <code>try / catch</code> ile normal biçimde yakalanır.
+                </p>
+            </div>
+        </section>
+
+        <section id="ozel-hatalar-ve-cause">
+            <h2>3. Özel <code>Error</code> Alt Sınıfları ve ES2022 <code>error.cause</code></h2>
+            <p>
+                Büyük projelerde yalnızca hata mesajını metin olarak kontrol etmek (<code>err.message.includes("404")</code>) kırılgandır.
+                Bunun yerine <code>Error</code> sınıfından türeyen, yapılandırılmış alanlar (<code>statusCode</code>, <code>field</code>, <code>code</code>)
+                taşıyan <strong>özel hata sınıfları (Custom Error Classes)</strong> tanımlayın.
+            </p>
+            <p>
+                Alt katmandaki teknik bir hatayı (ör. veritabanı veya ağ hatası) üst katmana daha anlamlı bir alan hatası olarak sararken kök nedeni kaybetmemek için
+                <strong>ES2022 <code>{ cause }</code></strong> seçeneğini kullanın. Böylece tüm hata zinciri (<em>error chain</em>) izlenebilir kalır.
+            </p>
+
+            <pre><code>class AppError extends Error {
+    constructor(message, { code = "APP_ERROR", statusCode = 500, cause } = {}) {
+        super(message, { cause });
+        this.name = new.target.name;
+        this.code = code;
+        this.statusCode = statusCode;
+        if (Error.captureStackTrace) {
+            Error.captureStackTrace(this, new.target);
+        }
+    }
+}
+
+class ValidationError extends AppError {
+    constructor(field, message, options = {}) {
+        super(message, { code: "VALIDATION_ERROR", statusCode: 400, ...options });
+        this.field = field;
+    }
+}
+
+class NetworkError extends AppError {
+    constructor(endpoint, message, options = {}) {
+        super(message, { code: "NETWORK_ERROR", statusCode: 503, ...options });
+        this.endpoint = endpoint;
+    }
+}
+
+// error.cause ile katmanlı hata zinciri oluşturma
+function loadUserProfile(userId) {
+    try {
+        throw new TypeError("Failed to fetch: net::ERR_INTERNET_DISCONNECTED");
+    } catch (lowLevelErr) {
+        throw new NetworkError(`/api/users/${userId}`, "Kullanıcı profili alınamadı.", {
+            cause: lowLevelErr
+        });
+    }
+}</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (ES2022 <code>Error.prototype.cause</code>):</strong></p>
+                <p>
+                    <code>new Error(message, { cause })</code> sözdizimi Chrome/Edge 93+, Firefox 91+, Safari 15+ ve Node.js 16.9+ sürümlerinde
+                    yerleşik olarak desteklenir. <code>cause</code> özelliği numaralandırılabilir (enumerable) değildir; bu nedenle <code>console.error(err)</code>
+                    tarayıcı DevTools'unda zinciri "Caused by:" başlığıyla temiz biçimde gösterir.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Özel Hata Sınıfı ve <code>error.cause</code> Zinciri Gezgini</h3>
+                <p>Bir hata senaryosu seçin; uygulama katmanlı bir özel hata fırlatsın, <code>instanceof</code> ile türünü ayırsın ve <code>cause</code> zincirini köke kadar açsın.</p>
+                <div class="demo-controls">
+                    <label for="d2-scenario">Senaryo:</label>
+                    <select id="d2-scenario" class="demo-select">
+                        <option value="validation">Form Doğrulama Hatası (ValidationError)</option>
+                        <option value="network">API &rarr; Ağ Zinciri (3 Katmanlı cause)</option>
+                        <option value="auth">Yetkilendirme Hatası (AuthError + cause)</option>
+                    </select>
+                    <button type="button" class="demo-btn" id="d2-run">Hatayı Simüle Et</button>
+                </div>
+                <pre class="demo-output" id="d2-output" aria-live="polite">Senaryoyu seçip "Hatayı Simüle Et" butonuna tıklayın...</pre>
+            </div>
+        </section>
+
+        <section id="stack-trace-ve-devtools">
+            <h2>4. Stack Trace Okuma ve DevTools Debugger</h2>
+            <p>
+                Bir <code>Error</code> nesnesi oluşturulduğunda motor, o anki <strong>çağrı yığınını (call stack)</strong> <code>err.stack</code>
+                özelliğine kaydeder. Stack trace yukarıdan aşağıya okunur: <strong>en üstteki satır hatanın fırlatıldığı nokta</strong>,
+                altındaki satırlar ise o noktaya hangi fonksiyonlardan geçilerek gelindiğidir.
+            </p>
+
+            <pre><code>TypeError: Cannot read properties of undefined (reading 'email')
+    at formatContact (profile.js:42:18)      &lt;-- 1. Hatanın patladığı tam satır ve sütun
+    at renderUserCard (profile.js:19:24)     &lt;-- 2. formatContact'ı çağıran fonksiyon
+    at loadDashboard (app.js:88:9)           &lt;-- 3. Giriş noktası (en dış çağrı)</code></pre>
+
+            <h3>DevTools Hata Ayıklama Araçları</h3>
+            <p>
+                Her yere <code>console.log()</code> serpiştirmek yerine tarayıcı <strong>DevTools &rarr; Sources</strong> panelindeki araçları
+                kullanmak karmaşık hataları dakikalar içinde çözmenizi sağlar:
+            </p>
+            <ul>
+                <li><strong><code>debugger;</code> ifadesi:</strong> DevTools açıkken kod yürütmesini tam o satırda durdurur.</li>
+                <li><strong>Koşullu Kesme Noktası (Conditional Breakpoint):</strong> Satır numarasına sağ tıklayıp yalnızca <code>user.id === 42</code> gibi belirli bir koşul doğruysa durmasını sağlayabilirsiniz.</li>
+                <li><strong>Logpoint:</strong> Kodu değiştirmeden, satıra geçildiğinde konsola ifade yazdıran kesme noktasıdır.</li>
+                <li><strong>Pause on Caught / Uncaught Exceptions:</strong> Hata fırlatıldığı anda — <code>catch</code> bloğuna düşmeden hemen önce — tüm yerel değişkenleri <em>Scope</em> panelinde incelemenizi sağlar.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th><code>console</code> Metodu</th>
+                        <th>Ne İşe Yarar?</th>
+                        <th>Ne Zaman Kullanılır?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>console.table(data)</code></td><td>Dizi veya nesneleri sıralanabilir tablo olarak gösterir.</td><td>API'den dönen nesne listelerini karşılaştırırken.</td></tr>
+                    <tr><td><code>console.trace(label)</code></td><td>Hata fırlatmadan o anki çağrı yığınını (stack trace) yazdırır.</td><td>"Bu fonksiyonu nereden çağırıyorlar?" sorusunu yanıtlarken.</td></tr>
+                    <tr><td><code>console.groupCollapsed()</code></td><td>İlgili logları açılır-kapanır bir grup altında toplar.</td><td>Döngü veya bileşen yaşam döngüsü loglarını temiz tutarken.</td></tr>
+                    <tr><td><code>console.assert(cond, msg)</code></td><td>Koşul <code>false</code> ise hata mesajı ve yığın izi basar.</td><td>Değişmezleri (invariants) hızlıca doğrularken.</td></tr>
+                    <tr><td><code>console.time()</code> / <code>timeEnd()</code></td><td>İki nokta arasındaki çalışma süresini milisaniye cinsinden ölçer.</td><td>Yavaş çalışan fonksiyonları ve darboğazları tespit ederken.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong>Performans ve Güvenlik (Source Maps &amp; Üretim Logları):</strong></p>
+                <p>
+                    Bundler araçlarıyla (Vite, Webpack) küçültülmüş üretim kodunda stack trace satırları <code>bundle.min.js:1:48291</code> gibi anlamsız görünür.
+                    <strong>Source Map (<code>.map</code>)</strong> dosyaları bunları orijinal kaynak kodunuza eşler; ancak güvenlik için <code>.map</code>
+                    dosyalarını herkese açık sunucuda yayınlamak yerine yalnızca hata izleme servisinize (ör. Sentry) özel olarak yükleyin.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Canlı Stack Trace Üretici ve Çözümleyici</h3>
+                <p>Çağrı derinliğini seçip gerçek bir <code>Error</code> nesnesinin <code>stack</code> yığınını üretin; çözücü her yığın çerçevesini (frame) sırayla ayrıştırsın.</p>
+                <div class="demo-controls">
+                    <label for="d3-depth">Çağrı Derinliği:</label>
+                    <select id="d3-depth" class="demo-select">
+                        <option value="2">2 Seviye (initApp &rarr; validatePayload)</option>
+                        <option value="4" selected>4 Seviye (initApp &rarr; ... &rarr; computeDiscount)</option>
+                        <option value="6">6 Seviye (Derin Çağrı Zinciri)</option>
+                    </select>
+                    <button type="button" class="demo-btn secondary" id="d3-run">Stack Trace Üret &amp; Çözümle</button>
+                </div>
+                <pre class="demo-output" id="d3-output" aria-live="polite">Çağrı derinliğini seçip butona tıklayın...</pre>
+            </div>
+        </section>
+
+        <section id="global-yakalayicilar">
+            <h2>5. Global Hata Yakalayıcılar (<code>error</code> ve <code>unhandledrejection</code>)</h2>
+            <p>
+                Ne kadar dikkatli olursanız olun, <code>try / catch</code> dışında kalan beklenmedik çalışma zamanı hataları veya
+                <code>.catch()</code> eklenmemiş reddedilen Promise'ler ortaya çıkabilir. Tarayıcı ortamında bunları merkezi olarak yakalamak ve
+                telemetri/izleme servislerine raporlamak için iki global olay (event) kullanılır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Olay / Dinleyici</th>
+                        <th>Kapsamı</th>
+                        <th>Önemli Olay Özellikleri</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>window.addEventListener("error", fn)</code></td>
+                        <td>Yakalanmamış senkron hatalar ve (capture fazında) kaynak yükleme hataları (<code>&lt;img&gt;</code>, <code>&lt;script&gt;</code>).</td>
+                        <td><code>event.message</code>, <code>event.filename</code>, <code>event.lineno</code>, <code>event.colno</code>, <code>event.error</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>window.addEventListener("unhandledrejection", fn)</code></td>
+                        <td><code>.catch()</code> veya <code>try / catch (await)</code> ile yakalanmamış tüm reddedilen Promise'ler.</td>
+                        <td><code>event.reason</code> (fırlatılan hata), <code>event.promise</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// 1. Yakalanmamış senkron hatalar
+window.addEventListener("error", (event) =&gt; {
+    reportTelemetry({
+        type: "uncaught_error",
+        message: event.message,
+        source: `${event.filename}:${event.lineno}:${event.colno}`,
+        stack: event.error?.stack ?? null
+    });
+});
+
+// 2. Yakalanmamış Promise reddedilmeleri
+window.addEventListener("unhandledrejection", (event) =&gt; {
+    reportTelemetry({
+        type: "unhandled_rejection",
+        reason: event.reason instanceof Error ? event.reason.message : String(event.reason),
+        stack: event.reason?.stack ?? null
+    });
+    // Gerekirse varsayılan konsol hatasını bastırmak için:
+    // event.preventDefault();
+});
+
+function reportTelemetry(payload) {
+    // Sayfa kapanırken bile güvenilir gönderim için navigator.sendBeacon tercih edilir
+    if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/telemetry/errors", JSON.stringify(payload));
+    }
+}</code></pre>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik ve Erişilebilirlik Uyarısı:</strong></p>
+                <p>
+                    <strong>Güvenlik:</strong> Ham <code>err.stack</code>, SQL sorgusu veya iç dosya yollarını asla son kullanıcı arayüzünde göstermeyin;
+                    bu bilgiler saldırganlara altyapı ipuçları verir. Kullanıcıya sade ve eyleme geçirilebilir bir mesaj gösterin, teknik detayı yalnızca sunucu/telemetri loglarına yazın.<br>
+                    <strong>Erişilebilirlik (A11y):</strong> Kullanıcıya gösterilen kritik hata banner'larında <code>role="alert"</code> (veya <code>aria-live="assertive"</code>)
+                    kullanarak ekran okuyucuların hatayı anında duyurmasını sağlayın.
+                </p>
+            </div>
+        </section>
+
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <p>Hata yönetimini etkisiz hale getiren veya hata ayıklamayı zorlaştıran en yaygın kalıplardan kaçının:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Anti-Pattern (Kaçınılması Gereken)</th>
+                        <th>Neden Sorunlu?</th>
+                        <th>Doğru Yaklaşım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Boş <code>catch (e) {}</code> bloğu (Hata yutma)</td>
+                        <td>Hata sessizce kaybolur; uygulama bozuk durumla (corrupted state) çalışmaya devam eder ve hatanın kaynağını bulmak imkansızlaşır.</td>
+                        <td>Hatayı en azından loglayın, kurtarma değeri döndürün veya anlamlı bir hata ile yeniden fırlatın (<code>rethrow</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>throw "Geçersiz ID";</code> (İlkel değer fırlatma)</td>
+                        <td><code>stack</code> izi oluşmaz; <code>err instanceof Error</code> kontrolleri başarısız olur ve izleme araçları satır numarasını yakalayamaz.</td>
+                        <td>Her zaman <code>throw new Error("...")</code> veya özel bir <code>Error</code> alt sınıfı fırlatın.</td>
+                    </tr>
+                    <tr>
+                        <td><code>try / catch</code> ile <code>setTimeout</code> / callback sarmalama</td>
+                        <td><code>try / catch</code> yalnızca aynı çağrı yığınındaki senkron kodu (ve <code>async</code> içinde <code>await</code> edilen ifadeleri) yakalar.</td>
+                        <td><code>try / catch</code> bloğunu callback içine koyun veya Promise + <code>async/await</code> kullanın.</td>
+                    </tr>
+                    <tr>
+                        <td><code>catch</code> içinde orijinal hatayı kaybederek yeniden fırlatma</td>
+                        <td><code>throw new Error("Hata oluştu")</code> kök nedeni ve orijinal yığın izini siler.</td>
+                        <td>ES2022 <code>throw new AppError("...", { cause: err })</code> ile zinciri koruyun.</td>
+                    </tr>
+                    <tr>
+                        <td><code>finally</code> bloğunda <code>return</code> kullanmak</td>
+                        <td><code>try</code> içindeki dönüş değerini veya yakalanmamış istisnayı sessizce geçersiz kılar.</td>
+                        <td><code>finally</code> içinde yalnızca kaynak temizliği (flag sıfırlama, kapatma) yapın.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// YANLIŞ: setTimeout içindeki hata dıştaki try/catch tarafından YAKALANMAZ
+try {
+    setTimeout(() =&gt; {
+        throw new Error("Asenkron patlama!");
+    }, 100);
+} catch (err) {
+    console.error("Burası asla çalışmaz!", err);
+}
+
+// DOĞRU: async/await + Promise ile hata aynı akışta yakalanır
+async function delayedTask() {
+    await new Promise((resolve) =&gt; setTimeout(resolve, 100));
+    throw new Error("Asenkron patlama!");
+}
+
+async function runSafely() {
+    try {
+        await delayedTask();
+    } catch (err) {
+        console.error("Güvenle yakalandı:", err.message);
+    }
+}</code></pre>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="prototypes-and-classes.html">&larr; Modül 11: Prototipler &amp; ES6 Sınıfları (Classes)</a>
+        <a href="index.html">Dizin</a>
+        <a href="modules-and-esm.html">Modül 13: ES Modülleri (ESM) &amp; Kod Organizasyonu &rarr;</a>
+    </nav>
+
+    <script>
+        /* Demo 1: try / catch / finally Akış Simülatörü */
+        (function () {
+            const outputEl = document.getElementById("d1-output");
+
+            function runScenario(mode) {
+                const logs = [];
+                function execute() {
+                    try {
+                        logs.push("[1] try bloğu başladı.");
+                        if (mode === "caught" || mode === "override") {
+                            logs.push("[2] Hata fırlatılıyor: new RangeError('Bakiye yetersiz')");
+                            throw new RangeError("Bakiye yetersiz");
+                        }
+                        logs.push("[2] İşlem hatasız tamamlandı, return 'OK' hazırlanıyor.");
+                        return "OK";
+                    } catch (err) {
+                        logs.push(`[3] catch yakaladı -> ${err.name}: ${err.message}`);
+                        logs.push("[4] catch içinden 'FALLBACK_VALUE' döndürülüyor.");
+                        return "FALLBACK_VALUE";
+                    } finally {
+                        logs.push("[5] finally bloğu HER ZAMAN çalıştı (temizlik tamam).");
+                        if (mode === "override") {
+                            logs.push("[!] UYARI: finally içinde return kullanıldı -> önceki sonuç EZİLDİ!");
+                            return "OVERRIDDEN_BY_FINALLY";
+                        }
+                    }
+                }
+
+                const finalResult = execute();
+                logs.push(`---`);
+                logs.push(`Fonksiyonun gerçek dönüş değeri: "${finalResult}"`);
+                outputEl.textContent = logs.join("\n");
+            }
+
+            document.getElementById("d1-normal").addEventListener("click", () => runScenario("normal"));
+            document.getElementById("d1-caught").addEventListener("click", () => runScenario("caught"));
+            document.getElementById("d1-override").addEventListener("click", () => runScenario("override"));
+        })();
+
+        /* Demo 2: Özel Hata Sınıfları & ES2022 error.cause Zinciri Gezgini */
+        (function () {
+            const selectEl = document.getElementById("d2-scenario");
+            const outputEl = document.getElementById("d2-output");
+
+            class AppError extends Error {
+                constructor(message, { code = "APP_ERROR", statusCode = 500, cause } = {}) {
+                    super(message, { cause });
+                    this.name = new.target.name;
+                    this.code = code;
+                    this.statusCode = statusCode;
+                }
+            }
+            class ValidationError extends AppError {
+                constructor(field, message, options = {}) {
+                    super(message, { code: "VALIDATION_ERROR", statusCode: 400, ...options });
+                    this.field = field;
+                }
+            }
+            class NetworkError extends AppError {
+                constructor(endpoint, message, options = {}) {
+                    super(message, { code: "NETWORK_ERROR", statusCode: 503, ...options });
+                    this.endpoint = endpoint;
+                }
+            }
+            class AuthError extends AppError {
+                constructor(message, options = {}) {
+                    super(message, { code: "AUTH_EXPIRED", statusCode: 401, ...options });
+                }
+            }
+
+            function trigger(type) {
+                if (type === "validation") {
+                    throw new ValidationError("email", "Geçerli bir e-posta adresi girin.");
+                }
+                if (type === "network") {
+                    const rootErr = new TypeError("Failed to fetch (ERR_CONNECTION_REFUSED)");
+                    const midErr = new NetworkError("/api/v2/orders", "Sipariş servisine ulaşılamadı.", { cause: rootErr });
+                    throw new AppError("Ödeme adımı tamamlanamadı.", { code: "CHECKOUT_FAILED", statusCode: 502, cause: midErr });
+                }
+                const tokenErr = new SyntaxError("JWT payload base64 ayrıştırma hatası");
+                throw new AuthError("Oturum süreniz doldu, lütfen tekrar giriş yapın.", { cause: tokenErr });
+            }
+
+            document.getElementById("d2-run").addEventListener("click", () => {
+                const lines = [];
+                try {
+                    trigger(selectEl.value);
+                } catch (err) {
+                    lines.push(`Yakalanan Üst Hata : ${err.name} (code=${err.code ?? "YOK"}, HTTP ${err.statusCode ?? "-"})`);
+                    lines.push(`instanceof AppError: ${err instanceof AppError}`);
+                    lines.push(`instanceof Error   : ${err instanceof Error}`);
+                    if (err instanceof ValidationError) {
+                        lines.push(`Hatalı Alan (field): "${err.field}" -> Kullanıcı formunda vurgulanabilir.`);
+                    }
+                    lines.push("\n--- error.cause Zinciri (Yukarıdan Köke) ---");
+                    let current = err;
+                    let level = 0;
+                    while (current) {
+                        const prefix = level === 0 ? "[Üst]" : `[cause #${level}]`;
+                        lines.push(`${prefix} ${current.name}: ${current.message}`);
+                        current = current.cause;
+                        level += 1;
+                    }
+                }
+                outputEl.textContent = lines.join("\n");
+            });
+        })();
+
+        /* Demo 3: Canlı Stack Trace Üretici & Çözümleyici */
+        (function () {
+            const depthEl = document.getElementById("d3-depth");
+            const outputEl = document.getElementById("d3-output");
+
+            function computeDiscount(price) {
+                if (price < 0) {
+                    throw new RangeError("İndirim hesaplaması için fiyat negatif olamaz.");
+                }
+                return price * 0.9;
+            }
+            function applyCoupon(cart) { return computeDiscount(cart.total); }
+            function calculateTotals(cart) { return applyCoupon(cart); }
+            function validatePayload(cart) { return calculateTotals(cart); }
+            function handleCheckout(cart) { return validatePayload(cart); }
+            function initApp(depth) {
+                const badCart = { total: -150 };
+                if (depth === 2) return computeDiscount(badCart.total);
+                if (depth === 4) return calculateTotals(badCart);
+                return handleCheckout(badCart);
+            }
+
+            document.getElementById("d3-run").addEventListener("click", () => {
+                const depth = Number(depthEl.value);
+                try {
+                    initApp(depth);
+                } catch (err) {
+                    const rawLines = (err.stack || "").split("\n").map((l) => l.trim()).filter(Boolean);
+                    const frameLines = rawLines.filter((l) => l.startsWith("at ") || l.includes("@"));
+                    const out = [];
+                    out.push(`Hata Başlığı : ${err.name}: ${err.message}`);
+                    out.push(`Yakalanan Çerçeve (Frame) Sayısı: ${frameLines.length}`);
+                    out.push("\n--- Ayrıştırılmış Çağrı Yığını (En Üst = Hata Noktası) ---");
+                    frameLines.slice(0, 8).forEach((frame, idx) => {
+                        const tag = idx === 0 ? " <-- PATLAMA NOKTASI" : "";
+                        out.push(`  #${idx + 1}  ${frame}${tag}`);
+                    });
+                    outputEl.textContent = out.join("\n");
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

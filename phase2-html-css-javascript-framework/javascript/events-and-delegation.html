@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olaylar (Events) ve Event Delegation Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn--green { background-color: #16a085; }
+        .demo-btn--green:hover { background-color: #12826c; }
+        .demo-btn--danger { background-color: #dc2626; }
+        .demo-btn--danger:hover { background-color: #b91c1c; }
+        .demo-btn--muted { background-color: #64748b; }
+        .demo-btn--muted:hover { background-color: #475569; }
+        .demo-input { padding: 7px 11px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; min-width: 200px; flex: 1 1 200px; }
+        .demo-output { background-color: #0f172a; color: #38bdf8; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; line-height: 1.5; padding: 12px 14px; border-radius: 6px; min-height: 76px; max-height: 210px; overflow-y: auto; white-space: pre-wrap; margin-top: 12px; }
+        .demo-output .out-ok { color: #a7f3d0; }
+        .demo-output .out-warn { color: #fcd34d; }
+
+        /* Demo 1-3 yardımcı stilleri */
+        .prop-outer { background: #dbeafe; border: 2px solid #2563eb; border-radius: 6px; padding: 14px; cursor: pointer; }
+        .prop-middle { background: #dcfce7; border: 2px solid #16a34a; border-radius: 6px; padding: 14px; margin-top: 10px; cursor: pointer; }
+        .prop-label { font-size: 0.85rem; font-weight: 700; color: #1e293b; display: block; margin-bottom: 6px; }
+        .task-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+        .task-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; }
+        .task-item.done .task-text { text-decoration: line-through; color: #64748b; }
+        .task-actions { display: flex; gap: 6px; }
+        .cart-status { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; font-weight: 600; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 18 / 24
+        </div>
+        <hgroup>
+            <h1>Olaylar (Events) ve Event Delegation</h1>
+            <p>addEventListener, Event Nesnesi, Capturing &rarr; Target &rarr; Bubbling, Event Delegation, CustomEvent ve Modern Dinleyici Seçenekleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="event-listener">
+            <h2>1. <code>addEventListener</code> ve <code>removeEventListener</code></h2>
+            <p>
+                Tarayıcıdaki kullanıcı etkileşimleri (tıklama, klavye girişi, kaydırma, form gönderimi) ve sistem bildirimleri
+                birer <strong>olay (event)</strong> üretir. Modern JavaScript'te bir öğeye olay dinleyicisi eklemenin standart yolu
+                <code>target.addEventListener(type, listener, options)</code> metodudur.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yöntem</th>
+                        <th>Çoklu Dinleyici</th>
+                        <th>Faz / Seçenek Desteği</th>
+                        <th>Öneri</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Satır içi HTML (<code>onclick="..."</code>)</td>
+                        <td>Hayır</td>
+                        <td>Yok</td>
+                        <td>Kaçının (HTML/JS karışır, CSP ihlali yaratır).</td>
+                    </tr>
+                    <tr>
+                        <td>DOM özelliği (<code>btn.onclick = fn</code>)</td>
+                        <td>Hayır (üzerine yazar)</td>
+                        <td>Yok</td>
+                        <td>Yalnızca hızlı prototiplerde.</td>
+                    </tr>
+                    <tr>
+                        <td><code>addEventListener('click', fn, opts)</code></td>
+                        <td>Evet (sınırsız)</td>
+                        <td><code>capture</code>, <code>once</code>, <code>passive</code>, <code>signal</code></td>
+                        <td><strong>Üretim standardı.</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                Bir dinleyiciyi kaldırmak için <code>removeEventListener</code> çağrılırken <strong>birebir aynı fonksiyon referansı</strong>
+                ve <code>capture</code> bayrağı verilmelidir. Anonim ok fonksiyonu (<code>() =&gt; {}</code>) doğrudan eklendiyse sonradan kaldırılamaz.
+            </p>
+
+            <pre><code>function handleSave(event) {
+    console.log('Kaydedildi:', event.type);
+}
+
+const saveBtn = document.querySelector('#save-btn');
+saveBtn.addEventListener('click', handleSave);
+
+// Aynı referansla güvenli kaldırma:
+saveBtn.removeEventListener('click', handleSave);</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu:</strong> Dinleyici eklerken fonksiyonun sonuna <code>()</code> koymayın. <code>addEventListener('click', handleSave())</code> yazmak fonksiyonu olay anında değil, satır okunduğu anda hemen çalıştırır.</p>
+            </div>
+        </section>
+
+        <section id="event-nesnesi">
+            <h2>2. Event Nesnesi: <code>target</code> vs <code>currentTarget</code></h2>
+            <p>
+                Tarayıcı her olay tetiklendiğinde dinleyiciye otomatik olarak bir <strong><code>Event</code> nesnesi</strong>
+                (veya <code>MouseEvent</code>, <code>KeyboardEvent</code> gibi alt sınıfını) geçirir. En sık karıştırılan iki özellik
+                <code>event.target</code> ve <code>event.currentTarget</code>'tır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik / Metot</th><th>Anlamı</th><th>Kullanım Örneği</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>event.target</code></td><td>Olayın <strong>gerçekten başladığı</strong> en içteki öğe.</td><td>Kart içindeki <code>&lt;span&gt;</code> ikonuna tıklandığında o <code>&lt;span&gt;</code>.</td></tr>
+                    <tr><td><code>event.currentTarget</code></td><td>Şu an çalışan dinleyicinin <strong>bağlı olduğu</strong> öğe.</td><td>Dinleyici <code>&lt;ul&gt;</code> üzerindeyse her zaman o <code>&lt;ul&gt;</code>.</td></tr>
+                    <tr><td><code>event.type</code></td><td>Olayın adı (<code>'click'</code>, <code>'keydown'</code> vb.).</td><td>Tek işleyicide birden fazla olayı ayırt etmek.</td></tr>
+                    <tr><td><code>event.isTrusted</code></td><td>Olayın gerçek kullanıcıdan mı (<code>true</code>) yoksa <code>dispatchEvent</code> ile koddan mı (<code>false</code>) geldiği.</td><td>Güvenlik ve sentetik olay ayrımı.</td></tr>
+                    <tr><td><code>event.preventDefault()</code></td><td>Tarayıcının varsayılan davranışını (linke gitme, form gönderme) iptal eder.</td><td>SPA yönlendirmesi, özel form doğrulaması.</td></tr>
+                    <tr><td><code>event.defaultPrevented</code></td><td><code>preventDefault()</code> çağrılıp çağrılmadığını döner (<code>boolean</code>).</td><td>Üst bileşenlerin iptal durumunu kontrol etmesi.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="yayilim-fazlari">
+            <h2>3. Capturing &rarr; Target &rarr; Bubbling ve Yayılım Kontrolü</h2>
+            <p>
+                DOM'da bir olay tetiklendiğinde üç aşamalı bir yaşam döngüsü (<strong>Event Propagation</strong>) izler:
+            </p>
+            <ol>
+                <li><strong>Capturing Fazı (Yakalama — <code>eventPhase === 1</code>):</strong> Olay <code>window</code> &rarr; <code>document</code> &rarr; <code>&lt;html&gt;</code> &rarr; ata öğeler boyunca hedefe doğru aşağı iner.</li>
+                <li><strong>Target Fazı (Hedef — <code>eventPhase === 2</code>):</strong> Olay <code>event.target</code> öğesine ulaşır.</li>
+                <li><strong>Bubbling Fazı (Kabarcıklanma — <code>eventPhase === 3</code>):</strong> Olay hedeften yukarı doğru ata öğelere ve <code>window</code>'a geri tırmanır. Dinleyiciler varsayılan olarak bu fazda çalışır.</li>
+            </ol>
+
+            <p>
+                Yayılımı durdurmak için iki metot bulunur: <code>event.stopPropagation()</code> olayın sonraki ata (veya capture fazında alt)
+                öğelere gitmesini engeller; <code>event.stopImmediatePropagation()</code> ise buna ek olarak <em>aynı öğe üzerindeki</em>
+                diğer dinleyicilerin çalışmasını da keser. <code>preventDefault()</code> ise yayılımı durdurmaz, yalnızca varsayılan tarayıcı eylemini iptal eder.
+            </p>
+
+            <div class="demo-container" id="demo-prop">
+                <h3>Canlı Demo 1: Olay Yayılımı (Capturing &rarr; Target &rarr; Bubbling)</h3>
+                <div class="demo-controls">
+                    <label><input type="checkbox" id="prop-capture-toggle" checked> Capturing dinleyicilerini göster</label>
+                    <label><input type="checkbox" id="prop-stop-toggle"> Orta kutuda <code>stopPropagation()</code> çağır</label>
+                    <button type="button" class="demo-btn demo-btn--muted" id="prop-clear-btn">Çıktıyı Temizle</button>
+                </div>
+
+                <div class="prop-outer" data-box="Dış Kutu">
+                    <span class="prop-label">Dış Kutu (Outer)</span>
+                    <div class="prop-middle" data-box="Orta Kutu">
+                        <span class="prop-label">Orta Kutu (Middle)</span>
+                        <button type="button" class="demo-btn" data-box="İç Buton" id="prop-inner-btn">İç Butona Tıkla</button>
+                    </div>
+                </div>
+
+                <div class="demo-output" id="prop-output" aria-live="polite">Kutulardan veya "İç Butona Tıkla" düğmesinden birine tıklayarak faz sırasını izleyin...</div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Kabarcıklanmayan (Non-Bubbling) Olaylara Dikkat:</strong> <code>focus</code>, <code>blur</code>, <code>mouseenter</code>, <code>mouseleave</code> ve <code>scroll</code> olayları kabarcıklanmaz (<code>bubbles: false</code>). Odak olaylarını üst kapsayıcıdan dinlemek için kabarcıklanan <code>focusin</code> ve <code>focusout</code> olaylarını kullanın.</p>
+            </div>
+        </section>
+
+        <section id="event-delegation">
+            <h2>4. Event Delegation (Olay Yetkilendirme) Deseni</h2>
+            <p>
+                Yüzlerce satırdan oluşan bir tabloda veya kullanıcının sürekli yeni öğeler eklediği bir listede her bir öğeye ayrı ayrı
+                <code>addEventListener</code> bağlamak hem bellek tüketimini artırır hem de sonradan DOM'a eklenen öğelerin çalışmamasına yol açar.
+            </p>
+            <p>
+                <strong>Event Delegation</strong>, kabarcıklanma (bubbling) mekanizmasından yararlanarak <strong>tek bir dinleyiciyi</strong>
+                ortak ata kapsayıcıya bağlama desenidir. Tıklanan öğe içinde ikon veya <code>&lt;span&gt;</code> olabileceği için
+                <code>event.target.matches()</code> yerine <strong><code>event.target.closest()</code></strong> kullanmak çok daha güvenlidir.
+            </p>
+
+            <pre><code>const list = document.querySelector('#task-list');
+
+// Tüm liste için yalnızca TEK bir dinleyici:
+list.addEventListener('click', (event) =&gt; {
+    const actionBtn = event.target.closest('button[data-action]');
+    if (!actionBtn || !list.contains(actionBtn)) return;
+
+    const item = actionBtn.closest('.task-item');
+    if (actionBtn.dataset.action === 'toggle') {
+        item.classList.toggle('done');
+    } else if (actionBtn.dataset.action === 'delete') {
+        item.remove();
+    }
+});</code></pre>
+
+            <div class="demo-container" id="demo-delegation">
+                <h3>Canlı Demo 2: Event Delegation ile Dinamik Görev Listesi</h3>
+                <div class="demo-controls">
+                    <input type="text" class="demo-input" id="del-input" placeholder="Yeni görev yazın (örn: Testleri çalıştır)" aria-label="Yeni görev">
+                    <button type="button" class="demo-btn demo-btn--green" id="del-add-btn">Görev Ekle</button>
+                </div>
+
+                <ul class="task-list" id="del-list">
+                    <li class="task-item" data-id="1">
+                        <span class="task-text">Event bubbling mantığını kavra</span>
+                        <div class="task-actions">
+                            <button type="button" class="demo-btn demo-btn--green" data-action="toggle"><span>Tamamla</span></button>
+                            <button type="button" class="demo-btn demo-btn--danger" data-action="delete"><span>Sil</span></button>
+                        </div>
+                    </li>
+                    <li class="task-item" data-id="2">
+                        <span class="task-text">Dinamik listede closest() kullan</span>
+                        <div class="task-actions">
+                            <button type="button" class="demo-btn demo-btn--green" data-action="toggle"><span>Tamamla</span></button>
+                            <button type="button" class="demo-btn demo-btn--danger" data-action="delete"><span>Sil</span></button>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="demo-output" id="del-output" aria-live="polite">Liste üzerinde yalnızca 1 adet click dinleyicisi var. Yeni görev ekleyin ve butonlara tıklayın...</div>
+            </div>
+        </section>
+
+        <section id="custom-event">
+            <h2>5. <code>CustomEvent</code> ile Bileşenler Arası İletişim</h2>
+            <p>
+                Tarayıcının yerleşik olaylarına ek olarak kendi alan-özel (domain-specific) olaylarınızı
+                <strong><code>new CustomEvent(name, options)</code></strong> ile oluşturup <code>element.dispatchEvent(event)</code>
+                ile yayınlayabilirsiniz. Bu desen bileşenleri birbirine sıkı sıkıya bağlamadan (loosely coupled) haberleştirir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th><code>CustomEvent</code> Seçeneği</th><th>Varsayılan</th><th>Açıklama</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>detail</code></td><td><code>null</code></td><td>Olayla birlikte taşınacak özel veri yükü (nesne, dizi, metin vb.).</td></tr>
+                    <tr><td><code>bubbles</code></td><td><code>false</code></td><td><code>true</code> yapılırsa olay DOM ağacında yukarı doğru kabarcıklanır.</td></tr>
+                    <tr><td><code>cancelable</code></td><td><code>false</code></td><td><code>true</code> yapılırsa dinleyici <code>event.preventDefault()</code> çağırabilir; <code>dispatchEvent()</code> sonucu <code>false</code> döner.</td></tr>
+                    <tr><td><code>composed</code></td><td><code>false</code></td><td><code>true</code> yapılırsa olay Shadow DOM sınırını aşarak dış belgeye ulaşır.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const event = new CustomEvent('cart:updated', {
+    detail: { product: 'Mekanik Klavye', price: 2450 },
+    bubbles: true,
+    cancelable: true
+});
+
+productCard.dispatchEvent(event);</code></pre>
+
+            <div class="demo-container" id="demo-custom-event">
+                <h3>Canlı Demo 3: <code>CustomEvent</code> ile Sepet Bildirimi</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" data-product="Mekanik Klavye" data-price="2450">Klavye Ekle (2450 TL)</button>
+                    <button type="button" class="demo-btn demo-btn--green" data-product="Kablosuz Mouse" data-price="1150">Mouse Ekle (1150 TL)</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="ce-reset-btn">Sepeti Sıfırla</button>
+                    <span class="cart-status" id="ce-badge">Sepet: 0 ürün (0 TL)</span>
+                </div>
+                <div class="demo-output" id="ce-output" aria-live="polite">Bir ürüne tıkladığınızda buton "cart:updated" özel olayını yayınlar, kapsayıcı dinleyici yakalar...</div>
+            </div>
+        </section>
+
+        <section id="dinleyici-secenekleri">
+            <h2>6. Modern Dinleyici Seçenekleri: <code>once</code>, <code>passive</code> ve <code>signal</code></h2>
+            <p>
+                <code>addEventListener</code>'ın üçüncü parametresi bir seçenek nesnesi kabul eder. Bu seçenekler bellek sızıntılarını
+                önlemede ve kaydırma (scroll) akıcılığını korumada kritik rol oynar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Seçenek</th><th>Ne Yapar?</th><th>İdeal Kullanım Alanı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>once: true</code></td><td>Dinleyici ilk kez çalıştıktan sonra tarayıcı tarafından otomatik kaldırılır.</td><td>Tek seferlik açılış animasyonu, karşılama diyalogu, ilk etkileşim.</td></tr>
+                    <tr><td><code>passive: true</code></td><td>Dinleyicinin <code>preventDefault()</code> çağırmayacağını garanti eder; tarayıcı kaydırmayı beklemeden başlatır.</td><td><code>scroll</code>, <code>wheel</code>, <code>touchstart</code>, <code>touchmove</code>.</td></tr>
+                    <tr><td><code>capture: true</code></td><td>Dinleyiciyi bubbling yerine capturing fazında çalıştırır.</td><td>Alt bileşenler durdurmadan önce olay yakalama, analitik.</td></tr>
+                    <tr><td><code>signal</code></td><td>Bir <code>AbortController.signal</code> nesnesine bağlanır; <code>controller.abort()</code> çağrıldığında bağlı <strong>tüm</strong> dinleyicileri tek seferde siler.</td><td>SPA bileşen sökümü (unmount), modal/drag-drop yaşam döngüsü.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const controller = new AbortController();
+const { signal } = controller;
+
+window.addEventListener('resize', onResize, { signal });
+window.addEventListener('scroll', onScroll, { passive: true, signal });
+document.addEventListener('keydown', onEscape, { signal });
+
+// Bileşen kapanırken tek satırda tüm dinleyicileri temizle:
+controller.abort();</code></pre>
+
+            <div class="demo-container" id="demo-options">
+                <h3>Canlı Demo 4: <code>once: true</code> ve <code>AbortController</code> (<code>signal</code>)</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn demo-btn--green" id="opt-once-btn">once: true Butonu</button>
+                    <button type="button" class="demo-btn" id="opt-signal-btn">signal ile Bağlı Buton</button>
+                    <button type="button" class="demo-btn demo-btn--danger" id="opt-abort-btn">controller.abort() Çağır</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="opt-rebind-btn">Dinleyicileri Yeniden Bağla</button>
+                </div>
+                <div class="demo-output" id="opt-output" aria-live="polite">Butonlara tıklayarak once ve AbortController davranışını test edin...</div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği:</strong> <code>once</code> ve <code>passive</code> tüm modern tarayıcılarda uzun süredir desteklenir. <code>signal</code> (<code>AbortSignal</code>) desteği Chrome 90+, Edge 90+, Firefox 86+ ve Safari 15+ sürümlerinde yerleşiktir.</p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Performans, Erişilebilirlik ve Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Tıklanabilir Öğe Olarak <code>&lt;div&gt;</code> veya <code>&lt;span&gt;</code> Kullanmak (Erişilebilirlik Hatası):</strong></p>
+                <p>
+                    <code>div.addEventListener('click', ...)</code> yazmak fare kullanıcıları için çalışsa da klavye kullanıcıları
+                    (<code>Tab</code>, <code>Enter</code>, <code>Space</code>) ve ekran okuyucular için öğeyi erişilmez kılar.
+                    Eylem tetikleyen her etkileşim için yerel <strong><code>&lt;button type="button"&gt;</code></strong>, sayfa içi/dışı
+                    gezinme için <strong><code>&lt;a href="..."&gt;</code></strong> kullanın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>removeEventListener</code> İçin Anonim Fonksiyon Kullanmak:</strong> <code>el.addEventListener('click', () =&gt; {})</code> ile eklenen bir dinleyici, aynı gövdeye sahip yeni bir ok fonksiyonu verilse bile kaldırılamaz çünkü iki fonksiyon farklı bellek referansıdır. Ya isimlendirilmiş fonksiyon tutun ya da <code>AbortController</code> (<code>signal</code>) kullanın.</li>
+                <li><strong>Event Delegation'da <code>closest()</code> Yerine <code>event.target</code> Kontrolü Yapmak:</strong> Bir butonun içinde <code>&lt;svg&gt;</code> veya <code>&lt;span&gt;</code> varsa <code>event.target</code> buton değil, o iç etiket olur. Her zaman <code>event.target.closest('button')</code> ile yukarı doğru eşleştirin.</li>
+                <li><strong><code>scroll</code> / <code>touchmove</code> Dinleyicilerini <code>passive: true</code> Olmadan Eklemek:</strong> Pasif olmayan kaydırma dinleyicileri tarayıcının ana iş parçacığını (main thread) bekletmesine ve kaydırmada takılmalara (scroll jank) neden olur.</li>
+                <li><strong>Her Yerde <code>stopPropagation()</code> Kullanmak:</strong> Gereksiz <code>stopPropagation()</code> çağrıları üstteki analitik araçlarını, dışarı tıklayınca kapanan açılır menüleri (click-outside) ve event delegation dinleyicilerini sessizce bozar.</li>
+                <li><strong>SPA Bileşenlerinde Dinleyici Temizlememek:</strong> <code>window</code> veya <code>document</code> üzerine eklenen dinleyiciler bileşen kaldırıldığında temizlenmezse eski DOM düğümlerini bellekte tutarak bellek sızıntısına (memory leak) yol açar.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="dom-manipulation.html">&larr; Modül 17: DOM Seçimi &amp; Manipülasyonu</a>
+            <a href="index.html">Dizin</a>
+            <a href="forms-and-validation.html">Modül 19: Formlar, Doğrulama &amp; Debounce/Throttle &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Capturing -> Target -> Bubbling */
+        (() => {
+            const container = document.getElementById('demo-prop');
+            const outer = container.querySelector('.prop-outer');
+            const middle = container.querySelector('.prop-middle');
+            const innerBtn = document.getElementById('prop-inner-btn');
+            const captureToggle = document.getElementById('prop-capture-toggle');
+            const stopToggle = document.getElementById('prop-stop-toggle');
+            const clearBtn = document.getElementById('prop-clear-btn');
+            const output = document.getElementById('prop-output');
+
+            const phaseNames = { 1: 'CAPTURING', 2: 'AT_TARGET', 3: 'BUBBLING' };
+            let step = 0;
+            let clearTimer = null;
+
+            function logLine(text, cls) {
+                const line = document.createElement('div');
+                if (cls) line.className = cls;
+                line.textContent = text;
+                output.appendChild(line);
+                output.scrollTop = output.scrollHeight;
+            }
+
+            function scheduleReset() {
+                clearTimeout(clearTimer);
+                clearTimer = setTimeout(() => { step = 0; }, 120);
+            }
+
+            function makeHandler(isCapture) {
+                return function (event) {
+                    if (isCapture && !captureToggle.checked) return;
+                    if (step === 0) {
+                        output.textContent = '';
+                    }
+                    step += 1;
+                    scheduleReset();
+
+                    const phase = phaseNames[event.eventPhase] || event.eventPhase;
+                    const targetName = event.target.dataset.box || event.target.tagName;
+                    const currentName = event.currentTarget.dataset.box;
+                    logLine(
+                        step + '. [' + phase + '] currentTarget="' + currentName + '" | target="' + targetName + '"',
+                        isCapture ? 'out-warn' : 'out-ok'
+                    );
+
+                    if (stopToggle.checked && currentName === 'Orta Kutu' && !isCapture) {
+                        event.stopPropagation();
+                        logLine('   -> Orta Kutu üzerinde stopPropagation() çağrıldı; Dış Kutu tetiklenmeyecek.', 'out-warn');
+                    }
+                };
+            }
+
+            [outer, middle, innerBtn].forEach((el) => {
+                el.addEventListener('click', makeHandler(true), { capture: true });
+                el.addEventListener('click', makeHandler(false));
+            });
+
+            clearBtn.addEventListener('click', () => {
+                step = 0;
+                output.textContent = 'Çıktı temizlendi. Bir kutuya veya butona tıklayın...';
+            });
+        })();
+
+        /* Demo 2: Event Delegation - Dinamik Görev Listesi */
+        (() => {
+            const input = document.getElementById('del-input');
+            const addBtn = document.getElementById('del-add-btn');
+            const list = document.getElementById('del-list');
+            const output = document.getElementById('del-output');
+            let nextId = 3;
+
+            function writeLog(message) {
+                const time = new Date().toLocaleTimeString('tr-TR');
+                output.textContent = '[' + time + '] ' + message + '\n' + output.textContent;
+            }
+
+            function addTask() {
+                const text = input.value.trim();
+                if (!text) return;
+
+                const li = document.createElement('li');
+                li.className = 'task-item';
+                li.dataset.id = String(nextId++);
+
+                const span = document.createElement('span');
+                span.className = 'task-text';
+                span.textContent = text;
+
+                const actions = document.createElement('div');
+                actions.className = 'task-actions';
+
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = 'button';
+                toggleBtn.className = 'demo-btn demo-btn--green';
+                toggleBtn.dataset.action = 'toggle';
+                toggleBtn.innerHTML = '<span>Tamamla</span>';
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'demo-btn demo-btn--danger';
+                delBtn.dataset.action = 'delete';
+                delBtn.innerHTML = '<span>Sil</span>';
+
+                actions.append(toggleBtn, delBtn);
+                li.append(span, actions);
+                list.appendChild(li);
+
+                input.value = '';
+                input.focus();
+                writeLog('Yeni görev eklendi (id=' + li.dataset.id + '). Yeni dinleyici eklenmedi! Toplam liste dinleyicisi: 1');
+            }
+
+            addBtn.addEventListener('click', addTask);
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') addTask();
+            });
+
+            // Tek delegasyon dinleyicisi:
+            list.addEventListener('click', (event) => {
+                const btn = event.target.closest('button[data-action]');
+                if (!btn || !list.contains(btn)) return;
+
+                const item = btn.closest('.task-item');
+                const action = btn.dataset.action;
+                const clickedTag = event.target.tagName.toLowerCase();
+
+                if (action === 'toggle') {
+                    item.classList.toggle('done');
+                    const status = item.classList.contains('done') ? 'tamamlandı' : 'geri alındı';
+                    writeLog('Delegated click -> target=<' + clickedTag + '>, closest=button[toggle], görev #' + item.dataset.id + ' ' + status);
+                } else if (action === 'delete') {
+                    const id = item.dataset.id;
+                    item.remove();
+                    writeLog('Delegated click -> target=<' + clickedTag + '>, closest=button[delete], görev #' + id + ' silindi');
+                }
+            });
+        })();
+
+        /* Demo 3: CustomEvent - Sepet Güncelleme */
+        (() => {
+            const container = document.getElementById('demo-custom-event');
+            const badge = document.getElementById('ce-badge');
+            const resetBtn = document.getElementById('ce-reset-btn');
+            const output = document.getElementById('ce-output');
+
+            let count = 0;
+            let total = 0;
+
+            container.addEventListener('click', (event) => {
+                const btn = event.target.closest('button[data-product]');
+                if (!btn) return;
+
+                const customEv = new CustomEvent('cart:updated', {
+                    detail: {
+                        action: 'add',
+                        product: btn.dataset.product,
+                        price: Number(btn.dataset.price)
+                    },
+                    bubbles: true
+                });
+                btn.dispatchEvent(customEv);
+            });
+
+            resetBtn.addEventListener('click', () => {
+                resetBtn.dispatchEvent(new CustomEvent('cart:updated', {
+                    detail: { action: 'reset', product: null, price: 0 },
+                    bubbles: true
+                }));
+            });
+
+            // Üst kapsayıcı özel olayı yakalar:
+            container.addEventListener('cart:updated', (event) => {
+                const { action, price } = event.detail;
+                if (action === 'add') {
+                    count += 1;
+                    total += price;
+                } else {
+                    count = 0;
+                    total = 0;
+                }
+                badge.textContent = 'Sepet: ' + count + ' ürün (' + total + ' TL)';
+                output.textContent =
+                    'Yakalanan olay: "' + event.type + '" | bubbles=' + event.bubbles +
+                    ' | isTrusted=' + event.isTrusted + '\n' +
+                    'detail: ' + JSON.stringify(event.detail);
+            });
+        })();
+
+        /* Demo 4: once: true & AbortController (signal) */
+        (() => {
+            const onceBtn = document.getElementById('opt-once-btn');
+            const signalBtn = document.getElementById('opt-signal-btn');
+            const abortBtn = document.getElementById('opt-abort-btn');
+            const rebindBtn = document.getElementById('opt-rebind-btn');
+            const output = document.getElementById('opt-output');
+
+            let controller = null;
+            let signalClicks = 0;
+
+            function log(msg) {
+                output.textContent = msg + '\n' + output.textContent;
+            }
+
+            function bindListeners() {
+                if (controller) controller.abort();
+                controller = new AbortController();
+                const { signal } = controller;
+                signalClicks = 0;
+
+                onceBtn.addEventListener('click', () => {
+                    log('[once: true] İlk ve son kez çalıştı! Dinleyici otomatik kaldırıldı.');
+                }, { once: true, signal });
+
+                signalBtn.addEventListener('click', () => {
+                    signalClicks += 1;
+                    log('[signal] Tıklama #' + signalClicks + ' (signal.aborted = ' + signal.aborted + ')');
+                }, { signal });
+
+                output.textContent = 'Dinleyiciler aktif. Butonlara tıklayın veya controller.abort() ile tümünü iptal edin.';
+            }
+
+            abortBtn.addEventListener('click', () => {
+                if (controller && !controller.signal.aborted) {
+                    controller.abort();
+                    log('[abort] controller.abort() çağrıldı -> Bağlı tüm dinleyiciler kaldırıldı!');
+                } else {
+                    log('[abort] Zaten iptal edilmiş. "Dinleyicileri Yeniden Bağla"ya tıklayın.');
+                }
+            });
+
+            rebindBtn.addEventListener('click', bindListeners);
+            bindListeners();
+        })();
+    </script>
+</body>
+
+</html>

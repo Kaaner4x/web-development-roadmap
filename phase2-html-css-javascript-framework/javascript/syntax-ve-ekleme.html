@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Sözdizimi, Script Yükleme &amp; DevTools Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+        .demo-btn {
+            background-color: #2980b9; color: #ffffff; border: none; border-radius: 6px;
+            padding: 8px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn:active { transform: translateY(1px); }
+        .demo-btn--green { background-color: #16a085; }
+        .demo-btn--green:hover { background-color: #12836d; }
+        .demo-btn--muted { background-color: #475569; }
+        .demo-btn--muted:hover { background-color: #334155; }
+        .demo-output {
+            background-color: #0f172a; color: #a7f3d0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px;
+            margin-top: 12px; white-space: pre-wrap; min-height: 76px; max-height: 260px; overflow-y: auto;
+        }
+        .demo-output .out-info { color: #38bdf8; }
+        .demo-output .out-warn { color: #fbbf24; }
+        .demo-output .out-err { color: #f87171; }
+
+        .timeline-wrap { display: grid; gap: 8px; margin-top: 12px; }
+        .timeline-row { display: grid; grid-template-columns: 118px 1fr; align-items: center; gap: 10px; font-size: 0.85rem; }
+        .timeline-track { position: relative; height: 22px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+        .timeline-seg {
+            position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+            color: #ffffff; font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+        }
+        .seg-html { background: #16a085; }
+        .seg-fetch { background: #2980b9; }
+        .seg-exec { background: #e11d48; }
+        .seg-pause { background: #94a3b8; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .timeline-row { grid-template-columns: 1fr; gap: 4px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 01 / 24
+        </div>
+        <hgroup>
+            <h1>JavaScript Sözdizimi, Script Yükleme &amp; DevTools</h1>
+            <p>HTML'e Ekleme Yöntemleri, defer / async / type="module", Strict Mode, İfadeler vs Deyimler, ASI, Yorumlar ve console Metodları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="html-ekleme">
+            <h2>1. JavaScript'i HTML Belgesine Ekleme Yöntemleri</h2>
+            <p>
+                Tarayıcı bir HTML belgesini ayrıştırırken (parsing) JavaScript kodunu üç farklı biçimde çalıştırabilir:
+                <strong>satır içi (inline)</strong> olay nitelikleriyle, belge içi <strong>dahili (internal)</strong> <code>&lt;script&gt;</code> bloklarıyla
+                veya ayrı bir <code>.js</code> dosyasından <strong>harici (external)</strong> olarak. Modern projelerde bakım kolaylığı,
+                tarayıcı önbelleklemesi (caching) ve güvenlik nedeniyle neredeyse her zaman <strong>harici dosya</strong> tercih edilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Yöntem</th><th>Örnek Kullanım</th><th>Avantajları</th><th>Dezavantajları</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Satır İçi (Inline)</strong></td>
+                        <td><code>&lt;button onclick="kaydet()"&gt;</code></td>
+                        <td>Hızlı tek satırlık prototip.</td>
+                        <td>HTML ile JS karışır, CSP engeller, yeniden kullanılamaz.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dahili (Internal)</strong></td>
+                        <td><code>&lt;script&gt;...&lt;/script&gt;</code></td>
+                        <td>Tek HTML dosyasında kendi kendine yeterlidir; ek HTTP isteği yoktur.</td>
+                        <td>Sayfalar arasında paylaşılamaz ve tarayıcıda ayrı önbelleklenmez.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Harici (External)</strong></td>
+                        <td><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></td>
+                        <td>Önbelleklenir, modülerdir, sıkı CSP politikalarıyla tam uyumludur.</td>
+                        <td>İlk yüklemede ek ağ isteği gerektirir (HTTP/2+ ile maliyeti düşüktür).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>&lt;!-- 1) Satır içi (Kaçınılmalı) --&gt;
+&lt;button onclick="alert('Merhaba')"&gt;Tıkla&lt;/button&gt;
+
+&lt;!-- 2) Dahili (Küçük tek sayfalık demolar için) --&gt;
+&lt;script&gt;
+  console.log('Dahili script çalıştı.');
+&lt;/script&gt;
+
+&lt;!-- 3) Harici (Önerilen standart yöntem) --&gt;
+&lt;script src="./js/app.js" defer&gt;&lt;/script&gt;
+&lt;script type="module" src="./js/main.js"&gt;&lt;/script&gt;</code></pre>
+
+            <div class="note-box">
+                <p><strong>Önemli Kural:</strong> <code>src</code> niteliği verilen bir <code>&lt;script&gt;</code> etiketinin içine yazılan kod tarayıcı tarafından <strong>yok sayılır</strong>. Harici dosya yüklerken etiketi boş bırakın: <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code>.</p>
+            </div>
+        </section>
+
+        <section id="script-yukleme">
+            <h2>2. <code>&lt;script&gt;</code> Yükleme Stratejileri: Normal, <code>async</code>, <code>defer</code> ve <code>type="module"</code></h2>
+            <p>
+                Tarayıcı <code>&lt;head&gt;</code> içinde niteliksiz bir <code>&lt;script src="..."&gt;</code> gördüğünde HTML ayrıştırmasını
+                durdurur (render-blocking), dosyayı indirir, çalıştırır ve ancak ondan sonra HTML okumaya devam eder.
+                Bu gecikmeyi önlemek için <code>defer</code>, <code>async</code> veya ES Modülü (<code>type="module"</code>) kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Mod</th><th>HTML'i Durdurur mu?</th><th>Çalışma Zamanı</th><th>Sıra Garantisi</th><th>Ne Zaman Kullanılır?</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Normal</strong> (<code>&lt;script src&gt;</code>)</td>
+                        <td>Evet (indirme + çalışma)</td>
+                        <td>Etiket görüldüğü anda</td>
+                        <td>Belgedeki sırada</td>
+                        <td>Neredeyse hiç; zorunlu değilse kullanmayın.</td>
+                    </tr>
+                    <tr>
+                        <td><code>async</code></td>
+                        <td>Yalnızca çalışma anında</td>
+                        <td>İndirme biter bitmez</td>
+                        <td><strong>Yok</strong> (önce inen çalışır)</td>
+                        <td>DOM'a ve başka script'e bağlı olmayan bağımsız araçlar (analitik, reklam).</td>
+                    </tr>
+                    <tr>
+                        <td><code>defer</code></td>
+                        <td><strong>Hayır</strong></td>
+                        <td>HTML bitince, <code>DOMContentLoaded</code> öncesi</td>
+                        <td><strong>Evet</strong> (belgedeki sırada)</td>
+                        <td>DOM'a erişen klasik uygulama script'leri.</td>
+                    </tr>
+                    <tr>
+                        <td><code>type="module"</code></td>
+                        <td><strong>Hayır</strong> (varsayılan <code>defer</code>)</td>
+                        <td>HTML + bağımlılık grafiği hazır olunca</td>
+                        <td><strong>Evet</strong> (<code>async</code> yoksa)</td>
+                        <td>Modern ES6+ uygulamaları (<code>import</code>/<code>export</code>, otomatik strict mode).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği &amp; ES Modülleri:</strong> <code>defer</code>, <code>async</code> ve <code>type="module"</code> tüm modern tarayıcılarda (Chrome 61+, Firefox 60+, Safari 11+, Edge 16+) tam desteklenir. <code>type="module"</code> dosyaları kendi kapsamına (module scope) sahiptir, otomatik <code>'use strict'</code> ile çalışır ve CORS kurallarına tabidir (yerel <code>file://</code> yerine bir geliştirme sunucusuyla açılmalıdır).</p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Script Yükleme Zaman Çizelgesi Simülatörü</h3>
+                <p>Bir yükleme stratejisi seçin ve HTML ayrıştırma, ağ indirme ve JS çalıştırma aşamalarının zaman akışını inceleyin.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" data-mode="normal">Normal &lt;script&gt;</button>
+                    <button type="button" class="demo-btn" data-mode="async">async</button>
+                    <button type="button" class="demo-btn demo-btn--green" data-mode="defer">defer (Önerilen)</button>
+                    <button type="button" class="demo-btn demo-btn--green" data-mode="module">type="module"</button>
+                </div>
+                <div id="js-timeline-view" class="timeline-wrap" aria-live="polite"></div>
+                <div id="js-timeline-out" class="demo-output">Bir strateji seçerek simülasyonu başlatın...</div>
+            </div>
+        </section>
+
+        <section id="strict-mode">
+            <h2>3. Katı Mod (Strict Mode — <code>'use strict'</code>)</h2>
+            <p>
+                ES5 ile gelen <strong>Katı Mod (Strict Mode)</strong>, JavaScript'in eski ve sessizce hata yutan esnek davranışlarını
+                (sloppy mode) kapatarak gizli hataları erken aşamada görünür bir istisnaya (<code>TypeError</code>, <code>ReferenceError</code>,
+                <code>SyntaxError</code>) dönüştürür. Dosyanın veya fonksiyonun en üst satırına <code>'use strict';</code> yönergesi yazılarak etkinleştirilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Durum</th><th>Esnek Mod (Sloppy Mode)</th><th>Katı Mod (<code>'use strict'</code>)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Bildirimsiz değişkene atama (<code>x = 10</code>)</td><td>Sessizce global <code>window.x</code> oluşturur.</td><td><code>ReferenceError</code> fırlatır.</td></tr>
+                    <tr><td>Salt okunur (read-only) özelliğe yazma</td><td>Sessizce başarısız olur, hata vermez.</td><td><code>TypeError</code> fırlatır.</td></tr>
+                    <tr><td>Bağımsız fonksiyon içinde <code>this</code></td><td>Global nesneyi (<code>window</code>) gösterir.</td><td><code>undefined</code> döner.</td></tr>
+                    <tr><td>Aynı isimde parametre (<code>function f(a, a)</code>)</td><td>İkinci parametre ilkinin üzerine yazar.</td><td><code>SyntaxError</code> fırlatır.</td></tr>
+                    <tr><td>Sekizlik (octal) sayı yazımı (<code>010</code>)</td><td><code>8</code> olarak yorumlanır.</td><td><code>SyntaxError</code> (yerine <code>0o10</code> kullanılır).</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>'use strict';
+
+function hesapla(fiyat) {
+  // toplam = fiyat * 1.2; // ReferenceError: toplam is not defined
+  const toplam = fiyat * 1.2;
+  return toplam;
+}
+
+// Not: ES Modülleri (type="module") ve class gövdeleri
+// 'use strict' yazmasanız bile OTOMATİK olarak katı moddadır.</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Esnek Mod vs Katı Mod Gerçek Çalıştırma Testi</h3>
+                <p>Aşağıdaki testleri tıklayarak aynı kodun normal modda ve <code>'use strict'</code> modunda ürettiği gerçek JS çıktısını karşılaştırın.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="strict-btn-undeclared">Bildirimsiz Değişken</button>
+                    <button type="button" class="demo-btn" id="strict-btn-this">Fonksiyonda this</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="strict-btn-readonly">Salt Okunur Özellik</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="strict-btn-clear">Temizle</button>
+                </div>
+                <div id="strict-out" class="demo-output">Bir test butonuna tıklayın...</div>
+            </div>
+        </section>
+
+        <section id="ifadeler-asi-yorumlar">
+            <h2>4. İfadeler (Expressions), Deyimler (Statements), ASI ve Yorumlar</h2>
+            <p>
+                JavaScript sözdizimini sağlam kavramanın anahtarı <strong>ifade (expression)</strong> ile <strong>deyim (statement)</strong>
+                ayrımını bilmektir. <strong>İfade</strong>, değerlendirildiğinde bir <em>değer</em> üretir; <strong>deyim</strong> ise
+                bir <em>eylem</em> veya akış kontrolü gerçekleştirir. Değer beklenen her yere (değişken ataması, fonksiyon argümanı, template literal <code>${...}</code>)
+                yalnızca ifade yazılabilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Kategori</th><th>Tanım</th><th>Örnekler</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>İfade (Expression)</strong></td><td>Bir değere indirgenir (evaluates to a value).</td><td><code>42</code>, <code>2 + 3</code>, <code>aktif ? 'Açık' : 'Kapalı'</code>, <code>topla(2, 5)</code></td></tr>
+                    <tr><td><strong>Deyim (Statement)</strong></td><td>Bir işlem/kontrol adımı yürütür, doğrudan değer döndürmez.</td><td><code>let x = 5;</code>, <code>if (...) { }</code>, <code>for (...) { }</code>, <code>return x;</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3>Noktalı Virgül ve ASI (Automatic Semicolon Insertion)</h3>
+            <p>
+                JavaScript ayrıştırıcısı, satır sonlarında eksik noktalı virgülleri belirli kurallara göre otomatik ekler
+                (<strong>ASI</strong>). Ancak ASI her zaman geliştiricinin niyetini doğru tahmin edemez; özellikle <code>return</code>,
+                <code>throw</code>, <code>break</code> sonrası satır kırma veya yeni satıra <code>[</code>, <code>(</code>, <code>`</code>
+                ile başlama durumlarında beklenmedik hatalar doğurur.
+            </p>
+
+            <pre><code>// TUZAK 1: return sonrası yeni satır -> JS "return;" olarak tamamlar!
+function kullaniciGetir() {
+  return
+  { ad: 'Ada' }; // undefined döner!
+}
+function kullaniciGetirDogru() {
+  return { ad: 'Ada' }; // Açılış süslü parantezi aynı satırda olmalı
+}
+
+// TUZAK 2: Noktalı virgül yoksa [ bir önceki ifadenin indeksi sanılır:
+const mesaj = 'Merhaba'
+['a', 'b'].forEach(console.log) // TypeError!</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Pratik Kural (Noktalı Virgül):</strong> Ekibinizde Prettier/ESLint ile tek bir standart belirleyin. Özellikle yeni öğrenirken deyim sonlarına açıkça <code>;</code> koymak ASI kaynaklı belirsizlikleri ortadan kaldırır.</p>
+            </div>
+
+            <h3>Yorum Türleri (Comments &amp; JSDoc)</h3>
+            <pre><code>// Tek satırlı yorum: kısa "neden" açıklamaları için
+/* Çok satırlı yorum: uzun açıklama veya blok notları için */
+
+/**
+ * KDV dahil tutarı hesaplar (JSDoc — IDE otomatik tamamlama ve tip ipucu verir).
+ * @param {number} netTutar - Vergi hariç fiyat
+ * @param {number} [oran=0.20] - KDV oranı (varsayılan %20)
+ * @returns {number} KDV dahil toplam
+ */
+function kdvDahil(netTutar, oran = 0.20) {
+  return netTutar * (1 + oran);
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: ASI Tuzakları &amp; İfade / Deyim Laboratuvarı</h3>
+                <p>ASI'nin gerçekte ne ürettiğini ve ifade/deyim farkını canlı olarak çalıştırın.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="asi-btn-return">return + Yeni Satır Tuzağı</button>
+                    <button type="button" class="demo-btn" id="asi-btn-bracket">Satır Başı [ Tuzağı</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="asi-btn-expr">İfade vs Deyim Testi</button>
+                </div>
+                <div id="asi-out" class="demo-output">Bir senaryo seçerek çalıştırın...</div>
+            </div>
+        </section>
+
+        <section id="devtools-console">
+            <h2>5. Tarayıcı DevTools ve <code>console</code> Metodları</h2>
+            <p>
+                Hata ayıklamada (debugging) yalnızca <code>console.log()</code> kullanmak yerine, tarayıcı geliştirici araçlarının
+                (<code>F12</code> / <code>Ctrl+Shift+I</code>) sunduğu uzmanlaşmış <code>console</code> metodlarını kullanmak
+                karmaşık verileri ve performans darboğazlarını çok daha hızlı görmenizi sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Metod</th><th>Ne İşe Yarar?</th><th>Örnek</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>console.log()</code></td><td>Genel bilgi ve değişken değerlerini yazdırır.</td><td><code>console.log('Durum:', { aktif: true });</code></td></tr>
+                    <tr><td><code>console.warn()</code> / <code>error()</code></td><td>Sarı uyarı veya kırmızı hata (yığın izi / stack trace ile) gösterir.</td><td><code>console.error('API yanıt vermedi');</code></td></tr>
+                    <tr><td><code>console.table()</code></td><td>Dizi ve nesneleri sıralanabilir tablo olarak biçimlendirir.</td><td><code>console.table(urunler, ['ad', 'fiyat']);</code></td></tr>
+                    <tr><td><code>console.group()</code> / <code>groupEnd()</code></td><td>İlgili logları açılır-kapanır başlık altında gruplar.</td><td><code>console.groupCollapsed('Sepet'); ... console.groupEnd();</code></td></tr>
+                    <tr><td><code>console.time()</code> / <code>timeEnd()</code></td><td>İki nokta arasındaki çalışma süresini milisaniye cinsinden ölçer.</td><td><code>console.time('dongu'); ... console.timeEnd('dongu');</code></td></tr>
+                    <tr><td><code>console.assert()</code></td><td>Koşul <code>false</code> ise hata mesajı yazar, <code>true</code> ise sessiz kalır.</td><td><code>console.assert(fiyat &gt; 0, 'Fiyat pozitif olmalı');</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: Etkileşimli <code>console</code> Metodları</h3>
+                <p>Butonlara tıkladığınızda çıktı hem aşağıdaki konsol kutusunda görünür hem de gerçek tarayıcı DevTools (<code>F12 &rarr; Console</code>) sekmesine yazdırılır.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="con-btn-table">console.table()</button>
+                    <button type="button" class="demo-btn" id="con-btn-group">console.group()</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="con-btn-time">console.time() Ölçümü</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="con-btn-assert">console.assert()</button>
+                </div>
+                <div id="con-out" class="demo-output">Bir console metodunu çalıştırmak için tıklayın...</div>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Performans, Güvenlik ve Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Satır İçi <code>onclick="..."</code> ve <code>document.write()</code> Kullanmak:</strong></p>
+                <p>
+                    HTML içine doğrudan <code>onclick</code>/<code>javascript:</code> yazmak İçerik Güvenliği Politikasını
+                    (CSP — Content Security Policy) zayıflatır ve XSS saldırı yüzeyini büyütür; olayları her zaman harici dosyada
+                    <code>addEventListener()</code> ile bağlayın. Ayrıca sayfa yüklendikten sonra <code>document.write()</code>
+                    çağırmak mevcut tüm belgeyi siler ve tarayıcı performansını ciddi şekilde bozar.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>&lt;head&gt;</code> İçinde <code>defer</code> Olmadan Script Yüklemek:</strong> HTML ayrıştırmasını bloke eder ve sayfa açılışını (FCP/LCP) yavaşlatır; ayrıca DOM öğeleri henüz oluşmadığı için <code>document.querySelector(...)</code> <code>null</code> döner.</li>
+                <li><strong>Bağımlı Script'lere <code>async</code> Vermek:</strong> <code>async</code> script'ler hangisi önce inerse o sırada çalışır. Bir kütüphane ve ona bağlı uygulama dosyasını <code>async</code> ile yüklerseniz rastgele <code>ReferenceError</code> alırsınız; bunun yerine <code>defer</code> veya <code>type="module"</code> kullanın.</li>
+                <li><strong>Üretim (Production) Kodunda <code>console.log</code> ve <code>debugger</code> Bırakmak:</strong> Hassas verilerin tarayıcı konsoluna sızmasına ve gereksiz bellek tutulmasına yol açar; build aşamasında temizleyin veya log seviyelerini yönetin.</li>
+                <li><strong>Kodu Tekrarlayan Gereksiz Yorumlar Yazmak:</strong> <code>i++; // i'yi 1 artır</code> gibi "ne yaptığını" tekrarlayan yorumlar yerine, iş kuralının <em>neden</em> öyle yazıldığını açıklayan özlü yorumlar bırakın.</li>
+                <li><strong><code>type="module"</code> Dosyasını Çift Tıklayıp <code>file://</code> ile Açmak:</strong> ES modülleri CORS denetimine tabi olduğu için <code>file://</code> protokolünde engellenir; yerel geliştirme için her zaman hafif bir HTTP sunucusu (Live Server, Vite vb.) kullanın.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a>
+            <a href="index.html">Dizin</a>
+            <a href="variables-and-data-types.html">Modül 02: Değişkenler &amp; Veri Tipleri &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Script Yükleme Zaman Çizelgesi Simülatörü */
+        (function () {
+            'use strict';
+            const view = document.getElementById('js-timeline-view');
+            const out = document.getElementById('js-timeline-out');
+            const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            const scenarios = {
+                normal: {
+                    label: '<script src="app.js">',
+                    rows: [
+                        { name: 'HTML Ayrıştırma', segs: [{ cls: 'seg-html', left: 0, width: 25, text: 'HTML' }, { cls: 'seg-pause', left: 25, width: 45, text: 'Duraklatıldı' }, { cls: 'seg-html', left: 70, width: 30, text: 'HTML' }] },
+                        { name: 'Script Ağı/JS', segs: [{ cls: 'seg-fetch', left: 25, width: 25, text: 'İndir' }, { cls: 'seg-exec', left: 50, width: 20, text: 'Çalıştır' }] }
+                    ],
+                    log: [
+                        '[t=0ms]   HTML ayrıştırma başladı.',
+                        '[t=25ms]  <script> görüldü -> HTML DURAKLATILDI!',
+                        '[t=25ms]  app.js indiriliyor (render-blocking)...',
+                        '[t=50ms]  app.js çalıştırılıyor (DOM henüz eksik olabilir).',
+                        '[t=70ms]  HTML ayrıştırma kaldığı yerden devam etti.',
+                        '[t=100ms] DOMContentLoaded tetiklendi.'
+                    ]
+                },
+                async: {
+                    label: '<script src="analitik.js" async>',
+                    rows: [
+                        { name: 'HTML Ayrıştırma', segs: [{ cls: 'seg-html', left: 0, width: 45, text: 'HTML' }, { cls: 'seg-pause', left: 45, width: 18, text: 'Durdu' }, { cls: 'seg-html', left: 63, width: 37, text: 'HTML' }] },
+                        { name: 'Script Ağı/JS', segs: [{ cls: 'seg-fetch', left: 15, width: 30, text: 'Paralel İndir' }, { cls: 'seg-exec', left: 45, width: 18, text: 'Çalıştır' }] }
+                    ],
+                    log: [
+                        '[t=0ms]   HTML ayrıştırma başladı.',
+                        '[t=15ms]  analitik.js arka planda paralel indirilmeye başladı.',
+                        '[t=45ms]  İndirme bitti -> HTML durduruldu ve script çalıştı.',
+                        '[t=63ms]  HTML ayrıştırma devam etti.',
+                        '[t=100ms] Uyarı: Birden fazla async script varsa sıra garantisi yoktur!'
+                    ]
+                },
+                defer: {
+                    label: '<script src="app.js" defer>',
+                    rows: [
+                        { name: 'HTML Ayrıştırma', segs: [{ cls: 'seg-html', left: 0, width: 78, text: 'Kesintisiz HTML Ayrıştırma' }] },
+                        { name: 'Script Ağı/JS', segs: [{ cls: 'seg-fetch', left: 15, width: 35, text: 'Paralel İndir' }, { cls: 'seg-exec', left: 78, width: 20, text: 'Çalıştır' }] }
+                    ],
+                    log: [
+                        '[t=0ms]   HTML ayrıştırma başladı.',
+                        '[t=15ms]  app.js arka planda paralel indirildi (HTML hiç durmadı).',
+                        '[t=78ms]  HTML bitti -> tüm DOM öğeleri hazır!',
+                        '[t=78ms]  app.js belgedeki sırasına göre güvenle çalıştırıldı.',
+                        '[t=98ms]  DOMContentLoaded olayı tetiklendi.'
+                    ]
+                },
+                module: {
+                    label: '<script type="module" src="main.js">',
+                    rows: [
+                        { name: 'HTML Ayrıştırma', segs: [{ cls: 'seg-html', left: 0, width: 72, text: 'Kesintisiz HTML Ayrıştırma' }] },
+                        { name: 'Modül + import', segs: [{ cls: 'seg-fetch', left: 12, width: 42, text: 'main.js + import grafiği' }, { cls: 'seg-exec', left: 72, width: 24, text: 'Strict Çalıştır' }] }
+                    ],
+                    log: [
+                        '[t=0ms]   HTML ayrıştırma başladı.',
+                        '[t=12ms]  main.js ve import bağımlılıkları paralel indirildi.',
+                        '[t=72ms]  HTML bitti -> modül kendi kapsamında ve "use strict" ile çalıştı.',
+                        '[t=96ms]  DOMContentLoaded olayı tetiklendi.'
+                    ]
+                }
+            };
+
+            function render(mode) {
+                const sc = scenarios[mode];
+                view.innerHTML = sc.rows.map((row) =>
+                    '<div class="timeline-row"><strong>' + row.name + '</strong><div class="timeline-track">' +
+                    row.segs.map((s) => '<span class="timeline-seg ' + s.cls + '" style="left:' + s.left + '%;width:' + s.width + '%;">' + s.text + '</span>').join('') +
+                    '</div></div>'
+                ).join('');
+                out.innerHTML = '<span class="out-info">// Mod: ' + esc(sc.label) + '</span>\n' + sc.log.map(esc).join('\n');
+            }
+
+            document.querySelectorAll('[data-mode]').forEach((btn) => {
+                btn.addEventListener('click', () => render(btn.getAttribute('data-mode')));
+            });
+            render('defer');
+        })();
+
+        /* Demo 2: Sloppy vs Strict Mode Laboratuvarı */
+        (function () {
+            'use strict';
+            const out = document.getElementById('strict-out');
+            const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            function runBoth(title, bodyCode) {
+                const lines = ['<span class="out-info">=== ' + esc(title) + ' ===</span>'];
+                try {
+                    lines.push('<span class="out-warn">[Esnek Mod]</span> Hata vermedi -> Sonuç: ' + esc(new Function(bodyCode)()));
+                } catch (err) {
+                    lines.push('<span class="out-err">[Esnek Mod]</span> ' + esc(err.name + ': ' + err.message));
+                }
+                try {
+                    lines.push('[Katı Mod]  Sonuç: ' + esc(new Function('"use strict";\n' + bodyCode)()));
+                } catch (err) {
+                    lines.push('<span class="out-err">[Katı Mod] </span> ' + esc(err.name + ': ' + err.message));
+                }
+                out.innerHTML = lines.join('\n');
+            }
+
+            document.getElementById('strict-btn-undeclared').addEventListener('click', () => runBoth(
+                'Bildirimsiz Değişken Ataması (geciciTestDegiskeni = 42)',
+                'geciciTestDegiskeni = 42; const v = geciciTestDegiskeni; delete window.geciciTestDegiskeni; return "window.geciciTestDegiskeni = " + v;'
+            ));
+            document.getElementById('strict-btn-this').addEventListener('click', () => runBoth(
+                'Bağımsız Fonksiyon İçinde this Değeri',
+                'function goster() { return this === window ? "window (global nesne)" : String(this); } return goster();'
+            ));
+            document.getElementById('strict-btn-readonly').addEventListener('click', () => runBoth(
+                'Salt Okunur (writable: false) Özelliğe Yazma',
+                'const ayar = {}; Object.defineProperty(ayar, "surum", { value: 1, writable: false }); ayar.surum = 2; return "ayar.surum = " + ayar.surum;'
+            ));
+            document.getElementById('strict-btn-clear').addEventListener('click', () => {
+                out.textContent = 'Konsol temizlendi. Bir test seçin...';
+            });
+        })();
+
+        /* Demo 3: ASI Tuzakları & İfade / Deyim Laboratuvarı */
+        (function () {
+            'use strict';
+            const out = document.getElementById('asi-out');
+
+            document.getElementById('asi-btn-return').addEventListener('click', () => {
+                function bozukReturn() {
+                    return
+                    { ad: 'Ada' };
+                }
+                function dogruReturn() { return { ad: 'Ada' }; }
+                out.innerHTML =
+                    '<span class="out-info">// return + yeni satır ASI testi</span>\n' +
+                    '<span class="out-warn">bozukReturn()</span> => ' + String(bozukReturn()) + '  (ASI "return;" ekledi!)\n' +
+                    'dogruReturn() => ' + JSON.stringify(dogruReturn());
+            });
+
+            document.getElementById('asi-btn-bracket').addEventListener('click', () => {
+                let errMsg = '';
+                try { new Function('"use strict";\nconst a = "JS"\n[1, 2].forEach(function(){})')(); }
+                catch (err) { errMsg = err.name + ': ' + err.message; }
+                out.innerHTML =
+                    '<span class="out-info">// Noktalı virgül olmadan [ ile başlayan satır</span>\n' +
+                    'Kod: const a = "JS"\\n[1, 2].forEach(...)\n' +
+                    '<span class="out-err">Hata: ' + errMsg + '</span>\n' +
+                    'Çözüm: Önceki deyimi ";" ile sonlandırın -> const a = "JS";';
+            });
+
+            document.getElementById('asi-btn-expr').addEventListener('click', () => {
+                const durum = 85 >= 50 ? 'Geçti' : 'Kaldı';
+                let syntaxErr = '';
+                try { new Function('const sonuc = if (true) { "Evet" };')(); }
+                catch (err) { syntaxErr = err.name + ': ' + err.message; }
+                out.innerHTML =
+                    '<span class="out-info">// İfade vs Deyim karşılaştırması</span>\n' +
+                    'İfade (ternary): const durum = 85 >= 50 ? "Geçti" : "Kaldı" => "' + durum + '"\n' +
+                    'Deyim ataması:   const sonuc = if (true) { "Evet" }\n' +
+                    '<span class="out-err">Sonuç: ' + syntaxErr + '</span> (if bir deyimdir, değer üretmez)';
+            });
+        })();
+
+        /* Demo 4: Etkileşimli console Metodları */
+        (function () {
+            'use strict';
+            const out = document.getElementById('con-out');
+            const dersler = [
+                { modul: '01', konu: 'Sözdizimi & Script', sureDk: 25 },
+                { modul: '02', konu: 'Değişkenler & Tipler', sureDk: 30 },
+                { modul: '03', konu: 'Operatörler & Akış', sureDk: 28 }
+            ];
+
+            document.getElementById('con-btn-table').addEventListener('click', () => {
+                console.table(dersler);
+                const rows = dersler.map((d) => '| ' + d.modul + '    | ' + d.konu.padEnd(21, ' ') + ' | ' + String(d.sureDk).padStart(4, ' ') + ' dk |').join('\n');
+                out.innerHTML =
+                    '<span class="out-info">// console.table(dersler) (DevTools Console sekmesine de yazıldı)</span>\n' +
+                    '+-------+-----------------------+---------+\n| Modül | Konu                  | Süre    |\n+-------+-----------------------+---------+\n' +
+                    rows + '\n+-------+-----------------------+---------+';
+            });
+
+            document.getElementById('con-btn-group').addEventListener('click', () => {
+                console.group('Kullanıcı Oturumu');
+                console.log('Rol:', 'Geliştirici');
+                console.warn('Token 5 dakika içinde yenilenecek.');
+                console.groupEnd();
+                out.innerHTML =
+                    '<span class="out-info">▼ Kullanıcı Oturumu</span>  (console.group)\n' +
+                    '  ├─ Rol: Geliştirici\n' +
+                    '  └─ <span class="out-warn">[WARN] Token 5 dakika içinde yenilenecek.</span>\n' +
+                    '(console.groupEnd ile grup kapatıldı — DevTools\'ta inceleyin)';
+            });
+
+            document.getElementById('con-btn-time').addEventListener('click', () => {
+                console.time('toplam-hesabi');
+                const t0 = performance.now();
+                let toplam = 0;
+                for (let i = 1; i <= 200000; i++) toplam += i;
+                const gecen = (performance.now() - t0).toFixed(3);
+                console.timeEnd('toplam-hesabi');
+                out.innerHTML =
+                    '<span class="out-info">// console.time("toplam-hesabi") ... console.timeEnd("toplam-hesabi")</span>\n' +
+                    '200.000 eleman toplamı: ' + toplam.toLocaleString('tr-TR') + '\n' +
+                    'Ölçülen süre: ' + gecen + ' ms (gerçek zamanlayıcı DevTools\'a yazıldı)';
+            });
+
+            document.getElementById('con-btn-assert').addEventListener('click', () => {
+                const stok = -3;
+                console.assert(stok >= 0, 'Stok negatif olamaz! Mevcut:', stok);
+                out.innerHTML =
+                    '<span class="out-info">// console.assert(stok >= 0, ...)</span>\n' +
+                    'stok = ' + stok + ' olduğu için koşul false döndü:\n' +
+                    '<span class="out-err">Assertion failed: Stok negatif olamaz! Mevcut: -3</span>';
+            });
+        })();
+    </script>
+</body>
+
+</html>

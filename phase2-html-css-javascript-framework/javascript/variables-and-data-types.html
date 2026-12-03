@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Değişkenler ve Veri Tipleri Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-container h3 { margin-top: 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+        .demo-btn {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn.btn-green { background-color: #16a085; }
+        .demo-btn.btn-green:hover { background-color: #117a65; }
+        .demo-btn.btn-muted { background-color: #64748b; }
+        .demo-btn.btn-muted:hover { background-color: #475569; }
+        .demo-input, .demo-select {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            background-color: #ffffff;
+            color: #2c3e50;
+        }
+        .demo-output {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            padding: 14px 16px;
+            border-radius: 6px;
+            margin-top: 12px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            min-height: 54px;
+        }
+        .demo-output .out-ok { color: #a7f3d0; }
+        .demo-output .out-warn { color: #fde68a; }
+        .demo-output .out-err { color: #fca5a5; }
+        .demo-output .out-dim { color: #94a3b8; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 02 / 24
+        </div>
+        <hgroup>
+            <h1>Değişkenler ve Veri Tipleri (Variables &amp; Data Types)</h1>
+            <p>var / let / const Farkları, 7 Primitif Tip + Object, typeof Tuhaflıkları, Değer vs Referans, Tür Dönüşümü (Type Coercion) ve Truthy / Falsy</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="degiskenler">
+            <h2>1. <code>var</code>, <code>let</code> ve <code>const</code> Farkları</h2>
+            <p>
+                JavaScript'te verileri bellekte adlandırılmış kaplarda saklamak için üç anahtar sözcük kullanılır:
+                tarihsel <code>var</code> ve ES6 (ECMAScript 2015) ile gelen modern <code>let</code> ile <code>const</code>.
+                Bu üç bildirim biçimi; <strong>kapsam (scope)</strong>, <strong>yukarı çekme (hoisting)</strong>,
+                <strong>Geçici Ölü Bölge (Temporal Dead Zone — TDZ)</strong> ve <strong>yeniden atama (reassignment)</strong>
+                kuralları açısından temel farklılıklar gösterir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th><code>var</code> (Eski)</th>
+                        <th><code>let</code> (Modern)</th>
+                        <th><code>const</code> (Modern)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Kapsam (Scope)</strong></td><td>Fonksiyon kapsamı (<code>function</code>)</td><td>Blok kapsamı (<code>{ ... }</code>)</td><td>Blok kapsamı (<code>{ ... }</code>)</td></tr>
+                    <tr><td><strong>Hoisting (Yukarı Çekme)</strong></td><td>Yukarı çekilir ve <code>undefined</code> ile başlatılır</td><td>Yukarı çekilir ama başlatılmaz (TDZ)</td><td>Yukarı çekilir ama başlatılmaz (TDZ)</td></tr>
+                    <tr><td><strong>Aynı Kapsamda Yeniden Tanımlama</strong></td><td>İzin verir (sessizce ezer)</td><td><code>SyntaxError</code> fırlatır</td><td><code>SyntaxError</code> fırlatır</td></tr>
+                    <tr><td><strong>Yeniden Atama (Reassignment)</strong></td><td>İzin verir</td><td>İzin verir</td><td><code>TypeError</code> fırlatır</td></tr>
+                    <tr><td><strong>İlk Değer Zorunluluğu</strong></td><td>Hayır</td><td>Hayır</td><td>Evet (tanımlanırken atanmalı)</td></tr>
+                    <tr><td><strong>Global <code>window</code> Özelliği</strong></td><td>Evet (<code>window.x</code> olur)</td><td>Hayır</td><td>Hayır</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>// 1. Blok kapsamı (Block Scope)
+if (true) {
+    var eski = "Blok dışına sızar";
+    let modern = "Sadece bu blokta yaşar";
+    const sabit = 42;
+}
+console.log(eski);   // "Blok dışına sızar"
+// console.log(modern); // ReferenceError: modern is not defined
+
+// 2. const referansı sabitler, nesne içeriğini dondurmaz!
+const kullanici = { ad: "Elif", rol: "Geliştirici" };
+kullanici.rol = "Kıdemli Geliştirici"; // Geçerli (mutasyon)
+// kullanici = {}; // TypeError: Assignment to constant variable.</code></pre>
+
+            <div class="note-box">
+                <p><strong>Altın Kural (Best Practice):</strong></p>
+                <p>
+                    Varsayılan olarak her zaman <code>const</code> kullanın. Değişkenin değeri sonradan gerçekten
+                    yeniden atanacaksa (ör. sayaç, döngü indeksi) <code>let</code> tercih edin.
+                    Modern JavaScript projelerinde <code>var</code> kullanmaktan kaçının; tarayıcı desteği açısından
+                    <code>let</code> ve <code>const</code> tüm güncel tarayıcılarda %99+ oranında desteklenir.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Kapsam (Scope), Hoisting ve <code>const</code> Mutasyon Laboratuvarı</h3>
+                <p>Aşağıdaki senaryoları gerçek JavaScript motorunda çalıştırarak farkları canlı gözlemleyin:</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d1-scope">Blok Kapsamı Testi</button>
+                    <button type="button" class="demo-btn" id="d1-hoist">Hoisting &amp; TDZ Testi</button>
+                    <button type="button" class="demo-btn btn-green" id="d1-const">const Mutasyon vs Atama</button>
+                    <button type="button" class="demo-btn btn-muted" id="d1-clear">Temizle</button>
+                </div>
+                <div class="demo-output" id="d1-out" aria-live="polite"><span class="out-dim">// Bir senaryo seçerek çıktıyı burada görün...</span></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="veri-tipleri">
+            <h2>2. 7 Primitif Tip, <code>object</code> ve <code>typeof</code> Tuhaflıkları</h2>
+            <p>
+                JavaScript <strong>dinamik tipli (dynamically typed)</strong> bir dildir: tipler değişkenlere değil,
+                değerlere bağlıdır. Dil standardı toplam <strong>8 veri tipi</strong> tanımlar:
+                değiştirilemez (immutable) <strong>7 primitif tip (primitive types)</strong> ve
+                değiştirilebilir (mutable) <strong>1 referans tipi (<code>object</code>)</strong>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Veri Tipi</th>
+                        <th>Kategori</th>
+                        <th>Örnek Değerler</th>
+                        <th><code>typeof</code> Sonucu</th>
+                        <th>Önemli Not</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>string</code></td><td>Primitif</td><td><code>"Merhaba"</code>, <code>`Şablon ${x}`</code></td><td><code>"string"</code></td><td>UTF-16 karakter dizisi; değiştirilemez.</td></tr>
+                    <tr><td><code>number</code></td><td>Primitif</td><td><code>42</code>, <code>3.14</code>, <code>NaN</code>, <code>Infinity</code></td><td><code>"number"</code></td><td>64-bit IEEE 754 kayan noktalı sayı.</td></tr>
+                    <tr><td><code>bigint</code></td><td>Primitif</td><td><code>9007199254740993n</code></td><td><code>"bigint"</code></td><td><code>MAX_SAFE_INTEGER</code> üstü tam sayılar (ES2020).</td></tr>
+                    <tr><td><code>boolean</code></td><td>Primitif</td><td><code>true</code>, <code>false</code></td><td><code>"boolean"</code></td><td>Mantıksal doğruluk değeri.</td></tr>
+                    <tr><td><code>undefined</code></td><td>Primitif</td><td><code>undefined</code></td><td><code>"undefined"</code></td><td>Tanımlanmış ama henüz değer atanmamış.</td></tr>
+                    <tr><td><code>symbol</code></td><td>Primitif</td><td><code>Symbol("id")</code></td><td><code>"symbol"</code></td><td>Her çağrıda benzersiz kimlik üretir (ES6).</td></tr>
+                    <tr><td><code>null</code></td><td>Primitif</td><td><code>null</code></td><td><code>"object"</code> (!)</td><td>Bilinçli olarak "boş / değer yok" anlamı taşır.</td></tr>
+                    <tr><td><code>object</code></td><td>Referans</td><td><code>{}</code>, <code>[]</code>, <code>new Date()</code>, <code>() =&gt; {}</code></td><td><code>"object"</code> / <code>"function"</code></td><td>Diziler, nesneler ve fonksiyonlar bu ailededir.</td></tr>
+                </tbody>
+            </table>
+
+            <h3><code>typeof</code> Operatörünün Ünlü Tuhaflıkları</h3>
+            <ul>
+                <li><strong><code>typeof null === "object"</code>:</strong> JavaScript'in 1995'teki ilk sürümünden kalma tarihsel bir hatadır. Geriye dönük uyumluluk nedeniyle düzeltilmemiştir. <code>null</code> kontrolü daima <code>deger === null</code> ile yapılmalıdır.</li>
+                <li><strong><code>typeof NaN === "number"</code>:</strong> <em>Not-a-Number</em> ifadesi yine bir sayı tipidir ve <code>NaN === NaN</code> her zaman <code>false</code> döner. Kontrol için <code>Number.isNaN(x)</code> kullanın.</li>
+                <li><strong><code>typeof [] === "object"</code>:</strong> Diziler özel nesnelerdir. Bir değerin dizi olup olmadığını anlamak için <code>Array.isArray(x)</code> kullanın.</li>
+                <li><strong><code>typeof function() {} === "function"</code>:</strong> Fonksiyonlar teknik olarak çağrılabilir nesnelerdir (callable objects), ancak <code>typeof</code> kolaylık için <code>"function"</code> döndürür.</li>
+            </ul>
+
+            <div class="warning-box">
+                <p><strong>Kayan Nokta Hassasiyeti ve <code>BigInt</code> Tarayıcı Desteği:</strong></p>
+                <p>
+                    <code>number</code> tipi IEEE 754 ikili sistemini kullandığı için <code>0.1 + 0.2 === 0.30000000000000004</code> sonucunu verir.
+                    Para birimi hesaplamalarında kuruş cinsinden tam sayı (<code>10 + 20 === 30</code>) kullanın.
+                    <code>BigInt</code> ES2020 standardıdır ve Chrome 67+, Firefox 68+, Safari 14+ sürümlerinde desteklenir; ancak normal <code>number</code> ile doğrudan toplanamaz (<code>10n + 5</code> &rarr; <code>TypeError</code>).
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>typeof</code> &amp; Gerçek Tip Dedektifi</h3>
+                <p>Bir değer seçin ve JavaScript'in <code>typeof</code>, <code>Array.isArray()</code> ve <code>Object.prototype.toString.call()</code> çıktılarını karşılaştırın:</p>
+                <div class="demo-controls">
+                    <label for="d2-select"><strong>Değer:</strong></label>
+                    <select id="d2-select" class="demo-select">
+                        <option value="null">null (Ünlü Tuhaflık!)</option>
+                        <option value="undefined">undefined</option>
+                        <option value="nan">NaN</option>
+                        <option value="float">0.1 + 0.2</option>
+                        <option value="bigint">9007199254740993n (BigInt)</option>
+                        <option value="string">"Merhaba JS"</option>
+                        <option value="boolean">true</option>
+                        <option value="symbol">Symbol("anahtar")</option>
+                        <option value="array">[1, 2, 3]</option>
+                        <option value="object">{ ad: "Ada" }</option>
+                        <option value="fn">() =&gt; "selam"</option>
+                    </select>
+                    <button type="button" class="demo-btn" id="d2-inspect">Tipi İncele</button>
+                </div>
+                <div class="demo-output" id="d2-out" aria-live="polite"><span class="out-dim">// İncelemek için bir değer seçip "Tipi İncele" butonuna tıklayın...</span></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="deger-vs-referans">
+            <h2>3. Değer (By Value) vs Referans (By Reference) Kopyalama</h2>
+            <p>
+                Bir değişkeni başka bir değişkene atadığınızda bellek davranışı veri tipine göre tamamen değişir:
+            </p>
+            <ul>
+                <li><strong>Primitif tipler değerle (by value) kopyalanır:</strong> İki değişken birbirinden bağımsız iki kopya tutar. Birini değiştirmek diğerini etkilemez.</li>
+                <li><strong>Nesneler ve diziler referansla (by reference) kopyalanır:</strong> İki değişken yığın (heap) bellekteki <em>aynı adresi</em> işaret eder. Birinden yapılan değişiklik diğerinde de anında görünür.</li>
+            </ul>
+
+            <pre><code>// Primitif kopyalama (Bağımsız)
+let a = 10;
+let b = a;
+b = 99;
+console.log(a, b); // 10, 99
+
+// Referans kopyalama (Aynı bellek adresi)
+const orijinal = { ad: "Deniz", ayarlar: { tema: "koyu" } };
+const referans = orijinal;
+referans.ad = "Can";
+console.log(orijinal.ad); // "Can" (Orijinal de değişti!)
+
+// Yüzeysel kopya (Shallow Copy) — İç nesneler hâlâ paylaşımlıdır
+const yuzeysel = { ...orijinal };
+yuzeysel.ayarlar.tema = "acik";
+console.log(orijinal.ayarlar.tema); // "acik" (Tuzak!)
+
+// Derin kopya (Deep Copy) — Modern standart: structuredClone()
+const derin = structuredClone(orijinal);
+derin.ayarlar.tema = "sistem";
+console.log(orijinal.ayarlar.tema); // "acik" (Orijinal güvende!)</code></pre>
+
+            <div class="note-box">
+                <p><strong>Performans ve Tarayıcı Desteği (<code>structuredClone</code>):</strong></p>
+                <p>
+                    <code>structuredClone()</code> tüm modern tarayıcılarda (Chrome 98+, Firefox 94+, Safari 15.4+) ve Node.js 17+ ortamlarında yerleşiktir.
+                    Eski <code>JSON.parse(JSON.stringify(obj))</code> hilesinden farklı olarak <code>Date</code>, <code>Map</code>, <code>Set</code> ve döngüsel referansları (circular references) korur; ancak fonksiyonları ve DOM düğümlerini klonlayamaz.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Değer vs Referans ve <code>structuredClone</code> Simülatörü</h3>
+                <p>Her bir kopyalama yönteminin orijinal nesneyi nasıl etkilediğini canlı olarak test edin:</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d3-prim">1. Primitif Kopya</button>
+                    <button type="button" class="demo-btn" id="d3-ref">2. Referans Atama (=)</button>
+                    <button type="button" class="demo-btn" id="d3-shallow">3. Spread Yüzeysel Kopya</button>
+                    <button type="button" class="demo-btn btn-green" id="d3-deep">4. structuredClone (Derin)</button>
+                </div>
+                <div class="demo-output" id="d3-out" aria-live="polite"><span class="out-dim">// Kopyalama yöntemlerinden birine tıklayarak bellek davranışını izleyin...</span></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="tur-donusumu">
+            <h2>4. Örtük ve Açık Tür Dönüşümü (Type Coercion &amp; Conversion)</h2>
+            <p>
+                JavaScript bir işlem sırasında uyumsuz veri tipleriyle karşılaştığında, değerleri otomatik olarak
+                uyumlu tipe çevirebilir. Buna <strong>örtük tür dönüşümü (implicit type coercion)</strong> denir.
+                Geliştiricinin <code>Number()</code>, <code>String()</code> veya <code>Boolean()</code> ile
+                bilinçli yaptığı dönüşüme ise <strong>açık tür dönüşümü (explicit type conversion)</strong> adı verilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İfade</th>
+                        <th>Sonuç</th>
+                        <th>Tür</th>
+                        <th>Neden?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>"5" + 2</code></td><td><code>"52"</code></td><td><code>string</code></td><td><code>+</code> operatöründe taraflardan biri metinse birleştirme yapılır.</td></tr>
+                    <tr><td><code>"5" - 2</code></td><td><code>3</code></td><td><code>number</code></td><td><code>-</code>, <code>*</code>, <code>/</code> yalnızca sayısal çalışır; metin sayıya çevrilir.</td></tr>
+                    <tr><td><code>true + 1</code></td><td><code>2</code></td><td><code>number</code></td><td><code>true</code> sayıya çevrilince <code>1</code>, <code>false</code> ise <code>0</code> olur.</td></tr>
+                    <tr><td><code>null + 1</code></td><td><code>1</code></td><td><code>number</code></td><td><code>Number(null)</code> değeri <code>0</code> olarak değerlendirilir.</td></tr>
+                    <tr><td><code>undefined + 1</code></td><td><code>NaN</code></td><td><code>number</code></td><td><code>Number(undefined)</code> değeri <code>NaN</code> üretir.</td></tr>
+                    <tr><td><code>Number("42px")</code></td><td><code>NaN</code></td><td><code>number</code></td><td><code>Number()</code> tüm metnin geçerli sayı olmasını bekler.</td></tr>
+                    <tr><td><code>parseInt("42px", 10)</code></td><td><code>42</code></td><td><code>number</code></td><td>Baştaki geçerli sayısal kısmı 10'luk tabanda ayrıştırır.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik ve Mantık Riski (Form Girdileri ve <code>==</code>):</strong></p>
+                <p>
+                    HTML <code>&lt;input type="number"&gt;</code> alanlarının <code>.value</code> özelliği her zaman
+                    <strong><code>string</code></strong> döner! Örneğin kullanıcı <code>100</code> girdiğinde
+                    <code>input.value + 50</code> işlemi <code>150</code> değil <code>"10050"</code> üretir.
+                    Ayrıca gevşek eşitlik (<code>==</code>) örtük dönüşüm yaptığı için <code>"" == 0</code> ve
+                    <code>null == undefined</code> gibi sürpriz <code>true</code> sonuçları doğurur.
+                    Karşılaştırmalarda her zaman katı eşitlik (<code>===</code>) ve açık <code>Number()</code> dönüşümü kullanın.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="truthy-falsy">
+            <h2>5. Truthy ve Falsy Değerler</h2>
+            <p>
+                <code>if</code> koşulları veya mantıksal operatörler içinde herhangi bir veri tipi kullanıldığında
+                JavaScript o değeri örtük olarak <code>boolean</code> tipe dönüştürür.
+                <code>false</code> olarak değerlendirilen değerlere <strong>Falsy</strong>, geri kalan tüm değerlere
+                <strong>Truthy</strong> denir.
+            </p>
+            <p>
+                JavaScript'te ezberlemeniz gereken <strong>yalnızca 8 Falsy değer</strong> vardır:
+                <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code> (boş metin),
+                <code>null</code>, <code>undefined</code> ve <code>NaN</code>.
+                Bunların dışındaki <strong>her şey</strong> (boş dizi <code>[]</code>, boş nesne <code>{}</code>,
+                <code>"0"</code> ve <code>"false"</code> metinleri dahil) <strong>Truthy</strong>'dir!
+            </p>
+
+            <pre><code>// Boş dizi ve boş nesne TRUTHY'dir!
+if ([]) console.log("Boş dizi truthy!");   // Çalışır
+if ({}) console.log("Boş nesne truthy!");  // Çalışır
+if ("0") console.log("'0' metni truthy!"); // Çalışır
+
+// Varsayılan değer atarken || vs ?? farkı
+const skor = 0;
+console.log(skor || 100); // 100 (0 falsy olduğu için ezildi!)
+console.log(skor ?? 100); // 0   (?? yalnızca null ve undefined için devreye girer)</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: Truthy / Falsy &amp; Tür Dönüşümü Test Alanı</h3>
+                <p>Hazır bir değer seçin veya kendi metninizi yazarak <code>Boolean()</code>, <code>Number()</code>, <code>||</code> ve <code>??</code> davranışını canlı test edin:</p>
+                <div class="demo-controls">
+                    <label for="d4-preset"><strong>Hazır Değer:</strong></label>
+                    <select id="d4-preset" class="demo-select">
+                        <option value="empty-str">"" (Boş string)</option>
+                        <option value="zero">0 (Sayı sıfır)</option>
+                        <option value="str-zero">"0" (Metin sıfır)</option>
+                        <option value="str-false">"false" (Metin false)</option>
+                        <option value="null">null</option>
+                        <option value="undefined">undefined</option>
+                        <option value="nan">NaN</option>
+                        <option value="empty-arr">[] (Boş dizi)</option>
+                        <option value="empty-obj">{} (Boş nesne)</option>
+                        <option value="bigint-zero">0n (BigInt sıfır)</option>
+                    </select>
+                    <button type="button" class="demo-btn btn-green" id="d4-run">Test Et</button>
+                </div>
+                <div class="demo-controls">
+                    <label for="d4-custom"><strong>Özel Metin Gir:</strong></label>
+                    <input type="text" id="d4-custom" class="demo-input" placeholder="Örn: 42px, 0, merhaba" aria-label="Özel metin değeri">
+                    <button type="button" class="demo-btn" id="d4-run-custom">Metni Test Et</button>
+                </div>
+                <div class="demo-output" id="d4-out" aria-live="polite"><span class="out-dim">// Bir değer seçip "Test Et" butonuna basın...</span></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <p>
+                Değişkenler ve veri tipleri konusunda üretim ortamında en sık hataya yol açan kalıplar ve doğru alternatifleri:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hatalı Kullanım (Anti-Pattern)</th>
+                        <th>Neden Sorunlu?</th>
+                        <th>Doğru Kullanım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>if (typeof x === "object")</code></td><td><code>x</code> değeri <code>null</code> ise <code>true</code> döner; ardından <code>x.prop</code> erişimi <code>TypeError</code> fırlatır.</td><td><code>if (x !== null &amp;&amp; typeof x === "object")</code></td></tr>
+                    <tr><td><code>if (sonuc === NaN)</code></td><td><code>NaN</code> kendisine bile eşit değildir; bu ifade daima <code>false</code> döner.</td><td><code>if (Number.isNaN(sonuc))</code></td></tr>
+                    <tr><td><code>const kopya = orijinal;</code></td><td>Yeni nesne oluşturmaz, aynı referansı paylaşır; değişiklik orijinal veriyi bozar.</td><td><code>const kopya = structuredClone(orijinal);</code></td></tr>
+                    <tr><td><code>const adet = gelenAdet || 1;</code></td><td><code>gelenAdet</code> geçerli bir <code>0</code> ise falsy sayılır ve istenmeden <code>1</code> olur.</td><td><code>const adet = gelenAdet ?? 1;</code></td></tr>
+                    <tr><td><code>var i</code> ile <code>for</code> döngüsü</td><td><code>i</code> döngü dışına sızar ve asenkron geri çağrımlarda (ör. <code>setTimeout</code>) hep son değeri okur.</td><td><code>for (let i = 0; i &lt; 5; i++)</code></td></tr>
+                    <tr><td><code>parseInt(deger)</code> (tabansız)</td><td>Eski ortamlarda veya <code>"0x10"</code> gibi girdilerde beklenmedik sayı tabanı yorumlanabilir.</td><td><code>parseInt(deger, 10)</code> veya <code>Number(deger)</code></td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="syntax-ve-ekleme.html">&larr; Modül 01: Sözdizimi, Script Yükleme &amp; DevTools</a>
+        <a href="index.html">Dizin</a>
+        <a href="operators-and-control-flow.html">Modül 03: Operatörler &amp; Kontrol Akışı &rarr;</a>
+    </nav>
+
+    <script>
+        /* Demo 1: var / let / const Kapsam, Hoisting & Mutasyon */
+        (() => {
+            const out = document.getElementById('d1-out');
+            const setHtml = (html) => { out.innerHTML = html; };
+
+            document.getElementById('d1-scope').addEventListener('click', () => {
+                const lines = [];
+                if (true) {
+                    var sizinti = 'var blok dışına sızdı!';
+                    let blokIci = 'let blok içinde kaldı';
+                    lines.push('<span class="out-dim">// if (true) bloğu içinde:</span>');
+                    lines.push('sizinti  => "' + sizinti + '"');
+                    lines.push('blokIci  => "' + blokIci + '"');
+                }
+                lines.push('<span class="out-dim">// Blok dışında:</span>');
+                lines.push('<span class="out-warn">sizinti  => "' + sizinti + '" (Erişilebildi!)</span>');
+                lines.push('<span class="out-ok">blokIci  => ReferenceError (Blok dışına sızmadı)</span>');
+                setHtml(lines.join('\n'));
+            });
+
+            document.getElementById('d1-hoist').addEventListener('click', () => {
+                const lines = ['<span class="out-dim">// Hoisting &amp; Temporal Dead Zone (TDZ) testi:</span>'];
+                function varTest() {
+                    const once = typeof yukariCekilen;
+                    var yukariCekilen = 'Hazır';
+                    return once;
+                }
+                lines.push('var bildiriminden önce typeof => <span class="out-warn">"' + varTest() + '" (undefined ile başlatıldı)</span>');
+                let tdzHata = '';
+                try {
+                    (function () {
+                        return tdzDegisken;
+                        let tdzDegisken = 10;
+                    })();
+                } catch (err) {
+                    tdzHata = err.name + ': ' + err.message;
+                }
+                lines.push('let bildiriminden önce erişim => <span class="out-err">' + tdzHata + '</span>');
+                setHtml(lines.join('\n'));
+            });
+
+            document.getElementById('d1-const').addEventListener('click', () => {
+                const profil = { ad: 'Selin', puan: 80 };
+                profil.puan = 95;
+                let atamaHatasi = '';
+                try {
+                    const sabitRef = profil;
+                    sabitRef = {};
+                } catch (err) {
+                    atamaHatasi = err.name + ': ' + err.message;
+                }
+                setHtml([
+                    '<span class="out-dim">// const profil = { ad: "Selin", puan: 80 };</span>',
+                    'profil.puan = 95; => <span class="out-ok">' + JSON.stringify(profil) + ' (Özellik mutasyonu geçerli)</span>',
+                    'profil = {};      => <span class="out-err">' + atamaHatasi + ' (Referans değiştirilemez)</span>'
+                ].join('\n'));
+            });
+
+            document.getElementById('d1-clear').addEventListener('click', () => {
+                setHtml('<span class="out-dim">// Konsol temizlendi. Bir senaryo seçin...</span>');
+            });
+        })();
+
+        /* Demo 2: typeof & Gerçek Tip Dedektifi */
+        (() => {
+            const select = document.getElementById('d2-select');
+            const out = document.getElementById('d2-out');
+            const samples = {
+                'null':      { label: 'null', value: null, note: 'Tarihsel hata: typeof null === "object" döner; kontrol için x === null kullanın.' },
+                'undefined': { label: 'undefined', value: undefined, note: 'Değer atanmamış değişken veya dönüşsüz fonksiyon sonucu.' },
+                'nan':       { label: 'NaN', value: NaN, note: 'NaN === NaN false döner! Number.isNaN(x) ile kontrol edin.' },
+                'float':     { label: '0.1 + 0.2', value: 0.1 + 0.2, note: 'IEEE 754 sonucu: ' + (0.1 + 0.2) + ' (0.3 ile tam eşit değildir).' },
+                'bigint':    { label: '9007199254740993n', value: 9007199254740993n, note: 'Güvenli tam sayı sınırını aşan değerler için BigInt.' },
+                'string':    { label: '"Merhaba JS"', value: 'Merhaba JS', note: 'Primitif ve değiştirilemez (immutable) metin.' },
+                'boolean':   { label: 'true', value: true, note: 'Mantıksal doğruluk değeri.' },
+                'symbol':    { label: 'Symbol("anahtar")', value: Symbol('anahtar'), note: 'Her çağrıda benzersiz bir primitif kimlik üretir.' },
+                'array':     { label: '[1, 2, 3]', value: [1, 2, 3], note: 'typeof "object" döner; dizi kontrolü için Array.isArray() şarttır.' },
+                'object':    { label: '{ ad: "Ada" }', value: { ad: 'Ada' }, note: 'Düz referans nesnesi.' },
+                'fn':        { label: '() => "selam"', value: () => 'selam', note: 'Çağrılabilir nesne; typeof özel olarak "function" döner.' }
+            };
+
+            const inspect = () => {
+                const item = samples[select.value];
+                const v = item.value;
+                out.innerHTML = [
+                    'İfade                       : ' + item.label,
+                    'typeof deger                : <span class="out-warn">"' + typeof v + '"</span>',
+                    'Object.prototype.toString() : <span class="out-ok">"' + Object.prototype.toString.call(v) + '"</span>',
+                    'Array.isArray(deger)        : ' + Array.isArray(v),
+                    'deger === null              : ' + (v === null),
+                    'Number.isNaN(deger)         : ' + Number.isNaN(v),
+                    '<span class="out-dim">// Not: ' + item.note + '</span>'
+                ].join('\n');
+            };
+
+            document.getElementById('d2-inspect').addEventListener('click', inspect);
+            select.addEventListener('change', inspect);
+        })();
+
+        /* Demo 3: Değer vs Referans ve structuredClone Simülatörü */
+        (() => {
+            const out = document.getElementById('d3-out');
+
+            document.getElementById('d3-prim').addEventListener('click', () => {
+                let a = 42, b = a;
+                b = 99;
+                out.innerHTML = [
+                    '<span class="out-dim">// Primitif (Değer) Kopyalama:</span>',
+                    'let a = 42; let b = a; b = 99;',
+                    'a => <span class="out-ok">' + a + '</span>  |  b => <span class="out-ok">' + b + '</span>',
+                    '<span class="out-ok">Sonuç: Bağımsız kopyalar; a etkilenmedi.</span>'
+                ].join('\n');
+            });
+
+            document.getElementById('d3-ref').addEventListener('click', () => {
+                const orijinal = { ad: 'Deniz', ayar: { tema: 'koyu' } };
+                const kopya = orijinal;
+                kopya.ad = 'Can';
+                out.innerHTML = [
+                    '<span class="out-dim">// Referans Atama (kopya = orijinal):</span>',
+                    'kopya.ad = "Can";',
+                    'orijinal => <span class="out-err">' + JSON.stringify(orijinal) + '</span>',
+                    'kopya    => ' + JSON.stringify(kopya),
+                    'orijinal === kopya => <span class="out-warn">' + (orijinal === kopya) + ' (Aynı bellek adresi!)</span>'
+                ].join('\n');
+            });
+
+            document.getElementById('d3-shallow').addEventListener('click', () => {
+                const orijinal = { ad: 'Deniz', ayar: { tema: 'koyu' } };
+                const yuzeysel = { ...orijinal };
+                yuzeysel.ad = 'Ece';
+                yuzeysel.ayar.tema = 'acik';
+                out.innerHTML = [
+                    '<span class="out-dim">// Yüzeysel Kopya ({ ...orijinal }):</span>',
+                    'yuzeysel.ad = "Ece"; yuzeysel.ayar.tema = "acik";',
+                    'orijinal => <span class="out-warn">' + JSON.stringify(orijinal) + '</span>',
+                    'yuzeysel => ' + JSON.stringify(yuzeysel),
+                    '<span class="out-err">Dikkat: Üst düzey "ad" korundu ama içteki "ayar.tema" orijinalde de değişti!</span>'
+                ].join('\n');
+            });
+
+            document.getElementById('d3-deep').addEventListener('click', () => {
+                const orijinal = { ad: 'Deniz', ayar: { tema: 'koyu' } };
+                const derin = structuredClone(orijinal);
+                derin.ad = 'Ece';
+                derin.ayar.tema = 'sistem';
+                out.innerHTML = [
+                    '<span class="out-dim">// Derin Kopya (structuredClone):</span>',
+                    'derin.ad = "Ece"; derin.ayar.tema = "sistem";',
+                    'orijinal => <span class="out-ok">' + JSON.stringify(orijinal) + '</span>',
+                    'derin    => <span class="out-ok">' + JSON.stringify(derin) + '</span>',
+                    'orijinal.ayar === derin.ayar => <span class="out-ok">' + (orijinal.ayar === derin.ayar) + ' (Tamamen izole!)</span>'
+                ].join('\n');
+            });
+        })();
+
+        /* Demo 4: Truthy / Falsy & Tür Dönüşümü Test Alanı */
+        (() => {
+            const preset = document.getElementById('d4-preset');
+            const customInput = document.getElementById('d4-custom');
+            const out = document.getElementById('d4-out');
+            const presets = {
+                'empty-str':   { label: '""', val: '' },
+                'zero':        { label: '0', val: 0 },
+                'str-zero':    { label: '"0"', val: '0' },
+                'str-false':   { label: '"false"', val: 'false' },
+                'null':        { label: 'null', val: null },
+                'undefined':   { label: 'undefined', val: undefined },
+                'nan':         { label: 'NaN', val: NaN },
+                'empty-arr':   { label: '[]', val: [] },
+                'empty-obj':   { label: '{}', val: {} },
+                'bigint-zero': { label: '0n', val: 0n }
+            };
+
+            const escapeHtml = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const formatVal = (v) => {
+                if (typeof v === 'bigint') return v.toString() + 'n';
+                if (typeof v === 'string') return JSON.stringify(v);
+                if (typeof v === 'object' && v !== null) return JSON.stringify(v);
+                return String(v);
+            };
+
+            const renderTest = (label, v) => {
+                let numStr;
+                try { numStr = String(Number(v)); } catch (e) { numStr = 'TypeError (' + e.message + ')'; }
+                const badge = Boolean(v)
+                    ? '<span class="out-ok">TRUTHY (true)</span>'
+                    : '<span class="out-err">FALSY (false)</span>';
+                out.innerHTML = [
+                    'Test Edilen Değer : ' + escapeHtml(label) + '  (typeof: "' + typeof v + '")',
+                    'Boolean(deger)    : ' + badge,
+                    'Number(deger)     : ' + escapeHtml(numStr),
+                    'String(deger)     : ' + escapeHtml(JSON.stringify(String(v))),
+                    'deger || "VARSAY" : <span class="out-warn">' + escapeHtml(formatVal(v || 'VARSAYILAN')) + '</span>',
+                    'deger ?? "VARSAY" : <span class="out-ok">' + escapeHtml(formatVal(v ?? 'VARSAYILAN')) + '</span>'
+                ].join('\n');
+            };
+
+            document.getElementById('d4-run').addEventListener('click', () => {
+                const item = presets[preset.value];
+                renderTest(item.label, item.val);
+            });
+            document.getElementById('d4-run-custom').addEventListener('click', () => {
+                const raw = customInput.value;
+                renderTest(JSON.stringify(raw), raw);
+            });
+        })();
+    </script>
+</body>
+
+</html>

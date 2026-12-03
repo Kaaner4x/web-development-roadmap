@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Seçimi &amp; Manipülasyonu — JavaScript Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn--green { background-color: #16a085; }
+        .demo-btn--green:hover { background-color: #117a65; }
+        .demo-btn--danger { background-color: #dc2626; }
+        .demo-btn--danger:hover { background-color: #b91c1c; }
+        .demo-btn--muted { background-color: #475569; }
+        .demo-btn--muted:hover { background-color: #334155; }
+        .demo-input { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; flex: 1 1 200px; min-width: 160px; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; padding: 12px 14px; border-radius: 6px; margin-top: 12px; white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+        .dom-chip-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 6px; min-height: 44px; }
+        .dom-chip { display: inline-flex; align-items: center; padding: 5px 10px; background: #dbeafe; border: 1px solid #3b82f6; color: #1e3a8a; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+        .xss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+        .xss-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; min-height: 60px; font-size: 0.9rem; }
+        .xss-box--safe { border-left: 4px solid #22c55e; }
+        .xss-box--risky { border-left: 4px solid #ef4444; }
+        .pg-stage { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; min-height: 72px; }
+        .pg-card { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 6px; background: #f1f5f9; border: 2px solid #cbd5e1; cursor: pointer; }
+        .pg-card.is-selected { border-color: #2980b9; background: #eff6ff; }
+        .pg-card.is-featured { background: #dcfce7; border-color: #16a34a; }
+        .pg-badge { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; font-weight: 600; }
+        .frag-preview { max-height: 110px; overflow-y: auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 4px; }
+        .frag-item { background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 17 / 24
+        </div>
+        <hgroup>
+            <h1>DOM Seçimi &amp; Manipülasyonu</h1>
+            <p>DOM Ağacı, Seçici API'leri, Canlı ve Statik Koleksiyonlar, Güvenli İçerik Güncelleme (XSS), <code>classList</code>, <code>dataset</code> ve <code>DocumentFragment</code></p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="dom-agaci">
+            <h2>1. DOM Ağacı (Document Object Model) ve Düğüm Hiyerarşisi</h2>
+            <p>
+                Tarayıcı bir HTML belgesini ayrıştırdığında (parse), her etiketi, metni ve yorumu bellek içinde bir <strong>düğüm (Node)</strong>
+                nesnesine dönüştürerek <strong>DOM (Document Object Model)</strong> ağacını oluşturur. JavaScript, HTML kaynak dosyasını değil;
+                canlı <code>document</code> nesnesi üzerinden erişilen bu ağaç yapısını okur ve değiştirir.
+            </p>
+            <p>
+                DOM'da etiketler arasındaki boşluklar ve satır sonları da birer <strong>Metin Düğümü (Text Node)</strong> olarak yer alır.
+                Bu nedenle DOM üzerinde gezinirken (traversal) genel düğüm özellikleri yerine yalnızca HTML öğelerini döndüren
+                <strong>Element</strong> özelliklerini tercih etmek çok daha öngörülebilirdir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gezinme Amacı</th>
+                        <th>Tüm Düğümler (Node)</th>
+                        <th>Yalnızca Öğeler (Element — Önerilen)</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Üst düğüm</td><td><code>parentNode</code></td><td><code>parentElement</code></td><td>Doğrudan üst HTML öğesini verir; kökte <code>null</code> döner.</td></tr>
+                    <tr><td>Alt düğümler</td><td><code>childNodes</code></td><td><code>children</code></td><td><code>children</code> boşluk/metin düğümlerini dışlar, yalnızca etiketleri içerir.</td></tr>
+                    <tr><td>İlk / Son çocuk</td><td><code>firstChild</code> / <code>lastChild</code></td><td><code>firstElementChild</code> / <code>lastElementChild</code></td><td>Metin veya yorum düğümlerine takılmadan ilk/son etikete ulaşır.</td></tr>
+                    <tr><td>Kardeş düğümler</td><td><code>previousSibling</code> / <code>nextSibling</code></td><td><code>previousElementSibling</code> / <code>nextElementSibling</code></td><td>Aynı ebeveyn içindeki önceki veya sonraki HTML öğesini döndürür.</td></tr>
+                    <tr><td>En yakın üst eşleşme</td><td><em>(Yok)</em></td><td><code>el.closest('.card')</code></td><td>Kendisi dahil yukarı doğru verilen CSS seçicisine uyan ilk atayı bulur.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>İpucu — <code>closest()</code> ile Sağlam Yukarı Gezinme:</strong> <code>el.parentElement.parentElement</code> zinciri HTML değiştiğinde kırılır. <code>el.closest('[data-card-id]')</code> kullanmak hem daha okunaklıdır hem de araya yeni <code>&lt;div&gt;</code> eklense bile çalışmaya devam eder.</p>
+            </div>
+        </section>
+
+        <section id="seciciler-ve-koleksiyonlar">
+            <h2>2. Öğe Seçimi ve Canlı (Live) vs Statik (Static) Koleksiyonlar</h2>
+            <p>
+                DOM'dan öğe seçmek için iki ana aile vardır: CSS seçicileri kabul eden <code>querySelector</code> / <code>querySelectorAll</code>
+                ve klasik doğrudan seçiciler (<code>getElementById</code>, <code>getElementsByClassName</code>, <code>getElementsByTagName</code>).
+                Aralarındaki en kritik fark, döndürdükleri koleksiyonun <strong>canlı (live)</strong> mı yoksa <strong>statik (static)</strong> mi olduğudur.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metot</th>
+                        <th>Dönüş Türü</th>
+                        <th>Canlı mı?</th>
+                        <th><code>forEach()</code></th>
+                        <th>Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>document.getElementById(id)</code></td><td><code>Element | null</code></td><td>Tek öğe</td><td>—</td><td>Benzersiz <code>id</code> ile en hızlı doğrudan erişim.</td></tr>
+                    <tr><td><code>el.querySelector(css)</code></td><td><code>Element | null</code></td><td>Tek öğe</td><td>—</td><td>CSS seçicisine uyan ilk öğeyi bulmak.</td></tr>
+                    <tr><td><code>el.querySelectorAll(css)</code></td><td><code>NodeList</code></td><td><strong>Hayır (Statik)</strong></td><td>Evet</td><td>Anlık fotoğraf (snapshot) alır; modern kodda varsayılan tercih.</td></tr>
+                    <tr><td><code>el.getElementsByClassName(cls)</code></td><td><code>HTMLCollection</code></td><td><strong>Evet (Canlı)</strong></td><td>Hayır</td><td>DOM değiştikçe kendiliğinden güncellenir; dizi için <code>[...col]</code> gerekir.</td></tr>
+                    <tr><td><code>el.getElementsByTagName(tag)</code></td><td><code>HTMLCollection</code></td><td><strong>Evet (Canlı)</strong></td><td>Hayır</td><td>Etiket adına göre canlı koleksiyon döndürür.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>// Kapsamlı (scoped) seçim: tüm belge yerine yalnızca ilgili kapsayıcıda arayın
+const menu = document.getElementById('ana-menu');
+const aktifLink = menu.querySelector('a.is-active');
+
+// Statik NodeList: sonradan eklenen .tag öğeleri bu listeye YANSIMAZ
+const statikListe = menu.querySelectorAll('.tag');
+
+// Canlı HTMLCollection: sonradan eklenen .tag öğeleri bu listeye ANINDA yansır
+const canliListe = menu.getElementsByClassName('tag');</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>HTMLCollection</code> (Canlı) vs <code>NodeList</code> (Statik)</h3>
+                <p>Sayfa yüklendiğinde iki koleksiyon bir kez seçildi. Etiket ekleyip silin; canlı <code>HTMLCollection</code> uzunluğunun anında güncellendiğini, statik <code>NodeList</code> uzunluğunun ise sabit kaldığını gözlemleyin.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d1-add">+ Etiket Ekle</button>
+                    <button type="button" class="demo-btn demo-btn--danger" id="d1-remove">Son Etiketi Sil</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d1-requery">NodeList'i Yeniden Sorgula</button>
+                </div>
+                <div class="dom-chip-list" id="d1-list">
+                    <span class="dom-chip d1-item">HTML</span>
+                    <span class="dom-chip d1-item">CSS</span>
+                </div>
+                <div class="demo-output" id="d1-out" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="textcontent-innerhtml-xss">
+            <h2>3. <code>textContent</code> vs <code>innerHTML</code> ve XSS Güvenliği</h2>
+            <p>
+                Bir öğenin içeriğini değiştirirken yanlış özelliği seçmek hem performans kaybına hem de kritik <strong>XSS (Cross-Site Scripting)</strong>
+                güvenlik açıklarına neden olur. Üç temel içerik özelliğinin farkları aşağıdadır:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>HTML Ayrıştırır mı?</th>
+                        <th>CSS / Reflow Etkisi</th>
+                        <th>Güvenlik (XSS)</th>
+                        <th>Ne Zaman Kullanılır?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>textContent</code></td><td>Hayır (ham metin)</td><td>Gizli metinleri de okur; reflow tetiklemez.</td><td><strong>Güvenli</strong></td><td>Kullanıcı verisi ve düz metin yazımında her zaman ilk tercih.</td></tr>
+                    <tr><td><code>innerText</code></td><td>Hayır (ham metin)</td><td>CSS'e duyarlıdır (<code>display: none</code> gizler); reflow tetikler.</td><td><strong>Güvenli</strong></td><td>Yalnızca ekranda görünen metni okumak gerektiğinde.</td></tr>
+                    <tr><td><code>innerHTML</code></td><td><strong>Evet</strong> (HTML parse)</td><td>Mevcut alt ağaç yok edilip yeniden kurulur.</td><td><strong>Tehlikeli (XSS!)</strong></td><td>Yalnızca güvenilir şablonlarda veya temizlenmiş (sanitized) HTML'de.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Uyarısı — Kullanıcı Girdisini Asla <code>innerHTML</code>'e Yazmayın!</strong> Formdan, URL'den veya API'den gelen doğrulanmamış metni <code>el.innerHTML = userInput</code> ile DOM'a eklemek, <code>&lt;img src="x" onerror="..."&gt;</code> gibi vektörlerle zararlı kod çalışmasına yol açar. Zengin HTML şartsa <strong>DOMPurify</strong> veya modern <strong>Sanitizer API</strong> (<code>setHTML()</code>) kullanın.</p>
+            </div>
+
+            <pre><code>// YANLIŞ: XSS açığı oluşturur
+commentBox.innerHTML = `&lt;p&gt;${kullaniciYorumu}&lt;/p&gt;`;
+
+// DOĞRU: HTML etiketleri düz metin olarak kaçırılır, kod çalışmaz
+const p = document.createElement('p');
+p.textContent = kullaniciYorumu;
+commentBox.append(p);</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>textContent</code> vs <code>innerHTML</code> Davranış Karşılaştırması</h3>
+                <p>Sol kutu <code>textContent</code> ile metni güvenle gösterir; sağ kutu ise <code>DOMParser</code> üzerinden <code>innerHTML</code> ayrıştırmasının (zararlı <code>on*</code> ve <code>&lt;script&gt;</code> öğeleri engellenip raporlanarak) nasıl DOM düğümü ürettiğini simüle eder.</p>
+                <div class="demo-controls">
+                    <input type="text" class="demo-input" id="d2-input" value='Merhaba &lt;strong&gt;Dünya&lt;/strong&gt; &lt;img src="x" onerror="alert(1)"&gt;' aria-label="Test girdisi">
+                    <button type="button" class="demo-btn" id="d2-run">Karşılaştır</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="d2-preset-xss">XSS Yükü Dene</button>
+                </div>
+                <div class="xss-grid">
+                    <div class="xss-box xss-box--safe">
+                        <strong><code>textContent</code> Çıktısı (Güvenli):</strong>
+                        <div id="d2-safe" style="margin-top:6px;"></div>
+                    </div>
+                    <div class="xss-box xss-box--risky">
+                        <strong><code>innerHTML</code> Ayrıştırma Sonucu (Simüle):</strong>
+                        <div id="d2-parsed" style="margin-top:6px;"></div>
+                    </div>
+                </div>
+                <div class="demo-output" id="d2-out" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="manipulasyon-classlist-dataset">
+            <h2>4. Öğe Oluşturma, Yerleştirme, <code>classList</code> ve <code>dataset</code></h2>
+            <p>
+                Modern DOM API'si, eski <code>appendChild</code> / <code>insertBefore</code> / <code>removeChild</code> kalıplarının yerine hem birden fazla öğeyi hem de metinleri kabul eden kısa ve okunaklı metotlar sunar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metot</th>
+                        <th>Konum / İşlev</th>
+                        <th>Not</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>document.createElement(tag)</code></td><td>Bellekte yeni HTML öğesi üretir (henüz DOM'da değil).</td><td>Özelliklerini ekleyip sonra DOM'a bağlayın.</td></tr>
+                    <tr><td><code>parent.append(...nodes)</code></td><td>Ebeveynin <strong>sonuna</strong> düğüm/metin ekler.</td><td>Birden fazla argüman ve string kabul eder.</td></tr>
+                    <tr><td><code>parent.prepend(...nodes)</code></td><td>Ebeveynin <strong>başına</strong> (ilk çocuk) ekler.</td><td>Liste başına yeni bildirim/kart eklemek için idealdir.</td></tr>
+                    <tr><td><code>target.before(...nodes)</code></td><td>Hedef öğenin <strong>hemen öncesine</strong> kardeş ekler.</td><td>Eski <code>insertBefore</code> çağrısının modern karşılığıdır.</td></tr>
+                    <tr><td><code>target.after(...nodes)</code></td><td>Hedef öğenin <strong>hemen sonrasına</strong> kardeş ekler.</td><td>Hata mesajlarını <code>&lt;input&gt;</code> altına eklemek için sık kullanılır.</td></tr>
+                    <tr><td><code>target.replaceWith(...nodes)</code></td><td>Hedef öğeyi yeni düğüm(ler) ile değiştirir.</td><td>Yükleyiciyi gerçek içerikle değiştirmede kullanışlıdır.</td></tr>
+                    <tr><td><code>target.remove()</code></td><td>Öğeyi DOM ağacından doğrudan kaldırır.</td><td><code>parentNode.removeChild()</code> gerektirmez.</td></tr>
+                </tbody>
+            </table>
+
+            <h3><code>classList</code> ve <code>dataset</code> ile Temiz Durum Yönetimi</h3>
+            <p>
+                Stilleri <code>el.style</code> ile dağıtmak yerine CSS sınıflarını <code>element.classList</code> (<code>add</code>, <code>remove</code>,
+                <code>toggle</code>, <code>contains</code>, <code>replace</code>) ile yönetmek stil ve mantığı ayırır. Öğeye özel meta veriler için ise
+                HTML'deki <code>data-*</code> öznitelikleri ve JS'deki <code>element.dataset</code> (otomatik <em>camelCase</em> dönüşümlü) kullanılır.
+            </p>
+
+            <pre><code>// HTML: &lt;article class="card" data-product-id="42" data-in-stock="true"&gt;&lt;/article&gt;
+const card = document.querySelector('.card');
+card.classList.add('is-highlighted');
+card.classList.toggle('is-open', true); // 2. parametre zorunlu durum (force) belirler
+card.classList.replace('is-highlighted', 'is-selected');
+
+console.log(card.dataset.productId); // "42" (her zaman string döner)
+card.dataset.inStock = 'false';      // HTML'de data-in-stock="false" olur</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Canlı DOM Oyun Alanı</h3>
+                <p>Bir karta tıklayıp onu <strong>seçili hedef</strong> yapın; <code>append</code>, <code>prepend</code>, <code>before</code>, <code>after</code>, <code>classList.toggle</code>, <code>dataset</code> ve <code>remove()</code> işlemlerini canlı deneyin.</p>
+                <div class="demo-controls">
+                    <input type="text" class="demo-input" id="d3-label" placeholder="Yeni öğe metni (örn. Görev D)" value="Yeni Öğe">
+                    <button type="button" class="demo-btn" id="d3-append">append (Sona)</button>
+                    <button type="button" class="demo-btn" id="d3-prepend">prepend (Başa)</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d3-before">before (Öncesine)</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d3-after">after (Sonrasına)</button>
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn demo-btn--muted" id="d3-toggle">classList.toggle('is-featured')</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="d3-dataset">dataset.priority++</button>
+                    <button type="button" class="demo-btn demo-btn--danger" id="d3-remove">Seçiliyi remove()</button>
+                </div>
+                <div class="pg-stage" id="d3-stage">
+                    <div class="pg-card is-selected" data-item-id="1" data-priority="1">
+                        <span>Kart #1 — Başlangıç Öğesi</span>
+                        <span class="pg-badge">priority: 1</span>
+                    </div>
+                    <div class="pg-card" data-item-id="2" data-priority="2">
+                        <span>Kart #2 — İkinci Öğe</span>
+                        <span class="pg-badge">priority: 2</span>
+                    </div>
+                </div>
+                <div class="demo-output" id="d3-out" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="document-fragment">
+            <h2>5. Performanslı Toplu DOM Güncellemesi: <code>DocumentFragment</code></h2>
+            <p>
+                Canlı DOM'a yapılan eklemeler tarayıcının düzen hesaplamasını (<strong>Reflow / Layout</strong>) ve ekranı yeniden çizmesini
+                (<strong>Repaint</strong>) tetikleyebilir. Yüzlerce öğeyi döngü içinde tek tek DOM'a bağlamak yerine, bellek içi hafif bir kapsayıcı olan
+                <code>DocumentFragment</code> içinde toplayıp <strong>tek bir işlemle</strong> DOM'a aktarmak çok daha verimlidir.
+                <code>DocumentFragment</code> DOM'a eklendiğinde kendisi görünmez; yalnızca çocuklarını hedef ebeveyne taşır ve boşalır.
+            </p>
+
+            <pre><code>function listeOlustur(kayitlar) {
+    const fragment = document.createDocumentFragment();
+    for (const kayit of kayitlar) {
+        const li = document.createElement('li');
+        li.textContent = kayit.ad;
+        li.dataset.id = kayit.id;
+        fragment.append(li); // Henüz canlı DOM'a dokunulmadı!
+    }
+    document.getElementById('urun-listesi').append(fragment); // Tek seferde eklenir
+}</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Performans Uyarısı — Layout Thrashing (Zorlanmış Senkron Düzen):</strong> Bir döngü içinde hem DOM'a yazma (<code>append()</code>, <code>style.width</code>) hem de düzen bilgisi okuma (<code>offsetHeight</code>, <code>getBoundingClientRect()</code>) işlemlerini ardışık yapmak tarayıcıyı her turda düzeni yeniden hesaplamaya zorlar. Okumaları ve yazmaları ayrı bloklarda toplayın.</p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: Doğrudan Döngü vs <code>DocumentFragment</code> Toplu Ekleme</h3>
+                <p>2.000 adet <code>&lt;span&gt;</code> öğesini doğrudan döngüyle ve <code>DocumentFragment</code> ile ekleyip <code>performance.now()</code> sürelerini karşılaştırın.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d4-direct">2.000 Öğe — Doğrudan Döngü</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d4-frag">2.000 Öğe — DocumentFragment</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="d4-clear">Temizle</button>
+                </div>
+                <div class="frag-preview" id="d4-preview"></div>
+                <div class="demo-output" id="d4-out" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hatalı Yaklaşım (Anti-Pattern)</th>
+                        <th>Neden Sorunlu?</th>
+                        <th>Doğru Yaklaşım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Döngüde <code>list.innerHTML += '&lt;li&gt;...&lt;/li&gt;'</code></td><td>Her turda tüm HTML yeniden ayrıştırılır ve mevcut olay dinleyicileri (event listener) silinir.</td><td><code>createElement</code> + <code>DocumentFragment</code> + <code>append()</code> kullanın.</td></tr>
+                    <tr><td>Canlı <code>HTMLCollection</code> üzerinde ileri döngüyle silme</td><td>Öğe silindikçe indeksler kayar; her ikinci öğe atlanır.</td><td><code>querySelectorAll</code> (statik) kullanın veya <code>[...collection]</code> ile kopyalayın.</td></tr>
+                    <tr><td>Durum için <code>el.style.*</code> yığmak</td><td>Özgünlük (specificity) çakışmaları doğurur, tema yönetimini zorlaştırır.</td><td>CSS sınıfları tanımlayıp <code>el.classList.toggle()</code> kullanın.</td></tr>
+                    <tr><td><code>childNodes[0]</code> ile ilk etiketi aramak</td><td>HTML'deki boşluk/satır sonu nedeniyle <code>#text</code> düğümü döner.</td><td><code>firstElementChild</code> veya <code>children[0]</code> kullanın.</td></tr>
+                    <tr><td>Yinelenen <code>id</code> öznitelikleri üretmek</td><td>HTML standardını bozar; <code>getElementById</code> yalnızca ilkini döner, ARIA bağları bozulur.</td><td>Tekrarlayan öğelerde <code>class</code> ve <code>data-*</code> (<code>dataset</code>) kullanın.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik (Accessibility) Notu:</strong> Dinamik durum mesajları eklediğiniz kapsayıcılara <code>aria-live="polite"</code> (acil hatalarda <code>role="alert"</code>) ekleyin. Odağa (focus) sahip bir öğeyi <code>remove()</code> ile kaldırdığınızda klavye odağını anlamlı bir komşu öğeye taşıyın.</p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="fetch-and-network-apis.html">&larr; Modül 16: Fetch API, AbortController &amp; Ağ İletişimi</a>
+            <a href="index.html">Dizin</a>
+            <a href="events-and-delegation.html">Modül 18: Olaylar (Events) &amp; Event Delegation &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: HTMLCollection (Canlı) vs NodeList (Statik) */
+        (function () {
+            const listEl = document.getElementById('d1-list');
+            const outEl = document.getElementById('d1-out');
+            const liveCol = listEl.getElementsByClassName('d1-item');
+            let staticList = listEl.querySelectorAll('.d1-item');
+            const labels = ['JavaScript', 'DOM', 'Fetch', 'Canvas', 'ARIA', 'ESM'];
+            let seq = 0;
+
+            function render(action) {
+                outEl.textContent =
+                    `> İşlem: ${action}\n` +
+                    `  Canlı HTMLCollection (getElementsByClassName) : ${liveCol.length}\n` +
+                    `  Statik NodeList (querySelectorAll)            : ${staticList.length}`;
+            }
+
+            document.getElementById('d1-add').addEventListener('click', function () {
+                const span = document.createElement('span');
+                span.className = 'dom-chip d1-item';
+                span.textContent = labels[seq % labels.length] + ' #' + (++seq);
+                listEl.append(span);
+                render('Yeni .d1-item öğesi eklendi');
+            });
+            document.getElementById('d1-remove').addEventListener('click', function () {
+                if (!listEl.lastElementChild) { render('Silinecek öğe kalmadı'); return; }
+                listEl.lastElementChild.remove();
+                render('Son öğe DOM\'dan kaldırıldı');
+            });
+            document.getElementById('d1-requery').addEventListener('click', function () {
+                staticList = listEl.querySelectorAll('.d1-item');
+                render('querySelectorAll() yeniden çağrıldı — NodeList güncellendi');
+            });
+            render('Başlangıç durumu');
+        })();
+
+        /* Demo 2: textContent vs innerHTML (Güvenli Simülasyon) */
+        (function () {
+            const inputEl = document.getElementById('d2-input');
+            const safeEl = document.getElementById('d2-safe');
+            const parsedEl = document.getElementById('d2-parsed');
+            const outEl = document.getElementById('d2-out');
+
+            function compare() {
+                const raw = inputEl.value;
+                safeEl.textContent = raw;
+                const doc = new DOMParser().parseFromString(raw, 'text/html');
+                const warnings = [];
+                const frag = document.createDocumentFragment();
+                const allowed = ['b', 'strong', 'i', 'em', 'u', 'span', 'mark', 'code'];
+
+                function walk(node) {
+                    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent);
+                    if (node.nodeType !== Node.ELEMENT_NODE) return document.createTextNode('');
+                    const tag = node.tagName.toLowerCase();
+                    if (tag === 'script' || tag === 'iframe' || tag === 'object') {
+                        warnings.push(`Engellendi: <${tag}> etiketi XSS riski taşır!`);
+                        const b = document.createElement('code');
+                        b.textContent = `[ENGELLENDİ: <${tag}>]`;
+                        return b;
+                    }
+                    for (const attr of Array.from(node.attributes)) {
+                        if (attr.name.toLowerCase().startsWith('on') || attr.value.toLowerCase().includes('javascript:')) {
+                            warnings.push(`Tehlikeli nitelik: ${attr.name}="${attr.value}"`);
+                        }
+                    }
+                    if (!allowed.includes(tag)) {
+                        warnings.push(`DOM düğümü güvenlik nedeniyle simüle edildi: <${tag}>`);
+                        const b = document.createElement('code');
+                        b.textContent = `[<${tag}> düğümü]`;
+                        return b;
+                    }
+                    const clean = document.createElement(tag);
+                    for (const child of Array.from(node.childNodes)) clean.append(walk(child));
+                    return clean;
+                }
+
+                for (const child of Array.from(doc.body.childNodes)) frag.append(walk(child));
+                parsedEl.replaceChildren(frag);
+
+                const report = [
+                    `> Girdi: ${raw.length} karakter`,
+                    `  textContent          : Tüm etiketler düz metin (0 HTML düğümü).`,
+                    `  innerHTML ayrıştırıcı: ${doc.body.children.length} üst düzey HTML öğesi üretti.`
+                ];
+                if (warnings.length) {
+                    report.push('  [!] Güvenlik Bulguları:');
+                    warnings.forEach(function (w) { report.push('      - ' + w); });
+                } else {
+                    report.push('  [✓] Zararlı betik/olay niteliği tespit edilmedi.');
+                }
+                outEl.textContent = report.join('\n');
+            }
+
+            document.getElementById('d2-run').addEventListener('click', compare);
+            document.getElementById('d2-preset-xss').addEventListener('click', function () {
+                inputEl.value = '<b>Yorum:</b> <img src="x" onerror="alert(\'XSS!\')"> <script>stealCookies()<\/script>';
+                compare();
+            });
+            compare();
+        })();
+
+        /* Demo 3: Canlı DOM Oyun Alanı */
+        (function () {
+            const stage = document.getElementById('d3-stage');
+            const labelInput = document.getElementById('d3-label');
+            const outEl = document.getElementById('d3-out');
+            let nextId = 3;
+
+            const getSelected = function () { return stage.querySelector('.pg-card.is-selected'); };
+            function selectCard(card) {
+                stage.querySelectorAll('.pg-card.is-selected').forEach(function (el) { el.classList.remove('is-selected'); });
+                if (card) card.classList.add('is-selected');
+            }
+            function createCard(text) {
+                const card = document.createElement('div');
+                card.className = 'pg-card';
+                card.dataset.itemId = String(nextId);
+                card.dataset.priority = '1';
+                const title = document.createElement('span');
+                title.textContent = `Kart #${nextId} — ${text || 'Adsız Öğe'}`;
+                const badge = document.createElement('span');
+                badge.className = 'pg-badge';
+                badge.textContent = 'priority: 1';
+                card.append(title, badge);
+                nextId += 1;
+                return card;
+            }
+            function logState(msg) {
+                const sel = getSelected();
+                const info = sel ? `id=${sel.dataset.itemId}, priority=${sel.dataset.priority}, classes=[${Array.from(sel.classList).join(', ')}]` : 'Yok';
+                outEl.textContent = `> ${msg}\n  stage.children.length : ${stage.children.length}\n  Seçili öğe            : ${info}`;
+            }
+
+            stage.addEventListener('click', function (e) {
+                const card = e.target.closest('.pg-card');
+                if (!card || !stage.contains(card)) return;
+                selectCard(card);
+                logState(`Kart #${card.dataset.itemId} seçildi (closest('.pg-card'))`);
+            });
+            document.getElementById('d3-append').addEventListener('click', function () {
+                const c = createCard(labelInput.value.trim()); stage.append(c); selectCard(c);
+                logState(`stage.append() ile sona eklendi (#${c.dataset.itemId})`);
+            });
+            document.getElementById('d3-prepend').addEventListener('click', function () {
+                const c = createCard(labelInput.value.trim()); stage.prepend(c); selectCard(c);
+                logState(`stage.prepend() ile başa eklendi (#${c.dataset.itemId})`);
+            });
+            document.getElementById('d3-before').addEventListener('click', function () {
+                const sel = getSelected(); if (!sel) { logState('Önce bir kart seçin.'); return; }
+                const c = createCard(labelInput.value.trim()); sel.before(c); selectCard(c);
+                logState(`target.before() ile öncesine eklendi (#${c.dataset.itemId})`);
+            });
+            document.getElementById('d3-after').addEventListener('click', function () {
+                const sel = getSelected(); if (!sel) { logState('Önce bir kart seçin.'); return; }
+                const c = createCard(labelInput.value.trim()); sel.after(c); selectCard(c);
+                logState(`target.after() ile sonrasına eklendi (#${c.dataset.itemId})`);
+            });
+            document.getElementById('d3-toggle').addEventListener('click', function () {
+                const sel = getSelected(); if (!sel) { logState('Önce bir kart seçin.'); return; }
+                logState(`classList.toggle('is-featured') -> ${sel.classList.toggle('is-featured')}`);
+            });
+            document.getElementById('d3-dataset').addEventListener('click', function () {
+                const sel = getSelected(); if (!sel) { logState('Önce bir kart seçin.'); return; }
+                const p = Number(sel.dataset.priority || '0') + 1;
+                sel.dataset.priority = String(p);
+                const badge = sel.querySelector('.pg-badge');
+                if (badge) badge.textContent = 'priority: ' + p;
+                logState(`dataset.priority güncellendi -> ${p}`);
+            });
+            document.getElementById('d3-remove').addEventListener('click', function () {
+                const sel = getSelected(); if (!sel) { logState('Silinecek seçili kart yok.'); return; }
+                const id = sel.dataset.itemId;
+                const next = sel.nextElementSibling || sel.previousElementSibling;
+                sel.remove();
+                if (next) selectCard(next);
+                logState(`Kart #${id} remove() ile kaldırıldı.`);
+            });
+            logState('Oyun alanı hazır — bir karta tıklayın veya butonları deneyin.');
+        })();
+
+        /* Demo 4: DocumentFragment Performans Ölçümü */
+        (function () {
+            const preview = document.getElementById('d4-preview');
+            const outEl = document.getElementById('d4-out');
+            const COUNT = 2000;
+            const history = [];
+
+            function log(line) {
+                history.unshift(line);
+                if (history.length > 6) history.pop();
+                outEl.textContent = history.join('\n');
+            }
+            document.getElementById('d4-direct').addEventListener('click', function () {
+                preview.replaceChildren();
+                const t0 = performance.now();
+                for (let i = 1; i <= COUNT; i += 1) {
+                    const el = document.createElement('span');
+                    el.className = 'frag-item';
+                    el.textContent = '#' + i;
+                    preview.appendChild(el);
+                }
+                log(`> Doğrudan döngü (${COUNT} appendChild): ${(performance.now() - t0).toFixed(2)} ms`);
+            });
+            document.getElementById('d4-frag').addEventListener('click', function () {
+                preview.replaceChildren();
+                const t0 = performance.now();
+                const frag = document.createDocumentFragment();
+                for (let i = 1; i <= COUNT; i += 1) {
+                    const el = document.createElement('span');
+                    el.className = 'frag-item';
+                    el.textContent = '#' + i;
+                    frag.append(el);
+                }
+                preview.append(frag);
+                log(`> DocumentFragment (tek DOM eklemesi, ${COUNT} öğe): ${(performance.now() - t0).toFixed(2)} ms`);
+            });
+            document.getElementById('d4-clear').addEventListener('click', function () {
+                preview.replaceChildren();
+                log('> Önizleme alanı replaceChildren() ile temizlendi.');
+            });
+            log('> Hazır. Her iki yöntemi çalıştırıp süreleri karşılaştırın.');
+        })();
+    </script>
+</body>
+
+</html>

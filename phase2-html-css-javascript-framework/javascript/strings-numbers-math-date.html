@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript String, Number, Math, Date ve Intl Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #12826c; }
+        .demo-input, .demo-select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; color: #2c3e50; background-color: #ffffff; }
+        .demo-label { font-size: 0.88rem; font-weight: 600; color: #334155; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px; margin: 0; white-space: pre-wrap; overflow-x: auto; }
+        .demo-output .out-key { color: #38bdf8; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 06 / 24
+        </div>
+        <hgroup>
+            <h1>String, Number, Math, Date &amp; Intl</h1>
+            <p>Metin İşleme, Template Literals &amp; Tagged Templates, IEEE 754 Ondalık Hassasiyeti, BigInt, Math, Tarih Yönetimi ve Modern Yerelleştirme</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="string-metodlari">
+            <h2>1. String Metodları ve Değişmezlik (Immutability)</h2>
+            <p>
+                JavaScript'te metinler (<code>string</code>) <strong>ilkel (primitive)</strong> ve <strong>değişmez (immutable)</strong> veri tipleridir.
+                Hiçbir string metodu orijinal metni yerinde değiştirmez; her zaman yeni bir string (veya dizi/boolean) döndürür.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metod</th>
+                        <th>Görev</th>
+                        <th>Örnek</th>
+                        <th>Sonuç</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>slice(start, end)</code></td><td>Belirtilen aralığı keser (negatif indeks destekler).</td><td><code>"JavaScript".slice(-6)</code></td><td><code>"Script"</code></td></tr>
+                    <tr><td><code>split(sep, limit)</code></td><td>Metni ayırıcıya göre diziye (Array) böler.</td><td><code>"a,b,c".split(",")</code></td><td><code>["a", "b", "c"]</code></td></tr>
+                    <tr><td><code>replaceAll(old, new)</code></td><td>Eşleşen <em>tüm</em> parçaları yenisiyle değiştirir (ES2021).</td><td><code>"2026/12/03".replaceAll("/", "-")</code></td><td><code>"2026-12-03"</code></td></tr>
+                    <tr><td><code>includes(sub, pos)</code></td><td>Alt metnin geçip geçmediğini <code>boolean</code> döndürür.</td><td><code>"Merhaba JS".includes("JS")</code></td><td><code>true</code></td></tr>
+                    <tr><td><code>padStart(len, fill)</code></td><td>Başına dolgu karakteri ekleyerek uzunluğu sabitler.</td><td><code>"7".padStart(3, "0")</code></td><td><code>"007"</code></td></tr>
+                    <tr><td><code>trim()</code></td><td>Baştaki ve sondaki tüm boşlukları temizler (<code>trimStart</code>/<code>trimEnd</code>).</td><td><code>"  selam \n".trim()</code></td><td><code>"selam"</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const hamVeri = "  fatura_2026_0042.pdf  ";
+const temiz = hamVeri.trim();                         // "fatura_2026_0042.pdf"
+const parcalar = temiz.slice(0, -4).split("_");       // ["fatura", "2026", "0042"]
+const etiket = temiz.replaceAll("_", "-");            // "fatura-2026-0042.pdf"
+const pdfMi = temiz.toLowerCase().includes(".pdf");   // true
+const siraNo = String(9).padStart(4, "0");            // "0009"</code></pre>
+
+            <div class="note-box">
+                <p><strong>UTF-16 Kod Birimleri ve Emoji Tuzağı:</strong></p>
+                <p>
+                    JavaScript string'leri UTF-16 kod birimleriyle saklar. Birleşik emojiler birden fazla kod birimi kapladığı için
+                    <code>"👨‍👩‍👧‍👦".length</code> değeri <code>11</code> döner. Kullanıcıya görünen gerçek karakter (grapheme) sayısını bulmak için
+                    modern tarayıcılarda (Chrome 87+, Safari 14.1+, Firefox 125+) <code>new Intl.Segmenter("tr", { granularity: "grapheme" })</code> kullanılır.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="template-literals">
+            <h2>2. Template Literals ve Tagged Templates</h2>
+            <p>
+                Ters tırnak (backtick: <code>`...`</code>) ile yazılan <strong>Template Literals</strong>, çok satırlı metinleri ve
+                <code>${ifade}</code> sözdizimiyle doğrudan ifade yerleştirmeyi (interpolation) destekler.
+            </p>
+            <p>
+                Bir şablonun hemen önüne fonksiyon adı yazıldığında buna <strong>Tagged Template</strong> denir. JavaScript motoru,
+                şablonun sabit metin parçalarını ilk parametre (<code>strings</code> dizisi) olarak, <code>${...}</code> içindeki dinamik değerleri ise
+                kalan parametreler (<code>...values</code>) olarak fonksiyona geçirir. Bu mekanizma özellikle <strong>XSS korumalı HTML oluşturma</strong>,
+                SQL parametreleştirme ve CSS-in-JS kütüphanelerinde kritik rol oynar.
+            </p>
+
+            <pre><code>function escapeHTML(deger) {
+    return String(deger)
+        .replaceAll("&amp;", "&amp;amp;")
+        .replaceAll("&lt;", "&amp;lt;")
+        .replaceAll("&gt;", "&amp;gt;")
+        .replaceAll('"', "&amp;quot;")
+        .replaceAll("'", "&amp;#39;");
+}
+
+// Tagged Template fonksiyonu
+function safeHTML(strings, ...values) {
+    return strings.reduce((sonuc, parca, i) =&gt; {
+        const guvenliDeger = i &lt; values.length ? escapeHTML(values[i]) : "";
+        return sonuc + parca + guvenliDeger;
+    }, "");
+}
+
+const kullaniciAdi = '&lt;img src=x onerror="alert(1)"&gt;';
+const cikti = safeHTML`&lt;p&gt;Hoş geldin, &lt;strong&gt;${kullaniciAdi}&lt;/strong&gt;!&lt;/p&gt;`;
+// "&lt;p&gt;Hoş geldin, &lt;strong&gt;&amp;lt;img src=x onerror=&amp;quot;alert(1)&amp;quot;&amp;gt;&lt;/strong&gt;!&lt;/p&gt;"</code></pre>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Uyarısı (XSS):</strong></p>
+                <p>
+                    Düz bir template literal (<code>`&lt;p&gt;${userInput}&lt;/p&gt;`</code>) hiçbir kaçış (escaping) yapmaz. Kullanıcıdan gelen veriyi
+                    doğrudan <code>element.innerHTML</code> içine yazmak <strong>Cross-Site Scripting (XSS)</strong> açığına yol açar.
+                    Düz metin için her zaman <code>textContent</code> kullanın; HTML üretmek zorundaysanız Tagged Template ile kaçış uygulayın veya
+                    DOMPurify gibi denetlenmiş bir kütüphane tercih edin.
+                </p>
+            </div>
+
+            <div class="demo-container" id="demo-string-box">
+                <h3>Canlı Demo 1: String Metodları &amp; Tagged Template Güvenlik Laboratuvarı</h3>
+                <div class="demo-controls">
+                    <label class="demo-label" for="str-input">Metin:</label>
+                    <input class="demo-input" id="str-input" type="text" value="  &lt;script&gt;alert('JS')&lt;/script&gt;  " size="34">
+                    <label class="demo-label" for="pad-input">No:</label>
+                    <input class="demo-input" id="pad-input" type="number" value="42" style="width: 70px;">
+                    <button class="demo-btn" id="str-run-btn" type="button">İşle ve Göster</button>
+                    <button class="demo-btn secondary" id="str-sample-btn" type="button">Örnek Değiştir</button>
+                </div>
+                <pre class="demo-output" id="str-output" aria-live="polite"></pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="number-ve-bigint">
+            <h2>3. IEEE 754 Ondalık Hassasiyeti, <code>Number</code> ve <code>BigInt</code></h2>
+            <p>
+                JavaScript'teki tüm standart sayılar (<code>number</code>), <strong>IEEE 754 çift duyarlıklı (64-bit) kayan noktalı sayı</strong>
+                formatında saklanır. İkili (binary) sistemde <code>0.1</code> ve <code>0.2</code> sonlu şekilde temsil edilemediği için
+                <code>0.1 + 0.2</code> işlemi tam olarak <code>0.30000000000000004</code> üretir.
+            </p>
+            <p>
+                Bu yüzden finansal hesaplamalarda ondalıklı TL/USD değerleri yerine <strong>tam sayı kuruş/cent</strong> (ör. <code>1999</code> = 19,99 TL)
+                kullanılmalı, kayan noktalı karşılaştırmalarda ise <code>Math.abs(a - b) &lt; Number.EPSILON</code> tolerans kontrolü yapılmalıdır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik / Metod</th>
+                        <th>Açıklama</th>
+                        <th>Örnek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Number.isNaN(x)</code></td><td>Tür dönüşümü <em>yapmadan</em> gerçekten <code>NaN</code> olup olmadığını kontrol eder.</td><td><code>Number.isNaN("abc")</code> &rarr; <code>false</code></td></tr>
+                    <tr><td><code>Number.isFinite(x)</code></td><td>Değerin sonlu bir sayı olduğunu doğrular (<code>Infinity</code>, <code>NaN</code>, string reddedilir).</td><td><code>Number.isFinite("42")</code> &rarr; <code>false</code></td></tr>
+                    <tr><td><code>Number.isSafeInteger(x)</code></td><td>Tam sayının <code>±(2<sup>53</sup> - 1)</code> güvenli aralığında olup olmadığını denetler.</td><td><code>Number.isSafeInteger(9007199254740992)</code> &rarr; <code>false</code></td></tr>
+                    <tr><td><code>Number.parseInt(s, 10)</code></td><td>Metnin başındaki tam sayıyı belirtilen tabanda (radix) ayrıştırır.</td><td><code>Number.parseInt("08px", 10)</code> &rarr; <code>8</code></td></tr>
+                    <tr><td><code>num.toFixed(n)</code></td><td>Ondalık basamak sayısını sabitler ve <strong>string</strong> döndürür.</td><td><code>(12.345).toFixed(2)</code> &rarr; <code>"12.35"</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3><code>BigInt</code> ile Sınırsız Hassasiyetli Tam Sayılar</h3>
+            <p>
+                <code>Number.MAX_SAFE_INTEGER</code> (<code>9_007_199_254_740_991</code>) sınırının üstünde <code>Number</code> hassasiyet kaybeder
+                (<code>9007199254740992 === 9007199254740993</code> &rarr; <code>true</code>!). Veritabanı 64-bit ID'leri, kriptografi veya
+                yüksek hassasiyetli tam sayı hesaplamaları için sayının sonuna <code>n</code> eklenerek veya <code>BigInt("...")</code> ile
+                <strong>BigInt</strong> oluşturulur.
+            </p>
+
+            <pre><code>// Güvenli tam sayı sınırı taşması
+const max = Number.MAX_SAFE_INTEGER;  // 9007199254740991
+console.log(max + 1 === max + 2);     // true (Hassasiyet kaybı!)
+
+// BigInt ile kesin aritmetik
+const idA = 9007199254740991n;
+console.log(idA + 1n === idA + 2n);   // false (Kesin sonuç)
+console.log(idA + 2n);                // 9007199254740993n
+
+// Ondalık karşılaştırma: Number.EPSILON
+const esitMi = Math.abs((0.1 + 0.2) - 0.3) &lt; Number.EPSILON; // true</code></pre>
+
+            <div class="warning-box">
+                <p><strong>BigInt Sınırları ve Yaygın Tuzaklar:</strong></p>
+                <p>
+                    <code>BigInt</code> değerleri doğrudan <code>Number</code> ile toplanamaz (<code>10n + 5</code> &rarr; <code>TypeError</code>),
+                    <code>Math</code> metodlarıyla çalışmaz ve <code>JSON.stringify({ id: 10n })</code> hata fırlatır. JSON serileştirme için
+                    <code>id.toString()</code> ile metne çevirmek gerekir.
+                </p>
+            </div>
+
+            <div class="demo-container" id="demo-number-box">
+                <h3>Canlı Demo 2: IEEE 754 Hassasiyet &amp; <code>BigInt</code> Deney Alanı</h3>
+                <div class="demo-controls">
+                    <label class="demo-label" for="num-a">A:</label>
+                    <input class="demo-input" id="num-a" type="number" step="any" value="0.1" style="width: 90px;">
+                    <label class="demo-label" for="num-b">B:</label>
+                    <input class="demo-input" id="num-b" type="number" step="any" value="0.2" style="width: 90px;">
+                    <label class="demo-label" for="num-expected">Beklenen:</label>
+                    <input class="demo-input" id="num-expected" type="number" step="any" value="0.3" style="width: 90px;">
+                    <button class="demo-btn" id="num-calc-btn" type="button">IEEE 754 Test Et</button>
+                    <button class="demo-btn secondary" id="bigint-btn" type="button">MAX_SAFE_INTEGER vs BigInt</button>
+                </div>
+                <pre class="demo-output" id="num-output" aria-live="polite"></pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="math-nesnesi">
+            <h2>4. <code>Math</code> Nesnesi ve Güvenli Rastgelelik</h2>
+            <p>
+                <code>Math</code>, statik matematiksel sabitler (<code>Math.PI</code>, <code>Math.E</code>) ve fonksiyonlar barındıran yerleşik bir nesnedir;
+                <code>new Math()</code> şeklinde örneklenemez.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metod</th>
+                        <th>Davranış</th>
+                        <th><code>4.7</code> / <code>-4.7</code> Sonucu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Math.floor(x)</code></td><td>Aşağı (eksi sonsuza doğru) yuvarlar.</td><td><code>4</code> / <code>-5</code></td></tr>
+                    <tr><td><code>Math.ceil(x)</code></td><td>Yukarı (artı sonsuza doğru) yuvarlar.</td><td><code>5</code> / <code>-4</code></td></tr>
+                    <tr><td><code>Math.round(x)</code></td><td>En yakın tam sayıya yuvarlar.</td><td><code>5</code> / <code>-5</code></td></tr>
+                    <tr><td><code>Math.trunc(x)</code></td><td>Ondalık kısmı doğrudan kesip atar (sıfıra doğru).</td><td><code>4</code> / <code>-4</code></td></tr>
+                    <tr><td><code>Math.max(...arr)</code> / <code>Math.min(...arr)</code></td><td>Verilen argümanlar içindeki en büyük/küçük değeri döndürür.</td><td><code>Math.max(3, 9, 1)</code> &rarr; <code>9</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>// [min, max] kapalı aralığında rastgele tam sayı üretme (oyun/UI için)
+function rastgeleTamSayi(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Kriptografik olarak güvenli rastgele tam sayı (token, OTP, parola için)
+function guvenliKodUret() {
+    const dizi = new Uint32Array(1);
+    crypto.getRandomValues(dizi);
+    return String(dizi[0] % 1_000_000).padStart(6, "0");
+}</code></pre>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Uyarısı: <code>Math.random()</code> Kriptografik Değildir</strong></p>
+                <p>
+                    <code>Math.random()</code> sözde rastgele sayı üretecidir (PRNG) ve tahmin edilebilir. Oturum anahtarı (token),
+                    parola sıfırlama kodu veya benzersiz güvenlik kimliği üretmek için kesinlikle <code>crypto.getRandomValues()</code> veya
+                    <code>crypto.randomUUID()</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="date-nesnesi">
+            <h2>5. <code>Date</code> Nesnesi ve Tarih/Saat Tuzakları</h2>
+            <p>
+                JavaScript'teki <code>Date</code> nesnesi, zamanı <strong>1 Ocak 1970 00:00:00 UTC (Unix Epoch)</strong> tarihinden bu yana geçen
+                milisaniye sayısı olarak saklar. Anlık zaman damgasını almak için nesne oluşturmadan <code>Date.now()</code> çağırmak daha hızlıdır.
+            </p>
+
+            <pre><code>const simdiMs = Date.now();                       // Örn: 1796287705000 (number)
+const isoTarih = new Date("2026-12-03T14:30:00Z"); // UTC zamanı (Z = Zulu/UTC)
+const yerelTarih = new Date(2026, 11, 3, 14, 30);  // DİKKAT: 11 = Aralık (0-indeksli!)
+
+console.log(isoTarih.toISOString());               // "2026-12-03T14:30:00.000Z"
+console.log(yerelTarih.getMonth());                // 11 (Ocak = 0, Aralık = 11)
+console.log(yerelTarih.getDay());                  // 4 (Pazar = 0 ... Perşembe = 4)</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Tarih Ayrıştırma ve Değiştirilebilirlik (Mutability) Tuzakları:</strong></p>
+                <p>
+                    1) <code>new Date("2026-12-03")</code> (saat olmadan ISO tarih) <strong>UTC gece yarısı</strong> olarak yorumlanır; bu nedenle
+                    UTC'nin batısındaki saat dilimlerinde bir önceki gün görünebilir.<br>
+                    2) <code>setDate()</code>, <code>setHours()</code> gibi metodlar mevcut <code>Date</code> nesnesini <strong>yerinde değiştirir</strong>.
+                    Kopyalamadan tarih aritmetiği yapmak istenmeyen yan etkilere yol açar: her zaman <code>new Date(orijinal.getTime())</code> ile klonlayın.
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="intl-yerellestirme">
+            <h2>6. Modern <code>Intl</code> API ile Yerelleştirme (Internationalization)</h2>
+            <p>
+                Tarihleri, para birimlerini ve göreli zaman ifadelerini elle string birleştirerek biçimlendirmek hem kırılgan hem de çok dilli
+                uygulamalar için sürdürülemezdir. Tarayıcıların yerleşik <strong><code>Intl</code></strong> API'si, harici kütüphane gerektirmeden
+                tüm dünya dilleri ve bölgeleri için doğru biçimlendirme sunar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>API</th>
+                        <th>Kullanım Alanı</th>
+                        <th>Örnek Çıktı (<code>tr-TR</code>)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Intl.DateTimeFormat</code></td>
+                        <td>Tarih, saat, saat dilimi ve takvim biçimlendirme</td>
+                        <td><code>3 Aralık 2026 Perşembe 11:48</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>Intl.NumberFormat</code></td>
+                        <td>Para birimi, yüzde, birim (km, kg), kompakt sayı (1,2 Mn)</td>
+                        <td><code>₺12.450,75</code> / <code>%18</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>Intl.RelativeTimeFormat</code></td>
+                        <td>İnsan dostu göreli zaman ifadeleri</td>
+                        <td><code>3 gün önce</code> / <code>2 saat sonra</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// 1) Para birimi biçimlendirme
+const tlBicim = new Intl.NumberFormat("tr-TR", {
+    style: "currency",
+    currency: "TRY"
+});
+console.log(tlBicim.format(12450.75)); // "₺12.450,75"
+
+// 2) Tarih ve saat dilimi biçimlendirme
+const tarihBicim = new Intl.DateTimeFormat("tr-TR", {
+    dateStyle: "full",
+    timeStyle: "short",
+    timeZone: "Europe/Istanbul"
+});
+console.log(tarihBicim.format(new Date("2026-12-03T08:48:00Z")));
+
+// 3) Göreli zaman (RelativeTimeFormat)
+const goreli = new Intl.RelativeTimeFormat("tr-TR", { numeric: "auto" });
+console.log(goreli.format(-1, "day"));  // "dün"
+console.log(goreli.format(3, "hour"));  // "3 saat sonra"</code></pre>
+
+            <div class="note-box">
+                <p><strong>Performans ve Tarayıcı Desteği:</strong></p>
+                <p>
+                    <code>Intl.DateTimeFormat</code>, <code>Intl.NumberFormat</code> ve <code>Intl.RelativeTimeFormat</code> tüm modern tarayıcılarda
+                    (Chrome 71+, Firefox 65+, Safari 14+) tam desteklidir. Büyük listeleri biçimlendirirken <code>new Intl.NumberFormat(...)</code>
+                    örneğini döngünün <strong>dışında bir kez</strong> oluşturup <code>.format()</code> metodunu tekrar kullanmak, her seferinde
+                    <code>toLocaleString()</code> çağırmaktan belirgin şekilde daha hızlıdır.
+                </p>
+            </div>
+
+            <div class="demo-container" id="demo-intl-box">
+                <h3>Canlı Demo 3: <code>Intl</code> Yerelleştirme Stüdyosu</h3>
+                <div class="demo-controls">
+                    <label class="demo-label" for="intl-locale">Dil/Bölge:</label>
+                    <select class="demo-select" id="intl-locale">
+                        <option value="tr-TR" selected>Türkçe (tr-TR)</option>
+                        <option value="en-US">İngilizce ABD (en-US)</option>
+                        <option value="de-DE">Almanca (de-DE)</option>
+                        <option value="ja-JP">Japonca (ja-JP)</option>
+                    </select>
+                    <label class="demo-label" for="intl-amount">Tutar:</label>
+                    <input class="demo-input" id="intl-amount" type="number" step="0.01" value="12450.75" style="width: 115px;">
+                    <label class="demo-label" for="intl-offset">Göreli Gün:</label>
+                    <input class="demo-input" id="intl-offset" type="number" value="-2" style="width: 65px;">
+                    <button class="demo-btn" id="intl-run-btn" type="button">Biçimlendir</button>
+                </div>
+                <pre class="demo-output" id="intl-output" aria-live="polite"></pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 7 -->
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hatalı Yaklaşım (Anti-Pattern)</th>
+                        <th>Neden Sorunlu?</th>
+                        <th>Doğru Yaklaşım</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>if (0.1 + 0.2 === 0.3)</code></td><td>IEEE 754 yuvarlama farkı nedeniyle <code>false</code> döner.</td><td>Kuruş/cent tam sayısı kullanın veya <code>Math.abs(a - b) &lt; Number.EPSILON</code> yazın.</td></tr>
+                    <tr><td><code>const toplam = fiyat.toFixed(2) + 10</code></td><td><code>toFixed()</code> string döndürür; <code>"19.9910"</code> birleştirmesi oluşur.</td><td>Sayısal işlem bittikten sonra en sonda biçimlendirin (tercihen <code>Intl.NumberFormat</code>).</td></tr>
+                    <tr><td><code>isNaN("merhaba")</code></td><td>Global <code>isNaN()</code> önce sayıya çevirmeye çalışır ve <code>true</code> döndürür.</td><td>Her zaman tip güvenli <code>Number.isNaN(deger)</code> kullanın.</td></tr>
+                    <tr><td><code>str.replace(" ", "-")</code></td><td>İlk eşleşmeyi değiştirir; diğer boşluklar kalır.</td><td>Tüm eşleşmeler için <code>str.replaceAll(" ", "-")</code> kullanın.</td></tr>
+                    <tr><td><code>new Date(2026, 12, 3)</code></td><td>Aylar 0'dan başlar; <code>12</code> Ocak 2027'ye taşar!</td><td>Aralık için <code>11</code> yazın veya ISO 8601 (<code>"2026-12-03T12:00:00Z"</code>) kullanın.</td></tr>
+                    <tr><td><code>const token = Math.random().toString(36)</code></td><td>Kriptografik olarak güvenli değildir, tahmin edilebilir.</td><td><code>crypto.randomUUID()</code> veya <code>crypto.getRandomValues()</code> kullanın.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="closures-and-this.html">&larr; Modül 05: Closures &amp; this Bağlama Kuralları</a>
+        <a href="index.html">Dizin</a>
+        <a href="arrays-and-methods.html">Modül 07: Diziler (Arrays) &amp; Modern Metodlar &rarr;</a>
+    </nav>
+
+    <script>
+        /* Demo 1: String Metodları & Tagged Template */
+        (function () {
+            const inputEl = document.getElementById("str-input");
+            const padEl = document.getElementById("pad-input");
+            const outEl = document.getElementById("str-output");
+            const runBtn = document.getElementById("str-run-btn");
+            const sampleBtn = document.getElementById("str-sample-btn");
+
+            const ornekler = [
+                "  <script>alert('JS')<\/script>  ",
+                "  merhaba_dunya_2026_rehber  ",
+                "  Kullanıcı: \"Emir\" & <Admin>  "
+            ];
+            let ornekIdx = 0;
+
+            function escapeHTML(deger) {
+                return String(deger)
+                    .replaceAll("&", "&amp;")
+                    .replaceAll("<", "&lt;")
+                    .replaceAll(">", "&gt;")
+                    .replaceAll('"', "&quot;")
+                    .replaceAll("'", "&#39;");
+            }
+
+            function safeHTML(strings, ...values) {
+                return strings.reduce(function (acc, part, idx) {
+                    const val = idx < values.length ? escapeHTML(values[idx]) : "";
+                    return acc + part + val;
+                }, "");
+            }
+
+            function render() {
+                const raw = inputEl.value;
+                const trimmed = raw.trim();
+                const padded = String(padEl.value || "0").padStart(5, "0");
+                const replaced = trimmed.replaceAll("_", " ").replaceAll(" ", "-");
+                const sliced = trimmed.slice(0, 14);
+                const hasJs = trimmed.toLowerCase().includes("js");
+                const safeTag = safeHTML`<span class="badge">#${padded}</span> ${trimmed}`;
+
+                outEl.textContent =
+                    `trim()           : "${trimmed}"\n` +
+                    `slice(0, 14)     : "${sliced}"\n` +
+                    `replaceAll()     : "${replaced}"\n` +
+                    `split(" ")       : ${JSON.stringify(trimmed.split(" "))}\n` +
+                    `includes("js")   : ${hasJs}\n` +
+                    `padStart(5, "0") : "${padded}"\n` +
+                    `safeHTML çıktısı : ${safeTag}`;
+            }
+
+            runBtn.addEventListener("click", render);
+            sampleBtn.addEventListener("click", function () {
+                ornekIdx = (ornekIdx + 1) % ornekler.length;
+                inputEl.value = ornekler[ornekIdx];
+                render();
+            });
+            render();
+        })();
+
+        /* Demo 2: IEEE 754 & BigInt */
+        (function () {
+            const aEl = document.getElementById("num-a");
+            const bEl = document.getElementById("num-b");
+            const expEl = document.getElementById("num-expected");
+            const outEl = document.getElementById("num-output");
+            const calcBtn = document.getElementById("num-calc-btn");
+            const bigBtn = document.getElementById("bigint-btn");
+
+            function runFloatTest() {
+                const a = Number(aEl.value);
+                const b = Number(bEl.value);
+                const expected = Number(expEl.value);
+                const sum = a + b;
+                const strictEqual = sum === expected;
+                const epsilonEqual = Math.abs(sum - expected) < Number.EPSILON;
+                const kurusSum = (Math.round(a * 100) + Math.round(b * 100)) / 100;
+
+                outEl.textContent =
+                    `a + b (ham IEEE 754)         : ${sum}\n` +
+                    `a + b === ${expected}              : ${strictEqual}\n` +
+                    `Math.abs(fark) < EPSILON     : ${epsilonEqual}\n` +
+                    `Kuruş (tam sayı) yaklaşımı   : ${kurusSum.toFixed(2)} (string)\n` +
+                    `Number.isFinite(sum)         : ${Number.isFinite(sum)}`;
+            }
+
+            function runBigIntDemo() {
+                const max = Number.MAX_SAFE_INTEGER;
+                const numOverflow = (max + 1) === (max + 2);
+                const bigBase = BigInt(max);
+                const bigExact = (bigBase + 1n) === (bigBase + 2n);
+
+                outEl.textContent =
+                    `Number.MAX_SAFE_INTEGER      : ${max}\n` +
+                    `Number: (max + 1 === max + 2): ${numOverflow}  <-- Hassasiyet kaybı!\n` +
+                    `Number.isSafeInteger(max + 1): ${Number.isSafeInteger(max + 1)}\n` +
+                    `BigInt: (max + 1n === max+2n): ${bigExact} <-- Kesin sonuç\n` +
+                    `BigInt çarpım (max * 2n)     : ${(bigBase * 2n).toString()}n`;
+            }
+
+            calcBtn.addEventListener("click", runFloatTest);
+            bigBtn.addEventListener("click", runBigIntDemo);
+            runFloatTest();
+        })();
+
+        /* Demo 3: Intl Yerelleştirme Stüdyosu */
+        (function () {
+            const localeEl = document.getElementById("intl-locale");
+            const amountEl = document.getElementById("intl-amount");
+            const offsetEl = document.getElementById("intl-offset");
+            const outEl = document.getElementById("intl-output");
+            const runBtn = document.getElementById("intl-run-btn");
+
+            const paraBirimleri = {
+                "tr-TR": "TRY",
+                "en-US": "USD",
+                "de-DE": "EUR",
+                "ja-JP": "JPY"
+            };
+
+            function renderIntl() {
+                const locale = localeEl.value;
+                const amount = Number(amountEl.value) || 0;
+                const dayOffset = Number.parseInt(offsetEl.value, 10) || 0;
+                const currency = paraBirimleri[locale] || "USD";
+                const refDate = new Date();
+
+                const currencyFmt = new Intl.NumberFormat(locale, {
+                    style: "currency",
+                    currency: currency
+                });
+                const compactFmt = new Intl.NumberFormat(locale, {
+                    notation: "compact",
+                    maximumFractionDigits: 1
+                });
+                const dateFmt = new Intl.DateTimeFormat(locale, {
+                    dateStyle: "full",
+                    timeStyle: "medium"
+                });
+                const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+
+                outEl.textContent =
+                    `Seçili Yerel (Locale)  : ${locale}\n` +
+                    `Para Birimi (${currency})     : ${currencyFmt.format(amount)}\n` +
+                    `Kompakt Gösterim       : ${compactFmt.format(amount * 100)}\n` +
+                    `Tarih & Saat           : ${dateFmt.format(refDate)}\n` +
+                    `Göreli Zaman (${dayOffset} gün) : ${rtf.format(dayOffset, "day")}`;
+            }
+
+            runBtn.addEventListener("click", renderIntl);
+            localeEl.addEventListener("change", renderIntl);
+            renderIntl();
+        })();
+    </script>
+</body>
+
+</html>

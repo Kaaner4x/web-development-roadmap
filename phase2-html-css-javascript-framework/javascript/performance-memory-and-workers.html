@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performans, Bellek Yönetimi &amp; Web Workers Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6; color: #2c3e50; max-width: 900px; margin: 40px auto; padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-btn { background-color: #2980b9; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn:disabled { background-color: #94a3b8; cursor: not-allowed; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #12806a; }
+        .demo-btn.danger { background-color: #dc2626; }
+        .demo-btn.danger:hover { background-color: #b91c1c; }
+        .demo-input { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; background: #fff; color: #2c3e50; }
+        .demo-output {
+            background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem; padding: 14px; border-radius: 6px; min-height: 72px; max-height: 210px; overflow-y: auto; white-space: pre-wrap; line-height: 1.5;
+        }
+        .demo-output .log-info { color: #38bdf8; }
+        .demo-output .log-warn { color: #fbbf24; }
+        .demo-output .log-err { color: #f87171; }
+
+        .thrash-stage { display: flex; flex-wrap: wrap; gap: 3px; max-height: 88px; overflow: hidden; padding: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; margin-bottom: 12px; }
+        .thrash-bar { width: 14px; height: 16px; background: #3b82f6; border-radius: 2px; }
+
+        .jank-meter { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 10px 14px; margin-bottom: 12px; }
+        .spinner-box { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #3498db, #16a085); flex-shrink: 0; }
+        .jank-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+        .jank-ball { width: 36px; height: 100%; background: #16a085; border-radius: 999px; will-change: transform; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 23 / 24
+        </div>
+        <hgroup>
+            <h1>Performans, Bellek Yönetimi &amp; Web Workers</h1>
+            <p>V8 Garbage Collection (Mark-and-Sweep), Bellek Sızıntıları, Layout Thrashing, performance.now() ve Inline Blob Web Workers</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="v8-gc">
+            <h2>1. V8 Motoru ve Çöp Toplama (Garbage Collection)</h2>
+            <p>
+                JavaScript bellek yönetimini otomatikleştirir; ancak akıcı ve uzun ömürlü uygulamalar (SPA, gerçek zamanlı panolar, oyunlar)
+                için belleğin nasıl ayrılıp temizlendiğini bilmek şarttır. Her bellek yaşam döngüsü üç aşamadan oluşur:
+                <strong>Ayırma (Allocation)</strong>, <strong>Kullanma (Use)</strong> ve <strong>Serbest Bırakma (Release)</strong>.
+            </p>
+            <p>
+                V8 (Chrome, Edge, Node.js) motoru <strong>Erişilebilirlik (Reachability)</strong> ilkesine dayalı
+                <strong>Mark-and-Sweep (İşaretle ve Süpür)</strong> algoritmasını kullanır. Çöp toplayıcı (GC), <strong>GC Kökleri (GC Roots)</strong>
+                (<code>window</code>/<code>globalThis</code>, aktif çağrı yığını, çalışan closure'lar) üzerinden referans grafiğini tarar.
+                Köklerden ulaşılabilen nesneler <em>işaretlenir (Mark)</em>, ulaşılamayanlar bellekten <em>süpürülür (Sweep)</em>.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>V8 Bellek Alanı</th>
+                        <th>İçerik / Nesne Ömrü</th>
+                        <th>GC Algoritması</th>
+                        <th>Hız ve Maliyet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Call Stack</strong></td>
+                        <td>İlkel değerler (primitive), yerel referanslar, fonksiyon çerçeveleri</td>
+                        <td>LIFO yığın çerçevesi (GC gerekmez)</td>
+                        <td>Çok hızlı, sabit boyutlu</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Young Generation (New Space)</strong></td>
+                        <td>Yeni oluşturulan, kısa ömürlü nesneler (çoğu burada ölür)</td>
+                        <td>Scavenger (Cheney kopyalama)</td>
+                        <td>Sık çalışır, çok kısa duraklama (&lt; 1ms)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Old Generation (Old Space)</strong></td>
+                        <td>İki Scavenge turundan sağ çıkan uzun ömürlü nesneler</td>
+                        <td>Mark-Sweep-Compact (Incremental &amp; Concurrent)</td>
+                        <td>Daha seyrek, büyük yığınlarda maliyetli</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>let kullanici = { ad: "Ada", rol: "admin" }; // Heap'te ayrıldı, GC kökünden erişilebilir
+let yedek = kullanici;                        // İkinci referans eklendi
+
+kullanici = null; // Nesne hâlâ `yedek` üzerinden erişilebilir (silinmez)
+yedek = null;     // Artık hiçbir kökten ulaşılamaz -&gt; sonraki GC döngüsünde temizlenir</code></pre>
+
+            <div class="note-box">
+                <strong>Not (Modern V8 Optimizasyonları):</strong> V8, uzun "Stop-the-World" donmalarını engellemek için işaretleme ve süpürme
+                işlemlerini arka plan iş parçacıklarında <em>Concurrent</em> ve küçük dilimler hâlinde <em>Incremental</em> yürütür.
+                Tarayıcı JavaScript'inde standart bir <code>gc()</code> çağrısı yoktur; geliştiricinin görevi gereksiz referansları koparmaktır.
+            </div>
+        </section>
+
+        <section id="memory-leaks">
+            <h2>2. Yaygın Bellek Sızıntısı (Memory Leak) Kaynakları</h2>
+            <p>
+                <strong>Bellek sızıntısı</strong>, uygulamanın artık ihtiyaç duymadığı ancak hâlâ bir GC kökünden erişilebilir durumda kalan bellek bloklarıdır.
+                Tek sayfalık uygulamalarda (SPA) küçük sızıntılar saatler içinde sekmenin yüzlerce megabayt tüketmesine ve çökmesine yol açabilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sızıntı Kaynağı</th>
+                        <th>Neden Oluşur?</th>
+                        <th>Çözüm / Önlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Temizlenmeyen Dinleyici &amp; Timer'lar</strong></td>
+                        <td><code>window.addEventListener</code> veya <code>setInterval</code> bileşen yok edilince kaldırılmaz.</td>
+                        <td><code>AbortController</code> (<code>signal</code>) ve <code>clearInterval()</code> kullan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ayrılmış DOM Düğümleri (Detached DOM)</strong></td>
+                        <td>DOM'dan <code>remove()</code> edilen öğeye JS dizisi/nesnesi hâlâ referans tutar.</td>
+                        <td>Referansı <code>null</code> yap veya meta veri için <code>WeakMap</code> kullan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Global Referanslar &amp; Sınırsız Önbellek</strong></td>
+                        <td>Sürekli büyüyen <code>Map</code>/dizi cache'leri veya <code>strict mode</code> dışı global değişkenler.</td>
+                        <td>Boyut sınırlı (LRU) önbellek ve <code>'use strict'</code> (veya ES Modules) kullan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ağır Closure Kapsamları</strong></td>
+                        <td>Küçük bir callback, dış kapsamdaki büyük bir veri tamponunu canlı tutar.</td>
+                        <td>Yalnızca gereken küçük veriyi ayıkla, büyük referansları kapsama taşıma.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// Temiz Olay Dinleyici Yönetimi: AbortController
+function bilesenBaslat(buton) {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    window.addEventListener("resize", () =&gt; console.log("Boyut değişti"), { signal });
+    buton.addEventListener("click", () =&gt; console.log("Tıklandı"), { signal });
+
+    return () =&gt; controller.abort(); // Tek çağrıyla TÜM dinleyiciler temizlenir
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Bellek Sızıntısı (Detached DOM &amp; Timer) Simülatörü</h3>
+                <p>
+                    "Sızıntılı" düğmeler oluşturduğunuzda öğeler DOM'dan kaldırılsa bile gizli dizi ve zamanlayıcı referansları tutmaya devam eder.
+                    "Temiz (AbortController)" modunda ise kaldırılan bileşen sıfır artık referans bırakır.
+                </p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn danger" id="d1-add-leak">Sızıntılı Ekle (+50 DOM &amp; Timer)</button>
+                    <button type="button" class="demo-btn secondary" id="d1-add-clean">Temiz Ekle (AbortController)</button>
+                    <button type="button" class="demo-btn" id="d1-unmount">DOM'dan Kaldır (Unmount)</button>
+                    <button type="button" class="demo-btn" id="d1-purge">Sızıntıları Temizle</button>
+                </div>
+                <div id="d1-mount" hidden></div>
+                <div class="demo-output" id="d1-out" aria-live="polite">Simülatör hazır. Bir işlem seçin...</div>
+            </div>
+
+            <div class="warning-box">
+                <strong>DevTools İpucu:</strong> Chrome DevTools &rarr; <em>Memory</em> sekmesinde bir işlem öncesinde ve sonrasında iki ayrı
+                <strong>Heap Snapshot</strong> alın, <em>Comparison</em> görünümünde <code>Detached HTMLDivElement</code> kayıtlarını filtreleyip
+                <strong>Retainers</strong> ağacından hangi değişkenin düğümü canlı tuttuğunu saniyeler içinde bulun.
+            </div>
+        </section>
+
+        <section id="layout-thrashing">
+            <h2>3. Tarayıcı Render Hattı ve Layout Thrashing (Düzen Çırpınması)</h2>
+            <p>
+                Tarayıcı her kareyi ekrana çizerken <strong>JavaScript &rarr; Style &rarr; Layout (Reflow) &rarr; Paint &rarr; Composite</strong>
+                boru hattını izler. 60 FPS akıcılık için tüm adımların <strong>16.6 ms</strong> içinde tamamlanması gerekir.
+                <strong>Layout Thrashing (Forced Synchronous Layout)</strong>, bir döngü içinde DOM stilini değiştirip hemen ardından geometrik bir özellik
+                (<code>offsetHeight</code>, <code>clientWidth</code>, <code>getBoundingClientRect()</code>) okuyarak tarayıcıyı her adımda tüm düzeni
+                senkron olarak yeniden hesaplamaya zorlamaktır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İşlem / CSS Özelliği</th>
+                        <th>Tetiklediği Aşama</th>
+                        <th>Performans Etkisi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code></td>
+                        <td>Layout &rarr; Paint &rarr; Composite</td>
+                        <td>Yüksek maliyet (Reflow tetikler)</td>
+                    </tr>
+                    <tr>
+                        <td><code>color</code>, <code>background-color</code>, <code>box-shadow</code></td>
+                        <td>Paint &rarr; Composite</td>
+                        <td>Orta maliyet (Yeniden boyama)</td>
+                    </tr>
+                    <tr>
+                        <td><code>transform</code>, <code>opacity</code></td>
+                        <td>Yalnızca Composite (GPU)</td>
+                        <td>En hızlı (60/120 FPS animasyonlar için ideal)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// YANLIŞ: Layout Thrashing (Her adımda Oku + Yaz -&gt; N kez Reflow)
+for (const kutu of kutular) {
+    const h = kutu.offsetHeight;         // OKU (zorunlu reflow!)
+    kutu.style.height = (h + 2) + "px";  // YAZ (düzeni kirlet)
+}
+
+// DOĞRU: Batching (Önce tüm okumalar, sonra tüm yazmalar -&gt; 1 kez Reflow)
+const yukseklikler = kutular.map(k =&gt; k.offsetHeight);
+kutular.forEach((k, i) =&gt; { k.style.height = (yukseklikler[i] + 2) + "px"; });</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Layout Thrashing vs. Toplu Okuma/Yazma (Batching)</h3>
+                <p>160 kutu üzerinde aynı yükseklik güncellemesini iki yöntemle çalıştırıp <code>performance.now()</code> ile gerçek süreyi karşılaştırın.</p>
+                <div class="thrash-stage" id="d2-stage" aria-label="Layout test kutuları"></div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn danger" id="d2-thrash">Thrashing Çalıştır (Oku-Yaz Döngüsü)</button>
+                    <button type="button" class="demo-btn secondary" id="d2-batch">Batching Çalıştır (Önce Oku, Sonra Yaz)</button>
+                    <button type="button" class="demo-btn" id="d2-reset">Sıfırla</button>
+                </div>
+                <div class="demo-output" id="d2-out" aria-live="polite">Ölçüm için bir yöntem seçin...</div>
+            </div>
+        </section>
+
+        <section id="performance-now">
+            <h2>4. <code>performance.now()</code> ve User Timing API ile Ölçüm</h2>
+            <p>
+                <code>Date.now()</code> sistem saatine bağlıdır (NTP eşitlemesiyle geri bile gidebilir) ve tam milisaniye verir.
+                <strong><code>performance.now()</code></strong> ise sayfa açılışından beri geçen <strong>monotonik</strong> süreyi alt-milisaniye hassasiyetinde döndürür.
+                <strong>User Timing API</strong> (<code>performance.mark()</code> / <code>performance.measure()</code>) ile kendi ölçümlerinizi doğrudan
+                Chrome DevTools Performance zaman çizelgesine işleyebilirsiniz.
+            </p>
+
+            <pre><code>// 1. Hassas süre ölçümü
+const baslangic = performance.now();
+const toplam = Array.from({ length: 100_000 }, (_, i) =&gt; i).reduce((a, b) =&gt; a + b, 0);
+console.log(`Toplam: ${toplam} (${(performance.now() - baslangic).toFixed(3)} ms)`);
+
+// 2. User Timing API (DevTools Performance panelinde görünür)
+performance.mark("islem-basla");
+// ... ağır hesaplama ...
+performance.mark("islem-bitis");
+performance.measure("Veri İşleme", "islem-basla", "islem-bitis");
+const [olcum] = performance.getEntriesByName("Veri İşleme");
+console.log(olcum.name, olcum.duration.toFixed(2), "ms");
+performance.clearMarks(); performance.clearMeasures();</code></pre>
+
+            <div class="note-box">
+                <strong>Güvenlik ve Hassasiyet Notu:</strong> Tarayıcılar Spectre gibi yan kanal zamanlama saldırılarını engellemek için
+                <code>performance.now()</code> değerini varsayılan olarak ~<code>0.1 ms</code> hassasiyetine yuvarlar. Mikro-benchmark yaparken
+                V8 JIT derleyicisinin kodu optimize etmesi için birkaç ısınma (warmup) turu çalıştırmak daha gerçekçi sonuç verir.
+            </div>
+        </section>
+
+        <section id="web-workers">
+            <h2>5. Web Workers ve Ana İş Parçacığını Özgür Bırakmak</h2>
+            <p>
+                Tarayıcıdaki JavaScript <strong>tek iş parçacıklıdır (Single-Threaded)</strong>: tıklamalar, animasyonlar, DOM güncellemeleri ve JS kodunuz
+                aynı <strong>Ana İş Parçacığını (Main Thread)</strong> paylaşır. 50 ms'den uzun süren her görev <em>Long Task</em> sayılır ve sayfanın donmasına
+                (INP bozulması) yol açar. <strong>Web Workers</strong>, CPU-yoğun işlemleri arka planda ayrı bir iş parçacığına taşır ve
+                <code>postMessage()</code> / <code>onmessage</code> ile asenkron haberleşir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Ana İş Parçacığı (Main Thread)</th>
+                        <th>Dedicated Web Worker</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Global Nesne</strong></td>
+                        <td><code>window</code></td>
+                        <td><code>self</code> (<code>DedicatedWorkerGlobalScope</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DOM Erişimi</strong></td>
+                        <td>Tam erişim (<code>document</code>, <code>localStorage</code>)</td>
+                        <td>Yok (DOM iş parçacığı güvenli değildir)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Veri Aktarımı</strong></td>
+                        <td>Doğrudan bellek paylaşımı</td>
+                        <td>Structured Clone (kopyalama) veya Transferable (<code>ArrayBuffer</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İdeal Kullanım</strong></td>
+                        <td>UI etkileşimi, olay yönetimi, hafif durum</td>
+                        <td>Ağır hesaplama, veri sıkıştırma, filtreleme, WASM</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Inline Blob Worker Tekniği</h3>
+            <p>
+                Harici bir <code>worker.js</code> dosyasına ihtiyaç duymadan <code>Blob</code> ve <code>URL.createObjectURL()</code> ile çalışma zamanında
+                anında bir Web Worker oluşturabilirsiniz.
+            </p>
+
+            <pre><code>const workerKodu = `
+    self.onmessage = function (e) {
+        let adet = 0;
+        for (let n = 2; n &lt;= e.data; n++) {
+            let asal = true;
+            for (let d = 2; d * d &lt;= n; d++) { if (n % d === 0) { asal = false; break; } }
+            if (asal) adet++;
+        }
+        self.postMessage({ limit: e.data, adet });
+    };
+`;
+const url = URL.createObjectURL(new Blob([workerKodu], { type: "application/javascript" }));
+const worker = new Worker(url);
+worker.onmessage = (e) =&gt; {
+    console.log("Sonuç:", e.data);
+    worker.terminate();      // İş parçacığını kapat
+    URL.revokeObjectURL(url); // Blob URL belleğini serbest bırak
+};
+worker.postMessage(200000);</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Main Thread Bloklama vs. Inline Blob Web Worker</h3>
+                <p>
+                    Hareketli çubuğu izleyin: <strong>Ana İş Parçacığı</strong> butonunda animasyon donarken,
+                    <strong>Inline Blob Worker</strong> butonunda aynı ağır asal sayı hesabı arka planda çalışır ve UI akıcı kalır.
+                </p>
+                <div class="jank-meter" aria-label="UI akıcılık göstergesi">
+                    <div class="spinner-box" id="d3-spinner"></div>
+                    <div class="jank-track"><div class="jank-ball" id="d3-ball"></div></div>
+                    <span id="d3-fps" style="font-size: 0.85rem; font-weight: 600; min-width: 82px;">UI: Akıcı</span>
+                </div>
+                <div class="demo-controls">
+                    <label for="d3-limit"><strong>Sınır:</strong></label>
+                    <select id="d3-limit" class="demo-input">
+                        <option value="250000">250.000'e kadar asallar</option>
+                        <option value="450000" selected>450.000'e kadar asallar</option>
+                        <option value="700000">700.000'e kadar asallar (Çok Ağır)</option>
+                    </select>
+                    <button type="button" class="demo-btn danger" id="d3-main">Ana İş Parçacığında Hesapla (Donar)</button>
+                    <button type="button" class="demo-btn secondary" id="d3-worker">Inline Blob Worker ile Hesapla</button>
+                </div>
+                <div class="demo-output" id="d3-out" aria-live="polite">Worker demosu hazır. Animasyonu izlerken iki yöntemi karşılaştırın...</div>
+            </div>
+
+            <div class="danger-box">
+                <strong>Güvenlik ve Kaynak Uyarısı:</strong> Kullanıcı girdisini asla string birleştirme ile Blob Worker kodunun içine gömmeyin
+                (XSS / CSP ihlali riski). İşini bitiren Worker'ı <code>worker.terminate()</code> ile kapatmaz ve <code>URL.revokeObjectURL()</code>
+                çağırmazsanız ciddi bellek ve iş parçacığı sızıntısı oluşur.
+            </div>
+        </section>
+
+        <section id="anti-patterns">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <ul>
+                <li><strong>Olay dinleyicilerini ve timer'ları temizlememek:</strong> SPA geçişlerinde <code>window.addEventListener</code> veya <code>setInterval</code> sahipsiz kalırsa eski bileşenler bellekte tutulur; her zaman <code>AbortController</code> veya cleanup fonksiyonu kullanın.</li>
+                <li><strong><code>scroll</code> / <code>mousemove</code> içinde Layout Thrashing:</strong> Sık tetiklenen olaylarda <code>getBoundingClientRect()</code> okuyup stil yazmak sayfayı kilitler; <code>requestAnimationFrame</code>, <code>IntersectionObserver</code> veya <code>ResizeObserver</code> kullanın.</li>
+                <li><strong>Büyük ikili verileri Worker'a kopyalamak:</strong> Büyük <code>Uint8Array</code> tamponlarını kopyalamak yerine <code>worker.postMessage(buf, [buf.buffer])</code> ile sıfır kopyalamalı (Zero-Copy) <strong>Transferable Object</strong> aktarın.</li>
+                <li><strong><code>top</code> / <code>left</code> ile animasyon yapmak:</strong> Konum animasyonlarında Reflow tetikleyen <code>top</code>/<code>left</code> yerine GPU hızlandırmalı <code>transform</code> ve <code>opacity</code> kullanın.</li>
+                <li><strong>Ölçüm yapmadan optimizasyon yapmak:</strong> Darboğazı <code>performance.now()</code> ve DevTools Performance/Memory panelleriyle kanıtlamadan kodu karmaşıklaştırmayın.</li>
+                <li><strong>Worker havuzu yerine sınırsız Worker üretmek:</strong> Her istekte yeni <code>new Worker()</code> açıp <code>terminate()</code> etmemek tarayıcı iş parçacığı sınırını tüketir.</li>
+            </ul>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="metaprogramming-proxy-reflect.html">&larr; Modül 22: Metaprogramlama: Proxy &amp; Reflect</a>
+        <a href="index.html">Dizin</a>
+        <a href="security-testing-and-architecture.html">Modül 24: Güvenlik, Test, Mimari &amp; TypeScript'e Geçiş &rarr;</a>
+    </nav>
+
+    <script>
+        /* DEMO 1: Bellek Sızıntısı (Detached DOM & Timer) Simülatörü */
+        (() => {
+            const mount = document.getElementById("d1-mount");
+            const out = document.getElementById("d1-out");
+            let leakedNodes = [], leakedTimers = [], cleanControllers = [], cleanCount = 0;
+
+            const log = (msg, cls = "") => {
+                const line = document.createElement("div");
+                if (cls) line.className = cls;
+                line.textContent = msg;
+                out.appendChild(line);
+                out.scrollTop = out.scrollHeight;
+            };
+
+            const status = (baslik) => {
+                const mem = performance.memory ? ` | JS Heap: ${(performance.memory.usedJSHeapSize / 1048576).toFixed(2)} MB` : "";
+                const detached = leakedNodes.filter((n) => !n.isConnected).length;
+                log(
+                    `[${baslik}] DOM'da: ${mount.children.length} | Sızan Detached DOM: ${detached} | Sızan Timer: ${leakedTimers.length} | Aktif AbortController: ${cleanControllers.length}${mem}`,
+                    detached > 0 || leakedTimers.length > 0 ? "log-warn" : "log-info"
+                );
+            };
+
+            document.getElementById("d1-add-leak").addEventListener("click", () => {
+                const frag = document.createDocumentFragment();
+                const payload = new Array(2000).fill("sizan-veri");
+                for (let i = 0; i < 50; i++) {
+                    const div = document.createElement("div");
+                    div._heavyRef = payload;
+                    leakedNodes.push(div);
+                    frag.appendChild(div);
+                }
+                mount.appendChild(frag);
+                leakedTimers.push(setInterval(() => { void payload.length; }, 60000));
+                status("Sızıntılı Eklendi");
+            });
+
+            document.getElementById("d1-add-clean").addEventListener("click", () => {
+                const controller = new AbortController();
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < 50; i++) {
+                    const div = document.createElement("div");
+                    div.textContent = "Temiz #" + (++cleanCount);
+                    div.addEventListener("click", () => {}, { signal: controller.signal });
+                    frag.appendChild(div);
+                }
+                mount.appendChild(frag);
+                cleanControllers.push(controller);
+                status("Temiz Eklendi");
+            });
+
+            document.getElementById("d1-unmount").addEventListener("click", () => {
+                mount.textContent = "";
+                cleanControllers.forEach((c) => c.abort());
+                cleanControllers = [];
+                status("Unmount Tamamlandı");
+                if (leakedNodes.length > 0) log("Dikkat: DOM boşaltıldı ama sızıntılı düğümler ve timer'lar hâlâ bellekte tutuluyor!", "log-err");
+            });
+
+            document.getElementById("d1-purge").addEventListener("click", () => {
+                leakedTimers.forEach((id) => clearInterval(id));
+                leakedTimers = []; leakedNodes = [];
+                cleanControllers.forEach((c) => c.abort());
+                cleanControllers = []; mount.textContent = ""; out.textContent = "";
+                log("Tüm referanslar koparıldı ve timer'lar temizlendi. GC artık belleği geri alabilir.", "log-info");
+                status("Temiz Durum");
+            });
+        })();
+
+        /* DEMO 2: Layout Thrashing vs. Batching Karşılaştırması */
+        (() => {
+            const stage = document.getElementById("d2-stage");
+            const out = document.getElementById("d2-out");
+            const BOX_COUNT = 160, ROUNDS = 8, boxes = [];
+            let lastThrash = null, lastBatch = null;
+
+            const init = () => {
+                stage.textContent = ""; boxes.length = 0;
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < BOX_COUNT; i++) {
+                    const el = document.createElement("div");
+                    el.className = "thrash-bar";
+                    el.style.height = (14 + (i % 10)) + "px";
+                    boxes.push(el); frag.appendChild(el);
+                }
+                stage.appendChild(frag);
+            };
+            init();
+
+            const log = (text, cls = "") => {
+                const div = document.createElement("div");
+                if (cls) div.className = cls;
+                div.textContent = text;
+                out.appendChild(div); out.scrollTop = out.scrollHeight;
+            };
+
+            const compare = () => {
+                if (lastThrash !== null && lastBatch !== null && lastBatch > 0) {
+                    log(`=> Batching bu testte yaklaşık ${(lastThrash / lastBatch).toFixed(1)}x daha hızlı çalıştı.`, "log-warn");
+                }
+            };
+
+            document.getElementById("d2-thrash").addEventListener("click", () => {
+                const t0 = performance.now();
+                for (let r = 0; r < ROUNDS; r++) {
+                    for (let i = 0; i < boxes.length; i++) {
+                        const h = boxes[i].offsetHeight; // Her adımda zorunlu Reflow
+                        boxes[i].style.height = (h >= 28 ? 14 : h + 2) + "px";
+                    }
+                }
+                lastThrash = performance.now() - t0;
+                log(`[Thrashing] ${BOX_COUNT * ROUNDS} okuma-yazma döngüsü: ${lastThrash.toFixed(2)} ms`, "log-err");
+                compare();
+            });
+
+            document.getElementById("d2-batch").addEventListener("click", () => {
+                const t0 = performance.now();
+                for (let r = 0; r < ROUNDS; r++) {
+                    const heights = boxes.map((b) => b.offsetHeight); // Toplu okuma
+                    for (let i = 0; i < boxes.length; i++) {
+                        boxes[i].style.height = (heights[i] >= 28 ? 14 : heights[i] + 2) + "px";
+                    }
+                }
+                lastBatch = performance.now() - t0;
+                log(`[Batching]  ${BOX_COUNT * ROUNDS} toplu okuma/yazma:    ${lastBatch.toFixed(2)} ms`, "log-info");
+                compare();
+            });
+
+            document.getElementById("d2-reset").addEventListener("click", () => {
+                lastThrash = null; lastBatch = null; init();
+                out.textContent = "Kutular sıfırlandı. Yeni ölçüm yapabilirsiniz...";
+            });
+        })();
+
+        /* DEMO 3: Main Thread Bloklama vs. Inline Blob Web Worker */
+        (() => {
+            const spinner = document.getElementById("d3-spinner");
+            const ball = document.getElementById("d3-ball");
+            const fpsLabel = document.getElementById("d3-fps");
+            const limitSelect = document.getElementById("d3-limit");
+            const btnWorker = document.getElementById("d3-worker");
+            const out = document.getElementById("d3-out");
+
+            let angle = 0, pos = 0, dir = 1, lastFrame = performance.now();
+            function tick(now) {
+                const delta = now - lastFrame; lastFrame = now;
+                angle = (angle + 4) % 360; pos += dir * 3.5;
+                if (pos > 220) dir = -1;
+                if (pos < 0) dir = 1;
+                spinner.style.transform = `rotate(${angle}deg)`;
+                ball.style.transform = `translateX(${pos}px)`;
+                fpsLabel.textContent = delta > 80 ? `Dondu! (${Math.round(delta)}ms)` : "UI: Akıcı";
+                fpsLabel.style.color = delta > 80 ? "#dc2626" : "#16a085";
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+
+            const log = (text, cls = "") => {
+                const div = document.createElement("div");
+                if (cls) div.className = cls;
+                div.textContent = text;
+                out.appendChild(div); out.scrollTop = out.scrollHeight;
+            };
+
+            function countPrimesSync(limit) {
+                let count = 0;
+                for (let n = 2; n <= limit; n++) {
+                    let prime = true;
+                    for (let d = 2; d * d <= n; d++) { if (n % d === 0) { prime = false; break; } }
+                    if (prime) count++;
+                }
+                return count;
+            }
+
+            document.getElementById("d3-main").addEventListener("click", () => {
+                const limit = Number(limitSelect.value);
+                log(`[Main Thread] ${limit.toLocaleString("tr-TR")} sınırı hesaplanıyor (UI donacak)...`, "log-warn");
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    const t0 = performance.now();
+                    const count = countPrimesSync(limit);
+                    const ms = performance.now() - t0;
+                    log(`[Main Thread Bitti] ${count.toLocaleString("tr-TR")} asal bulundu | Süre: ${ms.toFixed(1)} ms (UI kilitlendi!)`, "log-err");
+                }));
+            });
+
+            btnWorker.addEventListener("click", () => {
+                if (typeof Worker === "undefined") { log("Bu tarayıcı Web Workers desteklemiyor.", "log-err"); return; }
+                const limit = Number(limitSelect.value);
+                btnWorker.disabled = true;
+                log(`[Blob Worker] ${limit.toLocaleString("tr-TR")} sınırı arka planda hesaplanıyor — animasyon akıcı!`, "log-info");
+
+                const workerSrc = `
+                    self.onmessage = function (e) {
+                        const t0 = performance.now();
+                        let count = 0;
+                        for (let n = 2; n <= e.data; n++) {
+                            let prime = true;
+                            for (let d = 2; d * d <= n; d++) { if (n % d === 0) { prime = false; break; } }
+                            if (prime) count++;
+                        }
+                        self.postMessage({ count, ms: performance.now() - t0 });
+                    };
+                `;
+                const url = URL.createObjectURL(new Blob([workerSrc], { type: "application/javascript" }));
+                const worker = new Worker(url);
+                const cleanup = () => { worker.terminate(); URL.revokeObjectURL(url); btnWorker.disabled = false; };
+
+                worker.onmessage = (e) => {
+                    log(`[Blob Worker Bitti] ${e.data.count.toLocaleString("tr-TR")} asal bulundu | Süre: ${e.data.ms.toFixed(1)} ms (UI hiç donmadı!)`, "log-info");
+                    cleanup();
+                };
+                worker.onerror = (err) => { log(`[Blob Worker Hatası] ${err.message}`, "log-err"); cleanup(); };
+                worker.postMessage(limit);
+            });
+        })();
+    </script>
+</body>
+
+</html>

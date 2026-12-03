@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Loop, Call Stack &amp; Görev Kuyrukları Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-controls select { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #2c3e50; font-size: 0.9rem; }
+        .demo-btn { background-color: #2563eb; color: #ffffff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1d4ed8; }
+        .demo-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #117a65; }
+        .demo-btn.neutral { background-color: #475569; }
+        .demo-btn.neutral:hover { background-color: #334155; }
+
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.5; padding: 14px; border-radius: 6px; min-height: 76px; max-height: 230px; overflow-y: auto; white-space: pre-wrap; }
+        .demo-output .log-info { color: #38bdf8; }
+        .demo-output .log-warn { color: #fbbf24; }
+        .demo-output .log-micro { color: #c084fc; }
+        .demo-output .log-macro { color: #fb923c; }
+
+        /* Demo 3: rAF vs setTimeout track */
+        .race-track { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+        .race-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+        .race-label { width: 120px; font-size: 0.84rem; font-weight: 600; flex-shrink: 0; }
+        .race-lane { flex: 1; height: 22px; background: #e2e8f0; border-radius: 999px; position: relative; overflow: hidden; }
+        .race-dot { width: 22px; height: 22px; border-radius: 50%; position: absolute; left: 0; top: 0; }
+        .race-dot.raf { background: #16a085; }
+        .race-dot.timer { background: #2563eb; }
+
+        /* Demo 4: Event Loop Simulator Grid */
+        .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; min-height: 108px; }
+        .sim-box-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
+        .sim-box.stack .sim-box-title { color: #2563eb; }
+        .sim-box.webapi .sim-box-title { color: #0891b2; }
+        .sim-box.micro .sim-box-title { color: #7c3aed; }
+        .sim-box.macro .sim-box-title { color: #ea580c; }
+        .sim-items { display: flex; flex-direction: column; gap: 6px; }
+        .sim-pill { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.78rem; padding: 5px 8px; border-radius: 4px; background: #f1f5f9; border-left: 3px solid #64748b; }
+        .sim-box.stack .sim-pill { background: #eff6ff; border-left-color: #2563eb; }
+        .sim-box.webapi .sim-pill { background: #ecfeff; border-left-color: #0891b2; }
+        .sim-box.micro .sim-pill { background: #f5f3ff; border-left-color: #7c3aed; }
+        .sim-box.macro .sim-pill { background: #fff7ed; border-left-color: #ea580c; }
+        .sim-empty { font-size: 0.8rem; color: #94a3b8; font-style: italic; }
+        .sim-step-banner { background: #e0f2fe; color: #0c4a6e; border-radius: 6px; padding: 8px 12px; font-size: 0.88rem; margin-bottom: 12px; font-weight: 500; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 14 / 24
+        </div>
+        <hgroup>
+            <h1>Event Loop, Call Stack &amp; Görev Kuyrukları</h1>
+            <p>Tek İş Parçacıklı (Single-Threaded) Model, Call Stack, Web APIs, Macrotask vs Microtask Önceliği, <code>requestAnimationFrame</code> ve Etkileşimli Simülatör</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="single-thread-call-stack">
+            <h2>1. Tek İş Parçacıklı (Single-Threaded) Model ve Call Stack</h2>
+            <p>
+                JavaScript motoru (V8, SpiderMonkey, JavaScriptCore) özünde <strong>tek iş parçacıklı (single-threaded)</strong> bir çalışma modeline sahiptir.
+                Yani aynı anda yalnızca tek bir <strong>Çağrı Yığını (Call Stack)</strong> bulunur ve motor her an yalnızca tek bir komutu işler.
+                Bu tasarım, DOM üzerinde eşzamanlı yazma yarışlarını (race condition) önler; ancak uzun süren senkron bir kodun tüm arayüzü dondurabileceği anlamına gelir.
+            </p>
+            <p>
+                Bir fonksiyon çağrıldığında yığının en üstüne bir <strong>yürütme bağlamı (execution context / stack frame)</strong> eklenir (<em>push</em>);
+                fonksiyon <code>return</code> ile tamamlandığında yığından çıkarılır (<em>pop</em>). Bu yapı <strong>LIFO (Last-In, First-Out)</strong> prensibiyle çalışır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Çalışma Zamanı Bileşeni</th><th>Sorumluluğu</th><th>Örnekler</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Call Stack (Çağrı Yığını)</strong></td><td>O an yürütülen senkron fonksiyon çerçevelerini LIFO sırasıyla tutar.</td><td><code>main()</code>, <code>hesapla()</code>, <code>console.log()</code></td></tr>
+                    <tr><td><strong>Memory Heap (Bellek Yığını)</strong></td><td>Nesneler, diziler ve fonksiyonlar için dinamik bellek ayırır.</td><td><code>{ id: 1 }</code>, <code>new Map()</code></td></tr>
+                    <tr><td><strong>Web APIs (Ortam API'leri)</strong></td><td>Tarayıcı tarafından JS motoru dışında yürütülen asenkron yeteneklerdir.</td><td><code>setTimeout</code>, <code>fetch</code>, DOM olayları</td></tr>
+                    <tr><td><strong>Microtask Queue</strong></td><td>Yüksek öncelikli geri çağrıları (callback) tutar; her görevden sonra tamamen boşaltılır.</td><td><code>Promise.then</code>, <code>queueMicrotask</code></td></tr>
+                    <tr><td><strong>Macrotask (Task) Queue</strong></td><td>Zamanlayıcı ve kullanıcı olayı gibi standart görevleri FIFO sırasıyla tutar.</td><td><code>setTimeout</code>, <code>click</code>, <code>MessageChannel</code></td></tr>
+                    <tr><td><strong>Event Loop (Olay Döngüsü)</strong></td><td>Call Stack boşaldığında önce Microtask'ları, sonra sıradaki Macrotask'ı yığına taşır.</td><td>Tarayıcı ana döngüsü (Main Thread Loop)</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>function ucuncu() {
+  console.log("3. En içteki çerçeve (stack tepesi)");
+}
+function ikinci() {
+  ucuncu(); // Call Stack: [global, birinci, ikinci, ucuncu]
+}
+function birinci() {
+  ikinci(); // Call Stack: [global, birinci, ikinci]
+}
+birinci(); // Tamamlandığında yığın tamamen boşalır</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Call Stack LIFO İzleyici &amp; Ana İş Parçacığı Bloklama</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d1-trace">Call Stack İzle (LIFO)</button>
+                    <button type="button" class="demo-btn secondary" id="d1-block">120ms Senkron Bloklama Testi</button>
+                    <button type="button" class="demo-btn neutral" id="d1-clear">Temizle</button>
+                </div>
+                <div class="demo-output" id="d1-out" aria-live="polite">Bir butona tıklayarak Call Stack davranışını gözlemleyin...</div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Gerçek Çoklu İş Parçacığı Gerektiğinde (Web Workers):</strong></p>
+                <p>
+                    Yoğun kriptografi, görüntü işleme veya büyük veri analizi gibi CPU ağırlıklı işler ana iş parçacığını tıkamamak için
+                    <strong>Web Workers</strong> (<code>new Worker()</code>) içine taşınabilir. Worker'lar kendi bağımsız Event Loop'larına sahiptir
+                    ve ana iş parçacığıyla <code>postMessage()</code> üzerinden haberleşir; tüm modern tarayıcılarda tam desteklenir.
+                </p>
+            </div>
+        </section>
+
+        <section id="web-apis">
+            <h2>2. Web APIs ve Asenkron İşlemlerin Delegasyonu</h2>
+            <p>
+                JavaScript motoru tek iş parçacıklı olmasına rağmen tarayıcı çok iş parçacıklı bir platformdur.
+                <code>setTimeout</code>, <code>fetch</code> veya <code>addEventListener</code> çağırdığınızda JS motoru bu işi
+                <strong>Web APIs</strong> katmanına devreder ve Call Stack üzerinde sonraki satırdan devam eder (<em>non-blocking I/O</em>).
+            </p>
+            <p>
+                Örneğin <code>setTimeout(fn, 0)</code> yazmak, <code>fn</code> fonksiyonunun <em>hemen 0 milisaniyede</em> çalışacağını garanti etmez.
+                Süre yalnızca geri çağrının kuyruğa eklenmeden önce bekleyeceği <strong>minimum gecikmeyi (minimum delay)</strong> ifade eder;
+                çalışabilmesi için Call Stack'in ve tüm Microtask'ların boşalması şarttır.
+            </p>
+
+            <pre><code>console.log("A: Senkron başlangıç");
+
+setTimeout(() =&gt; {
+  console.log("C: Timer doldu, ancak Call Stack boşalınca çalıştı");
+}, 0);
+
+console.log("B: Senkron bitiş");
+// Çıktı sırası: A -&gt; B -&gt; C</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Performans ve Zamanlayıcı Kısıtlamaları (Timer Clamping):</strong></p>
+                <p>
+                    HTML standardına göre 5 seviyeden derin iç içe (nested) <code>setTimeout</code> çağrılarında tarayıcı minimum gecikmeyi
+                    <strong>4ms</strong>'ye sabitler. Ayrıca sekme arka plana alındığında pil tasarrufu için zamanlayıcılar 1000ms (1 saniye) veya
+                    daha uzun aralıklara kısıtlanır (throttling). Hassas süre ölçümü için sayaç biriktirmek yerine <code>performance.now()</code> farkını kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="macrotask-vs-microtask">
+            <h2>3. Macrotask (Task) vs Microtask Öncelik Sırası</h2>
+            <p>
+                Event Loop her turda (tick) katı bir öncelik kuralı uygular:
+                Önce <strong>yalnızca bir Macrotask</strong> (örneğin ilk script bloğu veya bir <code>setTimeout</code> geri çağrısı) çalıştırılır.
+                Call Stack boşaldığı anda Event Loop, <strong>Microtask Queue tamamen boşalana kadar</strong> tüm microtask'ları arka arkaya yürütür.
+                Bir microtask yeni bir microtask eklerse, o da sıradaki Macrotask'tan ve ekran boyamasından (render) önce çalışır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Kuyruk / Aşama</th><th>Kaynaklar (API'ler)</th><th>Tur Başına Çalışma Kuralı</th><th>Render'a Göre Zamanı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Senkron Kod</strong></td><td>Düz ifadeler, fonksiyon çağrıları</td><td>Call Stack tamamen boşalana kadar kesintisiz</td><td>Render'ı doğrudan engeller</td></tr>
+                    <tr><td><strong>Microtask Queue</strong></td><td><code>Promise.then/catch/finally</code>, <code>await</code> sonrası, <code>queueMicrotask</code>, <code>MutationObserver</code></td><td>Kuyruk <strong>tamamen boşalana kadar</strong> hepsi çalışır</td><td>Render'dan <strong>önce</strong></td></tr>
+                    <tr><td><strong>Animation Frame</strong></td><td><code>requestAnimationFrame(cb)</code></td><td>Yeni kare (frame) zamanı geldiğinde o kareye kayıtlı olanlar</td><td>Style/Layout/Paint'ten <strong>hemen önce</strong></td></tr>
+                    <tr><td><strong>Macrotask Queue</strong></td><td><code>setTimeout</code>, <code>setInterval</code>, kullanıcı olayları (<code>click</code>), I/O, <code>MessageChannel</code></td><td>Her Event Loop turunda <strong>yalnızca 1 görev</strong></td><td>Render'dan <strong>sonra</strong> (veya arası)</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>console.log("1. Senkron");
+
+setTimeout(() =&gt; console.log("5. Macrotask (setTimeout 0)"), 0);
+
+Promise.resolve()
+  .then(() =&gt; console.log("3. Microtask (Promise.then)"))
+  .then(() =&gt; console.log("4. Zincirli Microtask"));
+
+queueMicrotask(() =&gt; console.log("3b. Microtask (queueMicrotask)"));
+
+console.log("2. Senkron son");</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Gerçek Tarayıcıda Macrotask vs Microtask Yarışı</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d2-basic">Senaryo A: Temel Yarış</button>
+                    <button type="button" class="demo-btn secondary" id="d2-nested">Senaryo B: İç İçe Microtask</button>
+                    <button type="button" class="demo-btn neutral" id="d2-mixed">Senaryo C: Timer İçinde Promise</button>
+                </div>
+                <div class="demo-output" id="d2-out" aria-live="polite">Bir senaryo seçin; tarayıcınızın gerçek Event Loop sırası milisaniye damgasıyla yazdırılacak...</div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (<code>queueMicrotask</code>):</strong></p>
+                <p>
+                    <code>queueMicrotask(callback)</code>, yapay bir <code>Promise.resolve().then(callback)</code> nesnesi oluşturmadan
+                    doğrudan microtask kuyruğuna görev ekler ve Chrome 71+, Firefox 69+, Safari 12.1+ ile Node.js 11+ sürümlerinde standart olarak desteklenir.
+                </p>
+            </div>
+        </section>
+
+        <section id="request-animation-frame">
+            <h2>4. <code>requestAnimationFrame</code> ve Tarayıcı Render Döngüsü</h2>
+            <p>
+                Standart bir 60Hz ekranda tarayıcı her <strong>~16.67ms</strong>'de bir yeni kare (frame) çizer.
+                Görsel güncellemeleri <code>setTimeout(fn, 16)</code> ile yapmak, zamanlayıcının ekran yenileme sinyaliyle (VSync) eşzamanlı olmaması
+                nedeniyle kare atlamasına (<em>jank</em>) ve gereksiz CPU tüketimine yol açar.
+            </p>
+            <p>
+                <code>requestAnimationFrame(cb)</code> (rAF), geri çağrınızı tarayıcının bir sonraki <strong>Style &rarr; Layout &rarr; Paint</strong>
+                aşamasının hemen öncesine hizalar, geri çağrıya yüksek çözünürlüklü zaman damgası (<code>DOMHighResTimeStamp</code>) geçirir ve sekme arka plana alındığında otomatik olarak duraklatılır.
+            </p>
+
+            <pre><code>let rafId = null;
+let oncekiZaman = 0;
+
+function kareCiz(simdi) {
+  const deltaMs = oncekiZaman ? simdi - oncekiZaman : 0;
+  oncekiZaman = simdi;
+  // Konumu deltaMs ile orantılı güncelle (60Hz ve 120Hz ekranlarda aynı hız)
+  rafId = requestAnimationFrame(kareCiz);
+}
+
+rafId = requestAnimationFrame(kareCiz);
+// Durdurmak için: cancelAnimationFrame(rafId);</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: <code>requestAnimationFrame</code> vs <code>setTimeout(16)</code> Kare Zamanlaması</h3>
+                <div class="race-track">
+                    <div class="race-row">
+                        <span class="race-label">rAF (VSync):</span>
+                        <div class="race-lane"><div class="race-dot raf" id="d3-raf-dot"></div></div>
+                    </div>
+                    <div class="race-row">
+                        <span class="race-label">setTimeout(16):</span>
+                        <div class="race-lane"><div class="race-dot timer" id="d3-timer-dot"></div></div>
+                    </div>
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d3-start">2 Saniyelik Testi Başlat</button>
+                    <button type="button" class="demo-btn neutral" id="d3-stop" disabled>Durdur</button>
+                </div>
+                <div class="demo-output" id="d3-out" aria-live="polite">Testi başlatarak her iki yöntemin kare sayısı ve ortalama kare aralığını (ms) karşılaştırın.</div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Erişilebilirlik ve Hareket Duyarlılığı (<code>prefers-reduced-motion</code>):</strong></p>
+                <p>
+                    <code>requestAnimationFrame</code> ile sürekli animasyon başlatmadan önce kullanıcının işletim sistemi tercihini
+                    <code>window.matchMedia('(prefers-reduced-motion: reduce)').matches</code> ile kontrol edin.
+                    Hareket azaltma tercihi aktifse animasyonları atlayın veya doğrudan son duruma geçin.
+                </p>
+            </div>
+        </section>
+
+        <section id="event-loop-simulator">
+            <h2>5. Canlı Etkileşimli Event Loop Sırası Simülatörü</h2>
+            <p>
+                Aşağıdaki simülatörde bir senaryo seçip <strong>Sonraki Adım</strong> veya <strong>Otomatik Oynat</strong> ile
+                kod satırlarının <em>Call Stack</em>, <em>Web APIs</em>, <em>Microtask Queue</em> ve <em>Macrotask Queue</em>
+                arasındaki yolculuğunu adım adım izleyebilirsiniz.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: Görsel Event Loop Simülatörü</h3>
+                <div class="demo-controls">
+                    <label for="d4-scenario"><strong>Senaryo:</strong></label>
+                    <select id="d4-scenario">
+                        <option value="classic">1. Klasik Mülakat (Senkron + Promise + setTimeout)</option>
+                        <option value="chained">2. İç İçe Microtask vs İki Timer</option>
+                    </select>
+                    <button type="button" class="demo-btn" id="d4-next">Sonraki Adım &rarr;</button>
+                    <button type="button" class="demo-btn secondary" id="d4-play">Otomatik Oynat</button>
+                    <button type="button" class="demo-btn neutral" id="d4-reset">Sıfırla</button>
+                </div>
+
+                <div class="sim-step-banner" id="d4-banner">Hazır: Adımları görmek için "Sonraki Adım" butonuna tıklayın.</div>
+
+                <div class="sim-grid">
+                    <div class="sim-box stack">
+                        <div class="sim-box-title">Call Stack (LIFO)</div>
+                        <div class="sim-items" id="d4-stack"><span class="sim-empty">(Boş)</span></div>
+                    </div>
+                    <div class="sim-box webapi">
+                        <div class="sim-box-title">Web APIs</div>
+                        <div class="sim-items" id="d4-webapi"><span class="sim-empty">(Boş)</span></div>
+                    </div>
+                    <div class="sim-box micro">
+                        <div class="sim-box-title">Microtask Queue</div>
+                        <div class="sim-items" id="d4-micro"><span class="sim-empty">(Boş)</span></div>
+                    </div>
+                    <div class="sim-box macro">
+                        <div class="sim-box-title">Macrotask Queue</div>
+                        <div class="sim-items" id="d4-macro"><span class="sim-empty">(Boş)</span></div>
+                    </div>
+                </div>
+
+                <div class="demo-output" id="d4-out" aria-live="polite">// Konsol Çıktısı burada birikecek...</div>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Performans, Erişilebilirlik ve Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Microtask Açlığı (Microtask Starvation) ile Tarayıcıyı Kilitlemek:</strong></p>
+                <p>
+                    Event Loop, Microtask kuyruğu tamamen boşalmadan ne ekranı çizebilir ne de tıklama/klavye olaylarını işleyebilir.
+                    Kendi kendini sınırsızca yeniden kuyruğa alan bir microtask (ör. <code>function dongu() { queueMicrotask(dongu); }</code>),
+                    sayfayı ve ekran okuyucu gibi erişilebilirlik araçlarını tamamen dondurur. Tekrarlayan işler için daima
+                    <code>setTimeout</code> veya <code>requestAnimationFrame</code> kullanın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Ana İş Parçacığında Uzun Senkron Döngüler Çalıştırmak:</strong> 50ms'yi aşan tek bir senkron görev (Long Task), kullanıcının tıklama ve kaydırma yanıtını geciktirir (INP metriğini bozar). Ağır işleri parçalara bölün veya Web Worker'a taşıyın.</li>
+                <li><strong><code>setTimeout(fn, 0)</code> ile Kesin Süre Beklemek:</strong> <code>0ms</code> yalnızca minimum gecikmedir. Önceki senkron işler veya yoğun microtask kuyruğu süreyi onlarca milisaniye geciktirebilir.</li>
+                <li><strong><code>setInterval</code> ile Yığılma (Overlap) Oluşturmak:</strong> Ağ isteği veya ağır hesaplama, verilen aralıktan uzun sürerse <code>setInterval</code> çağrıları üst üste biner. Bir sonraki adımı yalnızca önceki bittiğinde planlayan özyinelemeli <code>setTimeout</code> tercih edin.</li>
+                <li><strong>Animasyonlarda <code>cancelAnimationFrame</code> Unutmak:</strong> Bileşen DOM'dan kaldırıldığında veya kullanıcı animasyonu durdurduğunda <code>cancelAnimationFrame(id)</code> çağırmamak bellek sızıntısına ve gereksiz pil tüketimine yol açar.</li>
+                <li><strong><code>async</code> Fonksiyonun İlk Kısmını Asenkron Sanmak:</strong> Bir <code>async</code> fonksiyon, ilk <code>await</code> ifadesine kadar tamamen <strong>senkron</strong> çalışır; yalnızca <code>await</code> sonrası devam bölümü Microtask Queue'ya alınır.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="modules-and-esm.html">&larr; Modül 13: ES Modülleri (ESM) &amp; Kod Organizasyonu</a>
+            <a href="index.html">Dizin</a>
+            <a href="promises-and-async-await.html">Modül 15: Promise'ler &amp; async/await &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Call Stack LIFO & Main Thread Blocking */
+        (() => {
+            const out = document.getElementById('d1-out');
+            const appendLine = (text, cls) => {
+                const line = document.createElement('div');
+                if (cls) line.className = cls;
+                line.textContent = text;
+                out.appendChild(line);
+                out.scrollTop = out.scrollHeight;
+            };
+
+            document.getElementById('d1-trace').addEventListener('click', () => {
+                out.textContent = '';
+                const stack = [];
+                const push = (n) => { stack.push(n); appendLine(`PUSH ${n.padEnd(8)} | Stack: [${stack.join(' -> ')}]`, 'log-info'); };
+                const pop = (n) => { stack.pop(); appendLine(`POP  ${n.padEnd(8)} | Stack: [${stack.join(' -> ') || 'boş'}]`); };
+                const c = () => { push('c()'); pop('c()'); };
+                const b = () => { push('b()'); c(); pop('b()'); };
+                const a = () => { push('a()'); b(); pop('a()'); };
+                a();
+                appendLine('Tamamlandı: LIFO sırasıyla en son giren c() ilk çıktı.', 'log-warn');
+            });
+
+            document.getElementById('d1-block').addEventListener('click', () => {
+                out.textContent = '';
+                const t0 = performance.now();
+                appendLine('setTimeout(fn, 20) planlandı (beklenen: ~20ms)...', 'log-info');
+                setTimeout(() => {
+                    appendLine(`setTimeout çalıştı! Gerçek gecikme: ${(performance.now() - t0).toFixed(1)}ms (120ms blok yüzünden gecikti).`, 'log-macro');
+                }, 20);
+                appendLine("120ms boyunca senkron while döngüsü Call Stack'i tutuyor...", 'log-warn');
+                const end = performance.now() + 120;
+                while (performance.now() < end) { /* kasıtlı senkron bekleme */ }
+                appendLine('Senkron döngü bitti, Call Stack boşaldı.', 'log-info');
+            });
+
+            document.getElementById('d1-clear').addEventListener('click', () => { out.textContent = 'Çıktı temizlendi.'; });
+        })();
+
+        /* Demo 2: Real Browser Macrotask vs Microtask Order */
+        (() => {
+            const out = document.getElementById('d2-out');
+            const createLogger = (title) => {
+                out.textContent = '';
+                const start = performance.now();
+                let step = 0;
+                const h = document.createElement('div');
+                h.className = 'log-warn';
+                h.textContent = `--- ${title} ---`;
+                out.appendChild(h);
+                return (label, cls) => {
+                    const row = document.createElement('div');
+                    if (cls) row.className = cls;
+                    row.textContent = `${++step}. [+${(performance.now() - start).toFixed(2)}ms] ${label}`;
+                    out.appendChild(row);
+                    out.scrollTop = out.scrollHeight;
+                };
+            };
+
+            document.getElementById('d2-basic').addEventListener('click', () => {
+                const log = createLogger('Senaryo A: Temel Yarış');
+                log('Senkron: Başlangıç', 'log-info');
+                setTimeout(() => log('Macrotask: setTimeout(..., 0)', 'log-macro'), 0);
+                Promise.resolve().then(() => log('Microtask: Promise.then #1', 'log-micro'));
+                queueMicrotask(() => log('Microtask: queueMicrotask #2', 'log-micro'));
+                log('Senkron: Bitiş', 'log-info');
+            });
+
+            document.getElementById('d2-nested').addEventListener('click', () => {
+                const log = createLogger('Senaryo B: İç İçe Microtask');
+                setTimeout(() => log('Macrotask: setTimeout (en son çalışır)', 'log-macro'), 0);
+                Promise.resolve().then(() => {
+                    log('Microtask #1 çalıştı, içine yeni Microtask ekliyor...', 'log-micro');
+                    queueMicrotask(() => log("Microtask #1.1 (Macrotask'tan önce!)", 'log-micro'));
+                });
+                queueMicrotask(() => log('Microtask #2 çalıştı', 'log-micro'));
+                log('Senkron: Ana blok tamamlandı', 'log-info');
+            });
+
+            document.getElementById('d2-mixed').addEventListener('click', () => {
+                const log = createLogger('Senaryo C: Timer İçinde Promise');
+                setTimeout(() => {
+                    log('Macrotask #1 başladı', 'log-macro');
+                    Promise.resolve().then(() => log("Macrotask #1 içindeki Microtask (Macrotask #2'den önce!)", 'log-micro'));
+                }, 0);
+                setTimeout(() => log('Macrotask #2 çalıştı', 'log-macro'), 0);
+                log('Senkron: İki setTimeout(0) planlandı', 'log-info');
+            });
+        })();
+
+        /* Demo 3: requestAnimationFrame vs setTimeout(16) */
+        (() => {
+            const rafDot = document.getElementById('d3-raf-dot');
+            const timerDot = document.getElementById('d3-timer-dot');
+            const startBtn = document.getElementById('d3-start');
+            const stopBtn = document.getElementById('d3-stop');
+            const out = document.getElementById('d3-out');
+            let rafId = null, timerId = null, running = false;
+
+            const stopTest = (msg) => {
+                running = false;
+                if (rafId !== null) cancelAnimationFrame(rafId);
+                if (timerId !== null) clearTimeout(timerId);
+                rafId = timerId = null;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                if (msg) out.textContent += `\n${msg}`;
+            };
+
+            startBtn.addEventListener('click', () => {
+                if (running) return;
+                running = true;
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                rafDot.style.left = timerDot.style.left = '0%';
+                const duration = 2000, startTime = performance.now();
+                const rafDeltas = [], timerDeltas = [];
+                let lastRaf = startTime, lastTimer = startTime;
+                out.textContent = '2 saniyelik karşılaştırma çalışıyor...';
+
+                const rafStep = (now) => {
+                    if (!running) return;
+                    const elapsed = now - startTime;
+                    if (elapsed > 0) rafDeltas.push(now - lastRaf);
+                    lastRaf = now;
+                    rafDot.style.left = (Math.min(elapsed / duration, 1) * 92).toFixed(1) + '%';
+                    if (elapsed < duration) {
+                        rafId = requestAnimationFrame(rafStep);
+                    } else {
+                        const avg = (a) => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2) : '0';
+                        out.textContent = `Test Tamamlandı (2000ms)\nrAF           -> Kare: ${rafDeltas.length}, Ort. aralık: ${avg(rafDeltas)}ms (~${(rafDeltas.length / 2).toFixed(0)} FPS)\nsetTimeout(16)-> Tetik: ${timerDeltas.length}, Ort. aralık: ${avg(timerDeltas)}ms`;
+                        stopTest();
+                    }
+                };
+
+                const timerStep = () => {
+                    if (!running) return;
+                    const now = performance.now(), elapsed = now - startTime;
+                    timerDeltas.push(now - lastTimer);
+                    lastTimer = now;
+                    timerDot.style.left = (Math.min(elapsed / duration, 1) * 92).toFixed(1) + '%';
+                    if (elapsed < duration) timerId = setTimeout(timerStep, 16);
+                };
+
+                rafId = requestAnimationFrame(rafStep);
+                timerId = setTimeout(timerStep, 16);
+            });
+
+            stopBtn.addEventListener('click', () => stopTest('Test kullanıcı tarafından durduruldu.'));
+        })();
+
+        /* Demo 4: Visual Step-by-Step Event Loop Simulator */
+        (() => {
+            const scenarioEl = document.getElementById('d4-scenario');
+            const nextBtn = document.getElementById('d4-next');
+            const playBtn = document.getElementById('d4-play');
+            const banner = document.getElementById('d4-banner');
+            const stackEl = document.getElementById('d4-stack');
+            const webapiEl = document.getElementById('d4-webapi');
+            const microEl = document.getElementById('d4-micro');
+            const macroEl = document.getElementById('d4-macro');
+            const outEl = document.getElementById('d4-out');
+
+            const scenarios = {
+                classic: [
+                    { desc: "1. Ana script Call Stack'e alınır ve console.log('1: Başla') çalışır.", stack: ['main()', 'console.log("1: Başla")'], webapi: [], micro: [], macro: [], log: ['1: Başla'] },
+                    { desc: '2. setTimeout(cb, 0) çağrılır; zamanlayıcı Web APIs katmanına devredilir.', stack: ['main()', 'setTimeout(cb, 0)'], webapi: ['Timer (0ms) -> cb'], micro: [], macro: [], log: ['1: Başla'] },
+                    { desc: "3. Timer süresi dolar ve cb Macrotask Queue'ya aktarılır. Promise.then microtask kuyruğuna eklenir.", stack: ['main()', 'Promise.then(p1)'], webapi: [], micro: ['p1: () => log("3: Promise")'], macro: ['cb: () => log("4: Timer")'], log: ['1: Başla'] },
+                    { desc: "4. Son senkron satır console.log('2: Bitiş') çalışır ve main() Call Stack'ten çıkar.", stack: ['console.log("2: Bitiş")'], webapi: [], micro: ['p1: () => log("3: Promise")'], macro: ['cb: () => log("4: Timer")'], log: ['1: Başla', '2: Bitiş'] },
+                    { desc: "5. Call Stack boş! Event Loop önce Microtask Queue'yu kontrol eder ve p1'i çalıştırır.", stack: ['p1()'], webapi: [], micro: [], macro: ['cb: () => log("4: Timer")'], log: ['1: Başla', '2: Bitiş', '3: Promise'] },
+                    { desc: "6. Microtask kuyruğu tamamen boş. Event Loop şimdi Macrotask Queue'dan cb'yi alır ve çalıştırır.", stack: ['cb()'], webapi: [], micro: [], macro: [], log: ['1: Başla', '2: Bitiş', '3: Promise', '4: Timer'] },
+                    { desc: '7. Tüm kuyruklar ve Call Stack boş. Event Loop yeni olay bekler.', stack: [], webapi: [], micro: [], macro: [], log: ['1: Başla', '2: Bitiş', '3: Promise', '4: Timer'] }
+                ],
+                chained: [
+                    { desc: "1. İki setTimeout(0) Web APIs'e, bir Promise.then Microtask Queue'ya kaydedilir.", stack: ['main()'], webapi: ['Timer1 (0ms)', 'Timer2 (0ms)'], micro: ['m1 (içinde m2 ekler)'], macro: [], log: ['Senkron bitti'] },
+                    { desc: "2. main() biter. Timer1 ve Timer2 Macrotask Queue'ya geçer.", stack: [], webapi: [], micro: ['m1 (içinde m2 ekler)'], macro: ['T1()', 'T2()'], log: ['Senkron bitti'] },
+                    { desc: "3. Event Loop m1'i çalıştırır; m1 çalışırken kuyruğa yeni bir microtask (m2) ekler.", stack: ['m1()'], webapi: [], micro: ['m2()'], macro: ['T1()', 'T2()'], log: ['Senkron bitti', 'Microtask m1'] },
+                    { desc: "4. Kuyruk boşalmadığı için T1 bekler; Event Loop hemen m2'yi çalıştırır.", stack: ['m2()'], webapi: [], micro: [], macro: ['T1()', 'T2()'], log: ['Senkron bitti', 'Microtask m1', 'Microtask m2'] },
+                    { desc: "5. Microtask'lar bitti. Event Loop Macrotask Queue'dan yalnızca 1 görev (T1) alır.", stack: ['T1()'], webapi: [], micro: [], macro: ['T2()'], log: ['Senkron bitti', 'Microtask m1', 'Microtask m2', 'Macrotask T1'] },
+                    { desc: '6. Bir sonraki turda T2 alınır ve yürütülür. Döngü tamamlanır.', stack: ['T2()'], webapi: [], micro: [], macro: [], log: ['Senkron bitti', 'Microtask m1', 'Microtask m2', 'Macrotask T1', 'Macrotask T2'] }
+                ]
+            };
+
+            let stepIndex = -1, autoTimer = null;
+
+            const renderList = (el, items, reverse) => {
+                el.textContent = '';
+                if (!items.length) {
+                    const empty = document.createElement('span');
+                    empty.className = 'sim-empty';
+                    empty.textContent = '(Boş)';
+                    el.appendChild(empty);
+                    return;
+                }
+                (reverse ? [...items].reverse() : items).forEach((item) => {
+                    const pill = document.createElement('div');
+                    pill.className = 'sim-pill';
+                    pill.textContent = item;
+                    el.appendChild(pill);
+                });
+            };
+
+            const stopAuto = () => {
+                if (autoTimer !== null) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                    playBtn.textContent = 'Otomatik Oynat';
+                }
+            };
+
+            const renderStep = () => {
+                const steps = scenarios[scenarioEl.value];
+                if (stepIndex < 0) {
+                    banner.textContent = 'Hazır: Adımları görmek için "Sonraki Adım" butonuna tıklayın.';
+                    renderList(stackEl, [], true);
+                    renderList(webapiEl, [], false);
+                    renderList(microEl, [], false);
+                    renderList(macroEl, [], false);
+                    outEl.textContent = '// Konsol Çıktısı burada birikecek...';
+                    nextBtn.disabled = false;
+                    return;
+                }
+                const s = steps[stepIndex];
+                banner.textContent = s.desc;
+                renderList(stackEl, s.stack, true);
+                renderList(webapiEl, s.webapi, false);
+                renderList(microEl, s.micro, false);
+                renderList(macroEl, s.macro, false);
+                outEl.textContent = s.log.map((l, i) => `> [${i + 1}] ${l}`).join('\n');
+                if (stepIndex >= steps.length - 1) { nextBtn.disabled = true; stopAuto(); }
+            };
+
+            const advance = () => {
+                if (stepIndex < scenarios[scenarioEl.value].length - 1) { stepIndex += 1; renderStep(); }
+            };
+
+            nextBtn.addEventListener('click', () => { stopAuto(); advance(); });
+            playBtn.addEventListener('click', () => {
+                if (autoTimer !== null) { stopAuto(); return; }
+                if (stepIndex >= scenarios[scenarioEl.value].length - 1) stepIndex = -1;
+                playBtn.textContent = 'Duraklat';
+                advance();
+                autoTimer = setInterval(advance, 1200);
+            });
+            const reset = () => { stopAuto(); stepIndex = -1; renderStep(); };
+            document.getElementById('d4-reset').addEventListener('click', reset);
+            scenarioEl.addEventListener('change', reset);
+        })();
+    </script>
+</body>
+
+</html>

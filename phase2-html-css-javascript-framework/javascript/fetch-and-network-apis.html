@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API, AbortController &amp; Ağ İletişimi — JavaScript Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-controls label { font-size: 0.9rem; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+        .demo-controls select, .demo-controls input[type="number"], .demo-controls input[type="text"] {
+            padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; background: #ffffff; color: #0f172a;
+        }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn:disabled { background-color: #94a3b8; cursor: not-allowed; }
+        .demo-btn--green { background-color: #16a085; }
+        .demo-btn--green:hover { background-color: #117a65; }
+        .demo-btn--danger { background-color: #dc2626; }
+        .demo-btn--danger:hover { background-color: #b91c1c; }
+        .demo-output {
+            background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem; line-height: 1.5; padding: 14px; border-radius: 6px; min-height: 92px; max-height: 240px; overflow-y: auto; white-space: pre-wrap; margin: 0;
+        }
+        .demo-output .log-info { color: #38bdf8; }
+        .demo-output .log-ok { color: #a7f3d0; }
+        .demo-output .log-warn { color: #fbbf24; }
+        .demo-output .log-err { color: #f87171; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 16 / 24
+        </div>
+        <hgroup>
+            <h1>Fetch API, AbortController &amp; Ağ İletişimi</h1>
+            <p>fetch() Temelleri, response.ok Kontrolü, Request/Response Nesneleri, AbortController &amp; AbortSignal.timeout(), CORS Mantığı, WebSockets ve Server-Sent Events (SSE)</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1 -->
+        <section id="fetch-temelleri">
+            <h2>1. <code>fetch()</code> Temelleri: GET, POST, Headers, JSON ve FormData</h2>
+            <p>
+                Modern web uygulamalarında sunucuyla HTTP üzerinden veri alışverişi yapmak için <strong>Fetch API</strong> kullanılır.
+                Eski <code>XMLHttpRequest</code> (XHR) arayüzünün aksine <code>fetch()</code> doğrudan <strong>Promise</strong> tabanlıdır,
+                <code>async/await</code> ile doğal biçimde çalışır ve akış (<em>stream</em>) desteği sunar.
+                İlk parametre olarak bir URL (veya <code>Request</code> nesnesi), ikinci parametre olarak isteği yapılandıran opsiyonel bir <code>options</code> nesnesi alır; varsayılan metot <code>GET</code>'tir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Seçenek (<code>options</code>)</th><th>Varsayılan</th><th>Açıklama</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>method</code></td><td><code>'GET'</code></td><td>HTTP fiili: <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>.</td></tr>
+                    <tr><td><code>headers</code></td><td><code>{}</code></td><td>İstek başlıkları (düz nesne veya <code>Headers</code> örneği). Örn: <code>Content-Type</code>, <code>Authorization</code>.</td></tr>
+                    <tr><td><code>body</code></td><td><code>undefined</code></td><td>Gönderilecek veri: <code>string</code> (JSON), <code>FormData</code>, <code>URLSearchParams</code>, <code>Blob</code>. (<code>GET</code>/<code>HEAD</code> ile kullanılamaz.)</td></tr>
+                    <tr><td><code>credentials</code></td><td><code>'same-origin'</code></td><td>Çerez (cookie) ve yetkilendirme başlıklarının gönderimi: <code>'omit'</code>, <code>'same-origin'</code>, <code>'include'</code>.</td></tr>
+                    <tr><td><code>mode</code></td><td><code>'cors'</code></td><td>Kaynaklar arası davranış: <code>'cors'</code>, <code>'same-origin'</code>, <code>'no-cors'</code>.</td></tr>
+                    <tr><td><code>signal</code></td><td><code>undefined</code></td><td>İsteği iptal etmek veya zaman aşımına uğratmak için <code>AbortSignal</code> örneği.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>GET, JSON POST ve FormData Örnekleri</h3>
+            <pre><code>// 1) Basit GET isteği (JSON okuma)
+const res = await fetch('https://api.example.com/users?role=admin');
+const users = await res.json();
+
+// 2) POST isteği ile JSON gövdesi gönderme
+const createRes = await fetch('https://api.example.com/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ name: 'Ada Lovelace', role: 'engineer' })
+});
+
+// 3) POST isteği ile FormData (dosya yükleme dahil)
+const formData = new FormData();
+formData.append('username', 'emir');
+formData.append('avatar', fileInput.files[0]);
+
+// DİKKAT: FormData gönderirken Content-Type başlığını ELLE YAZMAYIN!
+// Tarayıcı gerekli multipart boundary değerini otomatik ekler.
+await fetch('https://api.example.com/profile', { method: 'POST', body: formData });</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı ve Çalışma Zamanı Desteği:</strong> <code>fetch()</code> tüm modern tarayıcılarda ve <strong>Node.js 18+</strong>, Deno, Bun ortamlarında yerleşik (built-in) olarak bulunur; harici bir HTTP kütüphanesi kurmadan aynı kodu hem istemci hem sunucu tarafında yazabilirsiniz.</p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section id="response-ok">
+            <h2>2. <code>response.ok</code> Kontrolü: 404 ve 500 Neden Reject Etmez?</h2>
+            <p>
+                <code>fetch()</code> kullanırken geliştiricilerin en sık şaşırdığı davranış şudur: Sunucu <code>404 Not Found</code> veya
+                <code>500 Internal Server Error</code> döndürdüğünde <code>fetch()</code> Promise'i <strong>reddedilmez (reject etmez)</strong>,
+                aksine <strong>başarıyla çözülür (resolve)</strong>!
+            </p>
+            <p>
+                Bunun nedeni Fetch belirtiminin tasarım felsefesidir: Sunucudan bir HTTP yanıtı geldiyse ağ iletişimi teknik olarak tamamlanmıştır.
+                <code>fetch()</code> yalnızca <strong>ağ düzeyindeki hatalarda</strong> (internet kesintisi, DNS hatası, CORS engeli veya <code>AbortController</code> iptali) <code>TypeError</code> veya <code>AbortError</code> ile reject eder.
+                Bu yüzden her istekte <code>response.ok</code> (<code>status</code> değerinin 200–299 aralığında olup olmadığını gösteren boolean) mutlaka kontrol edilmelidir.
+            </p>
+
+            <pre><code>async function fetchJSON(url, options = {}) {
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+        // HTTP 4xx / 5xx durumlarını açıkça hataya dönüştür
+        const errorBody = await response.text().catch(() =&gt; '');
+        throw new Error(`HTTP ${response.status} ${response.statusText}: ${errorBody}`);
+    }
+
+    // 204 No Content durumunda gövde boştur, .json() hata fırlatır
+    if (response.status === 204) return null;
+    return response.json();
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: <code>fetch()</code> &amp; <code>response.ok</code> Durum Kodu Laboratuvarı</h3>
+                <p>Gerçek <code>Request</code>, <code>Headers</code>, <code>FormData</code> ve <code>Response</code> nesneleriyle <code>fetch()</code> Promise davranışını test edin:</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn demo-btn--green" id="d1-ok">200 OK (JSON)</button>
+                    <button type="button" class="demo-btn" id="d1-404">404 Not Found</button>
+                    <button type="button" class="demo-btn" id="d1-500">500 Server Error</button>
+                    <button type="button" class="demo-btn demo-btn--danger" id="d1-net">Ağ Hatası (Offline)</button>
+                    <button type="button" class="demo-btn" id="d1-form">POST FormData İncele</button>
+                </div>
+                <pre class="demo-output" id="d1-out" aria-live="polite">Bir senaryo seçerek fetch() Promise sonucunu ve response.ok kontrolünü gözlemleyin.</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section id="request-response">
+            <h2>3. <code>Request</code>, <code>Response</code> ve <code>Headers</code> Nesneleri</h2>
+            <p>
+                Fetch API üç temel yapı taşı üzerine kuruludur: isteği modelleyen <code>Request</code>, yanıtı modelleyen <code>Response</code> ve
+                büyük/küçük harfe duyarsız (<em>case-insensitive</em>) HTTP başlıklarını yöneten <code>Headers</code>. Bu nesneler özellikle
+                Service Worker, Edge Functions ve ara yazılım (middleware) katmanlarında doğrudan oluşturulup kopyalanır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Gövde Okuma Metodu</th><th>Dönüş Tipi (Promise)</th><th>Tipik Kullanım Alanı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>response.json()</code></td><td>JavaScript nesnesi / dizisi</td><td>REST / GraphQL JSON API yanıtları.</td></tr>
+                    <tr><td><code>response.text()</code></td><td><code>string</code></td><td>HTML parçaları, düz metin, CSV veya hata gövdeleri.</td></tr>
+                    <tr><td><code>response.blob()</code></td><td><code>Blob</code></td><td>Görsel, PDF, ses gibi ikili (binary) dosyalar ve indirmeler.</td></tr>
+                    <tr><td><code>response.arrayBuffer()</code></td><td><code>ArrayBuffer</code></td><td>Düşük seviyeli ikili veri işleme, WebAudio, kriptografi.</td></tr>
+                    <tr><td><code>response.formData()</code></td><td><code>FormData</code></td><td>Multipart form yanıtlarını ayrıştırma.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const headers = new Headers({ 'Accept': 'application/json' });
+headers.append('X-Client-Version', '2.4.0');
+
+const req = new Request('https://api.example.com/items', { method: 'GET', headers });
+const res = await fetch(req);
+
+// Gövdeyi iki farklı yerde (ör. önbellek + uygulama) okumak için clone() gerekir:
+const resCopy = res.clone();
+const data = await res.json();
+const rawText = await resCopy.text();</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Tek Kullanımlık Akış (Single-Use Body Stream):</strong> <code>Response</code> ve <code>Request</code> gövdeleri birer <code>ReadableStream</code>'dir ve yalnızca <strong>bir kez</strong> tüketilebilir (<code>response.bodyUsed === true</code> olur). Aynı yanıt üzerinde hem <code>res.text()</code> hem <code>res.json()</code> çağırmak <code>TypeError: Body has already been consumed</code> hatasına yol açar; ikinci okuma gerekiyorsa önce <code>res.clone()</code> çağırın.</p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section id="abort-controller">
+            <h2>4. <code>AbortController</code> ile İstek İptali ve <code>AbortSignal.timeout()</code></h2>
+            <p>
+                Bir arama kutusunda kullanıcı her tuşa bastığında yeni istek atılıyorsa, önceki isteğin cevabı son isteğin cevabından daha geç gelip arayüzü eski veriyle ezebilir (<strong>Race Condition</strong>).
+                Ayrıca bir bileşen ekrandan kaldırıldığında veya sunucu yanıt vermediğinde bekleyen isteği sonlandırmak bellek ve bant genişliği tasarrufu sağlar.
+            </p>
+            <p>
+                <code>AbortController</code> bu amaçla standartlaştırılmış iptal mekanizmasıdır: <code>controller.signal</code> nesnesini
+                <code>fetch()</code> seçeneklerine verir, istediğiniz anda <code>controller.abort()</code> çağırarak isteği kesersiniz.
+                Sadece belirli bir süre sonra otomatik iptal istiyorsanız modern <code>AbortSignal.timeout(ms)</code> tek satırda yeterli olur.
+            </p>
+
+            <pre><code>// 1) Manuel iptal (yeni arama başladığında eski isteği iptal etme)
+let activeController = null;
+
+async function searchUsers(query) {
+    activeController?.abort('Yeni arama başlatıldı');
+    activeController = new AbortController();
+
+    try {
+        const res = await fetch(`/api/users?q=${encodeURIComponent(query)}`, {
+            signal: activeController.signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+    } catch (err) {
+        if (err.name === 'AbortError') return null; // Beklenen iptal, sessizce geç
+        throw err;
+    }
+}
+
+// 2) Otomatik zaman aşımı (5 saniye) ve sinyal birleştirme
+try {
+    const signal = AbortSignal.any([activeController.signal, AbortSignal.timeout(5000)]);
+    const res = await fetch('/api/slow-report', { signal });
+    const report = await res.json();
+} catch (err) {
+    if (err.name === 'TimeoutError') console.warn('Sunucu 5 saniye içinde yanıt vermedi.');
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>AbortController</code> &amp; <code>AbortSignal.timeout()</code> Test Laboratuvarı</h3>
+                <p>Sunucu gecikmesi ve zaman aşımı süresini ayarlayın; isteği yarıda manuel iptal edin veya <code>AbortSignal.timeout()</code> ile kesilmesini izleyin:</p>
+                <div class="demo-controls">
+                    <label for="d2-delay">Sunucu Gecikmesi (ms): <input type="number" id="d2-delay" value="2500" min="200" max="8000" step="250"></label>
+                    <label for="d2-timeout">Timeout (ms): <input type="number" id="d2-timeout" value="1200" min="200" max="8000" step="200"></label>
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d2-start">İstek Başlat</button>
+                    <button type="button" class="demo-btn demo-btn--danger" id="d2-abort" disabled>İptal Et (abort())</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d2-run-timeout">Timeout ile Başlat</button>
+                    <button type="button" class="demo-btn" id="d2-race">Hızlı 3x Arama (Race Önleme)</button>
+                </div>
+                <pre class="demo-output" id="d2-out" aria-live="polite">Hazır. Gerçek AbortController / AbortSignal.timeout() olayları burada listelenecek.</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5 -->
+        <section id="cors-mantigi">
+            <h2>5. CORS (Cross-Origin Resource Sharing) Mantığı</h2>
+            <p>
+                Tarayıcılar güvenlik gereği <strong>Aynı Kaynak İlkesi (Same-Origin Policy — SOP)</strong> uygular. İki URL'nin aynı kaynak sayılması için
+                <strong>protokol (scheme)</strong>, <strong>alan adı (host)</strong> ve <strong>port</strong> değerlerinin birebir eşleşmesi gerekir.
+                <strong>CORS</strong>, sunucunun hangi dış kaynaklara izin verdiğini HTTP yanıt başlıklarıyla tarayıcıya bildirdiği mekanizmadır.
+                İstek belirli güvenli kriterleri aşarsa tarayıcı asıl istekten önce otomatik bir <strong>Preflight (<code>OPTIONS</code>)</strong> isteği göndererek izin ister.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>Basit İstek (Simple Request)</th><th>Preflight Gerektiren İstek (<code>OPTIONS</code>)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>HTTP Metotları</td><td>Yalnızca <code>GET</code>, <code>HEAD</code>, <code>POST</code></td><td><code>PUT</code>, <code>PATCH</code>, <code>DELETE</code> vb.</td></tr>
+                    <tr><td><code>Content-Type</code></td><td><code>text/plain</code>, <code>multipart/form-data</code>, <code>application/x-www-form-urlencoded</code></td><td><code>application/json</code>, <code>application/xml</code> vb.</td></tr>
+                    <tr><td>Özel Başlıklar</td><td>Yalnızca CORS-safelisted başlıklar</td><td><code>Authorization</code>, <code>X-API-Key</code>, <code>X-Custom-*</code></td></tr>
+                    <tr><td>Ağ Maliyeti</td><td>Tek gidiş-dönüş (1 round-trip)</td><td>Önce <code>OPTIONS</code>, onaylanırsa asıl istek (<code>Access-Control-Max-Age</code> ile önbelleklenebilir)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Uyarısı (CORS &amp; Kimlik Bilgileri):</strong></p>
+                <p>
+                    1) <code>credentials: 'include'</code> kullandığınızda sunucu <code>Access-Control-Allow-Origin: *</code> dönemez; mutlaka açık bir kaynak adı (ör. <code>https://app.example.com</code>) ve <code>Access-Control-Allow-Credentials: true</code> dönmelidir.<br>
+                    2) CORS yalnızca tarayıcı tarafında uygulanan bir koruma mekanizmasıdır; sunucu tarafı yetkilendirme (authentication/authorization) yerine geçmez. Gizli API anahtarlarını asla tarayıcıdaki <code>fetch()</code> başlıklarına gömmeyin.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: CORS Preflight (<code>OPTIONS</code>) Analizörü</h3>
+                <p>Sayfa kaynağının <code>https://app.example.com</code> olduğunu varsayarak bir istek yapılandırın; tarayıcının Preflight gönderip göndermeyeceğini görün:</p>
+                <div class="demo-controls">
+                    <label for="d3-origin">Hedef:
+                        <select id="d3-origin">
+                            <option value="same">https://app.example.com/api (Aynı Kaynak)</option>
+                            <option value="cross" selected>https://api.other.com/v1/data (Farklı Kaynak)</option>
+                        </select>
+                    </label>
+                    <label for="d3-method">Metot:
+                        <select id="d3-method">
+                            <option value="GET">GET</option>
+                            <option value="POST" selected>POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                        </select>
+                    </label>
+                    <label for="d3-ctype">Content-Type:
+                        <select id="d3-ctype">
+                            <option value="text/plain">text/plain</option>
+                            <option value="application/json" selected>application/json</option>
+                            <option value="multipart/form-data">multipart/form-data</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="demo-controls">
+                    <label><input type="checkbox" id="d3-auth"> <code>Authorization</code> başlığı ekle</label>
+                    <label><input type="checkbox" id="d3-cred"> <code>credentials: 'include'</code></label>
+                    <button type="button" class="demo-btn demo-btn--green" id="d3-check">Analiz Et</button>
+                </div>
+                <pre class="demo-output" id="d3-out" aria-live="polite">Seçenekleri değiştirip "Analiz Et" butonuna tıklayın.</pre>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6 -->
+        <section id="gercek-zamanli-iletisim">
+            <h2>6. Gerçek Zamanlı İletişim: WebSockets ve Server-Sent Events (SSE)</h2>
+            <p>
+                Klasik HTTP <code>fetch()</code> istekleri <strong>istek–yanıt (request–response)</strong> modeline dayanır: istemci sormadan sunucu veri itmez.
+                Canlı bildirimler, sohbet odaları, borsa grafikleri veya yapay zeka yanıt akışı (<em>streaming</em>) gibi senaryolarda kalıcı bağlantılar gerekir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>HTTP Polling (<code>fetch</code>)</th><th>Server-Sent Events (<code>EventSource</code>)</th><th><code>WebSocket</code></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>İletişim Yönü</td><td>İstemci &rarr; Sunucu (tekrarlı)</td><td>Tek yönlü (Sunucu &rarr; İstemci)</td><td>Çift yönlü (Full-Duplex)</td></tr>
+                    <tr><td>Protokol</td><td>HTTP / HTTPS</td><td>HTTP / HTTPS (<code>text/event-stream</code>)</td><td><code>ws://</code> / <code>wss://</code></td></tr>
+                    <tr><td>Otomatik Yeniden Bağlanma</td><td>Yok (elle yazılır)</td><td>Yerleşik (<code>Last-Event-ID</code> desteğiyle)</td><td>Yok (elle yazılmalıdır)</td></tr>
+                    <tr><td>Veri Formatı</td><td>Metin veya ikili</td><td>Yalnızca UTF-8 metin</td><td>Metin ve ikili (<code>ArrayBuffer</code> / <code>Blob</code>)</td></tr>
+                    <tr><td>İdeal Kullanım</td><td>Nadir güncellenen veriler</td><td>Bildirim akışı, canlı skor, LLM token akışı</td><td>Sohbet, çok oyunculu oyun, ortak düzenleme</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>// 1) Server-Sent Events (SSE) — Tek yönlü sunucu akışı
+const events = new EventSource('/api/notifications/stream');
+events.addEventListener('message', (e) =&gt; console.log('Yeni bildirim:', JSON.parse(e.data)));
+events.addEventListener('error', () =&gt; console.warn('SSE koptu, otomatik yeniden bağlanacak...'));
+
+// 2) WebSocket — Çift yönlü gerçek zamanlı iletişim
+const socket = new WebSocket('wss://chat.example.com/room/42');
+socket.addEventListener('open', () =&gt; socket.send(JSON.stringify({ type: 'join', user: 'emir' })));
+socket.addEventListener('message', (e) =&gt; console.log('Gelen mesaj:', JSON.parse(e.data)));
+socket.addEventListener('close', (e) =&gt; console.log(`Bağlantı kapandı (kod: ${e.code})`));</code></pre>
+
+            <div class="note-box">
+                <p><strong>Erişilebilirlik ve Dayanıklılık İpucu:</strong> Canlı veri akışı veya ağ durumu değişikliklerini ekranda gösterirken durum rozetine <code>aria-live="polite"</code> ekleyin; böylece ekran okuyucu kullanıcıları bağlantı kopması veya yeni mesaj bilgilerini kesintiye uğramadan alır. WebSocket kopmalarında sabit aralık yerine <strong>üstel geri çekilme (exponential backoff)</strong> ile yeniden bağlanın.</p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 7 -->
+        <section id="anti-patterns">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns)</h2>
+            <ul>
+                <li><strong><code>response.ok</code> kontrolünü atlamak:</strong> <code>try/catch</code> bloğu <code>404</code> veya <code>500</code> hatalarını yakalamaz. Yanıtı ayrıştırmadan önce her zaman <code>if (!res.ok) throw new Error(...)</code> yazın.</li>
+                <li><strong><code>FormData</code> ile elle <code>Content-Type</code> başlığı vermek:</strong> <code>'Content-Type': 'multipart/form-data'</code> yazmak tarayıcının otomatik eklediği <code>boundary</code> parametresini siler ve sunucu gövdeyi okuyamaz. Başlığı tarayıcıya bırakın.</li>
+                <li><strong>İsteklere iptal veya zaman aşımı eklememek:</strong> Arama kutusu veya sekme geçişlerinde önceki istekleri <code>AbortController</code> ile iptal etmezseniz yavaş dönen eski yanıt yeni arayüzü bozar (Race Condition). Kritik çağrılara <code>AbortSignal.timeout()</code> ekleyin.</li>
+                <li><strong>Yanıt gövdesini iki kez okumaya çalışmak:</strong> Hata ayıklamak için <code>await res.text()</code> yazıp ardından <code>await res.json()</code> çağırmak istisna fırlatır. İkinci okuma gerekiyorsa önce <code>res.clone()</code> kullanın.</li>
+                <li><strong>CORS hatasını <code>mode: 'no-cors'</code> ile "çözmeye" çalışmak:</strong> <code>no-cors</code> modu konsoldaki hatayı gizlese de <strong>opak yanıt (opaque response)</strong> döndürür: <code>status</code> değeri <code>0</code> olur ve JavaScript gövdeyi okuyamaz. CORS her zaman sunucu başlıklarından (veya backend proxy'den) çözülmelidir.</li>
+            </ul>
+        </section>
+    </main>
+
+    <nav class="page-nav" aria-label="Modül Gezinmesi">
+        <a href="promises-and-async-await.html">&larr; Modül 15: Promise'ler &amp; async/await</a>
+        <a href="index.html">Dizin</a>
+        <a href="dom-manipulation.html">Modül 17: DOM Seçimi &amp; Manipülasyonu &rarr;</a>
+    </nav>
+
+    <script>
+        // Demo 1: fetch() & response.ok Durum Kodu Laboratuvarı
+        (() => {
+            const out = document.getElementById('d1-out');
+            const write = (lines) => {
+                out.innerHTML = lines.map(([cls, text]) => `<span class="${cls}">${text}</span>`).join('\n');
+            };
+
+            async function simulatedFetch(scenario) {
+                if (scenario === 'network') throw new TypeError('Failed to fetch (İnternet bağlantısı yok veya CORS engeli)');
+                const map = {
+                    200: { status: 200, statusText: 'OK', body: { id: 16, topic: 'Fetch API', active: true } },
+                    404: { status: 404, statusText: 'Not Found', body: { error: 'Kayıt bulunamadı' } },
+                    500: { status: 500, statusText: 'Internal Server Error', body: { error: 'Veritabanı zaman aşımı' } }
+                };
+                const cfg = map[scenario];
+                return new Response(JSON.stringify(cfg.body), {
+                    status: cfg.status, statusText: cfg.statusText,
+                    headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Request-Id': 'req_' + scenario }
+                });
+            }
+
+            async function runScenario(scenario) {
+                const logs = [['log-info', `→ fetch('/api/demo/${scenario}') başlatıldı...`]];
+                try {
+                    const res = await simulatedFetch(scenario);
+                    logs.push(['log-info', `← Promise RESOLVED! status=${res.status} (${res.statusText}), response.ok=${res.ok}`]);
+                    logs.push(['log-info', `  Headers: Content-Type=${res.headers.get('content-type')}, X-Request-Id=${res.headers.get('x-request-id')}`]);
+                    if (!res.ok) {
+                        const errData = await res.json();
+                        logs.push(['log-warn', `⚠ response.ok === false! fetch() reject ETMEDİ; manuel hata fırlatıyoruz.`]);
+                        throw new Error(`HTTP ${res.status}: ${errData.error}`);
+                    }
+                    const data = await res.json();
+                    logs.push(['log-ok', `✔ JSON ayrıştırıldı: ${JSON.stringify(data)}`]);
+                    logs.push(['log-info', `  response.bodyUsed: ${res.bodyUsed} (tekrar okunamaz)`]);
+                } catch (err) {
+                    logs.push(['log-err', `✖ catch() yakaladı → ${err.name}: ${err.message}`]);
+                }
+                write(logs);
+            }
+
+            document.getElementById('d1-ok').addEventListener('click', () => runScenario(200));
+            document.getElementById('d1-404').addEventListener('click', () => runScenario(404));
+            document.getElementById('d1-500').addEventListener('click', () => runScenario(500));
+            document.getElementById('d1-net').addEventListener('click', () => runScenario('network'));
+            document.getElementById('d1-form').addEventListener('click', () => {
+                const fd = new FormData();
+                fd.append('username', 'ada_lovelace');
+                fd.append('role', 'frontend');
+                const req = new Request('https://api.example.com/profile', { method: 'POST', body: fd });
+                const entries = Array.from(fd.entries()).map(([k, v]) => `${k}=${v}`).join(', ');
+                write([
+                    ['log-info', `→ new Request('${req.url}', { method: '${req.method}', body: FormData })`],
+                    ['log-ok', `✔ FormData alanları: ${entries}`],
+                    ['log-warn', `ℹ Content-Type başlığı elle verilmedi; tarayıcı gönderirken boundary ekleyecektir.`]
+                ]);
+            });
+        })();
+
+        // Demo 2: AbortController & AbortSignal.timeout() Test Laboratuvarı
+        (() => {
+            const out = document.getElementById('d2-out');
+            const delayInput = document.getElementById('d2-delay');
+            const timeoutInput = document.getElementById('d2-timeout');
+            const startBtn = document.getElementById('d2-start');
+            const abortBtn = document.getElementById('d2-abort');
+            let currentController = null;
+            const lines = [];
+
+            const log = (cls, msg) => {
+                const t = new Date().toLocaleTimeString('tr-TR', { hour12: false });
+                lines.push(`<span class="${cls}">[${t}] ${msg}</span>`);
+                if (lines.length > 14) lines.shift();
+                out.innerHTML = lines.join('\n');
+                out.scrollTop = out.scrollHeight;
+            };
+
+            function mockNetworkRequest(label, delayMs, signal) {
+                return new Promise((resolve, reject) => {
+                    if (signal?.aborted) return reject(signal.reason || new DOMException('Aborted', 'AbortError'));
+                    const timer = setTimeout(() => resolve({ label, elapsed: delayMs }), delayMs);
+                    signal?.addEventListener('abort', () => {
+                        clearTimeout(timer);
+                        reject(signal.reason || new DOMException('İstek iptal edildi', 'AbortError'));
+                    }, { once: true });
+                });
+            }
+
+            startBtn.addEventListener('click', async () => {
+                const delay = Math.max(200, Number(delayInput.value) || 2500);
+                currentController = new AbortController();
+                abortBtn.disabled = false;
+                startBtn.disabled = true;
+                log('log-info', `İstek başlatıldı (gecikme: ${delay}ms)...`);
+                try {
+                    const res = await mockNetworkRequest('Manuel İstek', delay, currentController.signal);
+                    log('log-ok', `✔ Tamamlandı: ${res.label} (${res.elapsed}ms)`);
+                } catch (err) {
+                    log('log-err', `✖ İptal edildi → ${err?.name || 'AbortError'}: ${err?.message || err}`);
+                } finally {
+                    abortBtn.disabled = true;
+                    startBtn.disabled = false;
+                    currentController = null;
+                }
+            });
+
+            abortBtn.addEventListener('click', () => {
+                currentController?.abort(new DOMException('Kullanıcı "İptal Et" butonuna bastı', 'AbortError'));
+            });
+
+            document.getElementById('d2-run-timeout').addEventListener('click', async () => {
+                const delay = Math.max(200, Number(delayInput.value) || 2500);
+                const limit = Math.max(200, Number(timeoutInput.value) || 1200);
+                log('log-info', `AbortSignal.timeout(${limit}ms) ile istek başlatıldı (sunucu gecikmesi: ${delay}ms)...`);
+                let signal;
+                if (typeof AbortSignal.timeout === 'function') {
+                    signal = AbortSignal.timeout(limit);
+                } else {
+                    const fb = new AbortController();
+                    setTimeout(() => fb.abort(new DOMException('Timeout', 'TimeoutError')), limit);
+                    signal = fb.signal;
+                }
+                try {
+                    const res = await mockNetworkRequest('Timeout İsteği', delay, signal);
+                    log('log-ok', `✔ Süre dolmadan tamamlandı (${res.elapsed}ms < ${limit}ms)`);
+                } catch (err) {
+                    log('log-warn', `⏱ Zaman aşımı → ${err.name}: ${err.message}`);
+                }
+            });
+
+            document.getElementById('d2-race').addEventListener('click', () => {
+                const queries = ['j', 'ja', 'javascript'];
+                let raceController = null;
+                log('log-info', '--- Hızlı 3x arama simülasyonu başlıyor ---');
+                queries.forEach((q, idx) => {
+                    setTimeout(async () => {
+                        raceController?.abort(new DOMException(`"${q}" için önceki istek iptal edildi`, 'AbortError'));
+                        raceController = new AbortController();
+                        const fakeLatency = (3 - idx) * 600;
+                        log('log-info', `Arama "${q}" gönderildi (gecikme: ${fakeLatency}ms)`);
+                        try {
+                            await mockNetworkRequest(q, fakeLatency, raceController.signal);
+                            log('log-ok', `✔ UI güncellendi → yalnızca son arama "${q}" sonucu işlendi!`);
+                        } catch {
+                            log('log-warn', `↺ "${q}" iptal edildi (Race Condition önlendi)`);
+                        }
+                    }, idx * 220);
+                });
+            });
+        })();
+
+        // Demo 3: CORS Preflight (OPTIONS) Analizörü
+        (() => {
+            const out = document.getElementById('d3-out');
+            const originEl = document.getElementById('d3-origin');
+            const methodEl = document.getElementById('d3-method');
+            const ctypeEl = document.getElementById('d3-ctype');
+            const authEl = document.getElementById('d3-auth');
+            const credEl = document.getElementById('d3-cred');
+
+            function analyze() {
+                if (originEl.value === 'same') {
+                    out.innerHTML = [
+                        `<span class="log-ok">✔ AYNI KAYNAK (Same-Origin)</span>`,
+                        `<span class="log-info">Kaynak: https://app.example.com → https://app.example.com/api</span>`,
+                        `<span class="log-ok">CORS kontrolü ve Preflight (OPTIONS) gerekmez. İstek doğrudan gönderilir.</span>`
+                    ].join('\n');
+                    return;
+                }
+                const method = methodEl.value;
+                const ctype = ctypeEl.value;
+                const hasAuth = authEl.checked;
+                const withCreds = credEl.checked;
+                const reasons = [];
+
+                if (!['GET', 'HEAD', 'POST'].includes(method)) reasons.push(`Metot (${method}) basit metot değil`);
+                if (method !== 'GET' && !['text/plain', 'multipart/form-data', 'application/x-www-form-urlencoded'].includes(ctype)) {
+                    reasons.push(`Content-Type (${ctype}) safelisted değil`);
+                }
+                if (hasAuth) reasons.push('Özel başlık (Authorization) eklendi');
+
+                const allowOrigin = withCreds
+                    ? 'Access-Control-Allow-Origin: https://app.example.com  (Yıldız * YASAK!)\n   Access-Control-Allow-Credentials: true'
+                    : 'Access-Control-Allow-Origin: https://app.example.com  (veya *)';
+
+                if (reasons.length === 0) {
+                    out.innerHTML = [
+                        `<span class="log-ok">✔ BASİT CORS İSTEĞİ (Preflight Gerekmez)</span>`,
+                        `<span class="log-info">→ ${method} https://api.other.com/v1/data (Origin: https://app.example.com)</span>`,
+                        `<span class="log-ok">Sunucu yanıt başlığı:\n   ${allowOrigin}</span>`
+                    ].join('\n');
+                } else {
+                    const reqHeaders = [];
+                    if (method !== 'GET' && ctype === 'application/json') reqHeaders.push('content-type');
+                    if (hasAuth) reqHeaders.push('authorization');
+                    out.innerHTML = [
+                        `<span class="log-warn">⚠ PREFLIGHT (OPTIONS) TETİKLENDİ!</span>`,
+                        `<span class="log-warn">Neden(ler): ${reasons.join(' | ')}</span>`,
+                        `<span class="log-info">1) Tarayıcı ön isteği: OPTIONS /v1/data | Origin: https://app.example.com</span>`,
+                        `<span class="log-info">   Access-Control-Request-Method: ${method}${reqHeaders.length ? ' | Access-Control-Request-Headers: ' + reqHeaders.join(', ') : ''}</span>`,
+                        `<span class="log-ok">2) Sunucunun onay yanıtı (204 No Content):</span>`,
+                        `<span class="log-ok">   ${allowOrigin}</span>`,
+                        `<span class="log-ok">   Access-Control-Allow-Methods: ${method}, OPTIONS${reqHeaders.length ? '\n   Access-Control-Allow-Headers: ' + reqHeaders.join(', ') : ''}</span>`
+                    ].join('\n');
+                }
+            }
+
+            document.getElementById('d3-check').addEventListener('click', analyze);
+            analyze();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript İteratörler, Generator'lar &amp; RegExp Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+        .demo-controls label { font-size: 0.9rem; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+        .demo-controls input[type="number"], .demo-controls input[type="text"], .demo-controls select, .demo-textarea {
+            font-family: inherit; font-size: 0.9rem; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; color: #1e293b;
+        }
+        .demo-controls input[type="number"] { width: 76px; }
+        .demo-controls input[type="text"] { flex: 1 1 200px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .demo-textarea { width: 100%; box-sizing: border-box; min-height: 80px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-top: 6px; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 7px 14px; border-radius: 5px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #12806a; }
+        .demo-btn.neutral { background-color: #64748b; }
+        .demo-btn.neutral:hover { background-color: #475569; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; line-height: 1.5; padding: 14px 16px; border-radius: 6px; margin-top: 12px; white-space: pre-wrap; word-break: break-word; min-height: 44px; }
+        .demo-output .out-err { color: #fda4af; }
+
+        .rx-preview { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; white-space: pre-wrap; word-break: break-word; line-height: 1.65; }
+        .rx-match { background-color: #fef08a; color: #854d0e; border-bottom: 2px solid #eab308; border-radius: 3px; padding: 0 2px; font-weight: 600; }
+        .rx-flag-group { display: inline-flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px 10px; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 10 / 24
+        </div>
+        <hgroup>
+            <h1>İteratörler, Generator'lar &amp; Düzenli İfadeler (RegExp)</h1>
+            <p>Iterable Protokolü, Symbol.iterator, function* / yield ile Tembel Değerlendirme, RegExp Sözdizimi, Yakalama Grupları ve Canlı RegExp Laboratuvarı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="iterable-protokolu">
+            <h2>1. Iterable Protokolü ve <code>Symbol.iterator</code></h2>
+            <p>
+                JavaScript'te <code>for...of</code> döngüsü, yayma operatörü (<code>...spread</code>) ve dizi parçalama (destructuring)
+                yalnızca dizilerle sınırlı değildir. Bir nesnenin bu yapılarla gezilebilmesi için ES6 ile gelen iki basit protokolü uygulaması gerekir:
+            </p>
+            <ul>
+                <li><strong>Yinelenebilir (Iterable) Protokolü:</strong> Nesne, anahtarı <code>[Symbol.iterator]</code> olan ve çağrıldığında bir <em>Iterator</em> döndüren bir metoda sahip olmalıdır.</li>
+                <li><strong>Yineleyici (Iterator) Protokolü:</strong> Döndürülen nesne, her çağrıda <code>{ value, done }</code> biçiminde bir sonuç nesnesi üreten <code>next()</code> metoduna sahip olmalıdır.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr><th>Yerleşik Tür / Yapı</th><th>Iterable mı?</th><th>Her Adımda Üretilen <code>value</code></th><th>Not</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Array</code>, <code>TypedArray</code></td><td>Evet</td><td>Dizi elemanı</td><td>İndeks sırasıyla ilerler</td></tr>
+                    <tr><td><code>String</code></td><td>Evet</td><td>Unicode kod noktası (karakter)</td><td>Emoji gibi surrogate çiftlerini bölmez</td></tr>
+                    <tr><td><code>Map</code> / <code>Set</code></td><td>Evet</td><td><code>[key, value]</code> / tekil değer</td><td>Ekleme sırasını (insertion order) korur</td></tr>
+                    <tr><td><code>NodeList</code> / <code>arguments</code></td><td>Evet</td><td>DOM düğümü / argüman</td><td>Modern tarayıcılarda doğrudan <code>for...of</code> destekler</td></tr>
+                    <tr><td>Düz Nesne (<code>{ a: 1 }</code>)</td><td>Hayır</td><td>—</td><td><code>Object.entries(obj)</code> veya özel <code>Symbol.iterator</code> gerekir</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Özel Yinelenebilir (Custom Iterable) Nesne Yazma</h3>
+            <p>
+                Kendi veri yapılarınızı <code>for...of</code> ve <code>...</code> ile uyumlu yapmak için <code>[Symbol.iterator]()</code>
+                metodunu tanımlamanız yeterlidir. Her çağrıda yeni bir durum (state) döndürürseniz nesne birden fazla kez güvenle gezilebilir:
+            </p>
+            <pre><code>function aralikOlustur(baslangic, bitis, adim = 1) {
+    return {
+        [Symbol.iterator]() {
+            let guncel = baslangic;
+            return {
+                next() {
+                    if (guncel &lt;= bitis) {
+                        const deger = guncel;
+                        guncel += adim;
+                        return { value: deger, done: false };
+                    }
+                    return { value: undefined, done: true };
+                }
+            };
+        }
+    };
+}
+
+const ciftler = aralikOlustur(2, 8, 2);
+console.log([...ciftler]); // [2, 4, 6, 8]
+for (const n of ciftler) { console.log(n); } // Tekrar gezilebilir!</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Özel <code>Symbol.iterator</code> Adım Adım Gezgini</h3>
+                <p>Aralık parametrelerini belirleyin ve yineleyiciyi manuel olarak <code>next()</code> ile adım adım ilerletin ya da <code>for...of</code> ile tek seferde tüketin.</p>
+                <div class="demo-controls">
+                    <label>Başlangıç: <input type="number" id="iter-start" value="1"></label>
+                    <label>Bitiş: <input type="number" id="iter-end" value="10"></label>
+                    <label>Adım: <input type="number" id="iter-step" value="2" min="1"></label>
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="iter-next-btn">Sonraki Adım: next()</button>
+                    <button type="button" class="demo-btn secondary" id="iter-all-btn">Tümünü Tüket ([...aralik])</button>
+                    <button type="button" class="demo-btn neutral" id="iter-reset-btn">Sıfırla</button>
+                </div>
+                <div class="demo-output" id="iter-output" aria-live="polite">Hazır. "Sonraki Adım: next()" veya "Tümünü Tüket" butonuna tıklayın.</div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği ve <code>return()</code> Kancası:</strong></p>
+                <p>
+                    <code>Symbol.iterator</code> tüm modern tarayıcılarda (ES2015 / ES6+) yerleşik olarak desteklenir.
+                    Bir <code>for...of</code> döngüsü <code>break</code> veya <code>throw</code> ile erken sonlandırıldığında JavaScript motoru,
+                    yineleyicide tanımlıysa isteğe bağlı <code>return()</code> metodunu çağırır; bu kanca açık dosya/akış kaynaklarını temizlemek için idealdir.
+                </p>
+            </div>
+        </section>
+
+        <section id="generator-fonksiyonlar">
+            <h2>2. Generator Fonksiyonlar (<code>function*</code>, <code>yield</code>) ve Tembel Değerlendirme</h2>
+            <p>
+                Özel iteratör yazarken <code>next()</code> ve iç durum değişkenlerini elle yönetmek karmaşıklaşabilir.
+                <strong>Generator fonksiyonlar</strong> (<code>function*</code>), yürütmeyi <code>yield</code> noktasında duraklatıp
+                daha sonra kaldığı yerden devam ettirebilen özel fonksiyonlardır. Çağrıldıklarında gövdeyi hemen çalıştırmazlar;
+                hem <em>Iterator</em> hem de <em>Iterable</em> olan bir <strong>Generator nesnesi</strong> döndürürler.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>İstekli Değerlendirme (Eager — <code>Array</code>)</th><th>Tembel Değerlendirme (Lazy — Generator)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Bellek Kullanımı</td><td>Tüm elemanlar bellekte tutulur — <code>O(n)</code></td><td>Yalnızca anlık değer üretilir — <code>O(1)</code></td></tr>
+                    <tr><td>Sonsuz Diziler</td><td>Mümkün değil (bellek taşar)</td><td>Doğal olarak desteklenir (ör. <code>while (true)</code>)</td></tr>
+                    <tr><td>Erken Çıkış (Short-circuit)</td><td>Önce tüm ara diziler hesaplanır</td><td>İhtiyaç duyulan kadar öğe üretilir</td></tr>
+                    <tr><td>Yeniden Gezilebilirlik</td><td>Sınırsız kez gezilebilir</td><td>Tek kullanımlıktır (tüketilince yeni generator gerekir)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Sonsuz Üreteç ve <code>yield*</code> ile Delegasyon</h3>
+            <pre><code>// Sonsuz Fibonacci generator'ı — yalnızca istendiğinde hesaplar
+function* fibonacci() {
+    let a = 0, b = 1;
+    while (true) {
+        yield a;
+        [a, b] = [b, a + b];
+    }
+}
+
+// Başka bir iterable'dan ilk n öğeyi tembel biçimde alan yardımcı
+function* take(iterable, adet) {
+    let sayac = 0;
+    for (const deger of iterable) {
+        if (sayac &gt;= adet) return;
+        yield deger;
+        sayac++;
+    }
+}
+
+// yield* başka bir iterable/generator'ı doğrudan delege eder
+function* baslikVeFib() {
+    yield "Başlangıç";
+    yield* take(fibonacci(), 5);
+}
+
+console.log([...baslikVeFib()]); // ["Başlangıç", 0, 1, 1, 2, 3]</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Tembel (Lazy) Generator Akış Simülatörü</h3>
+                <p>Sonsuz bir akış seçin. Değerlerin tamamı önceden oluşturulmaz; yalnızca <code>next()</code> çağırdığınızda bir sonraki adım hesaplanır.</p>
+                <div class="demo-controls">
+                    <label>Akış Türü:
+                        <select id="gen-mode">
+                            <option value="fib">Sonsuz Fibonacci Dizisi</option>
+                            <option value="id">Benzersiz Sipariş ID Üreteci</option>
+                            <option value="prime">Sonsuz Asal Sayılar</option>
+                        </select>
+                    </label>
+                    <button type="button" class="demo-btn" id="gen-next-btn">1 Değer Üret (yield)</button>
+                    <button type="button" class="demo-btn secondary" id="gen-take5-btn">5 Değer Al (take)</button>
+                    <button type="button" class="demo-btn neutral" id="gen-reset-btn">Akışı Sıfırla</button>
+                </div>
+                <div class="demo-output" id="gen-output" aria-live="polite">Akış hazır. İlk yield için "1 Değer Üret" butonuna basın.</div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Tek Kullanımlık Tüketim (Exhaustion) Uyarısı:</strong></p>
+                <p>
+                    Bir Generator nesnesi sona ulaştığında (<code>done: true</code>) artık tükenmiştir; aynı değişkeni ikinci kez
+                    <code>for...of</code> veya <code>[...gen]</code> ile gezerseniz boş sonuç alırsınız. Yeniden başlamak için
+                    generator fonksiyonunu tekrar çağırmanız gerekir.
+                </p>
+            </div>
+        </section>
+
+        <section id="regexp-temelleri">
+            <h2>3. Düzenli İfadeler (RegExp): Karakter Sınıfları, Niceleyiciler ve Bayraklar</h2>
+            <p>
+                <strong>Düzenli İfadeler (Regular Expressions / RegExp)</strong>, metin içinde kalıp (pattern) arama, doğrulama ve dönüştürme
+                işlemlerini tanımlayan kompakt bir dildir. JavaScript'te iki biçimde oluşturulur:
+                sabit desenler için <strong>literal yazım</strong> (<code>/desen/gi</code>) ve çalışma zamanında dinamik oluşan desenler için
+                <strong>yapıcı (constructor)</strong> (<code>new RegExp(desen, "gi")</code>).
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Kategori</th><th>Sözdizimi</th><th>Anlamı</th><th>Örnek</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Karakter Sınıfları</td><td><code>\d</code>, <code>\w</code>, <code>\s</code>, <code>.</code></td><td>Rakam, ASCII sözcük karakteri, boşluk, satır sonu hariç her karakter</td><td><code>/\d{4}/</code> &rarr; <code>"2026"</code></td></tr>
+                    <tr><td>Özel Küme &amp; Değilleme</td><td><code>[abc]</code>, <code>[a-z]</code>, <code>[^0-9]</code></td><td>Kümedeki karakterler veya küme <em>dışındaki</em> karakterler</td><td><code>/[^a-z]+/i</code></td></tr>
+                    <tr><td>Sınırlar (Anchors)</td><td><code>^</code>, <code>$</code>, <code>\b</code></td><td>Satır/metin başı, sonu ve kelime sınırı</td><td><code>/^TR\d{2}$/</code></td></tr>
+                    <tr><td>Niceleyiciler</td><td><code>*</code>, <code>+</code>, <code>?</code>, <code>{n,m}</code></td><td>0+, 1+, 0 veya 1, en az <code>n</code> en çok <code>m</code> tekrar</td><td><code>/a{2,4}/</code> &rarr; <code>"aaa"</code></td></tr>
+                    <tr><td>Tembel Niceleyici</td><td><code>*?</code>, <code>+?</code>, <code>??</code></td><td>Açgözlü (greedy) yerine mümkün olan <em>en kısa</em> eşleşmeyi alır</td><td><code>/&lt;.+?&gt;/</code> &rarr; tek etiket</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Temel RegExp Bayrakları (Flags)</h3>
+            <table>
+                <thead>
+                    <tr><th>Bayrak</th><th>Tam Adı</th><th>Etkisi</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>g</code></td><td>Global</td><td>İlk eşleşmede durmaz; metindeki tüm eşleşmeleri bulur.</td></tr>
+                    <tr><td><code>i</code></td><td>Ignore Case</td><td>Büyük/küçük harf duyarlılığını kaldırır.</td></tr>
+                    <tr><td><code>m</code></td><td>Multiline</td><td><code>^</code> ve <code>$</code> sınırlarının her satırın başında/sonunda eşleşmesini sağlar.</td></tr>
+                    <tr><td><code>u</code></td><td>Unicode</td><td>Emoji, 4 baytlık Unicode karakterleri ve <code>\p{L}</code> gibi Unicode özellik kaçışlarını etkinleştirir.</td></tr>
+                    <tr><td><code>s</code></td><td>dotAll</td><td>Nokta (<code>.</code>) karakterinin yeni satır (<code>\n</code>) ile de eşleşmesini sağlar.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>// ASCII \w Türkçe harfleri (ğ, ü, ş, ı, ö, ç) kapsamaz!
+console.log("İstanbul".match(/\w+/g));       // ["stanbul"]  (İ kaçırıldı!)
+
+// Unicode bayrağı (u) ve \p{L} ile tüm dillerdeki harfler doğru eşleşir
+console.log("İstanbul, İzmir ve Çanakkale".match(/\p{L}+/gu));
+// ["İstanbul", "İzmir", "ve", "Çanakkale"]</code></pre>
+        </section>
+
+        <section id="gruplar-ve-metotlar">
+            <h2>4. Yakalama Grupları ve <code>test</code> / <code>match</code> / <code>matchAll</code> / <code>replace</code></h2>
+            <p>
+                Parantezler <code>(...)</code> bir alt deseni gruplamanın yanı sıra eşleşen parçayı <strong>yakalama grubu (capturing group)</strong>
+                olarak saklar. ES2018 ile gelen <strong>adlandırılmış yakalama grupları</strong> (<code>(?&lt;ad&gt;...)</code>) kodun okunabilirliğini
+                büyük ölçüde artırır. Yakalama gerekmiyorsa yalnızca gruplama için <code>(?:...)</code> (non-capturing group) kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Metot</th><th>Çağrıldığı Yer</th><th>Döndürdüğü Değer</th><th>En Uygun Kullanım</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>regex.test(str)</code></td><td><code>RegExp</code></td><td><code>boolean</code></td><td>Hızlı doğrulama (var mı / yok mu?)</td></tr>
+                    <tr><td><code>str.match(regex)</code></td><td><code>String</code></td><td>Dizi veya <code>null</code></td><td><code>g</code> yoksa ilk eşleşme + gruplar; <code>g</code> varsa yalnızca eşleşen metinler</td></tr>
+                    <tr><td><code>str.matchAll(regex)</code></td><td><code>String</code></td><td><strong>Iterator</strong> (<code>g</code> zorunlu)</td><td>Tüm eşleşmeleri indeks ve yakalama gruplarıyla birlikte gezmek</td></tr>
+                    <tr><td><code>str.replace(regex, repl)</code></td><td><code>String</code></td><td>Yeni <code>String</code></td><td>Metin dönüştürme, <code>$&lt;ad&gt;</code> veya geri çağırma (callback) ile formatlama</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const kayit = "Sipariş: 2026-05-14 (#1042) | Teslim: 2026-05-19 (#1043)";
+const tarihDeseni = /(?&lt;yil&gt;\d{4})-(?&lt;ay&gt;\d{2})-(?&lt;gun&gt;\d{2})/g;
+
+// matchAll() bir iteratör döndürür: her eşleşmede groups nesnesi hazırdır
+for (const m of kayit.matchAll(tarihDeseni)) {
+    console.log(`${m.groups.gun}.${m.groups.ay}.${m.groups.yil} (indeks: ${m.index})`);
+}
+
+// replace() içinde adlandırılmış gruplara $&lt;ad&gt; ile erişim
+const trFormat = kayit.replace(tarihDeseni, "$&lt;gun&gt;/$&lt;ay&gt;/$&lt;yil&gt;");
+console.log(trFormat); // "Sipariş: 14/05/2026 (#1042) | Teslim: 19/05/2026 (#1043)"</code></pre>
+        </section>
+
+        <section id="canli-regexp-araci">
+            <h2>5. Canlı RegExp Test Aracı (Etkileşimli Laboratuvar)</h2>
+            <p>
+                Aşağıdaki araçta kendi deseninizi yazın veya hazır örneklerden birini seçin. Eşleşmeler metin üzerinde anlık olarak vurgulanır;
+                alt konsolda <code>test()</code>, <code>matchAll()</code> yakalama grupları ve <code>replace()</code> önizlemesi canlı olarak hesaplanır.
+            </p>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Gerçek Zamanlı RegExp Test &amp; Yakalama Grubu Çözümleyici</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn secondary" data-rx-preset="date">Örnek: Tarih Grupları</button>
+                    <button type="button" class="demo-btn secondary" data-rx-preset="email">Örnek: E-posta</button>
+                    <button type="button" class="demo-btn secondary" data-rx-preset="trword">Örnek: Türkçe Kelimeler (\p{L})</button>
+                    <button type="button" class="demo-btn secondary" data-rx-preset="price">Örnek: Fiyat &amp; Para Birimi</button>
+                </div>
+
+                <div class="demo-controls">
+                    <label for="rx-pattern">Desen:</label>
+                    <input type="text" id="rx-pattern" value="(?&lt;yil&gt;\d{4})-(?&lt;ay&gt;\d{2})-(?&lt;gun&gt;\d{2})" spellcheck="false">
+                    <div class="rx-flag-group" role="group" aria-label="RegExp bayrakları">
+                        <label><input type="checkbox" id="rx-flag-g" checked> g</label>
+                        <label><input type="checkbox" id="rx-flag-i"> i</label>
+                        <label><input type="checkbox" id="rx-flag-m"> m</label>
+                        <label><input type="checkbox" id="rx-flag-u" checked> u</label>
+                    </div>
+                </div>
+
+                <div class="demo-controls">
+                    <label for="rx-replace">Replace Şablonu:</label>
+                    <input type="text" id="rx-replace" value="$&lt;gun&gt;.$&lt;ay&gt;.$&lt;yil&gt;" spellcheck="false" placeholder="İsteğe bağlı (örn. $&lt;gun&gt;.$&lt;ay&gt;.$&lt;yil&gt;)">
+                </div>
+
+                <label for="rx-text" style="font-size:0.9rem;font-weight:600;color:#334155;display:block;margin-top:8px;">Test Metni:</label>
+                <textarea id="rx-text" class="demo-textarea" spellcheck="false">Proje başlangıcı: 2026-03-15
+Beta sürümü: 2026-06-01
+Canlı yayın: 2026-10-29 — İstanbul ekibi hazır!</textarea>
+
+                <div class="rx-preview" id="rx-preview" aria-label="Vurgulanmış eşleşme önizlemesi"></div>
+                <div class="demo-output" id="rx-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Güvenlik, Performans ve Sık Yapılan Hatalar (Anti-Patterns)</h2>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Riski — ReDoS (Catastrophic Backtracking):</strong></p>
+                <p>
+                    İç içe belirsiz niceleyiciler içeren <code>/^(a+)+$/</code> veya <code>/(\w+\s?)+$/</code> gibi desenler, eşleşmeyen uzun bir
+                    girdiyle karşılaştığında üstel zaman karmaşıklığına (<code>O(2^n)</code>) düşerek tarayıcı sekmesini veya Node.js ana iş parçacığını
+                    kilitleyebilir. Kullanıcıdan gelen rastgele metinleri doğrudan <code>new RegExp(input)</code> içine vermeyin; gerekiyorsa özel
+                    karakterleri kaçırın (<code>input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&amp;')</code>) ve karmaşık desenleri sınırlı uzunluktaki girdilerde çalıştırın.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong><code>g</code> Bayraklı <code>regex.test()</code> ve <code>lastIndex</code> Tuzağı:</strong></p>
+                <p>
+                    Global (<code>g</code>) veya yapışkan (<code>y</code>) bayraklı bir <code>RegExp</code> nesnesi durum (<code>lastIndex</code>) tutar.
+                    Aynı desenle art arda <code>test()</code> çağrıldığında her çağrı bir öncekinin kaldığı yerden devam eder ve beklenmedik
+                    <code>true / false / true</code> sonuçları üretir. Yalnızca doğrulama yapıyorsanız <code>g</code> bayrağını kaldırın veya her çağrıdan önce
+                    <code>regex.lastIndex = 0</code> yapın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong>Sonsuz Generator Üzerinde Doğrudan Spread (<code>[...gen()]</code>) Kullanmak:</strong> Yayma operatörü iteratörü sonuna kadar tüketmeye çalışır. Sonsuz bir generator'ı doğrudan diziye çevirmek tarayıcı belleğini doldurup sayfayı dondurur; her zaman <code>take(gen(), N)</code> gibi bir sınır koyun.</li>
+                <li><strong>Tüketilmiş Generator'ı Yeniden Gezmeye Çalışmak:</strong> Generator'lar tek kullanımlıktır. Aynı veriyi birden fazla kez gezmeniz gerekiyorsa ya generator fonksiyonunu yeniden çağırın ya da özel bir <code>Symbol.iterator</code> nesnesi yazın.</li>
+                <li><strong>HTML veya JSON'u RegExp ile Ayrıştırmaya Çalışmak:</strong> İç içe etiketler ve kaçış dizileri düzenli dillerin sınırını aşar. HTML için <code>DOMParser</code>, JSON için <code>JSON.parse()</code> kullanın.</li>
+                <li><strong>Türkçe / Çok Dilli Metinlerde <code>u</code> Bayrağını Unutmak:</strong> <code>\w</code> yalnızca İngilizce alfabeyi (<code>A-Za-z0-9_</code>) tanır; Türkçe harfler ve emojiler için <code>u</code> bayrağıyla birlikte <code>\p{L}</code> veya <code>\p{N}</code> kullanın.</li>
+                <li><strong>Açgözlü (Greedy) Niceleyiciyle Fazla Metin Yutmak:</strong> <code>/&lt;.*&gt;/</code> deseni <code>"&lt;b&gt;merhaba&lt;/b&gt;"</code> metninin tamamını tek seferde eşler; en kısa eşleşme için tembel niceleyici <code>/&lt;.*?&gt;/</code> veya değillemeli sınıf <code>/&lt;[^&gt;]+&gt;/</code> tercih edin.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="collections-map-set-symbol.html">&larr; Modül 09: Map, Set, WeakMap, WeakSet &amp; Symbol</a>
+            <a href="index.html">Dizin</a>
+            <a href="prototypes-and-classes.html">Modül 11: Prototipler &amp; ES6 Sınıfları (Classes) &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Custom Iterable & Step-by-Step Iterator */
+        (() => {
+            const startEl = document.getElementById('iter-start');
+            const endEl = document.getElementById('iter-end');
+            const stepEl = document.getElementById('iter-step');
+            const outEl = document.getElementById('iter-output');
+            let activeIterator = null;
+            let history = [];
+
+            const createRange = (start, end, step) => ({
+                [Symbol.iterator]() {
+                    let current = start;
+                    return {
+                        next() {
+                            if (current <= end) {
+                                const value = current;
+                                current += step;
+                                return { value, done: false };
+                            }
+                            return { value: undefined, done: true };
+                        }
+                    };
+                }
+            });
+
+            function readParams() {
+                const start = Number(startEl.value), end = Number(endEl.value), step = Number(stepEl.value);
+                if (!Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(step) || step <= 0) {
+                    return { error: "Hata: Geçerli sayılar ve 0'dan büyük bir adım değeri girin." };
+                }
+                if ((end - start) / step > 200) {
+                    return { error: 'Demo güvenliği için en fazla 200 adım üretecek bir aralık girin.' };
+                }
+                return { start, end, step };
+            }
+
+            function resetState(msg) {
+                activeIterator = null;
+                history = [];
+                outEl.textContent = msg;
+            }
+
+            document.getElementById('iter-next-btn').addEventListener('click', () => {
+                const p = readParams();
+                if (p.error) { outEl.textContent = p.error; return; }
+                if (!activeIterator) {
+                    activeIterator = createRange(p.start, p.end, p.step)[Symbol.iterator]();
+                    history = [];
+                }
+                const res = activeIterator.next();
+                history.push(`Adım ${history.length + 1} -> { value: ${res.value}, done: ${res.done} }`);
+                if (res.done) history.push('// İteratör tamamlandı. Yeni bir tur için "Sıfırla"ya tıklayın.');
+                outEl.textContent = history.join('\n');
+            });
+
+            document.getElementById('iter-all-btn').addEventListener('click', () => {
+                const p = readParams();
+                if (p.error) { outEl.textContent = p.error; return; }
+                const values = [...createRange(p.start, p.end, p.step)];
+                activeIterator = null;
+                history = [];
+                outEl.textContent = `[...aralikOlustur(${p.start}, ${p.end}, ${p.step})]\nSonuç (${values.length} öğe): [ ${values.join(', ')} ]`;
+            });
+
+            document.getElementById('iter-reset-btn').addEventListener('click', () => resetState('İteratör sıfırlandı. Yeni bir aralıkla devam edebilirsiniz.'));
+            [startEl, endEl, stepEl].forEach((el) => el.addEventListener('change', () => resetState('Parametre değişti; iteratör sıfırlandı.')));
+        })();
+
+        /* Demo 2: Lazy Generator Stream Simulator */
+        (() => {
+            const modeEl = document.getElementById('gen-mode');
+            const outEl = document.getElementById('gen-output');
+
+            function* fibonacciGen() {
+                let a = 0, b = 1;
+                while (true) { yield a; [a, b] = [b, a + b]; }
+            }
+            function* orderIdGen() {
+                let n = 1001;
+                while (true) { yield `TR-2026-${String(n++).padStart(4, '0')}`; }
+            }
+            function* primeGen() {
+                let num = 2;
+                while (true) {
+                    let prime = true;
+                    for (let i = 2; i * i <= num; i++) if (num % i === 0) { prime = false; break; }
+                    if (prime) yield num;
+                    num++;
+                }
+            }
+
+            const createStream = (mode) => (mode === 'id' ? orderIdGen() : mode === 'prime' ? primeGen() : fibonacciGen());
+            let stream = createStream(modeEl.value);
+            let produced = [];
+
+            function take(count) {
+                const batch = [];
+                for (let i = 0; i < count; i++) {
+                    const { value } = stream.next();
+                    produced.push(value);
+                    batch.push(value);
+                }
+                const label = modeEl.options[modeEl.selectedIndex].text;
+                outEl.textContent =
+                    `Aktif Akış: ${label}\nSon Üretilen: ${batch.join(', ')}\n` +
+                    `Toplam yield sayısı: ${produced.length} (O(1) bellek — kalan sonsuz öğeler hesaplanmadı)\n` +
+                    `Geçmiş: [ ${produced.join(', ')} ]`;
+            }
+
+            function resetStream() {
+                stream = createStream(modeEl.value);
+                produced = [];
+                outEl.textContent = `Akış sıfırlandı (${modeEl.options[modeEl.selectedIndex].text}). Değer üretmek için butonları kullanın.`;
+            }
+
+            document.getElementById('gen-next-btn').addEventListener('click', () => take(1));
+            document.getElementById('gen-take5-btn').addEventListener('click', () => take(5));
+            document.getElementById('gen-reset-btn').addEventListener('click', resetStream);
+            modeEl.addEventListener('change', resetStream);
+        })();
+
+        /* Demo 3: Live RegExp Tester */
+        (() => {
+            const patternEl = document.getElementById('rx-pattern');
+            const replaceEl = document.getElementById('rx-replace');
+            const textEl = document.getElementById('rx-text');
+            const flagG = document.getElementById('rx-flag-g');
+            const flagI = document.getElementById('rx-flag-i');
+            const flagM = document.getElementById('rx-flag-m');
+            const flagU = document.getElementById('rx-flag-u');
+            const previewEl = document.getElementById('rx-preview');
+            const outputEl = document.getElementById('rx-output');
+
+            const presets = {
+                date: { pattern: '(?<yil>\\d{4})-(?<ay>\\d{2})-(?<gun>\\d{2})', flags: { g: true, i: false, m: false, u: true }, replace: '$<gun>.$<ay>.$<yil>', text: 'Proje başlangıcı: 2026-03-15\nBeta sürümü: 2026-06-01\nCanlı yayın: 2026-10-29 — İstanbul ekibi hazır!' },
+                email: { pattern: '(?<kullanici>[\\w.-]+)@(?<alan>[\\w-]+\\.[a-z]{2,})', flags: { g: true, i: true, m: false, u: true }, replace: '$<kullanici> [at] $<alan>', text: 'Destek: destek@ornek.com.tr | İK: ik.ekip@sirket.io | Geçersiz: test@yerel' },
+                trword: { pattern: '\\p{L}+', flags: { g: true, i: false, m: false, u: true }, replace: '[$&]', text: 'İstanbul, Ağrı, Çanakkale ve Şanlıurfa 2026 yılında öne çıkıyor!' },
+                price: { pattern: '(?<tutar>\\d+(?:[.,]\\d{2})?)\\s?(?<birim>TL|USD|EUR)', flags: { g: true, i: false, m: false, u: true }, replace: '$<birim> $<tutar>', text: 'Klavye: 1450.50 TL | Monitör: 320 USD | Kablo: 12,90 EUR' }
+            };
+
+            const escapeHtml = (str) => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const getFlags = () => (flagG.checked ? 'g' : '') + (flagI.checked ? 'i' : '') + (flagM.checked ? 'm' : '') + (flagU.checked ? 'u' : '');
+
+            function evaluate() {
+                const rawPattern = patternEl.value, text = textEl.value, flags = getFlags();
+                if (!rawPattern) { previewEl.textContent = text; outputEl.textContent = 'Bir RegExp deseni girin.'; return; }
+
+                let regex;
+                try { regex = new RegExp(rawPattern, flags); } catch (err) {
+                    previewEl.textContent = text;
+                    outputEl.innerHTML = `<span class="out-err">Sözdizimi Hatası: ${escapeHtml(err.message)}</span>`;
+                    return;
+                }
+
+                const matchRegex = new RegExp(rawPattern, flags.includes('g') ? flags : flags + 'g');
+                const matches = [];
+                let m;
+                while ((m = matchRegex.exec(text)) !== null && matches.length < 100) {
+                    matches.push(m);
+                    if (!flags.includes('g')) break;
+                    if (m[0].length === 0) matchRegex.lastIndex++;
+                }
+
+                let html = '', cursor = 0;
+                for (const item of matches) {
+                    html += escapeHtml(text.slice(cursor, item.index));
+                    html += `<span class="rx-match">${escapeHtml(item[0] || '∅')}</span>`;
+                    cursor = item.index + item[0].length;
+                }
+                html += escapeHtml(text.slice(cursor));
+                previewEl.innerHTML = html || '<em>(Metin boş)</em>';
+
+                const testResult = new RegExp(rawPattern, flags.replace('g', '')).test(text);
+                const lines = [`Desen: /${rawPattern}/${flags}`, `regex.test(metin) => ${testResult} | Bulunan eşleşme: ${matches.length}`];
+                matches.forEach((item, idx) => {
+                    let detail = `  #${idx + 1} [indeks ${item.index}]: "${item[0]}"`;
+                    if (item.groups && Object.keys(item.groups).length > 0) detail += ` | gruplar: ${JSON.stringify(item.groups)}`;
+                    else if (item.length > 1) detail += ` | gruplar: ${JSON.stringify(item.slice(1))}`;
+                    lines.push(detail);
+                });
+                if (replaceEl.value !== '') {
+                    lines.push('--- replace() Önizlemesi ---', text.replace(regex, replaceEl.value));
+                }
+                outputEl.textContent = lines.join('\n');
+            }
+
+            document.querySelectorAll('[data-rx-preset]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const p = presets[btn.getAttribute('data-rx-preset')];
+                    if (!p) return;
+                    patternEl.value = p.pattern; replaceEl.value = p.replace; textEl.value = p.text;
+                    flagG.checked = p.flags.g; flagI.checked = p.flags.i; flagM.checked = p.flags.m; flagU.checked = p.flags.u;
+                    evaluate();
+                });
+            });
+            [patternEl, replaceEl, textEl, flagG, flagI, flagM, flagU].forEach((el) => {
+                el.addEventListener('input', evaluate);
+                el.addEventListener('change', evaluate);
+            });
+            evaluate();
+        })();
+    </script>
+</body>
+
+</html>

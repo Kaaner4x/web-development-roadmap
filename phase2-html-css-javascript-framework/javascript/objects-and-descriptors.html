@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Nesneler (Objects), Destructuring ve Property Descriptors Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .demo-controls label { font-size: 0.9rem; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+        .demo-controls input, .demo-controls select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; background: #ffffff; color: #1e293b; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn:focus-visible { outline: 2px solid #3498db; outline-offset: 2px; }
+        .demo-btn--green { background-color: #16a085; }
+        .demo-btn--green:hover { background-color: #117a65; }
+        .demo-btn--muted { background-color: #475569; }
+        .demo-btn--muted:hover { background-color: #334155; }
+        .demo-output { background-color: #0f172a; color: #38bdf8; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px; white-space: pre-wrap; overflow-x: auto; min-height: 52px; margin: 0; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 08 / 24
+        </div>
+        <hgroup>
+            <h1>Nesneler (Objects), Destructuring &amp; Property Descriptors</h1>
+            <p>Nesne Tanımlama, Hesaplanmış Özellik Adları, Yapı Bozma, Spread/Rest, Statik Object Metodları, freeze/seal, Getter/Setter ve structuredClone</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="nesne-tanimlama">
+            <h2>1. Nesne Tanımlama ve Hesaplanmış Özellik Adları</h2>
+            <p>
+                JavaScript'te <strong>nesneler (objects)</strong>, anahtar-değer (key-value) çiftlerinden oluşan dinamik veri yapılarıdır.
+                Anahtarlar her zaman <code>string</code> veya <code>Symbol</code> tipindedir (sayısal anahtarlar otomatik olarak string'e çevrilir).
+                Modern ES6+ sözdizimi ile <strong>kısa özellik yazımı (property shorthand)</strong>, <strong>metod kısa yazımı (method shorthand)</strong>
+                ve <strong>hesaplanmış özellik adları (computed property names)</strong> nesne tanımlarını son derece okunaklı kılar.
+            </p>
+
+            <pre><code>const role = "editor";
+const dynamicKey = "permissions_" + role;
+
+const user = {
+    id: 42,
+    role,                              // Property shorthand (role: role)
+    [dynamicKey]: ["read", "write"],   // Hesaplanmış özellik adı (computed property)
+    ["is_" + role.toUpperCase()]: true,
+    greet() {                          // Method shorthand
+        return `Merhaba, rolüm: ${this.role}`;
+    }
+};
+
+console.log(Object.hasOwn(user, "role"));     // true (kendi özelliği)
+console.log(Object.hasOwn(user, "toString")); // false (prototipten gelir)
+console.log("toString" in user);              // true (prototip zincirini de arar)</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Yöntem / Operatör</th><th>Prototipe Bakar mı?</th><th>Kullanım Amacı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>obj.key</code> / <code>obj[expr]</code></td><td>Evet</td><td>Özellik okuma; dinamik veya boşluklu anahtarlar için köşeli parantez kullanılır.</td></tr>
+                    <tr><td><code>obj.a?.b</code></td><td>Evet</td><td><strong>Optional Chaining</strong>: Ara değer <code>null</code>/<code>undefined</code> ise hata yerine <code>undefined</code> döner.</td></tr>
+                    <tr><td><code>"key" in obj</code></td><td>Evet</td><td>Anahtarın nesnenin kendisinde <em>veya</em> prototip zincirinde olup olmadığını kontrol eder.</td></tr>
+                    <tr><td><code>Object.hasOwn(obj, "key")</code></td><td>Hayır</td><td>Anahtarın yalnızca nesnenin <strong>kendi (own)</strong> özelliği olup olmadığını güvenli biçimde denetler.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (<code>Object.hasOwn</code>):</strong> ES2022 ile gelen <code>Object.hasOwn()</code>,
+                <code>Object.create(null)</code> ile oluşturulan prototipsiz nesnelerde hata fırlatan eski <code>obj.hasOwnProperty()</code>
+                çağrısının modern ve güvenli yerini alır. Chrome/Edge 93+, Firefox 92+ ve Safari 15.4+ sürümlerinde tam desteklenir.</p>
+            </div>
+        </section>
+
+        <section id="destructuring-spread-rest">
+            <h2>2. Destructuring (Yapı Bozma), Spread ve Rest Operatörleri</h2>
+            <p>
+                <strong>Object Destructuring (nesne yapı bozma)</strong>, nesne özelliklerini tek ifadede bağımsız değişkenlere çıkarır.
+                Özellik yoksa <strong>varsayılan değer (default value)</strong> atayabilir, değişkeni <strong>yeniden adlandırabilir (renaming)</strong>
+                ve <strong>iç içe (nested)</strong> nesnelerden doğrudan veri çekebilirsiniz.
+                Üç nokta operatörü (<code>...</code>) ise sol tarafta kalan özellikleri toplar (<strong>Rest</strong>), nesne literalinin içinde
+                başka bir nesnenin numaralandırılabilir (enumerable) özelliklerini yayar (<strong>Spread</strong>).
+            </p>
+
+            <pre><code>const config = {
+    host: "api.example.com",
+    port: 8080,
+    tls: { enabled: true, version: "1.3" },
+    timeout: 3000,
+    retries: 2
+};
+
+// Yeniden adlandırma, varsayılan değer, iç içe yapı bozma ve Rest:
+const {
+    host: apiHost,
+    port = 443,
+    protocol = "https",
+    tls: { enabled: isSecure, version: tlsVersion = "1.2" },
+    ...networkExtras
+} = config;
+
+// Spread ile orijinali bozmadan yeni nesne oluşturma:
+const prodConfig = { ...config, port: 443, debug: false };
+
+// Fonksiyon parametrelerinde varsayılan boş nesne ile destructuring:
+function connect({ host, port = 443 } = {}) {
+    return `${host}:${port}`;
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Destructuring, Varsayılan Değer &amp; Rest/Spread Laboratuvarı</h3>
+                <div class="demo-controls">
+                    <label>Ad: <input type="text" id="d1-name" value="Ayşe" style="width: 110px;"></label>
+                    <label>Rol:
+                        <select id="d1-role">
+                            <option value="admin">admin</option>
+                            <option value="editor">editor</option>
+                            <option value="">(tanımsız — varsayılanı test et)</option>
+                        </select>
+                    </label>
+                    <label>Şehir: <input type="text" id="d1-city" value="İstanbul" style="width: 110px;"></label>
+                    <button type="button" class="demo-btn" id="d1-run">Destructure &amp; Rest Çalıştır</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d1-spread">Spread ile Birleştir</button>
+                </div>
+                <pre class="demo-output" id="d1-out" aria-live="polite">Bir butona tıklayarak çıktıyı görün.</pre>
+            </div>
+        </section>
+
+        <section id="statik-metodlar">
+            <h2>3. Statik Nesne Metodları: <code>keys</code>, <code>values</code>, <code>entries</code>, <code>fromEntries</code> ve <code>groupBy</code></h2>
+            <p>
+                Nesneler doğrudan dizi metodlarına sahip değildir; ancak <code>Object.entries()</code> nesneyi
+                <code>[anahtar, değer]</code> çiftlerine dönüştürerek <code>filter</code>/<code>map</code> zincirlerini mümkün kılar,
+                <code>Object.fromEntries()</code> ise sonucu tekrar nesneye çevirir. ES2024 ile gelen <code>Object.groupBy()</code>
+                bir listeyi tek ifadede kategorilere ayırır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Metod</th><th>Dönüş Tipi</th><th>Açıklama</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Object.keys(obj)</code></td><td><code>string[]</code></td><td>Nesnenin kendi enumerable string anahtarlarını döndürür.</td></tr>
+                    <tr><td><code>Object.values(obj)</code></td><td><code>any[]</code></td><td>Nesnenin kendi enumerable değerlerini döndürür.</td></tr>
+                    <tr><td><code>Object.entries(obj)</code></td><td><code>[string, any][]</code></td><td><code>[anahtar, değer]</code> çiftlerinden oluşan dizi döndürür.</td></tr>
+                    <tr><td><code>Object.fromEntries(iter)</code></td><td><code>Object</code></td><td><code>[anahtar, değer]</code> çiftlerinden (dizi veya <code>Map</code>) nesne üretir.</td></tr>
+                    <tr><td><code>Object.groupBy(iter, cb)</code></td><td><code>Object (null proto)</code></td><td>Callback'in döndürdüğü anahtara göre öğeleri gruplar (ES2024).</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const prices = { klavye: 1200, mouse: 450, monitor: 7500, kablo: 150 };
+
+// 500 TL üstü ürünlere %10 indirim uygula (entries -&gt; filter/map -&gt; fromEntries)
+const discounted = Object.fromEntries(
+    Object.entries(prices)
+        .filter(([, price]) =&gt; price &gt;= 500)
+        .map(([item, price]) =&gt; [item, Math.round(price * 0.9)])
+);
+
+// Object.groupBy ile kategoriye göre gruplama (ES2024)
+const items = [
+    { name: "Klavye", cat: "donanim" },
+    { name: "VS Code", cat: "yazilim" },
+    { name: "Mouse", cat: "donanim" }
+];
+const grouped = Object.groupBy(items, (item) =&gt; item.cat);</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>entries</code> / <code>fromEntries</code> ve <code>Object.groupBy</code> Dönüştürücü</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d2-keys">keys &amp; values</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d2-discount">entries &rarr; %15 İndirim (&ge; 500₺)</button>
+                    <button type="button" class="demo-btn" id="d2-group">Object.groupBy (Kategori)</button>
+                </div>
+                <pre class="demo-output" id="d2-out" aria-live="polite">Örnek ürün kataloğu üzerinde bir dönüşüm seçin.</pre>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (<code>Object.groupBy</code>):</strong> Chrome/Edge 117+, Firefox 119+ ve Safari 17.4+ sürümlerinde
+                desteklenir. Döndürdüğü nesne <code>null</code> prototiplidir (<code>Object.create(null)</code>); bu sayede grup adı
+                <code>"constructor"</code> veya <code>"toString"</code> olsa bile prototip çakışması yaşanmaz.</p>
+            </div>
+        </section>
+
+        <section id="freeze-seal">
+            <h2>4. Nesne Kilitleme: <code>preventExtensions</code>, <code>seal</code> ve <code>freeze</code></h2>
+            <p>
+                <code>const</code> anahtar sözcüğü yalnızca değişkenin <strong>referansını</strong> sabitler; nesnenin içeriğinin
+                değiştirilmesini engellemez. Nesne yapısını veya değerlerini korumak için üç kademeli yerleşik kilit metodu bulunur:
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Metod</th><th>Ekleme</th><th>Silme</th><th>Değer Değiştirme</th><th>Descriptor Değiştirme</th><th>Kontrol Metodu</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Object.preventExtensions(o)</code></td><td>Hayır</td><td>Evet</td><td>Evet</td><td>Evet</td><td><code>Object.isExtensible(o)</code></td></tr>
+                    <tr><td><code>Object.seal(o)</code></td><td>Hayır</td><td>Hayır</td><td>Evet (writable ise)</td><td>Hayır (<code>configurable: false</code>)</td><td><code>Object.isSealed(o)</code></td></tr>
+                    <tr><td><code>Object.freeze(o)</code></td><td>Hayır</td><td>Hayır</td><td>Hayır (<code>writable: false</code>)</td><td>Hayır (<code>configurable: false</code>)</td><td><code>Object.isFrozen(o)</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong><code>Object.freeze()</code> Yalnızca Sığdır (Shallow) ve Strict Mode Önemlidir:</strong>
+                <code>Object.freeze(obj)</code> sadece birinci seviyedeki özellikleri dondurur; <code>obj.nested.count = 99</code>
+                mutasyonunu engellemez. Ayrıca <code>"use strict"</code> (veya ES modülleri) dışında donmuş özelliğe atama yapmak
+                sessizce başarısız olur; strict mode'da ise <code>TypeError</code> fırlatır.</p>
+            </div>
+        </section>
+
+        <section id="descriptors-getters-setters">
+            <h2>5. Property Descriptors (Özellik Tanımlayıcıları) ve Getter / Setter</h2>
+            <p>
+                Bir nesnedeki her özelliğin değerine ek olarak davranışını belirleyen gizli meta verileri —
+                <strong>Property Descriptor (özellik tanımlayıcısı)</strong> — vardır. Tanımlayıcılar <strong>Data Descriptors</strong>
+                ve <strong>Accessor Descriptors</strong> olarak ikiye ayrılır; bir özellik aynı anda hem <code>value</code> hem
+                <code>get</code>/<code>set</code> içeremez.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Bayrak</th><th>Tür</th><th>Literal Varsayılanı</th><th><code>defineProperty</code> Varsayılanı</th><th>Görevi</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>value</code></td><td>Data</td><td>Verilen değer</td><td><code>undefined</code></td><td>Özelliğin sakladığı değer.</td></tr>
+                    <tr><td><code>writable</code></td><td>Data</td><td><code>true</code></td><td><code>false</code></td><td><code>false</code> ise değer yeniden atanamaz (salt okunur).</td></tr>
+                    <tr><td><code>get</code> / <code>set</code></td><td>Accessor</td><td><em>(yok)</em></td><td><code>undefined</code></td><td>Okuma/yazma anında çalışan hesaplama ve doğrulama fonksiyonları.</td></tr>
+                    <tr><td><code>enumerable</code></td><td>Ortak</td><td><code>true</code></td><td><code>false</code></td><td><code>false</code> ise <code>Object.keys</code>, <code>for...in</code> ve spread içinde gizlenir.</td></tr>
+                    <tr><td><code>configurable</code></td><td>Ortak</td><td><code>true</code></td><td><code>false</code></td><td><code>false</code> ise özellik silinemez ve bayraklar değiştirilemez (geri alınamaz).</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const account = {
+    _balance: 1000,
+    get balance() { return `${this._balance} ₺`; },
+    set balance(amount) {
+        if (typeof amount !== "number" || amount &lt; 0) {
+            throw new RangeError("Bakiye negatif olamaz!");
+        }
+        this._balance = amount;
+    }
+};
+
+// Gizli (enumerable: false) ve salt okunur (writable: false) özellik tanımlama:
+Object.defineProperty(account, "iban", {
+    value: "TR330006100519786457841326",
+    writable: false,
+    enumerable: false,
+    configurable: false
+});
+
+console.log(Object.getOwnPropertyDescriptor(account, "iban"));
+console.log(Object.keys(account)); // ["_balance", "balance"] — "iban" görünmez</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Property Descriptor, Freeze/Seal ve Getter/Setter Denetleyicisi</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d3-desc">Descriptor &amp; enumerable Testi</button>
+                    <button type="button" class="demo-btn" id="d3-freeze">seal vs freeze (Strict Mode)</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d3-accessor">Getter / Setter Doğrulama</button>
+                </div>
+                <pre class="demo-output" id="d3-out" aria-live="polite">Bir senaryo seçerek descriptor ve kilit davranışlarını inceleyin.</pre>
+            </div>
+        </section>
+
+        <section id="shallow-vs-deep-copy">
+            <h2>6. Sığ Kopya (Shallow Copy) vs Derin Kopya (Deep Copy) ve <code>structuredClone</code></h2>
+            <p>
+                Nesneler <strong>referans ile (by reference)</strong> atanır; <code>{ ...a }</code> veya <code>Object.assign({}, a)</code>
+                yalnızca birinci seviyeyi kopyalayan bir <strong>sığ kopya (shallow copy)</strong> üretir — iç içe nesneler hâlâ
+                ortak referansı paylaşır. Gerçek bir <strong>derin kopya (deep copy)</strong> için modern tarayıcıların ve Node.js 17+'nin
+                yerleşik <code>structuredClone(value)</code> API'si standart çözümdür.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Yöntem</th><th>Kopya Türü</th><th><code>Date</code> / <code>Map</code> / <code>Set</code></th><th>Döngüsel Ref</th><th><code>undefined</code> &amp; <code>NaN</code></th><th>Fonksiyonlar</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>{ ...obj }</code> / <code>Object.assign</code></td><td>Sığ (Shallow)</td><td>Referans paylaşır</td><td>Referans paylaşır</td><td>Korur</td><td>Korur</td></tr>
+                    <tr><td><code>JSON.parse(JSON.stringify(o))</code></td><td>Derin (Kısıtlı)</td><td>Bozulur (<code>Date</code> &rarr; string, <code>Set</code> &rarr; <code>{}</code>)</td><td><code>TypeError</code></td><td><code>undefined</code> silinir, <code>NaN</code> &rarr; <code>null</code></td><td>Silinir</td></tr>
+                    <tr><td><code>structuredClone(obj)</code></td><td>Derin (Deep)</td><td>Tam korur</td><td>Tam destekler</td><td>Tam korur</td><td><code>DataCloneError</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>const original = {
+    user: "Emir",
+    createdAt: new Date("2026-01-15T10:00:00Z"),
+    tags: new Set(["js", "web"]),
+    settings: { theme: "dark" }
+};
+original.self = original; // Döngüsel referans (circular reference)
+
+const deep = structuredClone(original);
+deep.settings.theme = "light";
+
+console.log(original.settings.theme);        // "dark" (orijinal etkilenmez)
+console.log(deep.createdAt instanceof Date); // true
+console.log(deep.self === deep);             // true</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 4: Sığ Kopya vs JSON vs <code>structuredClone</code> Karşılaştırması</h3>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="d4-shallow">Sığ Kopya ({ ...obj }) Mutasyon Testi</button>
+                    <button type="button" class="demo-btn demo-btn--green" id="d4-deep">structuredClone Derin Kopya Testi</button>
+                    <button type="button" class="demo-btn demo-btn--muted" id="d4-json">JSON.stringify Sınırlarını Gör</button>
+                </div>
+                <pre class="demo-output" id="d4-out" aria-live="polite">Üç kopyalama yöntemini iç içe nesne, Date, Set ve döngüsel referans üzerinde karşılaştırın.</pre>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Performans ve <code>DataCloneError</code> Uyarısı:</strong>
+                <code>structuredClone()</code> fonksiyonları, DOM düğümlerini, <code>Symbol</code> anahtarlarını ve özel sınıf
+                prototiplerini kopyalayamaz (<code>DataCloneError</code> fırlatır). Büyük durum (state) ağaçlarını her güncellemede
+                derin kopyalamak yerine yalnızca değişen dalı yenileyen yapısal paylaşım (structural sharing) desenini kullanın.</p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>7. Sık Yapılan Hatalar (Anti-Patterns), Güvenlik ve Performans</h2>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik Riski — Prototype Pollution (Prototip Kirliliği):</strong>
+                Kullanıcıdan veya güvenilmeyen JSON'dan gelen anahtarları doğrulamadan nesneye birleştirmek
+                (<code>target[key] = source[key]</code>), <code>"__proto__"</code>, <code>"constructor"</code> veya
+                <code>"prototype"</code> anahtarları üzerinden tüm uygulamanın <code>Object.prototype</code> zincirini kirletebilir.
+                Dış verilerde yasaklı anahtarları engelleyin, <code>Object.hasOwn()</code> kullanın veya sözlük amaçlı nesnelerde
+                <code>Object.create(null)</code> / <code>Map</code> tercih edin.</p>
+            </div>
+
+            <ul>
+                <li><strong><code>Object.freeze()</code>'in Derin Olduğunu Sanmak:</strong> <code>Object.freeze()</code> sığdır; iç içe nesneler değişebilir. Tam değişmezlik için özyinelemeli <code>deepFreeze</code> yazın.</li>
+                <li><strong>Sıcak Döngülerde <code>delete obj.prop</code> Kullanmak (Performans):</strong> Sürekli <code>delete</code> işlemi V8'in <em>hidden class (shape)</em> optimizasyonunu bozar ve nesneyi yavaş sözlük moduna düşürür. Sık ekleme/silme için <code>Map</code> kullanın.</li>
+                <li><strong><code>for...in</code> Döngüsünde Prototipi Filtrelememek:</strong> <code>for...in</code> miras alınan enumerable özellikleri de gezer; her zaman <code>Object.keys()</code>, <code>Object.entries()</code> veya <code>Object.hasOwn()</code> kullanın.</li>
+                <li><strong>Setter İçinde Sonsuz Özyineleme (Stack Overflow):</strong> <code>set price(v) { this.price = v; }</code> setter'ın kendisini çağırır; ayrı bir yedek alan (<code>this._price</code> veya özel alan <code>#price</code>) kullanın.</li>
+                <li><strong><code>JSON.parse(JSON.stringify(obj))</code> ile Genel Derin Kopya Yapmak:</strong> <code>Date</code>'i string'e çevirir, <code>undefined</code>'ı siler, <code>Map</code>/<code>Set</code>'i boşaltır ve döngüsel referansta çöker; yerine <code>structuredClone()</code> kullanın.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="arrays-and-methods.html">&larr; Modül 07: Diziler (Arrays) &amp; Modern Metodlar</a>
+            <a href="index.html">Dizin</a>
+            <a href="collections-map-set-symbol.html">Modül 09: Map, Set, WeakMap, WeakSet &amp; Symbol &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Destructuring, Default, Renaming & Spread/Rest */
+        (() => {
+            const nameInput = document.getElementById("d1-name");
+            const roleSelect = document.getElementById("d1-role");
+            const cityInput = document.getElementById("d1-city");
+            const out = document.getElementById("d1-out");
+
+            function buildUser() {
+                const raw = {
+                    name: nameInput.value.trim() || "Adsız",
+                    address: { city: cityInput.value.trim() || "Ankara", country: "TR" },
+                    plan: "pro",
+                    active: true
+                };
+                if (roleSelect.value) raw.role = roleSelect.value;
+                return raw;
+            }
+
+            document.getElementById("d1-run").addEventListener("click", () => {
+                const user = buildUser();
+                const { name: fullName, role = "viewer (varsayılan)", address: { city }, ...restProps } = user;
+                out.textContent =
+                    `Kaynak nesne : ${JSON.stringify(user)}\n` +
+                    `fullName     : "${fullName}" (yeniden adlandırıldı)\n` +
+                    `role         : "${role}"\n` +
+                    `city         : "${city}" (iç içe destructuring)\n` +
+                    `...restProps : ${JSON.stringify(restProps)}`;
+            });
+
+            document.getElementById("d1-spread").addEventListener("click", () => {
+                const user = buildUser();
+                const merged = { ...user, role: "superadmin", theme: "dark", updatedAt: "2026-12-03" };
+                out.textContent =
+                    `Orijinal user : ${JSON.stringify(user)}\n` +
+                    `Spread birleşim ({ ...user, ...overrides }):\n${JSON.stringify(merged, null, 2)}`;
+            });
+        })();
+
+        /* Demo 2: Object.keys / values / entries / fromEntries / groupBy */
+        (() => {
+            const out = document.getElementById("d2-out");
+            const priceMap = { Klavye: 1400, Mouse: 420, Monitor: 8200, Kulaklik: 1100, Kablo: 180 };
+            const catalog = [
+                { name: "Klavye", category: "donanim", price: 1400 },
+                { name: "Mouse", category: "donanim", price: 420 },
+                { name: "IDE Lisans", category: "yazilim", price: 1800 },
+                { name: "Monitor", category: "donanim", price: 8200 },
+                { name: "Bulut Depolama", category: "yazilim", price: 300 }
+            ];
+
+            document.getElementById("d2-keys").addEventListener("click", () => {
+                out.textContent =
+                    `Object.keys(priceMap)   : ${JSON.stringify(Object.keys(priceMap))}\n` +
+                    `Object.values(priceMap) : ${JSON.stringify(Object.values(priceMap))}\n` +
+                    `Toplam tutar            : ${Object.values(priceMap).reduce((a, b) => a + b, 0)} ₺`;
+            });
+
+            document.getElementById("d2-discount").addEventListener("click", () => {
+                const result = Object.fromEntries(
+                    Object.entries(priceMap)
+                        .filter(([, price]) => price >= 500)
+                        .map(([name, price]) => [name, Math.round(price * 0.85)])
+                );
+                out.textContent =
+                    `Orijinal : ${JSON.stringify(priceMap)}\n` +
+                    `Filtre (>= 500₺) + %15 İndirim (Object.fromEntries):\n${JSON.stringify(result, null, 2)}`;
+            });
+
+            document.getElementById("d2-group").addEventListener("click", () => {
+                const hasNative = typeof Object.groupBy === "function";
+                const grouped = hasNative
+                    ? Object.groupBy(catalog, (item) => item.category)
+                    : catalog.reduce((acc, item) => { (acc[item.category] ??= []).push(item); return acc; }, Object.create(null));
+                out.textContent =
+                    `Motor desteği : ${hasNative ? "Yerleşik Object.groupBy()" : "Fallback reduce()"}\n` +
+                    `Prototip      : ${Object.getPrototypeOf(grouped)}\n${JSON.stringify(grouped, null, 2)}`;
+            });
+        })();
+
+        /* Demo 3: Property Descriptors, freeze/seal & Getter/Setter */
+        (() => {
+            const out = document.getElementById("d3-out");
+
+            document.getElementById("d3-desc").addEventListener("click", () => {
+                "use strict";
+                const product = { name: "Laptop" };
+                Object.defineProperty(product, "sku", { value: "PRD-9001", writable: false, enumerable: false, configurable: false });
+                let writeResult = "";
+                try { product.sku = "DEGIS"; } catch (err) { writeResult = `${err.name}: ${err.message}`; }
+                out.textContent =
+                    `Descriptor ("sku")  : ${JSON.stringify(Object.getOwnPropertyDescriptor(product, "sku"))}\n` +
+                    `Object.keys(product): ${JSON.stringify(Object.keys(product))}  ("sku" enumerable: false olduğu için gizli)\n` +
+                    `product.sku okuması : "${product.sku}"\n` +
+                    `Yazma denemesi      : ${writeResult}`;
+            });
+
+            document.getElementById("d3-freeze").addEventListener("click", () => {
+                "use strict";
+                const sealed = Object.seal({ count: 1 });
+                sealed.count = 2;
+                let sealErr = "";
+                try { sealed.extra = true; } catch (e) { sealErr = `${e.name}: ${e.message}`; }
+
+                const frozen = Object.freeze({ count: 1, nested: { ok: true } });
+                let freezeErr = "";
+                try { frozen.count = 99; } catch (e) { freezeErr = `${e.name}: ${e.message}`; }
+                frozen.nested.ok = false;
+
+                out.textContent =
+                    `[Object.seal]\n  sealed.count = 2  -> Başarılı: ${JSON.stringify(sealed)}\n  sealed.extra = .. -> Engellendi (${sealErr})\n\n` +
+                    `[Object.freeze]\n  frozen.count = 99 -> Engellendi (${freezeErr})\n  frozen.nested.ok  -> ${frozen.nested.ok} (Sığ dondurma! İç içe nesne değişti)`;
+            });
+
+            document.getElementById("d3-accessor").addEventListener("click", () => {
+                const wallet = {
+                    _balance: 250,
+                    get balance() { return `${this._balance} ₺`; },
+                    set balance(val) {
+                        if (typeof val !== "number" || val < 0) throw new RangeError("Bakiye 0'dan küçük olamaz");
+                        this._balance = val;
+                    }
+                };
+                const logs = [`Başlangıç -> ${wallet.balance}`];
+                wallet.balance = 600;
+                logs.push(`Geçerli atama (600) -> ${wallet.balance}`);
+                try { wallet.balance = -50; } catch (err) { logs.push(`Geçersiz atama (-50) -> ${err.name}: ${err.message}`); }
+                logs.push(`Son bakiye -> ${wallet.balance}`);
+                out.textContent = logs.join("\n");
+            });
+        })();
+
+        /* Demo 4: Shallow Copy vs JSON vs structuredClone */
+        (() => {
+            const out = document.getElementById("d4-out");
+            const createSource = () => ({
+                title: "Proje",
+                createdAt: new Date("2026-05-10T09:00:00Z"),
+                tags: new Set(["js", "objects"]),
+                meta: { version: 1, flags: ["a"] },
+                optional: undefined
+            });
+
+            document.getElementById("d4-shallow").addEventListener("click", () => {
+                const orig = createSource();
+                const shallow = { ...orig };
+                shallow.title = "Yeni Başlık";
+                shallow.meta.version = 99;
+                shallow.meta.flags.push("mutated");
+                out.textContent =
+                    `shallow.title değiştirildi       -> orig.title = "${orig.title}" (1. seviye güvende)\n` +
+                    `shallow.meta.version = 99        -> orig.meta.version = ${orig.meta.version} (BOZULDU!)\n` +
+                    `shallow.meta.flags.push(...)     -> orig.meta.flags = ${JSON.stringify(orig.meta.flags)} (BOZULDU!)\n` +
+                    `orig.meta === shallow.meta       -> ${orig.meta === shallow.meta}`;
+            });
+
+            document.getElementById("d4-deep").addEventListener("click", () => {
+                const orig = createSource();
+                orig.self = orig;
+                const clone = structuredClone(orig);
+                clone.meta.version = 99;
+                clone.tags.add("deep");
+                out.textContent =
+                    `clone.meta.version = 99          -> orig.meta.version = ${orig.meta.version} (Korundu)\n` +
+                    `clone.tags.add("deep")           -> orig.tags = [${[...orig.tags].join(", ")}] (Korundu)\n` +
+                    `clone.createdAt instanceof Date  -> ${clone.createdAt instanceof Date}\n` +
+                    `"optional" in clone (undefined)  -> ${"optional" in clone}\n` +
+                    `Döngüsel ref (clone.self===clone)-> ${clone.self === clone}`;
+            });
+
+            document.getElementById("d4-json").addEventListener("click", () => {
+                const orig = createSource();
+                const jsonCopy = JSON.parse(JSON.stringify(orig));
+                orig.self = orig;
+                let circularErr = "";
+                try { JSON.stringify(orig); } catch (err) { circularErr = `${err.name}: ${err.message}`; }
+                out.textContent =
+                    `Date tipi  : typeof jsonCopy.createdAt = "${typeof jsonCopy.createdAt}" (Date -> string oldu)\n` +
+                    `Set içeriği: jsonCopy.tags = ${JSON.stringify(jsonCopy.tags)} (Set boş nesneye dönüştü)\n` +
+                    `undefined  : "optional" in jsonCopy = ${"optional" in jsonCopy} (silindi)\n` +
+                    `Döngüsel   : ${circularErr}`;
+            });
+        })();
+    </script>
+</body>
+
+</html>

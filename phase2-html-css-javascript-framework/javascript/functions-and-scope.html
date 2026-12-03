@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Fonksiyonlar, Scope &amp; Hoisting Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+        .demo-controls label { font-size: 0.9rem; font-weight: 600; color: #334155; display: flex; align-items: center; gap: 6px; }
+        .demo-controls input, .demo-controls select { font: inherit; font-size: 0.9rem; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; color: #1e293b; }
+        .demo-btn { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 7px 14px; border: none; border-radius: 5px; background-color: #2980b9; color: #ffffff; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+        .demo-btn.green { background-color: #16a085; }
+        .demo-btn.green:hover { background-color: #117a65; }
+        .demo-btn.subtle { background-color: #475569; }
+        .demo-btn.subtle:hover { background-color: #334155; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 0.88rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px; margin-top: 12px; white-space: pre-wrap; min-height: 54px; border: 1px solid #1e293b; }
+        .demo-output .out-info { color: #38bdf8; }
+        .demo-output .out-warn { color: #fbbf24; }
+        .demo-output .out-err { color: #f87171; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 04 / 24
+        </div>
+        <hgroup>
+            <h1>Fonksiyonlar, Scope (Kapsam) &amp; Hoisting</h1>
+            <p>Function Declaration, Expression ve Arrow Function Farkları, Default &amp; Rest Parametreler, Global/Function/Block Scope, Scope Chain, Hoisting ve Temporal Dead Zone (TDZ)</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="fonksiyon-turleri">
+            <h2>1. Fonksiyon Tanımlama Biçimleri: Declaration, Expression ve Arrow Function</h2>
+            <p>
+                JavaScript'te fonksiyonlar <strong>birinci sınıf nesnelerdir (first-class citizens)</strong>: değişkenlere atanabilir,
+                başka fonksiyonlara argüman olarak geçilebilir ve bir fonksiyondan değer olarak döndürülebilirler.
+                Modern JavaScript'te fonksiyon tanımlamanın üç temel yolu vardır ve her birinin <code>hoisting</code>,
+                <code>this</code> bağlamı ve <code>arguments</code> nesnesi açısından önemli farkları bulunur.
+            </p>
+
+            <pre><code>// 1) Function Declaration (Fonksiyon Bildirimi) — Tamamen hoist edilir
+function selamla(isim) {
+  return `Merhaba, ${isim}!`;
+}
+
+// 2) Function Expression (Fonksiyon İfadesi) — Değişkene atanır, hoist edilmez
+const carp = function (a, b) {
+  return a * b;
+};
+
+// 3) Arrow Function (Ok Fonksiyonu, ES6+) — Kısa sözdizimi, lexical 'this'
+const kareAl = (x) =&gt; x * x;
+
+// Nesne literal döndürürken parantez zorunludur (aksi hâlde blok sanılır)
+const kullaniciOlustur = (ad, rol) =&gt; ({ ad, rol });</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>Function Declaration</th><th>Function Expression</th><th>Arrow Function (<code>=&gt;</code>)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Hoisting</strong></td><td>Tamamen hoist edilir (tanımdan önce çağrılabilir)</td><td>Değişken kurallarına uyar (<code>const</code>/<code>let</code> TDZ'de kalır)</td><td>Değişken kurallarına uyar (çağırmadan önce tanımlanmalı)</td></tr>
+                    <tr><td><strong>Kendi <code>this</code> bağlamı</strong></td><td>Evet (çağrılma biçimine göre dinamik)</td><td>Evet (çağrılma biçimine göre dinamik)</td><td>Hayır (üst kapsamdan <em>lexical</em> olarak devralır)</td></tr>
+                    <tr><td><strong><code>arguments</code> nesnesi</strong></td><td>Var (dizi-benzeri nesne)</td><td>Var (dizi-benzeri nesne)</td><td>Yok (yerine <code>...rest</code> parametresi kullanılır)</td></tr>
+                    <tr><td><strong><code>new</code> ile kurucu</strong></td><td>Kullanılabilir</td><td>Kullanılabilir</td><td>Kullanılamaz (<code>TypeError</code> fırlatır)</td></tr>
+                    <tr><td><strong>Örtük dönüş</strong></td><td>Hayır (<code>return</code> zorunlu)</td><td>Hayır (<code>return</code> zorunlu)</td><td>Evet (tek ifadede süslü parantezsiz: <code>x =&gt; x + 1</code>)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği ve Kullanım Tercihi:</strong></p>
+                <p>
+                    Arrow Function (ES2015/ES6), tüm modern tarayıcılarda (Chrome 45+, Firefox 22+, Safari 10+, Edge 12+) tam desteklenir.
+                    Dizi metotları (<code>map</code>, <code>filter</code>, <code>reduce</code>) ve callback'lerde okunabilirlik için
+                    <strong>Arrow Function</strong>; modül düzeyinde ana yardımcı fonksiyonlarda okunaklı yığın izi (stack trace) için
+                    <strong>Function Declaration</strong> tercih edilir.
+                </p>
+            </div>
+        </section>
+
+        <section id="parametreler">
+            <h2>2. Varsayılan Parametreler (Default Parameters) ve Rest (<code>...args</code>)</h2>
+            <p>
+                ES6 ile gelen <strong>varsayılan parametreler (default parameters)</strong>, bir argüman hiç gönderilmediğinde veya
+                açıkça <code>undefined</code> geçtiğinde devreye girer. <strong>Rest parametresi (<code>...args</code>)</strong> ise
+                kalan tüm argümanları gerçek bir <code>Array</code> (dizi) içinde toplar.
+            </p>
+
+            <pre><code>// Varsayılan parametreler: yalnızca 'undefined' durumunda devreye girer
+function kargoHesapla(tutar, kdvOrani = 0.20, kargoUcreti = tutar &gt;= 500 ? 0 : 49) {
+  return tutar * (1 + kdvOrani) + kargoUcreti;
+}
+
+kargoHesapla(300);            // 300 * 1.20 + 49 = 409
+kargoHesapla(600, undefined); // 600 * 1.20 + 0  = 720 (varsayılan kullanılır)
+kargoHesapla(300, null);      // null -&gt; 0'a çevrilir! Varsayılan KULLANILMAZ
+
+// Rest parametresi: daima parametre listesinin SONUNDA yer almalıdır
+function sepetOzeti(musteri, ...urunFiyatlari) {
+  const toplam = urunFiyatlari.reduce((acc, fiyat) =&gt; acc + fiyat, 0);
+  return `${musteri}: ${urunFiyatlari.length} ürün, toplam ${toplam} TL`;
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Karşılaştırma</th><th>Rest Parametresi (<code>...args</code>)</th><th>Klasik <code>arguments</code> Nesnesi</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Veri Tipi</strong></td><td>Gerçek <code>Array</code> (<code>map</code>, <code>reduce</code>, <code>filter</code> doğrudan çalışır)</td><td>Dizi-benzeri (<em>array-like</em>) nesne; <code>Array.from()</code> gerekir</td></tr>
+                    <tr><td><strong>Kapsadığı Değerler</strong></td><td>Yalnızca adlandırılmamış <em>kalan</em> argümanlar</td><td>Fonksiyona gelen <em>tüm</em> argümanlar</td></tr>
+                    <tr><td><strong>Arrow Function Desteği</strong></td><td>Evet</td><td>Hayır (üst normal fonksiyonun <code>arguments</code>'ına bakar)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Varsayılan Parametreler ve Rest (<code>...args</code>) Laboratuvarı</h3>
+                <p>Argüman olarak <code>undefined</code> ile <code>null</code> arasındaki farkı ve <code>...kalemler</code> dizisinin nasıl toplandığını canlı test edin.</p>
+                <div class="demo-controls">
+                    <label>Müşteri:
+                        <input id="demo1-name" type="text" value="Ayşe" maxlength="24">
+                    </label>
+                    <label>İndirim (%):
+                        <select id="demo1-discount">
+                            <option value="undefined">Gönderme (undefined &rarr; varsayılan %10)</option>
+                            <option value="0">0 (İndirimsiz)</option>
+                            <option value="25">25 (%25 İndirim)</option>
+                            <option value="null">null (Varsayılanı tetiklemez!)</option>
+                        </select>
+                    </label>
+                    <label>Ürün Fiyatları (virgülle):
+                        <input id="demo1-prices" type="text" value="120, 85, 45" style="width: 150px;">
+                    </label>
+                </div>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="demo1-run">Hesapla (Rest &amp; Default)</button>
+                    <button type="button" class="demo-btn green" id="demo1-compare">undefined vs null Karşılaştır</button>
+                </div>
+                <div class="demo-output" id="demo1-output" role="region" aria-live="polite" aria-label="Demo 1 konsol çıktısı">Sonuçları görmek için bir butona tıklayın...</div>
+            </div>
+        </section>
+
+        <section id="scope-turleri">
+            <h2>3. Scope (Kapsam) Türleri: Global, Function ve Block Scope</h2>
+            <p>
+                <strong>Scope (Kapsam)</strong>, bir değişkenin veya fonksiyonun kodun hangi bölgelerinden erişilebilir olduğunu belirleyen kurallar bütünüdür.
+                JavaScript'te üç temel kapsam düzeyi bulunur:
+            </p>
+            <ul>
+                <li><strong>Global Scope:</strong> Tüm fonksiyonların ve blokların dışında tanımlanan değişkenler her yerden erişilebilir. Tarayıcıda <code>var</code> ile tanımlanan global değişkenler <code>window</code> nesnesine özellik olarak eklenir; <code>let</code> ve <code>const</code> eklenmez.</li>
+                <li><strong>Function Scope (Fonksiyon Kapsamı):</strong> Bir fonksiyon gövdesi içinde <code>var</code>, <code>let</code> veya <code>const</code> ile tanımlanan değişkenler yalnızca o fonksiyonun içinde yaşar.</li>
+                <li><strong>Block Scope (Blok Kapsamı, ES6+):</strong> <code>{ ... }</code> süslü parantezleriyle oluşturulan <code>if</code>, <code>for</code>, <code>while</code> veya bağımsız bloklar içinde <code>let</code> ve <code>const</code> blok dışına sızmaz. <code>var</code> ise blok kapsamını <strong>yok sayar</strong>.</li>
+            </ul>
+
+            <pre><code>const uygulamaAdi = "ShopApp"; // Global Scope
+
+function siparisIsle(onayli) {
+  var durumMesaji = "Hazırlanıyor"; // Function Scope
+
+  if (onayli) {
+    var sizdiran = "var blok dışına sızar!";
+    let guvenli = "let yalnızca if bloğunda yaşar";
+    const sabitKod = "ORD-42";
+    console.log(guvenli, sabitKod); // OK
+  }
+
+  console.log(sizdiran); // OK -&gt; "var blok dışına sızar!"
+  // console.log(guvenli);  // ReferenceError: guvenli is not defined
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Anahtar Sözcük</th><th>Kapsam Türü</th><th>Yeniden Bildirim (Aynı Kapsam)</th><th>Yeniden Atama</th><th>Globalde <code>window</code>'a Eklenir mi?</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>var</code></td><td>Function / Global</td><td>Evet (hata vermez, riskli)</td><td>Evet</td><td>Evet (<code>window.x</code>)</td></tr>
+                    <tr><td><code>let</code></td><td>Block</td><td>Hayır (<code>SyntaxError</code>)</td><td>Evet</td><td>Hayır</td></tr>
+                    <tr><td><code>const</code></td><td>Block</td><td>Hayır (<code>SyntaxError</code>)</td><td>Hayır (<code>TypeError</code>)*</td><td>Hayır</td></tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong>*<code>const</code> Değişmezlik (Immutability) Yanılgısı:</strong></p>
+                <p>
+                    <code>const</code> yalnızca değişkenin <strong>bağlantısını (binding)</strong> sabitler; işaret ettiği nesne veya dizinin
+                    içeriğini dondurmaz. Örneğin <code>const liste = [1, 2]; liste.push(3);</code> geçerlidir. Nesne içeriğini de dondurmak için
+                    <code>Object.freeze()</code> kullanılır. Modern projelerde varsayılan olarak <code>const</code>, yeniden atama gerekiyorsa
+                    <code>let</code> kullanın; <code>var</code> kullanmaktan kaçının.
+                </p>
+            </div>
+        </section>
+
+        <section id="scope-chain">
+            <h2>4. Scope Chain (Kapsam Zinciri) ve Sözcüksel Kapsam (Lexical Scoping)</h2>
+            <p>
+                JavaScript <strong>Sözcüksel Kapsam (Lexical Scoping / Static Scoping)</strong> kullanır: bir fonksiyonun hangi dış değişkenlere
+                erişebileceği, fonksiyonun <em>nerede çağrıldığına</em> değil, <em>kaynak kodda nerede tanımlandığına</em> göre belirlenir.
+            </p>
+            <p>
+                Motor bir değişken adına rastladığında önce mevcut kapsamda (Environment Record) arar. Bulamazsa bir üst kapsama çıkar
+                ve Global Scope'a ulaşana kadar aramayı sürdürür. Bu tek yönlü (içten dışa) arama yoluna <strong>Scope Chain (Kapsam Zinciri)</strong> denir.
+                İç kapsamda üst kapsamdakiyle aynı ada sahip yeni bir değişken tanımlanırsa buna <strong>Değişken Gölgeleme (Variable Shadowing)</strong> denir.
+            </p>
+
+            <pre><code>const seviye = "Global";
+const ortakVeri = "Global'den geldi";
+
+function disFonksiyon() {
+  const seviye = "Dış Fonksiyon"; // Global 'seviye' gölgelendi (shadowing)
+
+  function icFonksiyon() {
+    const yerel = "İç Fonksiyon";
+    console.log(yerel);     // 1. adım: İç kapsamda bulundu
+    console.log(seviye);    // 2. adım: Dış kapsamda bulundu ("Dış Fonksiyon")
+    console.log(ortakVeri); // 3. adım: Global kapsamda bulundu
+  }
+
+  icFonksiyon();
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Scope Chain &amp; Variable Shadowing İzleyici</h3>
+                <p>İç içe 3 kapsam katmanında (Global &rarr; Dış Fonksiyon &rarr; İç Blok) hangi değişkenin nereden çözümlendiğini inceleyin.</p>
+                <div class="demo-controls">
+                    <label>Aranacak Değişken:
+                        <select id="demo2-var">
+                            <option value="tema">tema (İç blokta gölgelenmiş olabilir)</option>
+                            <option value="kullanici">kullanici (Dış fonksiyonda tanımlı)</option>
+                            <option value="apiUrl">apiUrl (Yalnızca Global'de tanımlı)</option>
+                            <option value="bilinmeyen">bilinmeyen (Hiçbir kapsamda yok)</option>
+                        </select>
+                    </label>
+                    <label>
+                        <input id="demo2-shadow" type="checkbox" checked>
+                        İç blokta <code>let tema = "koyu"</code> gölgeleme aktif
+                    </label>
+                    <button type="button" class="demo-btn" id="demo2-run">Scope Chain'i İzle</button>
+                </div>
+                <div class="demo-output" id="demo2-output" role="region" aria-live="polite" aria-label="Demo 2 konsol çıktısı">Bir değişken seçip "Scope Chain'i İzle" butonuna tıklayın...</div>
+            </div>
+        </section>
+
+        <section id="hoisting-tdz">
+            <h2>5. Hoisting Mekanizması ve Temporal Dead Zone (TDZ)</h2>
+            <p>
+                JavaScript motoru (ör. V8) bir kodu doğrudan satır satır çalıştırmadan önce iki aşamalı bir <strong>Yürütme Bağlamı (Execution Context)</strong>
+                süreci işletir:
+            </p>
+            <ol>
+                <li><strong>Oluşturma Aşaması (Creation Phase):</strong> Kapsamdaki tüm değişken ve fonksiyon bildirimleri bellekte kaydedilir. Kodun fiziksel olarak yukarı taşınması söz konusu değildir; bu kayıt davranışına kavramsal olarak <strong>Hoisting (Yukarı Taşıma)</strong> denir.</li>
+                <li><strong>Yürütme Aşaması (Execution Phase):</strong> Kod satır satır çalıştırılır, atamalar yapılır ve fonksiyonlar çağrılır.</li>
+            </ol>
+
+            <h3>Temporal Dead Zone (TDZ — Geçici Ölü Bölge) Nedir?</h3>
+            <p>
+                <code>let</code> ve <code>const</code> bildirimleri de Creation Phase sırasında kapsamda kaydedilir (yani teknik olarak hoist edilir),
+                ancak <code>var</code> gibi <code>undefined</code> ile başlatılmazlar. Kapsamın başlangıcından ilgili <code>let</code>/<code>const</code>
+                satırının yürütülmesine kadar geçen süreye <strong>Temporal Dead Zone (TDZ)</strong> denir. TDZ içindeki bir değişkene erişmeye çalışmak
+                anında <code>ReferenceError</code> fırlatır; böylece henüz başlatılmamış değişkenlerin sessizce <code>undefined</code> olarak kullanılması önlenir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Bildirim Türü</th><th>Creation Phase Durumu</th><th>Tanımdan Önce Erişim Sonucu</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>function foo() {}</code></td><td>Bellekte tam gövdesiyle kaydedilir</td><td>Sorunsuz çalışır ve değer döndürür</td></tr>
+                    <tr><td><code>var x = 10</code></td><td>Kaydedilir ve <code>undefined</code> atanır</td><td><code>undefined</code> döner (hata vermez)</td></tr>
+                    <tr><td><code>let y = 20</code> / <code>const z = 30</code></td><td>Kaydedilir fakat başlatılmaz (TDZ)</td><td><code>ReferenceError: Cannot access before initialization</code></td></tr>
+                    <tr><td><code>var fn = () =&gt; {}</code></td><td><code>fn</code> değişkeni <code>undefined</code> olur</td><td><code>fn()</code> çağrısı <code>TypeError: fn is not a function</code> verir</td></tr>
+                    <tr><td><code>const fn = () =&gt; {}</code></td><td><code>fn</code> değişkeni TDZ'de kalır</td><td><code>fn()</code> çağrısı <code>ReferenceError</code> verir</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>console.log(selam()); // OK -&gt; "Merhaba!" (Function Declaration)
+console.log(eskiVar); // undefined (var hoist edilir, değer ataması edilmez)
+// console.log(yeniLet); // ReferenceError! (TDZ içinde)
+
+function selam() { return "Merhaba!"; }
+var eskiVar = 42;
+let yeniLet = 99;</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Hoisting &amp; TDZ Canlı Test Konsolu</h3>
+                <p>Aşağıdaki butonlar gerçek JavaScript yürütme bağlamları içinde ilgili senaryoları <code>try / catch</code> ile çalıştırır ve motorun döndürdüğü gerçek sonucu/hatayı gösterir.</p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn" id="demo3-decl">1. Function Declaration</button>
+                    <button type="button" class="demo-btn" id="demo3-var">2. var Hoisting</button>
+                    <button type="button" class="demo-btn green" id="demo3-tdz">3. let / const TDZ</button>
+                    <button type="button" class="demo-btn green" id="demo3-expr">4. var Function Expression</button>
+                    <button type="button" class="demo-btn subtle" id="demo3-clear">Temizle</button>
+                </div>
+                <div class="demo-output" id="demo3-output" role="region" aria-live="polite" aria-label="Demo 3 konsol çıktısı">Test etmek istediğiniz hoisting senaryosunu seçin...</div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Motor Optimizasyonu ve <code>"use strict"</code> Notu:</strong></p>
+                <p>
+                    Modern JS motorları (V8, SpiderMonkey, JavaScriptCore), blok kapsamlı <code>const</code>/<code>let</code> bildirimlerinin
+                    kapsam sınırlarını derleme zamanında kesin bildiği için daha verimli bellek yerleşimi yapar. ES Modülleri
+                    (<code>&lt;script type="module"&gt;</code>) otomatik olarak <strong>Strict Mode</strong> altında çalışır ve bildirimsiz
+                    değişken atamalarını derhâl engeller.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns), Güvenlik ve Performans</h2>
+
+            <div class="danger-box">
+                <p><strong>Güvenlik ve Kapsam Riski — Bildirimsiz Global Değişken ve <code>eval</code> / <code>new Function</code>:</strong></p>
+                <p>
+                    Strict Mode açık değilken <code>let</code>/<code>const</code> yazmadan <code>sonuc = 10;</code> ataması yapmak, değişkeni
+                    sessizce <strong>Global Scope</strong>'a (<code>window.sonuc</code>) sızdırır ve üçüncü parti kütüphanelerle çakışmalara yol açar.
+                    Ayrıca kullanıcı girdisini <code>eval()</code> veya <code>new Function()</code> içine vermek doğrudan
+                    <strong>Kod Enjeksiyonu (XSS / Arbitrary Code Execution)</strong> açığı oluşturur ve JS motorunun kapsam optimizasyonlarını
+                    tamamen devre dışı bırakır; asla kullanmayın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>for</code> Döngüsünde <code>var</code> Kullanıp Asenkron Callback Yazmak:</strong> <code>for (var i = 0; i &lt; 3; i++) { setTimeout(() =&gt; console.log(i), 0); }</code> kodu <code>0, 1, 2</code> yerine üç kez <code>3</code> basar; çünkü tek bir function-scoped <code>i</code> paylaşılır. <code>let i = 0</code> kullanıldığında her iterasyon kendi blok kapsamına sahip olur.</li>
+                <li><strong>Arrow Function'ı Nesne Metodu veya DOM Olay Dinleyicisinde <code>this</code> İçin Kullanmak:</strong> Arrow function kendi <code>this</code> değerini oluşturmadığından <code>const obj = { ad: "Ali", yaz: () =&gt; this.ad };</code> beklenen nesneyi değil dış kapsamı (<code>window</code> / <code>undefined</code>) okur.</li>
+                <li><strong>Varsayılan Parametrede <code>null</code> Değerinin Devreye Gireceğini Sanmak:</strong> <code>function f(x = 5)</code> çağrısında <code>f(null)</code> geçilirse <code>x</code> değeri <code>5</code> değil <code>null</code> olur. Hem <code>null</code> hem <code>undefined</code> yakalamak için gövdede <code>x ?? 5</code> (Nullish Coalescing) kullanın.</li>
+                <li><strong>Aşırı Değişken Gölgeleme (Shadowing):</strong> İç içe fonksiyonlarda sürekli aynı isimleri (<code>data</code>, <code>item</code>, <code>res</code>) yeniden tanımlamak kodu okumayı zorlaştırır ve yanlış kapsamı değiştirme hatalarına neden olur.</li>
+                <li><strong>Blok İçinde Koşullu Function Declaration Yazmak:</strong> <code>if (kosul) { function f() {} }</code> yazımı tarayıcılar ve strict/sloppy modlar arasında tutarsız davranış üretir. Koşullu fonksiyon tanımlarken <code>let f; if (kosul) { f = () =&gt; {}; }</code> şeklinde Function Expression kullanın.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="operators-and-control-flow.html">&larr; Modül 03: Operatörler &amp; Kontrol Akışı</a>
+            <a href="index.html">Dizin</a>
+            <a href="closures-and-this.html">Modül 05: Closures &amp; this Bağlama Kuralları &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Varsayılan Parametreler ve Rest (...args) */
+        (function () {
+            const nameInput = document.getElementById('demo1-name');
+            const discountSelect = document.getElementById('demo1-discount');
+            const pricesInput = document.getElementById('demo1-prices');
+            const runBtn = document.getElementById('demo1-run');
+            const compareBtn = document.getElementById('demo1-compare');
+            const output = document.getElementById('demo1-output');
+
+            function sepetHesapla(musteri = 'Misafir', indirimYuzde = 10, ...fiyatlar) {
+                const araToplam = fiyatlar.reduce((toplam, deger) => toplam + deger, 0);
+                const uygulananIndirim = indirimYuzde === null ? 0 : indirimYuzde;
+                const netToplam = araToplam * (1 - uygulananIndirim / 100);
+                return {
+                    musteri,
+                    gelenIndirim: indirimYuzde,
+                    fiyatSayisi: fiyatlar.length,
+                    fiyatlar,
+                    araToplam,
+                    netToplam
+                };
+            }
+
+            function parsePrices(raw) {
+                return raw
+                    .split(',')
+                    .map((s) => Number(s.trim()))
+                    .filter((n) => !Number.isNaN(n) && n >= 0);
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            runBtn.addEventListener('click', function () {
+                const rawName = nameInput.value.trim();
+                const nameArg = rawName === '' ? undefined : rawName;
+                const discVal = discountSelect.value;
+                const discArg = discVal === 'undefined' ? undefined : discVal === 'null' ? null : Number(discVal);
+                const prices = parsePrices(pricesInput.value);
+
+                const res = sepetHesapla(nameArg, discArg, ...prices);
+                const indirimNotu = discVal === 'undefined'
+                    ? 'undefined gönderildi -> varsayılan (10) devreye girdi'
+                    : discVal === 'null'
+                        ? 'null gönderildi -> varsayılan DEVREYE GİRMEDİ (değer null kaldı)'
+                        : `${discArg} gönderildi -> kullanıcı değeri kullanıldı`;
+
+                output.innerHTML =
+                    `<span class="out-info">&gt; sepetHesapla(${escapeHtml(JSON.stringify(nameArg))}, ${discVal}, ${prices.join(', ')})</span>\n` +
+                    `Müşteri          : ${escapeHtml(res.musteri)}\n` +
+                    `İndirim Durumu   : ${indirimNotu}\n` +
+                    `Rest (...fiyatlar): [${res.fiyatlar.join(', ')}] (Array.isArray = ${Array.isArray(res.fiyatlar)})\n` +
+                    `Ara Toplam       : ${res.araToplam.toFixed(2)} TL\n` +
+                    `Net Toplam       : ${res.netToplam.toFixed(2)} TL`;
+            });
+
+            compareBtn.addEventListener('click', function () {
+                const testFn = (x = 'VARSAYILAN') => x;
+                output.innerHTML =
+                    `<span class="out-info">&gt; const testFn = (x = "VARSAYILAN") =&gt; x;</span>\n` +
+                    `testFn()          =&gt; ${JSON.stringify(testFn())}\n` +
+                    `testFn(undefined) =&gt; ${JSON.stringify(testFn(undefined))}\n` +
+                    `<span class="out-warn">testFn(null)      =&gt; ${JSON.stringify(testFn(null))}  // varsayılan çalışmaz!</span>\n` +
+                    `<span class="out-warn">testFn("")        =&gt; ${JSON.stringify(testFn(''))}    // falsy olsa da varsayılan çalışmaz!</span>\n` +
+                    `<span class="out-warn">testFn(0)         =&gt; ${JSON.stringify(testFn(0))}     // falsy olsa da varsayılan çalışmaz!</span>`;
+            });
+        })();
+
+        /* Demo 2: Scope Chain & Variable Shadowing İzleyici */
+        (function () {
+            const varSelect = document.getElementById('demo2-var');
+            const shadowCheck = document.getElementById('demo2-shadow');
+            const runBtn = document.getElementById('demo2-run');
+            const output = document.getElementById('demo2-output');
+
+            runBtn.addEventListener('click', function () {
+                const hedef = varSelect.value;
+                const golgeAktif = shadowCheck.checked;
+
+                const scopes = [
+                    {
+                        ad: '1. İç Blok Scope ({ ... })',
+                        vars: golgeAktif ? { tema: '"koyu" (gölgeleme!)' } : {}
+                    },
+                    {
+                        ad: '2. Dış Fonksiyon Scope (appInit)',
+                        vars: { kullanici: '"Emir"', tema: '"açık"' }
+                    },
+                    {
+                        ad: '3. Global Scope',
+                        vars: { apiUrl: '"https://api.ornek.com"', tema: '"sistem"' }
+                    }
+                ];
+
+                const log = [`<span class="out-info">&gt; İç bloktan "${hedef}" değişkeni aranıyor...</span>`];
+                let bulundu = false;
+
+                for (let i = 0; i < scopes.length; i++) {
+                    const s = scopes[i];
+                    if (Object.prototype.hasOwnProperty.call(s.vars, hedef)) {
+                        log.push(`  [BULUNDU] ${s.ad} -&gt; ${hedef} = ${s.vars[hedef]}`);
+                        if (i === 0 && hedef === 'tema') {
+                            log.push(`<span class="out-warn">  Not: Dış kapsamlardaki "tema" değerleri gölgelendiği için arama burada durdu.</span>`);
+                        }
+                        bulundu = true;
+                        break;
+                    } else {
+                        log.push(`  [YOK]     ${s.ad} -&gt; bir üst kapsama çıkılıyor...`);
+                    }
+                }
+
+                if (!bulundu) {
+                    log.push(`<span class="out-err">  [HATA]    ReferenceError: ${hedef} is not defined (Scope Chain tükendi)</span>`);
+                }
+
+                output.innerHTML = log.join('\n');
+            });
+        })();
+
+        /* Demo 3: Hoisting & TDZ Canlı Test Konsolu */
+        (function () {
+            const output = document.getElementById('demo3-output');
+            const btnDecl = document.getElementById('demo3-decl');
+            const btnVar = document.getElementById('demo3-var');
+            const btnTdz = document.getElementById('demo3-tdz');
+            const btnExpr = document.getElementById('demo3-expr');
+            const btnClear = document.getElementById('demo3-clear');
+
+            btnDecl.addEventListener('click', function () {
+                const sonuc = erkenCagir();
+                function erkenCagir() {
+                    return 'Function Declaration tanımdan ÖNCE çağrıldı ve çalıştı!';
+                }
+                output.innerHTML =
+                    `<span class="out-info">&gt; Senaryo 1: Function Declaration Hoisting</span>\n` +
+                    `erkenCagir() =&gt; "${sonuc}"\n` +
+                    `Neden: Creation Phase'de fonksiyon adı ve gövdesi tamamen belleğe alınır.`;
+            });
+
+            btnVar.addEventListener('click', function () {
+                const oncekiDeger = typeof varDegisken === 'undefined' ? String(varDegisken) : varDegisken;
+                var varDegisken = 2026;
+                const sonrakiDeger = varDegisken;
+                output.innerHTML =
+                    `<span class="out-info">&gt; Senaryo 2: var Hoisting</span>\n` +
+                    `Atamadan önce okunan değer : <span class="out-warn">${oncekiDeger}</span>\n` +
+                    `Atamadan sonra okunan değer: ${sonrakiDeger}\n` +
+                    `Neden: "var" bildirimi yukarı taşınır ve undefined ile başlatılır; atama yerinde kalır.`;
+            });
+
+            btnTdz.addEventListener('click', function () {
+                let yakalananHata = '';
+                try {
+                    // Gerçek TDZ testi: aynı blok içinde bildirilen let'e erken erişim
+                    (function () {
+                        void tdzDegisken;
+                        let tdzDegisken = 'merhaba';
+                        return tdzDegisken;
+                    })();
+                } catch (err) {
+                    yakalananHata = `${err.name}: ${err.message}`;
+                }
+                output.innerHTML =
+                    `<span class="out-info">&gt; Senaryo 3: let / const Temporal Dead Zone (TDZ)</span>\n` +
+                    `Yakalanan gerçek hata: <span class="out-err">${yakalananHata}</span>\n` +
+                    `Neden: let/const bildirim satırına ulaşılana kadar TDZ içindedir; erişim anında ReferenceError üretir.`;
+            });
+
+            btnExpr.addEventListener('click', function () {
+                let yakalananHata = '';
+                try {
+                    (function () {
+                        fnIfadesi();
+                        var fnIfadesi = function () { return 'selam'; };
+                    })();
+                } catch (err) {
+                    yakalananHata = `${err.name}: ${err.message}`;
+                }
+                output.innerHTML =
+                    `<span class="out-info">&gt; Senaryo 4: var ile Function Expression</span>\n` +
+                    `Yakalanan gerçek hata: <span class="out-err">${yakalananHata}</span>\n` +
+                    `Neden: "var fnIfadesi" undefined olarak hoist edilir; undefined() çağrısı TypeError fırlatır.`;
+            });
+
+            btnClear.addEventListener('click', function () {
+                output.textContent = 'Konsol temizlendi. Test etmek istediğiniz hoisting senaryosunu seçin...';
+            });
+        })();
+    </script>
+</body>
+
+</html>

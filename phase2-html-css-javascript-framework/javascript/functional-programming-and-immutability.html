@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonksiyonel Programlama ve Değişmezlik (Immutability) Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+        .demo-controls label { font-size: 0.9rem; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+        .demo-controls input[type="number"], .demo-controls select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; background: #ffffff; color: #1e293b; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+        .demo-btn:hover { background-color: #1f6696; }
+        .demo-btn.secondary { background-color: #16a085; }
+        .demo-btn.secondary:hover { background-color: #12806a; }
+        .demo-btn.danger { background-color: #dc2626; }
+        .demo-btn.danger:hover { background-color: #b91c1c; }
+        .demo-btn.neutral { background-color: #475569; }
+        .demo-btn.neutral:hover { background-color: #334155; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.55; padding: 14px 16px; border-radius: 6px; margin-top: 12px; white-space: pre-wrap; overflow-x: auto; min-height: 54px; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+
+        @media (max-width: 680px) {
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 21 / 24
+        </div>
+        <hgroup>
+            <h1>Fonksiyonel Programlama ve Değişmezlik (Immutability)</h1>
+            <p>Saf Fonksiyonlar, Yan Etkiler, Değişmez Veri Desenleri, Higher-Order Functions, pipe/compose, Partial Application, Memoization ve Declarative Yaklaşım</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="saf-fonksiyonlar-declarative">
+            <h2>1. Saf Fonksiyonlar (Pure Functions), Yan Etkiler ve Declarative Yaklaşım</h2>
+            <p>
+                <strong>Fonksiyonel Programlama (Functional Programming — FP)</strong>, yazılımı dış durumu (state) adım adım değiştiren komutlar dizisi yerine,
+                birbirine bağlanan <strong>saf fonksiyonlar (pure functions)</strong> ve <strong>değişmez veriler (immutable data)</strong> aracılığıyla modelleyen bir paradigmadır.
+                JavaScript birinci sınıf fonksiyonlara (first-class functions) sahip çok paradigmalı bir dil olduğu için FP desenleri modern arayüz (React, Redux, RxJS) ve
+                veri işleme mimarilerinin temelini oluşturur.
+            </p>
+            <p>
+                Bir fonksiyonun <strong>saf (pure)</strong> sayılabilmesi için iki kuralı aynı anda sağlaması gerekir:
+            </p>
+            <ul>
+                <li><strong>Belirlenimci Olma (Deterministic / Referential Transparency):</strong> Aynı girdiler verildiğinde her zaman birebir aynı çıktıyı üretir (<code>Date.now()</code>, <code>Math.random()</code> veya dış değişkenlere bağımlı değildir).</li>
+                <li><strong>Yan Etki Üretmeme (No Side Effects):</strong> Dış kapsamı değiştirmez; parametre olarak aldığı nesne/diziyi mutasyona uğratmaz; DOM'u güncellemez, ağ isteği atmaz veya diske yazmaz.</li>
+            </ul>
+
+            <pre><code>// YAN ETKİLİ (Impure): Dış değişkeni okur ve girdi dizisini bozar
+let kdvOrani = 0.20;
+function fiyatEkleImpure(sepet, tutar) {
+  sepet.push(tutar * (1 + kdvOrani)); // Dış diziyi mutasyona uğratır!
+  return sepet;
+}
+
+// SAF (Pure): Sadece girdilere bağlıdır, yeni dizi döndürür
+function fiyatEklePure(sepet, tutar, kdv = 0.20) {
+  return [...sepet, Number((tutar * (1 + kdv)).toFixed(2))];
+}</code></pre>
+
+            <h3>Imperative (Emirli) vs. Declarative (Bildirimsel) Yaklaşım</h3>
+            <p>
+                <strong>Imperative</strong> stil, bilgisayarın işi <em>nasıl (how)</em> yapacağını döngü sayaçları ve geçici değişkenlerle adım adım tarif eder.
+                <strong>Declarative</strong> stil ise <em>ne (what)</em> istendiğini ifade eder; yineleme ve durum yönetimi soyutlanır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ölçüt</th>
+                        <th>Imperative (Emirli)</th>
+                        <th>Declarative (Bildirimsel / FP)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Odak Noktası</td>
+                        <td>Adım adım kontrol akışı (<code>for</code>, <code>let i</code>, <code>push</code>)</td>
+                        <td>Veri dönüşüm niyeti (<code>filter</code>, <code>map</code>, <code>reduce</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>Durum Yönetimi</td>
+                        <td>Değişkenler yerinde güncellenir (mutable state)</td>
+                        <td>Her adım yeni bir değer üretir (immutable)</td>
+                    </tr>
+                    <tr>
+                        <td>Test Edilebilirlik</td>
+                        <td>Dış bağımlılık ve durum kurulumu (mock) gerekir</td>
+                        <td>Girdi &rarr; çıktı eşleşmesi tek satırda test edilir</td>
+                    </tr>
+                    <tr>
+                        <td>Okunabilirlik</td>
+                        <td>Büyüdükçe gizli mutasyonları takip etmek zorlaşır</td>
+                        <td>İş kuralları yukarıdan aşağıya boru hattı gibi okunur</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Gerçek Dünya Kuralı (Functional Core, Imperative Shell):</strong></p>
+                <p>
+                    Hiçbir yararlı uygulama tamamen yan etkisiz olamaz (sonuçta ekrana çizim veya API çağrısı gerekir). Amaç yan etkileri yok etmek değil,
+                    iş mantığını saf fonksiyonlardan oluşan <strong>çekirdekte</strong> tutup yan etkileri (DOM, <code>fetch</code>, <code>localStorage</code>)
+                    uygulamanın en dış kabuğuna izole etmektir.
+                </p>
+            </div>
+        </section>
+
+        <section id="degismezlik-desenleri">
+            <h2>2. Değişmezlik (Immutability) Desenleri ve ES2023 Dizi Metotları</h2>
+            <p>
+                JavaScript'te ilkel tipler (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>bigint</code>, <code>symbol</code>) doğaları gereği değişmezdir;
+                ancak nesneler ve diziler <strong>referans tiplidir</strong>. <code>const</code> anahtar sözcüğü yalnızca değişkenin yeniden atanmasını engeller,
+                içindeki özelliklerin veya dizi elemanlarının değiştirilmesini engellemez.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>İşlem</th>
+                        <th>Mutasyon Yapan (Kaçının)</th>
+                        <th>Değişmez Karşılık (Immutable)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Diziye eleman ekleme</td>
+                        <td><code>arr.push(x)</code> / <code>arr.unshift(x)</code></td>
+                        <td><code>[...arr, x]</code> / <code>[x, ...arr]</code></td>
+                    </tr>
+                    <tr>
+                        <td>İndeks güncelleme</td>
+                        <td><code>arr[i] = yeni</code></td>
+                        <td><code>arr.with(i, yeni)</code> (ES2023)</td>
+                    </tr>
+                    <tr>
+                        <td>Sıralama / Ters çevirme</td>
+                        <td><code>arr.sort(fn)</code> / <code>arr.reverse()</code></td>
+                        <td><code>arr.toSorted(fn)</code> / <code>arr.toReversed()</code> (ES2023)</td>
+                    </tr>
+                    <tr>
+                        <td>Araya ekleme / Silme</td>
+                        <td><code>arr.splice(i, 1, x)</code></td>
+                        <td><code>arr.toSpliced(i, 1, x)</code> (ES2023)</td>
+                    </tr>
+                    <tr>
+                        <td>Nesne özelliği güncelleme</td>
+                        <td><code>user.role = 'admin'</code></td>
+                        <td><code>{ ...user, role: 'admin' }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Derin kopyalama</td>
+                        <td><code>JSON.parse(JSON.stringify(obj))</code> (kayıplı)</td>
+                        <td><code>structuredClone(obj)</code> (<code>Date</code>, <code>Map</code>, <code>Set</code> korur)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// Yapısal paylaşım (Structural Sharing) ile iç içe nesne güncelleme
+const durum = {
+  kullanici: { ad: 'Deniz', ayarlar: { tema: 'acik', bildirim: true } },
+  sepet: [{ id: 1, ad: 'Klavye', fiyat: 1200 }]
+};
+
+// Sadece değişen yol kopyalanır; sepet referansı korunur
+const yeniDurum = {
+  ...durum,
+  kullanici: {
+    ...durum.kullanici,
+    ayarlar: { ...durum.kullanici.ayarlar, tema: 'koyu' }
+  }
+};
+
+console.log(durum === yeniDurum);             // false
+console.log(durum.sepet === yeniDurum.sepet); // true (gereksiz kopyalama yok)</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (ES2023 Kopyalayıcı Dizi Metotları &amp; <code>structuredClone</code>):</strong></p>
+                <p>
+                    <code>toSorted()</code>, <code>toReversed()</code>, <code>toSpliced()</code> ve <code>with()</code> metotları Chrome/Edge 110+,
+                    Firefox 115+ ve Safari 16+ sürümlerinde yerleşik olarak desteklenir. <code>structuredClone()</code> ise tüm modern tarayıcılarda
+                    (Chrome 98+, Firefox 94+, Safari 15.4+) ve Node.js 17+ ortamında çalışır.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Mutasyon vs. Değişmezlik (Immutability) ve Zaman Yolculuğu (Undo)</h3>
+                <p>
+                    Aşağıdaki başlangıç listesi üzerinde aynı işlemleri hem <strong>mutasyonla</strong> hem de <strong>değişmez (immutable)</strong> yöntemlerle deneyin.
+                    Değişmez güncellemelerde her sürüm ayrı bir referans olduğu için önceki sürüme (<code>Geri Al</code>) kayıpsız dönülebilir; mutasyon ise geçmişi de bozar!
+                </p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn danger" id="imm-mutate-btn">Mutasyon: .sort() &amp; .push()</button>
+                    <button type="button" class="demo-btn secondary" id="imm-pure-btn">Immutable: .toSorted() &amp; spread</button>
+                    <button type="button" class="demo-btn" id="imm-with-btn">Immutable: .with(0, +100)</button>
+                    <button type="button" class="demo-btn neutral" id="imm-undo-btn">Geri Al (Undo)</button>
+                    <button type="button" class="demo-btn neutral" id="imm-reset-btn">Sıfırla</button>
+                </div>
+                <div class="demo-output" id="imm-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="hof-partial-application">
+            <h2>3. Higher-Order Functions (Üst Düzey Fonksiyonlar) ve Partial Application</h2>
+            <p>
+                <strong>Higher-Order Function (HOF)</strong>, en az bir fonksiyonu parametre olarak alan <em>veya</em> sonuç olarak yeni bir fonksiyon döndüren fonksiyondur.
+                <code>Array.prototype.map</code>, <code>filter</code>, <code>reduce</code> yerleşik HOF'lardır; ancak kendi soyutlamalarımızı yazarken
+                (örneğin loglama, yeniden deneme, yetkilendirme veya kısmi uygulama) HOF'lar kod tekrarını kökten azaltır.
+            </p>
+            <p>
+                <strong>Partial Application (Kısmi Uygulama)</strong>, birden fazla parametre alan bir fonksiyonun baştaki bazı argümanlarını önceden sabitleyip
+                daha az parametre bekleyen özelleşmiş yeni bir fonksiyon üretme tekniğidir. Benzer ama farklı bir kavram olan <strong>Currying</strong> ise
+                <code>f(a, b, c)</code> biçimindeki bir fonksiyonu her adımda tek argüman alan <code>f(a)(b)(c)</code> zincirine dönüştürür.
+            </p>
+
+            <pre><code>// Higher-Order Function + Partial Application örneği
+const indirimUygula = (oran) =&gt; (fiyat) =&gt; Number((fiyat * (1 - oran)).toFixed(2));
+const kdvEkle = (kdvOrani) =&gt; (fiyat) =&gt; Number((fiyat * (1 + kdvOrani)).toFixed(2));
+
+// Özelleştirilmiş yeniden kullanılabilir fonksiyonlar
+const yuzde15Indirim = indirimUygula(0.15);
+const kdv20Ekle = kdvEkle(0.20);
+
+const fiyatlar = [100, 250, 400];
+const sonFiyatlar = fiyatlar.map(yuzde15Indirim).map(kdv20Ekle);
+// [102, 255, 408]
+
+// Genel amaçlı partial() yardımcısı
+const partial = (fn, ...sabitArgumanlar) =&gt;
+  (...kalanArgumanlar) =&gt; fn(...sabitArgumanlar, ...kalanArgumanlar);
+
+const logla = (seviye, modul, mesaj) =&gt; `[${seviye}] (${modul}) ${mesaj}`;
+const authHatasi = partial(logla, 'ERROR', 'Auth');
+authHatasi('Token süresi doldu'); // "[ERROR] (Auth) Token süresi doldu"</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Performans Notu (Zincirlenmiş <code>map</code>/<code>filter</code> Maliyeti):</strong></p>
+                <p>
+                    Küçük ve orta ölçekli dizilerde (on binlerce elemana kadar) <code>arr.filter(...).map(...)</code> zinciri son derece okunaklı ve yeterince hızlıdır.
+                    Ancak milyonlarca kayıt işleyen sıcak döngülerde (hot paths) her ara metot yeni bir dizi tahsis eder; bu gibi uç senaryolarda tek geçişli
+                    <code>reduce</code> veya transducer/generator tabanlı tembel değerlendirme (lazy evaluation) tercih edilmelidir.
+                </p>
+            </div>
+        </section>
+
+        <section id="function-composition">
+            <h2>4. Fonksiyon Bileşimi (Function Composition): <code>pipe</code> ve <code>compose</code></h2>
+            <p>
+                Küçük, tek sorumluluklu saf fonksiyonları iç içe <code>f(g(h(x)))</code> şeklinde çağırmak yerine bir veri boru hattı (pipeline) olarak birleştirmek
+                okunabilirliği dramatik biçimde artırır:
+            </p>
+            <ul>
+                <li><strong><code>pipe(f, g, h)(x)</code>:</strong> Soldan sağa (yukarıdan aşağıya) çalışır — <code>h(g(f(x)))</code>. Okuma sırasıyla yürütme sırası aynı olduğu için JavaScript projelerinde en çok tercih edilir.</li>
+                <li><strong><code>compose(h, g, f)(x)</code>:</strong> Matematiksel bileşim (<code>h &compfn; g &compfn; f</code>) gibi sağdan sola çalışır — <code>h(g(f(x)))</code>.</li>
+            </ul>
+
+            <pre><code>// Tek satırlık pipe ve compose tanımları
+const pipe = (...fns) =&gt; (baslangicDegeri) =&gt;
+  fns.reduce((deger, fn) =&gt; fn(deger), baslangicDegeri);
+
+const compose = (...fns) =&gt; (baslangicDegeri) =&gt;
+  fns.reduceRight((deger, fn) =&gt; fn(deger), baslangicDegeri);
+
+// Küçük saf dönüşüm adımları
+const temizle = (s) =&gt; s.trim();
+const kucult = (s) =&gt; s.toLocaleLowerCase('tr-TR');
+const boslukTirele = (s) =&gt; s.replace(/\s+/g, '-');
+const ozelKarakterSil = (s) =&gt; s.replace(/[^a-z0-9ğüşıöç-]/g, '');
+
+const slugOlustur = pipe(temizle, kucult, boslukTirele, ozelKarakterSil);
+slugOlustur('  Fonksiyonel JS: Pipe &amp; Compose!  ');
+// "fonksiyonel-js-pipe-compose"</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: <code>pipe</code> Veri Hattı ve Partial Application</h3>
+                <p>
+                    Aşağıdaki örnek ürün kataloğu, seçtiğiniz eşik ve oranlarla kısmi olarak uygulanmış (partially applied) saf fonksiyonlardan oluşan bir
+                    <code>pipe</code> hattından geçirilir. Her aşamanın ürettiği ara çıktıyı adım adım inceleyin.
+                </p>
+                <div class="demo-controls">
+                    <label>
+                        Min. Fiyat (TL):
+                        <input type="number" id="pipe-min-price" value="500" min="0" max="5000" step="100" style="width: 84px;">
+                    </label>
+                    <label>
+                        İndirim (%):
+                        <input type="number" id="pipe-discount" value="15" min="0" max="80" step="5" style="width: 68px;">
+                    </label>
+                    <label>
+                        KDV (%):
+                        <select id="pipe-tax">
+                            <option value="0">%0</option>
+                            <option value="10">%10</option>
+                            <option value="20" selected>%20</option>
+                        </select>
+                    </label>
+                    <button type="button" class="demo-btn" id="pipe-run-btn">Pipe Hattını Çalıştır</button>
+                </div>
+                <div class="demo-output" id="pipe-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="memoization">
+            <h2>5. Önbellekleme (Memoization) ve Canlı Hız Karşılaştırması</h2>
+            <p>
+                <strong>Memoization</strong>, yalnızca <strong>saf fonksiyonlara</strong> uygulanabilen bir performans optimizasyonudur:
+                fonksiyon belirli bir argüman kümesiyle ilk kez çağrıldığında sonucu bir önbellekte (genellikle <code>Map</code>) saklar;
+                aynı argümanlarla tekrar çağrıldığında pahalı hesaplamayı yeniden yapmak yerine sonucu doğrudan önbellekten <code>O(1)</code> sürede döndürür.
+            </p>
+
+            <pre><code>// Genel amaçlı memoize() HOF (Map tabanlı, isteğe bağlı boyut sınırlı)
+function memoize(fn, maxBoyut = 500) {
+  const cache = new Map();
+
+  return function (...args) {
+    const anahtar = args.length === 1 &amp;&amp; typeof args[0] !== 'object'
+      ? args[0]
+      : JSON.stringify(args);
+
+    if (cache.has(anahtar)) {
+      return cache.get(anahtar);
+    }
+
+    const sonuc = fn.apply(this, args);
+    if (cache.size &gt;= maxBoyut) {
+      // En eski girdiyi sil (basit FIFO bellek koruması)
+      const ilkAnahtar = cache.keys().next().value;
+      cache.delete(ilkAnahtar);
+    }
+    cache.set(anahtar, sonuc);
+    return sonuc;
+  };
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Memoization Canlı Hız Karşılaştırması (Fibonacci)</h3>
+                <p>
+                    Özyinelemeli (recursive) Fibonacci hesaplaması önbelleksiz <code>O(2<sup>n</sup>)</code> üstel karmaşıklığa sahiptir; memoization ile <code>O(n)</code> doğrusal karmaşıklığa düşer.
+                    Güvenli tarayıcı sınırı için <code>n</code> değerini <code>10</code> ile <code>38</code> arasında seçip iki yaklaşımı canlı yarıştırın.
+                </p>
+                <div class="demo-controls">
+                    <label>
+                        n değeri (10–38):
+                        <input type="number" id="memo-n" value="35" min="10" max="38" style="width: 72px;">
+                    </label>
+                    <button type="button" class="demo-btn danger" id="memo-plain-btn">Saf (Önbelleksiz) Çalıştır</button>
+                    <button type="button" class="demo-btn secondary" id="memo-cached-btn">Memoize Çalıştır</button>
+                    <button type="button" class="demo-btn" id="memo-both-btn">İkisini Karşılaştır</button>
+                    <button type="button" class="demo-btn neutral" id="memo-clear-btn">Önbelleği Temizle</button>
+                </div>
+                <div class="demo-output" id="memo-output" aria-live="polite"></div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Bellek Sızıntısı (Memory Leak) ve <code>WeakMap</code> İpucu:</strong></p>
+                <p>
+                    Sınırsız büyüyen bir <code>Map</code> önbelleği, her seferinde benzersiz argümanlar (ör. zaman damgaları veya rastgele kullanıcı kimlikleri)
+                    geldiğinde belleği şişirir. Üretim ortamında mutlaka üst sınır (LRU/FIFO eviction) koyun. Anahtarınız yalnızca nesne referansıysa
+                    çöp toplayıcının (Garbage Collector) kullanılmayan nesneleri otomatik temizleyebilmesi için <code>WeakMap</code> kullanın.
+                </p>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns), Performans ve Güvenlik</h2>
+            <div class="danger-box">
+                <p><strong><code>Object.freeze()</code> Sadece Yüzeyseldir (Shallow Freeze) &amp; Prototip Kirliliği Riski:</strong></p>
+                <p>
+                    <code>Object.freeze(obj)</code> yalnızca birinci seviye özellikleri dondurur; iç içe nesne veya diziler hâlâ değiştirilebilir.
+                    Ayrıca önbellek anahtarı için düz nesne (<code>const cache = {}</code>) kullanmak, <code>__proto__</code> veya <code>constructor</code>
+                    gibi anahtar adlarıyla <strong>Prototype Pollution</strong> / beklenmedik çakışma riski doğurur. Önbellek sözlüklerinde her zaman
+                    <code>new Map()</code> veya <code>Object.create(null)</code> kullanın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>{ ...obj }</code> İle Derin Kopya Yaptığını Sanmak:</strong> Spread sözdizimi sığ (shallow) kopya oluşturur. İç içe bir nesneyi doğrudan değiştirmek orijinal veriyi de bozar; değişen her katmanı kopyalayın veya <code>structuredClone()</code> kullanın.</li>
+                <li><strong><code>Array.prototype.sort()</code> Metodunu Kopyalamadan Çağırmak:</strong> <code>sort()</code>, <code>reverse()</code> ve <code>splice()</code> diziyi yerinde (in-place) değiştirir. React/Redux state içinde doğrudan çağrıldıklarında sessiz arayüz hatalarına yol açarlar; ES2023 <code>toSorted()</code>, <code>toReversed()</code>, <code>toSpliced()</code> metotlarını tercih edin.</li>
+                <li><strong>Saf Olmayan Fonksiyonu Memoize Etmek:</strong> Dış durumu okuyan, <code>Date.now()</code> kullanan veya rastgele değer üreten bir fonksiyonu memoize etmek bayat (stale) ve yanlış sonuçların sonsuza dek önbellekten dönmesine sebep olur.</li>
+                <li><strong><code>JSON.stringify(args)</code> Sınırlarını Göz Ardı Etmek:</strong> <code>JSON.stringify</code>; <code>undefined</code>, fonksiyonlar, <code>Symbol</code>, <code>BigInt</code> (hata fırlatır) ve döngüsel referanslarda başarısız olur; ayrıca <code>{ a: 1, b: 2 }</code> ile <code>{ b: 2, a: 1 }</code> için farklı anahtar üretir.</li>
+                <li><strong>Aşırı Soyutlama (Point-Free Obsession):</strong> Her ifadeyi zorla <code>compose</code> ve gizemli tek harfli parametrelerle yazmak ekip içi okunabilirliği düşürür. Fonksiyonel stil, kodu daha anlaşılır kıldığı sürece değerlidir.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="browser-storage-and-apis.html">&larr; Modül 20: Tarayıcı Depolama &amp; Modern Web API'leri</a>
+            <a href="index.html">Dizin</a>
+            <a href="metaprogramming-proxy-reflect.html">Modül 22: Metaprogramlama: Proxy &amp; Reflect &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Mutasyon vs. Değişmezlik (Immutability) ve Undo Geçmişi */
+        (() => {
+            const $ = (id) => document.getElementById(id);
+            const outputEl = $('imm-output');
+            let history = [];
+            let stepCount = 0;
+
+            function render(note, tone = 'info') {
+                const current = history[history.length - 1];
+                const firstSnapshot = history[0];
+                const sameRef = current === firstSnapshot;
+                outputEl.textContent = [
+                    `[${tone.toUpperCase()}] ${note}`,
+                    `Güncel Liste (Sürüm #${history.length}): [ ${current.join(', ')} ]`,
+                    `İlk Kayıt (Sürüm #1)      : [ ${firstSnapshot.join(', ')} ]`,
+                    `Referans Eşitliği (current === first): ${sameRef} ${sameRef && history.length > 1 ? '⚠ GEÇMİŞ BOZULDU!' : '✓ İzole'}`,
+                    `Geçmiş Yığını (${history.length} sürüm): ${history.map((h, i) => `v${i + 1}:[${h.join(',')}]`).join(' -> ')}`
+                ].join('\n');
+            }
+
+            function reset() {
+                history = [[320, 150, 480]];
+                stepCount = 0;
+                render('Başlangıç durumu yüklendi. Bir güncelleme yöntemi seçin.');
+            }
+
+            $('imm-mutate-btn').addEventListener('click', () => {
+                stepCount += 1;
+                const current = history[history.length - 1];
+                current.push(90 + stepCount * 25);
+                current.sort((a, b) => a - b);
+                history.push(current);
+                render('Mutasyon uygulandı (.push + .sort). Aynı referans değiştiği için Sürüm #1 de bozuldu!', 'warn');
+            });
+
+            $('imm-pure-btn').addEventListener('click', () => {
+                stepCount += 1;
+                const current = history[history.length - 1];
+                history.push([...current, 90 + stepCount * 25].toSorted((a, b) => a - b));
+                render('Değişmez güncelleme (spread + toSorted). Yeni referans oluşturuldu, geçmiş güvende!');
+            });
+
+            $('imm-with-btn').addEventListener('click', () => {
+                const current = history[history.length - 1];
+                history.push(current.with(0, current[0] + 100));
+                render('ES2023 .with(0, değer+100) ile yeni kopya üretildi. Orijinal dizi dokunulmadı!');
+            });
+
+            $('imm-undo-btn').addEventListener('click', () => {
+                if (history.length <= 1) return render('Geri alınacak daha eski bir sürüm yok.');
+                history.pop();
+                render('Bir önceki sürüme (Undo) dönüldü.');
+            });
+
+            $('imm-reset-btn').addEventListener('click', reset);
+            reset();
+        })();
+
+        /* Demo 2: pipe() Veri İşleme Hattı ve Partial Application */
+        (() => {
+            const minPriceInput = document.getElementById('pipe-min-price');
+            const discountInput = document.getElementById('pipe-discount');
+            const taxSelect = document.getElementById('pipe-tax');
+            const runBtn = document.getElementById('pipe-run-btn');
+            const outputEl = document.getElementById('pipe-output');
+
+            const katalog = Object.freeze([
+                Object.freeze({ ad: 'Mekanik Klavye', fiyat: 1800, stokta: true }),
+                Object.freeze({ ad: 'USB-C Kablo', fiyat: 250, stokta: true }),
+                Object.freeze({ ad: '27" Monitör', fiyat: 6400, stokta: true }),
+                Object.freeze({ ad: 'Webcam HD', fiyat: 950, stokta: false }),
+                Object.freeze({ ad: 'Kablosuz Fare', fiyat: 1100, stokta: true })
+            ]);
+
+            const pipe = (...fns) => (initial) => fns.reduce((acc, fn) => fn(acc), initial);
+
+            // Partial Application ile yapılandırılan saf aşamalar
+            const stoktaOlanlar = (liste) => liste.filter((u) => u.stokta);
+            const minFiyatFiltrele = (min) => (liste) => liste.filter((u) => u.fiyat >= min);
+            const indirimVeKdvUygula = (indirimOran, kdvOran) => (liste) =>
+                liste.map((u) => {
+                    const indirimli = u.fiyat * (1 - indirimOran);
+                    const sonFiyat = Number((indirimli * (1 + kdvOran)).toFixed(2));
+                    return { ...u, sonFiyat };
+                });
+            const fiyataGoreSirala = (liste) => liste.toSorted((a, b) => a.sonFiyat - b.sonFiyat);
+
+            function runPipeline() {
+                const minFiyat = Math.max(0, Number(minPriceInput.value) || 0);
+                const indirimOran = Math.min(80, Math.max(0, Number(discountInput.value) || 0)) / 100;
+                const kdvOran = (Number(taxSelect.value) || 0) / 100;
+
+                const iz = [];
+                const tap = (etiket) => (veri) => {
+                    const ozet = veri.map((u) => `${u.ad} (${u.sonFiyat ?? u.fiyat} TL)`).join(', ') || '—';
+                    iz.push(`${etiket} [${veri.length} ürün]: ${ozet}`);
+                    return veri;
+                };
+
+                const katalogHatti = pipe(
+                    tap('0) Ham Katalog      '),
+                    stoktaOlanlar,
+                    tap('1) Stokta Olanlar   '),
+                    minFiyatFiltrele(minFiyat),
+                    tap(`2) Fiyat >= ${minFiyat} TL`),
+                    indirimVeKdvUygula(indirimOran, kdvOran),
+                    tap(`3) -%${Math.round(indirimOran * 100)} / +KDV %${Math.round(kdvOran * 100)}`),
+                    fiyataGoreSirala,
+                    tap('4) Artan Sıralama   ')
+                );
+
+                const sonuc = katalogHatti(katalog);
+                const toplam = sonuc.reduce((acc, u) => acc + u.sonFiyat, 0);
+                iz.push('------------------------------------------------------------');
+                iz.push(`Genel Toplam: ${toplam.toFixed(2)} TL  |  Orijinal katalog korundu: ${katalog.length === 5}`);
+                outputEl.textContent = iz.join('\n');
+            }
+
+            runBtn.addEventListener('click', runPipeline);
+            runPipeline();
+        })();
+
+        /* Demo 3: Memoization Canlı Hız Karşılaştırması */
+        (() => {
+            const $ = (id) => document.getElementById(id);
+            const nInput = $('memo-n');
+            const outputEl = $('memo-output');
+            const cache = new Map();
+
+            function getSafeN() {
+                const raw = parseInt(nInput.value, 10);
+                const clamped = Number.isNaN(raw) ? 35 : Math.min(38, Math.max(10, raw));
+                nInput.value = clamped;
+                return clamped;
+            }
+
+            function runPlain(n) {
+                let calls = 0;
+                const fib = (k) => { calls += 1; return k <= 1 ? k : fib(k - 1) + fib(k - 2); };
+                const t0 = performance.now();
+                const value = fib(n);
+                return { value, calls, ms: performance.now() - t0 };
+            }
+
+            function runMemoized(n) {
+                let calls = 0, hits = 0;
+                const fibMemo = (k) => {
+                    calls += 1;
+                    if (cache.has(k)) { hits += 1; return cache.get(k); }
+                    const res = k <= 1 ? k : fibMemo(k - 1) + fibMemo(k - 2);
+                    cache.set(k, res);
+                    return res;
+                };
+                const t0 = performance.now();
+                const value = fibMemo(n);
+                return { value, calls, hits, ms: performance.now() - t0, cacheSize: cache.size };
+            }
+
+            $('memo-plain-btn').addEventListener('click', () => {
+                const n = getSafeN(), r = runPlain(n);
+                outputEl.textContent = `[SAF ÖZYİNELEME] fib(${n}) = ${r.value.toLocaleString('tr-TR')}\nSüre            : ${r.ms.toFixed(3)} ms\nFonksiyon Çağrı : ${r.calls.toLocaleString('tr-TR')} kez`;
+            });
+
+            $('memo-cached-btn').addEventListener('click', () => {
+                const n = getSafeN(), r = runMemoized(n);
+                outputEl.textContent = `[MEMOIZED] fib(${n}) = ${r.value.toLocaleString('tr-TR')}\nSüre            : ${r.ms.toFixed(3)} ms\nFonksiyon Çağrı : ${r.calls.toLocaleString('tr-TR')} kez (Önbellek isabeti: ${r.hits})\nÖnbellek Boyutu : ${r.cacheSize} kayıt`;
+            });
+
+            $('memo-both-btn').addEventListener('click', () => {
+                const n = getSafeN(), plain = runPlain(n), memo = runMemoized(n);
+                const speedup = memo.ms > 0 ? (plain.ms / memo.ms).toFixed(1) : '∞';
+                outputEl.textContent = [
+                    `=== Karşılaştırma: fib(${n}) = ${plain.value.toLocaleString('tr-TR')} ===`,
+                    `Saf (Önbelleksiz) : ${plain.ms.toFixed(3)} ms | ${plain.calls.toLocaleString('tr-TR')} çağrı`,
+                    `Memoized (Map)    : ${memo.ms.toFixed(3)} ms | ${memo.calls.toLocaleString('tr-TR')} çağrı (isabet: ${memo.hits})`,
+                    `Hızlanma Katsayısı: ~${speedup}x daha hızlı (Tekrar basarsanız O(1) anında döner!)`
+                ].join('\n');
+            });
+
+            $('memo-clear-btn').addEventListener('click', () => {
+                cache.clear();
+                outputEl.textContent = 'Önbellek (Map) temizlendi. Yeni bir hız testi çalıştırabilirsiniz.';
+            });
+
+            outputEl.textContent = 'Bir n değeri seçip "İkisini Karşılaştır" butonuna basarak hız farkını canlı gözlemleyin.';
+        })();
+    </script>
+</body>
+
+</html>

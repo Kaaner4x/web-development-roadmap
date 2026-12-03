@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Diziler (Arrays) &amp; Modern Metodlar Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+        .demo-controls label { font-size: 0.88rem; font-weight: 600; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+        .demo-controls input, .demo-controls select {
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 0.88rem;
+            background: #ffffff;
+            color: #1e293b;
+        }
+        .demo-btn {
+            background-color: #2980b9;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 13px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .demo-btn:hover { background-color: #1f6694; }
+        .demo-btn.green { background-color: #16a085; }
+        .demo-btn.green:hover { background-color: #12806a; }
+        .demo-btn.muted { background-color: #64748b; }
+        .demo-btn.muted:hover { background-color: #475569; }
+        .demo-output {
+            background-color: #0f172a;
+            color: #a7f3d0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            padding: 14px 16px;
+            border-radius: 6px;
+            margin-top: 12px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border: 1px solid #1e293b;
+        }
+        .demo-output .out-key { color: #38bdf8; }
+        .demo-output .out-warn { color: #fbbf24; }
+        .demo-output .out-ok { color: #a7f3d0; }
+
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+        @media (max-width: 680px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="index.html">&larr; JavaScript Rehber Dizini</a> &middot; Modül 07 / 24
+        </div>
+        <hgroup>
+            <h1>Diziler (Arrays) &amp; Modern Metodlar</h1>
+            <p>Dizi Oluşturma, Mutating vs Non-Mutating Metodlar, Fonksiyonel Dönüşümler (map, filter, reduce, flatMap), Arama (findLast, at) ve ES2023 Değişmez (Immutable) Metodlar</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="dizi-olusturma">
+            <h2>1. Dizi Oluşturma, Tür Kontrolü ve <code>at()</code> ile İndeksleme</h2>
+            <p>
+                JavaScript'te <strong>dizi (Array)</strong>, sıfır tabanlı (0-indexed) sıralı bir koleksiyondur; dinamik olarak büyüyebilir
+                ve farklı veri türlerini aynı anda barındırabilir. Teknik olarak diziler özel birer nesnedir (<code>typeof [] === 'object'</code>);
+                bu yüzden bir değerin dizi olup olmadığını kontrol etmek için her zaman <code>Array.isArray()</code> kullanılır.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Yöntem</th>
+                        <th>Örnek</th>
+                        <th>Sonuç &amp; Kullanım Amacı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dizi Değişmezi (Literal)</td>
+                        <td><code>const a = [10, 20, 30];</code></td>
+                        <td>En yaygın, en okunaklı ve en hızlı standart yöntem.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Array.of()</code></td>
+                        <td><code>Array.of(3)</code></td>
+                        <td><code>[3]</code> — Tek sayısal argüman verildiğinde uzunluk değil eleman oluşturur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Array.from()</code></td>
+                        <td><code>Array.from({ length: 4 }, (_, i) =&gt; i + 1)</code></td>
+                        <td><code>[1, 2, 3, 4]</code> — Yinelenebilir (iterable) veya dizi-benzeri yapılardan (<code>NodeList</code>, <code>Set</code>, <code>string</code>) dizi üretir.</td>
+                    </tr>
+                    <tr>
+                        <td>Yayma (Spread) Kopyası</td>
+                        <td><code>const kopya = [...a];</code></td>
+                        <td>Yüzeysel kopya (shallow copy) oluşturur; orijinal diziyi korumak için idealdir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>new Array(n)</code></td>
+                        <td><code>new Array(3)</code></td>
+                        <td><code>[ &lt;3 empty items&gt; ]</code> — <strong>Seyrek dizi (sparse array)</strong> üretir; <code>map</code> bu boşlukları atlar!</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>// Güvenli dizi oluşturma ve tür kontrolü
+const renkler = ['mavi', 'yeşil', 'turuncu'];
+console.log(Array.isArray(renkler)); // true
+console.log(typeof renkler);         // 'object' (tür kontrolü için güvenilmez)
+
+// Array.from ile ardışık sayı üretimi
+const sayfalar = Array.from({ length: 5 }, (_, idx) =&gt; idx + 1); // [1, 2, 3, 4, 5]
+
+// ES2022 Array.prototype.at(): negatif indeksle sondan erişim
+const sonRenk = renkler.at(-1);      // 'turuncu' (renkler[renkler.length - 1] yerine)
+const sondanIkinci = renkler.at(-2); // 'yeşil'</code></pre>
+
+            <div class="note-box">
+                <p><strong>İpucu — <code>arr.at(-1)</code>:</strong> Köşeli parantez sözdiziminde <code>arr[-1]</code> ifadesi <code>undefined</code> döner çünkü <code>"-1"</code> adlı bir özellik arar. <strong>ES2022</strong> ile gelen <code>at()</code> metodu hem pozitif hem negatif indeksleri doğal olarak destekler.</p>
+            </div>
+        </section>
+
+        <section id="mutating-vs-non-mutating">
+            <h2>2. Mutating (Değiştiren) vs Non-Mutating (Değiştirmeyen) Metodlar</h2>
+            <p>
+                Dizi metodlarını kullanırken bilmeniz gereken en kritik ayrım <strong>mutasyon (mutation)</strong> davranışlarıdır.
+                <strong>Mutating</strong> metodlar orijinal diziyi yerinde (in-place) değiştirir; <strong>non-mutating</strong> metodlar ise
+                orijinal diziyi bozmadan yeni bir dizi veya değer döndürür. Modern arayüz kütüphanelerinde (React, Vue, Svelte) durum
+                (state) yönetiminde öngörülebilirlik için non-mutating yaklaşım tercih edilir.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metod</th>
+                        <th>Orijinali Değiştirir mi?</th>
+                        <th>Dönüş Değeri</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>push()</code> / <code>unshift()</code></td>
+                        <td><strong>Evet (Mutating)</strong></td>
+                        <td>Yeni <code>length</code></td>
+                        <td>Sona / başa eleman ekler.</td>
+                    </tr>
+                    <tr>
+                        <td><code>pop()</code> / <code>shift()</code></td>
+                        <td><strong>Evet (Mutating)</strong></td>
+                        <td>Çıkarılan eleman</td>
+                        <td>Sondan / baştan eleman çıkarır.</td>
+                    </tr>
+                    <tr>
+                        <td><code>splice(start, del, ...items)</code></td>
+                        <td><strong>Evet (Mutating)</strong></td>
+                        <td>Silinen elemanlar dizisi</td>
+                        <td>Belirtilen konumdan silme, ekleme veya değiştirme yapar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>sort(compareFn)</code></td>
+                        <td><strong>Evet (Mutating)</strong></td>
+                        <td>Aynı dizinin referansı</td>
+                        <td>Diziyi yerinde sıralar; karşılaştırıcı verilmezse UTF-16 metin olarak sıralar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>reverse()</code></td>
+                        <td><strong>Evet (Mutating)</strong></td>
+                        <td>Aynı dizinin referansı</td>
+                        <td>Elemanların sırasını yerinde tersine çevirir.</td>
+                    </tr>
+                    <tr>
+                        <td><code>slice(start, end)</code></td>
+                        <td>Hayır (Non-Mutating)</td>
+                        <td>Yeni alt dizi</td>
+                        <td><code>start</code> dahil, <code>end</code> hariç yeni bir dilim kopyalar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>map</code> / <code>filter</code> / <code>flat</code> / <code>flatMap</code></td>
+                        <td>Hayır (Non-Mutating)</td>
+                        <td>Yeni dizi</td>
+                        <td>Dönüştürme, süzme ve düzleştirme işlemlerini yeni dizide döndürür.</td>
+                    </tr>
+                    <tr>
+                        <td><code>reduce()</code></td>
+                        <td>Hayır (Non-Mutating)</td>
+                        <td>Tek bir birikmiş değer</td>
+                        <td>Diziyi sayı, nesne, harita veya başka bir diziye indirger.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <p><strong>Dikkat — <code>sort()</code> Varsayılan Olarak Sayıları Metin Gibi Sıralar!</strong></p>
+                <p>
+                    <code>[10, 2, 35, 1].sort()</code> çağrısı <code>[1, 10, 2, 35]</code> sonucunu üretir çünkü elemanları string'e çevirip
+                    alfabetik karşılaştırır. Sayısal sıralama için her zaman karşılaştırıcı fonksiyon verin:
+                    <code>(a, b) =&gt; a - b</code> (artan) veya <code>(a, b) =&gt; b - a</code> (azalan).
+                </p>
+            </div>
+        </section>
+
+        <section id="fonksiyonel-donusum">
+            <h2>3. Fonksiyonel Dönüşüm ve İndirgeme: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>flat</code>, <code>flatMap</code></h2>
+            <p>
+                Bildirimsel (declarative) dizi işleme, klasik <code>for</code> döngülerinin yerine "nasıl" değil "ne" yapmak istediğinizi
+                ifade etmenizi sağlar. Bu metodlar birbirine zincirlenerek (chaining) okunaklı veri boru hatları (data pipelines) kurar.
+            </p>
+
+            <pre><code>const sepet = [
+  { ad: 'Klavye',   kategori: 'donanim', fiyat: 1200, etiketler: ['rgb', 'mekanik'] },
+  { ad: 'Fare',     kategori: 'donanim', fiyat: 650,  etiketler: ['kablosuz'] },
+  { ad: 'JS Kitap', kategori: 'kitap',   fiyat: 320,  etiketler: ['egitim', 'frontend'] },
+  { ad: 'Monitör',  kategori: 'donanim', fiyat: 5400, etiketler: ['4k', 'ips'] }
+];
+
+// 1) filter + map + reduce boru hattı
+const donanimKdvliToplam = sepet
+  .filter(u =&gt; u.kategori === 'donanim' &amp;&amp; u.fiyat &gt;= 700)
+  .map(u =&gt; ({ ...u, kdvli: Math.round(u.fiyat * 1.20) }))
+  .reduce((toplam, u) =&gt; toplam + u.kdvli, 0);
+// 7920 (1440 + 6480)
+
+// 2) flatMap: map + 1 seviye flat işlemini tek adımda yapar
+const tumEtiketler = sepet.flatMap(u =&gt; u.etiketler);
+// ['rgb', 'mekanik', 'kablosuz', 'egitim', 'frontend', '4k', 'ips']
+
+// 3) flat(depth): iç içe dizileri belirtilen derinlikte düzleştirir
+const matris = [1, [2, [3, [4]]]];
+matris.flat(2);        // [1, 2, 3, [4]]
+matris.flat(Infinity); // [1, 2, 3, 4]</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 1: Etkileşimli Dizi Dönüşüm Boru Hattı (<code>filter</code> &rarr; <code>map</code> &rarr; <code>reduce</code>)</h3>
+                <p style="margin-top: 0; font-size: 0.92rem;">
+                    Kategori, minimum fiyat ve KDV/indirim ayarlarını değiştirerek bir ürün dizisinin <code>filter</code>, <code>map</code>,
+                    <code>reduce</code> ve <code>flatMap</code> adımlarından nasıl geçtiğini canlı olarak izleyin.
+                </p>
+                <div class="demo-controls">
+                    <label>
+                        Kategori:
+                        <select id="d1-category">
+                            <option value="tumu">Tümü</option>
+                            <option value="donanim">Donanım</option>
+                            <option value="aksesuar">Aksesuar</option>
+                            <option value="kitap">Kitap</option>
+                        </select>
+                    </label>
+                    <label>
+                        Min Fiyat (₺):
+                        <input id="d1-min-price" type="number" value="300" min="0" max="6000" step="100" style="width: 86px;">
+                    </label>
+                    <label>
+                        İndirim (%):
+                        <input id="d1-discount" type="number" value="10" min="0" max="50" step="5" style="width: 68px;">
+                    </label>
+                    <button type="button" class="demo-btn" id="d1-run">Boru Hattını Çalıştır</button>
+                    <button type="button" class="demo-btn green" id="d1-tags">Etiketleri flatMap ile Çıkar</button>
+                </div>
+                <div class="demo-output" id="d1-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="arama-ve-dogrulama">
+            <h2>4. Arama ve Doğrulama: <code>find</code>, <code>findLast</code>, <code>some</code> ve <code>every</code></h2>
+            <p>
+                Bir dizinin tamamını dolaşmak yerine ilk eşleşmeyi bulmak veya mantıksal bir koşulu test etmek için
+                <strong>kısa devre (short-circuit)</strong> yapan metodlar kullanılır. Koşul sağlandığı (veya bozulduğu) anda döngü durur;
+                bu da büyük dizilerde önemli bir performans avantajı sağlar.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metod</th>
+                        <th>Yön</th>
+                        <th>Dönüş Değeri</th>
+                        <th>Kısa Devre (Durma Koşulu)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>find(fn)</code> / <code>findIndex(fn)</code></td>
+                        <td>Baştan sona</td>
+                        <td>İlk eşleşen eleman (veya <code>undefined</code> / <code>-1</code>)</td>
+                        <td>İlk <code>true</code> değerinde durur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>findLast(fn)</code> / <code>findLastIndex(fn)</code></td>
+                        <td><strong>Sondan başa</strong> (ES2023)</td>
+                        <td>Son eşleşen eleman (veya <code>undefined</code> / <code>-1</code>)</td>
+                        <td>Sondan ilk <code>true</code> değerinde durur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>some(fn)</code></td>
+                        <td>Baştan sona</td>
+                        <td><code>boolean</code> (En az biri uyuyor mu?)</td>
+                        <td>İlk <code>true</code> değerinde durur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>every(fn)</code></td>
+                        <td>Baştan sona</td>
+                        <td><code>boolean</code> (Hepsi uyuyor mu?)</td>
+                        <td>İlk <code>false</code> değerinde durur.</td>
+                    </tr>
+                    <tr>
+                        <td><code>includes(val)</code></td>
+                        <td>Baştan sona</td>
+                        <td><code>boolean</code> (<code>SameValueZero</code>)</td>
+                        <td><code>NaN</code> değerini bile doğru bulur (<code>indexOf</code> bulamaz).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>const loglar = [
+  { id: 1, seviye: 'info',  ms: 42 },
+  { id: 2, seviye: 'error', ms: 185 },
+  { id: 3, seviye: 'info',  ms: 28 },
+  { id: 4, seviye: 'error', ms: 310 }
+];
+
+const ilkHata  = loglar.find(l =&gt; l.seviye === 'error');     // { id: 2, ... }
+const sonHata  = loglar.findLast(l =&gt; l.seviye === 'error'); // { id: 4, ... }
+const yavasVar = loglar.some(l =&gt; l.ms &gt; 250);               // true
+const hepsiHizli = loglar.every(l =&gt; l.ms &lt; 500);            // true</code></pre>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 2: Arama, Doğrulama, <code>at()</code> ve <code>flat()</code> Laboratuvarı</h3>
+                <p style="margin-top: 0; font-size: 0.92rem;">
+                    Sınav puanları dizisi <code>[45, 72, 88, 61, 95, 72, 50]</code> ve iç içe matris üzerinde <code>find</code>,
+                    <code>findLast</code>, <code>some</code>, <code>every</code>, <code>at()</code> ve <code>flat()</code> sonuçlarını deneyin.
+                </p>
+                <div class="demo-controls">
+                    <label>
+                        Eşik Puan:
+                        <input id="d2-threshold" type="number" value="70" min="0" max="100" step="5" style="width: 72px;">
+                    </label>
+                    <label>
+                        <code>at()</code> İndeksi:
+                        <input id="d2-index" type="number" value="-1" min="-7" max="6" step="1" style="width: 68px;">
+                    </label>
+                    <button type="button" class="demo-btn" id="d2-search">find / findLast / some / every</button>
+                    <button type="button" class="demo-btn green" id="d2-at">at(indeks) Testi</button>
+                    <button type="button" class="demo-btn muted" id="d2-flat">flat(1) vs flat(Infinity)</button>
+                </div>
+                <div class="demo-output" id="d2-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="es2023-degismez-metodlar">
+            <h2>5. ES2023 Değişmez (Immutable) Metodlar: <code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code> ve <code>with</code></h2>
+            <p>
+                Uzun yıllar boyunca <code>sort()</code>, <code>reverse()</code> veya <code>splice()</code> kullanmadan önce orijinal diziyi
+                korumak için <code>[...arr].sort()</code> gibi manuel kopyalamalar yapmak gerekiyordu. <strong>ES2023 (Change Array by Copy)</strong>
+                standardı, bu dört işlemin doğrudan kopya döndüren değişmez karşılıklarını dile kazandırdı.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Eski Mutating Metod</th>
+                        <th>ES2023 Değişmez Karşılığı</th>
+                        <th>Ne Yapar?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>arr.sort(fn)</code></td>
+                        <td><code>arr.toSorted(fn)</code></td>
+                        <td>Orijinali bozmadan sıralanmış yeni bir dizi döndürür.</td>
+                    </tr>
+                    <tr>
+                        <td><code>arr.reverse()</code></td>
+                        <td><code>arr.toReversed()</code></td>
+                        <td>Orijinali bozmadan ters çevrilmiş yeni bir dizi döndürür.</td>
+                    </tr>
+                    <tr>
+                        <td><code>arr.splice(i, del, ...x)</code></td>
+                        <td><code>arr.toSpliced(i, del, ...x)</code></td>
+                        <td>Silme/ekleme uygulanmış <strong>yeni diziyi</strong> döndürür (silinenleri değil!).</td>
+                    </tr>
+                    <tr>
+                        <td><code>arr[i] = yeniDeger</code></td>
+                        <td><code>arr.with(i, yeniDeger)</code></td>
+                        <td>Belirtilen indeksi (negatif indeks dahil) güncellenmiş yeni dizi döndürür.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>const skorlar = [40, 10, 90, 25];
+
+const sirali   = skorlar.toSorted((a, b) =&gt; a - b); // [10, 25, 40, 90]
+const ters     = skorlar.toReversed();              // [25, 90, 10, 40]
+const ekli     = skorlar.toSpliced(1, 1, 75, 80);   // [40, 75, 80, 90, 25]
+const guncel   = skorlar.with(-1, 100);             // [40, 10, 90, 100]
+
+console.log(skorlar); // [40, 10, 90, 25] — Orijinal dizi hiç değişmedi!</code></pre>
+
+            <div class="note-box">
+                <p><strong>Tarayıcı Desteği (ES2023 Değişmez Metodlar):</strong></p>
+                <p>
+                    <code>toSorted()</code>, <code>toReversed()</code>, <code>toSpliced()</code> ve <code>with()</code>;
+                    Chrome/Edge 110+, Safari 16+, Firefox 115+ ve Node.js 20+ sürümlerinde yerel olarak desteklenir.
+                    Çok eski ortamlarda (ör. Node 18 öncesi) <code>[...arr].sort()</code> yedeği veya polyfill kullanılabilir.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <h3>Canlı Demo 3: Mutating vs ES2023 Immutable Karşılaştırma Konsolu</h3>
+                <p style="margin-top: 0; font-size: 0.92rem;">
+                    Aşağıdaki butonlarla aynı başlangıç dizisi üzerinde mutating ve ES2023 immutable metodları çalıştırıp
+                    <strong>Orijinal Dizi</strong> ile <strong>Dönen Değer</strong> arasındaki farkı gözlemleyin.
+                </p>
+                <div class="demo-controls">
+                    <button type="button" class="demo-btn green" id="d3-tosorted">toSorted() (Değişmez)</button>
+                    <button type="button" class="demo-btn green" id="d3-toreversed">toReversed() (Değişmez)</button>
+                    <button type="button" class="demo-btn green" id="d3-tospliced">toSpliced(1, 1, 99) (Değişmez)</button>
+                    <button type="button" class="demo-btn green" id="d3-with">with(-1, 777) (Değişmez)</button>
+                    <button type="button" class="demo-btn" id="d3-mut-sort">sort() (Mutating!)</button>
+                    <button type="button" class="demo-btn" id="d3-mut-splice">splice(1, 1, 99) (Mutating!)</button>
+                    <button type="button" class="demo-btn muted" id="d3-reset">Diziyi Sıfırla</button>
+                </div>
+                <div class="demo-output" id="d3-output" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="sik-yapilan-hatalar">
+            <h2>6. Sık Yapılan Hatalar (Anti-Patterns) ve Performans</h2>
+
+            <div class="danger-box">
+                <p><strong><code>delete arr[i]</code> ile Eleman Silmeye Çalışmak:</strong></p>
+                <p>
+                    <code>delete</code> operatörü elemanı diziden kaldırmaz; yerine boş bir delik (<code>empty</code> / seyrek dizi) bırakır
+                    ve <code>arr.length</code> değişmez. Eleman çıkarmak için <code>filter()</code>, <code>toSpliced()</code> veya yerinde
+                    değişim gerekiyorsa <code>splice()</code> kullanın.
+                </p>
+            </div>
+
+            <ul>
+                <li><strong><code>reduce()</code> Çağrısında Başlangıç Değerini (<code>initialValue</code>) Unutmak:</strong> Dizi boş geldiğinde başlangıç değeri yoksa <code>TypeError: Reduce of empty array with no initial value</code> hatası fırlatılır. Her zaman açıkça <code>0</code>, <code>[]</code> veya <code>{}</code> verin.</li>
+                <li><strong><code>forEach()</code> İçinde <code>return</code> ile Döngüyü Durdurmaya veya <code>await</code> Kullanmaya Çalışmak:</strong> <code>forEach</code> içinde <code>return</code> yalnızca o iterasyonu atlar (<code>break</code> yapılamaz) ve <code>async</code> geri çağırımları beklemez. Erken çıkış veya sıralı <code>await</code> için <code>for...of</code> kullanın.</li>
+                <li><strong><code>map()</code> Kullanıp Dönüş Değerini Çöpe Atmak:</strong> Yan etki (ör. DOM güncelleme veya loglama) için <code>map()</code> değil <code>forEach()</code> veya <code>for...of</code> kullanın; <code>map()</code> her zaman yeni bir dizi üretir.</li>
+                <li><strong><code>slice()</code> ile <code>splice()</code> Metodlarını Karıştırmak:</strong> <code>slice</code> <em>değiştirmez</em> (kopya dilim alır), <code>splice</code> ise orijinal diziyi <em>yerinde değiştirir</em>.</li>
+                <li><strong>Çok Büyük Dizilerde Gereksiz Çoklu Zincirleme:</strong> 100.000+ elemanlı dizilerde art arda 4–5 <code>filter().map().filter()</code> çağırmak her adımda yeni ara diziler ayırır. Sıcak döngülerde (hot paths) tek bir <code>for...of</code> veya <code>reduce()</code> geçişi bellek basıncını ciddi biçimde azaltır.</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül Gezinmesi">
+            <a href="strings-numbers-math-date.html">&larr; Modül 06: String, Number, Math, Date &amp; Intl</a>
+            <a href="index.html">Dizin</a>
+            <a href="objects-and-descriptors.html">Modül 08: Nesneler (Objects) &amp; Destructuring &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        /* Demo 1: Etkileşimli Dizi Dönüşüm Boru Hattı */
+        (function () {
+            const urunler = [
+                { ad: 'Mekanik Klavye', kategori: 'donanim',  fiyat: 1450, etiketler: ['rgb', 'mekanik'] },
+                { ad: 'Kablosuz Fare',  kategori: 'donanim',  fiyat: 680,  etiketler: ['kablosuz', 'ergonomik'] },
+                { ad: 'USB-C Hub',      kategori: 'aksesuar', fiyat: 490,  etiketler: ['usb-c', 'tasinabilir'] },
+                { ad: 'Desk Mat',       kategori: 'aksesuar', fiyat: 260,  etiketler: ['kumas', 'genis'] },
+                { ad: 'Modern JS',      kategori: 'kitap',    fiyat: 340,  etiketler: ['es2023', 'frontend'] },
+                { ad: '4K Monitör',     kategori: 'donanim',  fiyat: 5200, etiketler: ['4k', 'ips'] }
+            ];
+            const catEl = document.getElementById('d1-category');
+            const minEl = document.getElementById('d1-min-price');
+            const discEl = document.getElementById('d1-discount');
+            const outEl = document.getElementById('d1-output');
+
+            function renderPipeline() {
+                const kat = catEl.value;
+                const minFiyat = Number(minEl.value) || 0;
+                const indirim = Math.min(90, Math.max(0, Number(discEl.value) || 0));
+                const carpan = 1 - indirim / 100;
+
+                const filtrelenen = urunler.filter(u => (kat === 'tumu' || u.kategori === kat) && u.fiyat >= minFiyat);
+                const donusturulen = filtrelenen.map(u => ({ ad: u.ad, eski: u.fiyat, yeni: Math.round(u.fiyat * carpan) }));
+                const toplam = donusturulen.reduce((acc, item) => acc + item.yeni, 0);
+
+                const listeMetni = donusturulen.length
+                    ? donusturulen.map(i => `  - ${i.ad}: ${i.eski}₺ -&gt; ${i.yeni}₺`).join('\n')
+                    : '  (Kriterlere uyan ürün bulunamadı)';
+
+                outEl.innerHTML =
+                    `<span class="out-key">[1] filter()</span> -&gt; ${filtrelenen.length} / ${urunler.length} ürün seçildi\n` +
+                    `<span class="out-key">[2] map()</span>    -&gt; %${indirim} indirim uygulandı:\n${listeMetni}\n` +
+                    `<span class="out-key">[3] reduce()</span> -&gt; Genel Toplam: <span class="out-ok">${toplam.toLocaleString('tr-TR')} ₺</span>`;
+            }
+
+            function renderTags() {
+                const kat = catEl.value;
+                const secili = kat === 'tumu' ? urunler : urunler.filter(u => u.kategori === kat);
+                const etiketler = secili.flatMap(u => u.etiketler);
+                outEl.innerHTML = `<span class="out-key">flatMap(u =&gt; u.etiketler)</span> (${secili.length} ürün):\n${JSON.stringify(etiketler)}`;
+            }
+
+            document.getElementById('d1-run').addEventListener('click', renderPipeline);
+            document.getElementById('d1-tags').addEventListener('click', renderTags);
+            catEl.addEventListener('change', renderPipeline);
+            renderPipeline();
+        })();
+
+        /* Demo 2: Arama, Doğrulama, at() ve flat() */
+        (function () {
+            const puanlar = [45, 72, 88, 61, 95, 72, 50];
+            const icIce = [1, [2, 3], [4, [5, [6]]]];
+            const thrEl = document.getElementById('d2-threshold');
+            const idxEl = document.getElementById('d2-index');
+            const outEl = document.getElementById('d2-output');
+
+            function runSearch() {
+                const esik = Number(thrEl.value) || 0;
+                const kosul = p => p >= esik;
+                const ilk = puanlar.find(kosul);
+                const ilkIdx = puanlar.findIndex(kosul);
+                const son = typeof puanlar.findLast === 'function' ? puanlar.findLast(kosul) : puanlar.slice().reverse().find(kosul);
+                const sonIdx = typeof puanlar.findLastIndex === 'function'
+                    ? puanlar.findLastIndex(kosul)
+                    : puanlar.reduce((acc, p, i) => (p >= esik ? i : acc), -1);
+
+                outEl.innerHTML =
+                    `<span class="out-key">Dizi:</span> ${JSON.stringify(puanlar)}  |  <span class="out-key">Koşul:</span> p &gt;= ${esik}\n` +
+                    `find()          -&gt; ${ilk} (indeks: ${ilkIdx})\n` +
+                    `findLast()      -&gt; ${son} (indeks: ${sonIdx})\n` +
+                    `some(p &gt;= ${esik})   -&gt; ${puanlar.some(kosul)}\n` +
+                    `every(p &gt;= ${esik})  -&gt; ${puanlar.every(kosul)}`;
+            }
+
+            function runAt() {
+                const idx = parseInt(idxEl.value, 10) || 0;
+                const deger = typeof puanlar.at === 'function' ? puanlar.at(idx) : puanlar[idx < 0 ? puanlar.length + idx : idx];
+                outEl.innerHTML =
+                    `<span class="out-key">Dizi:</span> ${JSON.stringify(puanlar)}\n` +
+                    `puanlar.at(${idx})     -&gt; <span class="out-ok">${deger}</span>\n` +
+                    `puanlar[${idx}]        -&gt; <span class="out-warn">${puanlar[idx]}</span>`;
+            }
+
+            function runFlat() {
+                outEl.innerHTML =
+                    `<span class="out-key">Orijinal:</span>        ${JSON.stringify(icIce)}\n` +
+                    `flat(1)          -&gt; ${JSON.stringify(icIce.flat(1))}\n` +
+                    `flat(2)          -&gt; ${JSON.stringify(icIce.flat(2))}\n` +
+                    `flat(Infinity)   -&gt; ${JSON.stringify(icIce.flat(Infinity))}`;
+            }
+
+            document.getElementById('d2-search').addEventListener('click', runSearch);
+            document.getElementById('d2-at').addEventListener('click', runAt);
+            document.getElementById('d2-flat').addEventListener('click', runFlat);
+            runSearch();
+        })();
+
+        /* Demo 3: Mutating vs ES2023 Immutable Karşılaştırma */
+        (function () {
+            const BASLANGIC = [40, 10, 90, 25];
+            let mevcut = BASLANGIC.slice();
+            const outEl = document.getElementById('d3-output');
+
+            function goster(etiket, donen, degistiMi) {
+                const durum = degistiMi
+                    ? '<span class="out-warn">EVET — Orijinal dizi yerinde değişti!</span>'
+                    : '<span class="out-ok">HAYIR — Orijinal dizi korundu (Immutable)</span>';
+                outEl.innerHTML =
+                    `<span class="out-key">İşlem:</span>         ${etiket}\n` +
+                    `<span class="out-key">Dönen Değer:</span>   ${JSON.stringify(donen)}\n` +
+                    `<span class="out-key">Orijinal Dizi:</span> ${JSON.stringify(mevcut)}\n` +
+                    `<span class="out-key">Mutasyon?:</span>     ${durum}`;
+            }
+
+            document.getElementById('d3-tosorted').addEventListener('click', () => {
+                const res = typeof mevcut.toSorted === 'function' ? mevcut.toSorted((a, b) => a - b) : mevcut.slice().sort((a, b) => a - b);
+                goster('mevcut.toSorted((a, b) =&gt; a - b)', res, false);
+            });
+            document.getElementById('d3-toreversed').addEventListener('click', () => {
+                const res = typeof mevcut.toReversed === 'function' ? mevcut.toReversed() : mevcut.slice().reverse();
+                goster('mevcut.toReversed()', res, false);
+            });
+            document.getElementById('d3-tospliced').addEventListener('click', () => {
+                const res = typeof mevcut.toSpliced === 'function' ? mevcut.toSpliced(1, 1, 99) : (c => (c.splice(1, 1, 99), c))(mevcut.slice());
+                goster('mevcut.toSpliced(1, 1, 99)', res, false);
+            });
+            document.getElementById('d3-with').addEventListener('click', () => {
+                const res = typeof mevcut.with === 'function' ? mevcut.with(-1, 777) : (c => (c[c.length - 1] = 777, c))(mevcut.slice());
+                goster('mevcut.with(-1, 777)', res, false);
+            });
+            document.getElementById('d3-mut-sort').addEventListener('click', () => {
+                goster('mevcut.sort((a, b) =&gt; a - b)', mevcut.sort((a, b) => a - b), true);
+            });
+            document.getElementById('d3-mut-splice').addEventListener('click', () => {
+                goster('mevcut.splice(1, 1, 99) [silinenler döner]', mevcut.splice(1, 1, 99), true);
+            });
+            document.getElementById('d3-reset').addEventListener('click', () => {
+                mevcut = BASLANGIC.slice();
+                outEl.innerHTML = `<span class="out-key">Durum:</span> Dizi başlangıç haline sıfırlandı.\n<span class="out-key">Orijinal Dizi:</span> ${JSON.stringify(mevcut)}`;
+            });
+
+            outEl.innerHTML = `<span class="out-key">Hazır!</span> Bir metoda tıklayarak mutasyon farkını görün.\n<span class="out-key">Orijinal Dizi:</span> ${JSON.stringify(mevcut)}`;
+        })();
+    </script>
+</body>
+
+</html>
