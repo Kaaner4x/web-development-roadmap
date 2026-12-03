@@ -7,7 +7,7 @@ Bu klasör, CSS'i temellerden modern özelliklere ve ölçeklenebilir mimariye k
 1. Tarayıcınızda **[index.html](./index.html)** dosyasını açarak 23 modülün tamamını sıralı şekilde görüntüleyebilirsiniz.
 2. Her modülün üstünde yer alan `.breadcrumb` bağlantısıyla dizine dönebilir, sayfa altındaki **Önceki / Dizin / Sonraki** gezinme çubuğuyla öğrenme sırasını takip edebilirsiniz.
 3. Tüm dosyalar bağımsız HTML5 belgeleridir; derleyici veya harici paket olmadan doğrudan tarayıcıda açılıp canlı demolar denenebilir.
-4. HTML etiket rehberlerine dönmek için [../html/README.md](../html/README.md) veya [../html/index.html](../html/index.html) sayfasını kullanabilirsiniz.
+4. Diğer rehberlere geçmek için [../html/README.md](../html/README.md) ([HTML Dizini](../html/index.html)) veya [../javascript/README.md](../javascript/README.md) ([JavaScript Dizini](../javascript/index.html)) sayfalarını kullanabilirsiniz.
 
 ## Her Modülde Neler Var?
 
