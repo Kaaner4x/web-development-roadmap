@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 1: İnternet Nasıl Çalışır? — Kapsamlı Rehber Dizini</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 36px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .top-links a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .top-links a:hover {
+            text-decoration: underline;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0 28px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 240px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-lab {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .badge-next {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #1e293b;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px 14px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: #3498db;
+            background: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .card code {
+            background: #f1f5f9;
+            color: #0369a1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
+
+        .card strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.98rem;
+            color: #0f172a;
+        }
+
+        .card small {
+            display: block;
+            color: #64748b;
+            margin-top: 4px;
+            font-size: 0.83em;
+        }
+
+        .card.lab-card {
+            background: #f0f9ff;
+            border-color: #bae6fd;
+        }
+
+        .card.phase2-card {
+            background: #faf5ff;
+            border-color: #e9d5ff;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            color: #64748b;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .stats {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px 16px;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top-links">
+            <a href="odevler.html">Phase 1 Ödev Takip Listesi &rarr;</a>
+            <a href="README.md">README.md</a>
+            <a href="ODEVLER.md">ODEVLER.md</a>
+            <a href="../phase2-html-css-javascript-framework/html/index.html">Phase 2: HTML5 &rarr;</a>
+            <a href="../phase2-html-css-javascript-framework/css/index.html">Phase 2: CSS &rarr;</a>
+            <a href="../phase2-html-css-javascript-framework/javascript/index.html">Phase 2: JavaScript &rarr;</a>
+        </div>
+        <h1>Phase 1: İnternet Nasıl Çalışır? — Rehber Dizini</h1>
+        <p>Paket anahtarlama ve OSI/TCP-IP modellerinden DNS, HTTP/3 (QUIC), TLS 1.3, tarayıcı Kritik Oluşturma Yolu (CRP), CORS, CDN ve ağ güvenliğine kadar 12 Türkçe modül ve 5 uygulamalı lab.</p>
+    </header>
+
+    <main>
+        <div class="stats">
+            <strong>Toplam 12 Konu Modülü + 5 Uygulamalı Lab + Etkileşimli Ödev Takip Sistemi</strong> — Aşağıdaki arama kutusundan konu, protokol veya araç adına göre anında filtreleyebilirsin.
+        </div>
+
+        <search class="search-bar">
+            <input type="search" id="topicFilter" placeholder="Konu veya protokol ara (ör. DNS, TCP, HTTP/3, TLS, CORS, Wireshark, BGP, Subnet)..." aria-label="Phase 1 konularında ara">
+        </search>
+
+        <div id="emptyState" class="empty-state hidden" role="status" aria-live="polite">
+            Eşleşen konu veya lab bulunamadı. Farklı bir anahtar kelime dene.
+        </div>
+
+        <section>
+            <h2>1. Temel Ağ ve Adresleme (Modül 01–04) <span class="badge badge-active">Temel Altyapı</span></h2>
+            <div class="grid">
+                <a class="card" href="konular/01-internet-temelleri-ve-uri.html">
+                    <code>Modül 01</code>
+                    <strong>İnternet Temelleri ve URI/URL/URN</strong>
+                    <small>Paket anahtarlama, ISP Tier 1/2/3, Latency/Bandwidth, URL anatomisi ve Percent-Encoding</small>
+                </a>
+                <a class="card" href="konular/02-osi-ve-tcp-ip-modelleri.html">
+                    <code>Modül 02</code>
+                    <strong>OSI ve TCP/IP Modelleri</strong>
+                    <small>7 katmanlı OSI vs 4 katmanlı TCP/IP, PDU birimleri, Encapsulation ve katmanlı hata ayıklama</small>
+                </a>
+                <a class="card" href="konular/03-ip-adresleme-subnetting-ve-cidr.html">
+                    <code>Modül 03</code>
+                    <strong>IP Adresleme, Subnetting ve CIDR</strong>
+                    <small>IPv4 vs IPv6, Private/Public IP (RFC 1918), Subnet Mask, CIDR ve alt ağ bölme örnekleri</small>
+                </a>
+                <a class="card" href="konular/04-yonlendirme-bgp-nat-portlar-ve-firewall.html">
+                    <code>Modül 04</code>
+                    <strong>Yönlendirme, BGP, NAT, Portlar &amp; Firewall</strong>
+                    <small>Switch vs Router, MAC &amp; ARP, BGP, NAT/PAT, standart portlar, Stateful/Stateless Firewall &amp; WAF</small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Taşıma, Adres Çözümleme ve Web Protokolleri (Modül 05–08) <span class="badge badge-active">Çekirdek Protokoller</span></h2>
+            <div class="grid">
+                <a class="card" href="konular/05-tasima-katmani-tcp-udp-ve-el-sikisma.html">
+                    <code>Modül 05</code>
+                    <strong>Taşıma Katmanı: TCP, UDP ve El Sıkışma</strong>
+                    <small>3-Way Handshake, 4-Way Teardown, Akış/Tıkanıklık kontrolü, HoL Blocking, TCP vs UDP</small>
+                </a>
+                <a class="card" href="konular/06-dns-sistemi-ve-kayit-turleri.html">
+                    <code>Modül 06</code>
+                    <strong>DNS Sistemi ve Kayıt Türleri</strong>
+                    <small>Recursive/Authoritative çözümleme, Root/TLD, A/AAAA/CNAME/MX/TXT/NS/SOA/SRV, TTL, DNSSEC, DoH/DoT</small>
+                </a>
+                <a class="card" href="konular/07-http-ve-https-1-1-2-3-quic.html">
+                    <code>Modül 07</code>
+                    <strong>HTTP ve HTTPS (1.1 &rarr; 2 &rarr; 3 QUIC)</strong>
+                    <small>İstek/Yanıt yapısı, Metotlar (Safe/Idempotent), 1xx–5xx durum kodları, HTTP/2 Multiplexing &amp; HTTP/3</small>
+                </a>
+                <a class="card" href="konular/08-tls-ssl-sertifikalar-ve-kriptografi-temelleri.html">
+                    <code>Modül 08</code>
+                    <strong>TLS/SSL, Sertifikalar ve Kriptografi</strong>
+                    <small>Simetrik/Asimetrik şifreleme, Hashing, X.509 &amp; CA zinciri, TLS 1.3 1-RTT, SNI, mTLS ve HSTS</small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Tarayıcı, Mimari ve Güvenlik (Modül 09–12) <span class="badge badge-active">Modern Web &amp; Güvenlik</span></h2>
+            <div class="grid">
+                <a class="card" href="konular/09-tarayicilar-ve-kritik-olusturma-yolu.html">
+                    <code>Modül 09</code>
+                    <strong>Tarayıcılar ve Kritik Oluşturma Yolu (CRP)</strong>
+                    <small>DOM, CSSOM, Render Tree, Layout/Reflow, Paint, Compositing, async/defer ve Preload Scanner</small>
+                </a>
+                <a class="card" href="konular/10-durum-yonetimi-onbellekleme-ve-cors.html">
+                    <code>Modül 10</code>
+                    <strong>Durum Yönetimi, Önbellekleme ve CORS</strong>
+                    <small>Cookie HttpOnly/Secure/SameSite, Cache-Control/ETag/304, SOP, CORS Preflight ve CSP</small>
+                </a>
+                <a class="card" href="konular/11-domain-hosting-proxy-load-balancer-cdn.html">
+                    <code>Modül 11</code>
+                    <strong>Domain, Hosting, Proxy, Load Balancer &amp; CDN</strong>
+                    <small>Registrar/NS, Forward vs Reverse Proxy (Nginx), Load Balancer algoritmaları, CDN, Edge ve Anycast</small>
+                </a>
+                <a class="card" href="konular/12-gercek-zamanli-iletisim-ve-ag-guvenligi.html">
+                    <code>Modül 12</code>
+                    <strong>Gerçek Zamanlı İletişim ve Ağ Güvenliği</strong>
+                    <small>Polling, Long Polling, SSE, WebSocket, gRPC; MITM, DDoS, DNS Spoofing, XSS, CSRF, SSRF</small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Uygulamalı Lablar ve Değerlendirme (5 Rehber) <span class="badge badge-lab">Pratik &amp; Sınav</span></h2>
+            <div class="grid">
+                <a class="card lab-card" href="lablar/cli-ag-araclari.html">
+                    <code>Lab 01</code>
+                    <strong>CLI Ağ Araçları (Windows PowerShell)</strong>
+                    <small>ipconfig, arp, ping, tracert, nslookup, Resolve-DnsName, curl.exe, netstat ve Test-NetConnection</small>
+                </a>
+                <a class="card lab-card" href="lablar/devtools-network-lab.html">
+                    <code>Lab 02</code>
+                    <strong>DevTools Network Sekmesi Analizi</strong>
+                    <small>Waterfall okuma, HTTP/2 &amp; HTTP/3, TLS Security sekmesi, 304/Cache testi ve Slow 3G CRP analizi</small>
+                </a>
+                <a class="card lab-card" href="lablar/wireshark-paket-analizi.html">
+                    <code>Lab 03</code>
+                    <strong>Wireshark ile Canlı Paket Analizi</strong>
+                    <small>DNS UDP/53, TCP 3-Way Handshake, düz metin HTTP vs şifreli TLS 1.3 paket yakalama ve filtreler</small>
+                </a>
+                <a class="card lab-card" href="lablar/hata-teshisi-senaryolari.html">
+                    <code>Lab 04</code>
+                    <strong>Gerçek Hayat Hata Teşhisi Senaryoları</strong>
+                    <small>CORS vs curl, 502 vs 504, DNS yayılımı/TTL, SSL sertifika hatası ve Connection Refused vs Timeout</small>
+                </a>
+                <a class="card lab-card" href="lablar/sinav-ve-mulakat-sorulari.html">
+                    <code>Lab 05</code>
+                    <strong>Sınav ve Teknik Mülakat Soruları</strong>
+                    <small>15 çoktan seçmeli test sorusu + 8 gerçek mülakat sorusu ve detaylı cevap anahtarı</small>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Ödevler ve Phase 2 Geçişi <span class="badge badge-next">Sonraki Adım</span></h2>
+            <div class="grid">
+                <a class="card" href="odevler.html">
+                    <code>Takip</code>
+                    <strong>Etkileşimli Phase 1 Ödev Takip</strong>
+                    <small>Sol menülü, filtreli ve localStorage ile ilerlemeyi otomatik kaydeden ödev takip paneli</small>
+                </a>
+                <a class="card phase2-card" href="../phase2-html-css-javascript-framework/html/index.html">
+                    <code>Phase 2 · HTML</code>
+                    <strong>HTML5 Etiket Rehberleri</strong>
+                    <small>145 adet tek başına açılabilir kapsamlı Türkçe HTML5 rehberi</small>
+                </a>
+                <a class="card phase2-card" href="../phase2-html-css-javascript-framework/css/index.html">
+                    <code>Phase 2 · CSS</code>
+                    <strong>CSS Rehberleri</strong>
+                    <small>Modern CSS seçicileri, Flexbox, Grid, tipografi ve animasyon rehberleri</small>
+                </a>
+                <a class="card phase2-card" href="../phase2-html-css-javascript-framework/javascript/index.html">
+                    <code>Phase 2 · JS</code>
+                    <strong>JavaScript Rehberleri</strong>
+                    <small>Temel sözdiziminden DOM, Fetch API ve asenkron programlamaya JS rehberleri</small>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function normalizeTr(str) {
+            return String(str)
+                .toLocaleLowerCase('tr-TR')
+                .replace(/\u0307/g, '')
+                .replace(/ı/g, 'i');
+        }
+        const input = document.getElementById('topicFilter');
+        const sections = document.querySelectorAll('main > section');
+        const emptyState = document.getElementById('emptyState');
+        input.addEventListener('input', () => {
+            const q = normalizeTr(input.value.trim());
+            let totalVisible = 0;
+            sections.forEach((section) => {
+                const cards = section.querySelectorAll('.card');
+                let sectionVisible = 0;
+                cards.forEach((card) => {
+                    const text = normalizeTr(card.textContent);
+                    const match = q === '' || text.includes(q);
+                    card.classList.toggle('hidden', !match);
+                    if (match) sectionVisible++;
+                });
+                section.classList.toggle('hidden', q !== '' && sectionVisible === 0);
+                totalVisible += sectionVisible;
+            });
+            emptyState.classList.toggle('hidden', q === '' || totalVisible > 0);
+        });
+    </script>
+</body>
+
+</html>

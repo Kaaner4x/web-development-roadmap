@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 05: Sınav ve Teknik Mülakat Soruları — Phase 1</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .q-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+        .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+        .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+        .q-title { font-weight: 600; margin: 0 0 8px; color: #0f172a; }
+        .q-opts { display: flex; flex-direction: column; gap: 6px; }
+        .q-opts label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.94rem; padding: 3px 6px; border-radius: 4px; }
+        .q-opts label.correct-opt { background: #dcfce7; color: #166534; font-weight: 600; }
+        .q-explain { margin-top: 8px; font-size: 0.88rem; color: #334155; display: none; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+        .q-card.graded .q-explain { display: block; }
+        .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 10px 16px; border-radius: 6px; font-size: 0.94rem; font-weight: 600; cursor: pointer; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-btn.secondary { background-color: #64748b; }
+        .score-box { font-weight: 700; font-size: 1rem; color: #0f172a; }
+        details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+        summary { cursor: pointer; font-weight: 600; color: #1e293b; }
+        details p { margin: 8px 0 0; font-size: 0.93rem; color: #334155; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Lab 05 / 05
+        </div>
+        <hgroup>
+            <h1>Lab 05: Phase 1 Değerlendirme Sınavı ve Teknik Mülakat Soruları</h1>
+            <p>Etkileşimli 15 Çoktan Seçmeli Test + 8 Açık Uçlu Teknik Mülakat Sorusu ve Detaylı Cevap Anahtarı</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section>
+            <h2>Bölüm A: Etkileşimli Çoktan Seçmeli Test (15 Soru)</h2>
+            <p>Seçeneklerini işaretleyip <strong>Sonuçları Kontrol Et</strong> düğmesine tıkla (hedef: en az 13/15).</p>
+            <div id="quizContainer"></div>
+            <div class="actions">
+                <button type="button" class="demo-btn" id="gradeBtn">Sonuçları Kontrol Et</button>
+                <button type="button" class="demo-btn secondary" id="resetQuizBtn">Testi Sıfırla</button>
+                <span class="score-box" id="scoreBox" aria-live="polite"></span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Bölüm B: Açık Uçlu Teknik Mülakat Soruları (8 Soru)</h2>
+            <p>Her soruyu önce kendi cümlelerinle yanıtla, ardından açılır kutudan beklenen anahtar noktaları kontrol et.</p>
+
+            <details>
+                <summary>1. Tarayıcıya <code>https://ornek.com</code> yazıp Enter'a bastığında ekranda sayfa görünene kadar neler olur?</summary>
+                <p>Tarayıcı/OS DNS önbelleği &rarr; Recursive Resolver (Root &rarr; TLD &rarr; Authoritative) ile IP çözümü &rarr; TCP 3-Way Handshake (SYN/SYN-ACK/ACK) &rarr; TLS 1.3 El Sıkışma (SNI, sertifika zinciri doğrulama, ECDHE oturum anahtarı) &rarr; HTTP/2 veya HTTP/3 isteği (<code>GET /</code>) &rarr; Sunucudan <code>200 OK</code> HTML yanıtı &rarr; Tarayıcı CRP: HTML&rarr;DOM, CSS&rarr;CSSOM, Render Tree, Layout, Paint, Compositing.</p>
+            </details>
+            <details>
+                <summary>2. <code>Connection Refused</code> ile <code>Connection Timed Out</code> arasındaki kök neden farkı nedir?</summary>
+                <p><code>Connection Refused</code> hedef makineden <code>TCP RST</code> döndüğünü gösterir (makine ayakta ve ağ açık ama portta dinleyen süreç yok). <code>Timed Out</code> hiç yanıt gelmediğini gösterir (Firewall DROP veya yönlendirme hatası).</p>
+            </details>
+            <details>
+                <summary>3. <code>502 Bad Gateway</code> ile <code>504 Gateway Timeout</code> arasındaki fark nedir?</summary>
+                <p><code>502</code> arka uç (upstream) sunucusunun kapalı/çökmüş veya geçersiz yanıt dönmesidir. <code>504</code> ise arka uç sunucusunun isteği alıp zaman aşımı süresi içinde yanıt verememesidir.</p>
+            </details>
+            <details>
+                <summary>4. Neden <code>Access-Control-Allow-Origin: *</code> ile <code>Access-Control-Allow-Credentials: true</code> birlikte kullanılamaz?</summary>
+                <p>Tarayıcı güvenlik şartnamesi, herhangi bir rastgele sitenin (<code>*</code>) kullanıcının oturum çerezleriyle veri okumasını yasaklar; kimlik bilgisi gönderilirken kesin origin belirtilmelidir.</p>
+            </details>
+            <details>
+                <summary>5. Bir web sayfasında LCP yüksek ve animasyonlar takılıyorsa CRP bilgini kullanarak neleri kontrol edersin?</summary>
+                <p>LCP için TTFB, büyük sıkıştırılmamış hero görseli (<code>preload</code>, WebP/AVIF), render-blocking CSS ve <code>defer</code>'sız <code>&lt;script&gt;</code> incelenir. Animasyon takılması için <code>top</code>/<code>left</code>/<code>width</code> yerine GPU kompozitlenen <code>transform</code>/<code>opacity</code> kullanılır.</p>
+            </details>
+            <details>
+                <summary>6. Load Balancer arkasında 3 sunucu varken kullanıcılar her istekte oturumdan düşüyorsa sebebi ve çözümü nedir?</summary>
+                <p>Oturumlar her sunucunun yerel RAM'inde tutuluyordur. Çözüm: Uygulamaları stateless yapıp oturumları merkezi <strong>Redis</strong>'te saklamak.</p>
+            </details>
+            <details>
+                <summary>7. Sıfır kesintiyle (Zero-Downtime) yeni sunucu IP'sine geçişte DNS TTL stratejin ne olur?</summary>
+                <p>Taşımadan 24–48 saat önce TTL <code>60</code>–<code>300</code> saniyeye düşürülür, eski önbelleklerin süresi dolar, IP değişikliği yapılır, doğrulama sonrası TTL tekrar <code>3600</code> yapılır.</p>
+            </details>
+            <details>
+                <summary>8. XSS, CSRF ve SSRF saldırılarını birer cümleyle ayırt et ve birincil savunmalarını söyle.</summary>
+                <p><strong>XSS:</strong> Kurban tarayıcısında zararlı JS çalıştırma (Output Encoding, CSP, <code>HttpOnly</code>). <strong>CSRF:</strong> Kurbanın oturumuyla başka siteden gizli istek atma (<code>SameSite</code>, Anti-CSRF token). <strong>SSRF:</strong> Sunucuya iç ağ adresine istek attırma (URL allowlist, DNS çözümlemesi sonrası private IP engelleme).</p>
+            </details>
+        </section>
+
+        <nav class="page-nav" aria-label="Lab gezinmesi">
+            <a href="hata-teshisi-senaryolari.html">&larr; Önceki: Lab 04 Hata Teşhisi</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="../odevler.html">Etkileşimli Ödev Takip &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        const QUESTIONS = [
+            { q: '1. https://shop.ornek.com:8443/urunler?kategori=kitap#yorumlar URL\'sinin hangi bölümü HTTP isteğiyle sunucuya gönderilmez?', opts: [':8443', '/urunler', '?kategori=kitap', '#yorumlar'], ans: 3, exp: 'Fragment (#yorumlar) yalnızca istemci (tarayıcı) içinde kullanılır, HTTP isteğine eklenmez.' },
+            { q: '2. Bir paket Router (L3) üzerinden geçerken hangi başlık bilgisi her sıçramada yeniden yazılır?', opts: ['L2 MAC adresleri', 'L4 TCP portları', 'L7 HTTP Host başlığı', 'NAT yokken hedef IPv4'], ans: 0, exp: 'Router her sıçramada L2 başlığını soyup bir sonraki sıçramanın MAC adresiyle yeniden kapsüller.' },
+            { q: '3. 192.168.50.0/26 alt ağında kaç adet kullanılabilir host IP adresi vardır?', opts: ['30', '62', '64', '126'], ans: 1, exp: '/26 → 32 - 26 = 6 host biti → 2^6 - 2 = 62 kullanılabilir host.' },
+            { q: '4. Hangisi RFC 1918 Private (Özel) IP aralığında DEĞİLDİR?', opts: ['10.255.0.1', '172.20.14.5', '172.32.0.1', '192.168.100.25'], ans: 2, exp: 'Sınıf B özel aralığı 172.16.0.0 – 172.31.255.255 arasıdır; 172.32.0.1 genel (Public) IP\'dir.' },
+            { q: '5. Aynı yerel ağda hedef IP adresinin MAC adresini öğrenmek için hangi protokol kullanılır?', opts: ['BGP', 'ARP', 'ICMP', 'DNS'], ans: 1, exp: 'ARP (Address Resolution Protocol), LAN içinde IP adresini MAC adresine çözer.' },
+            { q: '6. TCP 3-Yollu El Sıkışma sırası hangisidir?', opts: ['SYN → ACK → FIN', 'ACK → SYN → SYN-ACK', 'SYN → SYN-ACK → ACK', 'FIN → ACK → RST'], ans: 2, exp: 'İstemci SYN, sunucu SYN-ACK, istemci ACK gönderir.' },
+            { q: '7. HTTP/3 (QUIC)\'ün HTTP/2\'ye göre en büyük taşıma katmanı avantajı nedir?', opts: ['Düz metin başlıklar', 'UDP üzerinde çalışarak TCP Head-of-Line Blocking\'i kaldırması', 'TLS şifrelemesini kaldırması', 'Yalnızca GET desteklemesi'], ans: 1, exp: 'QUIC bağımsız akışlar sunar; bir paketin kaybı diğer akışları kilitlemez.' },
+            { q: '8. E-posta sunucularını öncelik sırasıyla tanımlayan DNS kayıt türü hangisidir?', opts: ['A', 'CNAME', 'MX', 'PTR'], ans: 2, exp: 'MX (Mail Exchange) kaydı e-posta sunucularını öncelik numarasıyla belirtir.' },
+            { q: '9. Aşağıdaki HTTP metotlarından hangisi Idempotent (Eşgüçlü) DEĞİLDİR?', opts: ['GET', 'PUT', 'DELETE', 'POST'], ans: 3, exp: 'POST tekrarlandığında birden fazla kaynak veya işlem oluşturabilir.' },
+            { q: '10. Kimliği doğrulanmış ancak yetkisi olmayan kullanıcıya hangi HTTP kodu dönülmelidir?', opts: ['401 Unauthorized', '403 Forbidden', '404 Not Found', '409 Conflict'], ans: 1, exp: '401 kimlik doğrulama eksikliği, 403 yetkilendirme reddidir.' },
+            { q: '11. TLS 1.3 el sıkışmasından sonra asıl HTTP verisi hangi şifreleme ile taşınır?', opts: ['Yalnızca RSA', 'Yalnızca SHA-256', 'Simetrik şifreleme (AES-GCM / ChaCha20)', 'Base64'], ans: 2, exp: 'Asimetrik kriptografi el sıkışma için, hızlı simetrik şifreleme ise veri aktarımı için kullanılır.' },
+            { q: '12. <script src="app.js" defer><\/script> betiği ne zaman çalıştırılır?', opts: ['İndirildiği an HTML\'i durdurup', 'HTML ayrıştırma bitince yazıldığı sırada (DOMContentLoaded öncesi)', 'Tüm görseller indikten sonra', 'Hiç çalıştırılmaz'], ans: 1, exp: 'defer paralel indirir ve DOM hazır olunca yazıldığı sırayla çalışır.' },
+            { q: '13. Çerezin JavaScript (document.cookie) tarafından okunmasını engelleyen nitelik hangisidir?', opts: ['Secure', 'SameSite=Lax', 'HttpOnly', 'Max-Age'], ans: 2, exp: 'HttpOnly çerezi JS erişimine kapatarak XSS kaynaklı oturum çalınmasını önler.' },
+            { q: '14. Cache-Control: no-cache başlığı ne anlama gelir?', opts: ['Hiçbir yerde saklama', 'Sakla ama her kullanımda sunucuya (ETag ile) doğrula', '1 yıl sormadan kullan', 'Yalnızca CDN saklasın'], ans: 1, exp: 'Hiç saklamamak için no-store kullanılır; no-cache yeniden doğrulama ister.' },
+            { q: '15. Tek yönlü (sunucudan istemciye) canlı veri akışı için en hafif HTTP tabanlı teknoloji hangisidir?', opts: ['Short Polling', 'SSE (Server-Sent Events)', 'FTP', 'SMTP'], ans: 1, exp: 'SSE standart HTTP üzerinde tek yönlü akış ve otomatik yeniden bağlanma sağlar.' }
+        ];
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = QUESTIONS.map((item, idx) => `
+                <div class="q-card" id="qcard-${idx}">
+                    <p class="q-title">${escapeHtml(item.q)}</p>
+                    <div class="q-opts">
+                        ${item.opts.map((opt, oi) => `
+                            <label>
+                                <input type="radio" name="q-${idx}" value="${oi}">
+                                <span>${escapeHtml(opt)}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="q-explain"><strong>Açıklama:</strong> ${escapeHtml(item.exp)}</div>
+                </div>
+            `).join('');
+            document.getElementById('scoreBox').textContent = '';
+        }
+
+        document.getElementById('gradeBtn').addEventListener('click', () => {
+            let correct = 0;
+            let unanswered = 0;
+            QUESTIONS.forEach((item, idx) => {
+                const card = document.getElementById(`qcard-${idx}`);
+                const selected = card.querySelector(`input[name="q-${idx}"]:checked`);
+                const labels = card.querySelectorAll('.q-opts label');
+                labels.forEach((l, oi) => l.classList.toggle('correct-opt', oi === item.ans));
+                card.classList.remove('correct', 'wrong');
+                card.classList.add('graded');
+                if (!selected) {
+                    unanswered++;
+                    card.classList.add('wrong');
+                } else if (Number(selected.value) === item.ans) {
+                    correct++;
+                    card.classList.add('correct');
+                } else {
+                    card.classList.add('wrong');
+                }
+            });
+            const pct = Math.round((correct / QUESTIONS.length) * 100);
+            const extra = unanswered > 0 ? ` · ${unanswered} boş` : '';
+            document.getElementById('scoreBox').textContent = `Sonuç: ${correct} / ${QUESTIONS.length} doğru (%${pct})${extra}`;
+        });
+
+        document.getElementById('resetQuizBtn').addEventListener('click', renderQuiz);
+        renderQuiz();
+    </script>
+</body>
+
+</html>

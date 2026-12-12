@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05. Taşıma Katmanı: TCP, UDP ve El Sıkışma — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 05 / 12
+        </div>
+        <hgroup>
+            <h1>05. Taşıma Katmanı: TCP, UDP ve El Sıkışma</h1>
+            <p>TCP 3-Way Handshake, 4-Way Teardown, Akış &amp; Tıkanıklık Kontrolü, Head-of-Line Blocking ve TCP vs. UDP</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="tcp-handshake">
+            <h2>1. TCP 3-Yollu El Sıkışma (3-Way Handshake)</h2>
+            <p>
+                <strong>TCP (Transmission Control Protocol)</strong>, bağlantı tabanlı (Connection-Oriented), güvenilir ve kesin sıralı bir L4 protokolüdür.
+                Veri aktarımı başlamadan önce <strong>1 RTT</strong> süren 3 adımlı el sıkışma gerçekleşir:
+            </p>
+            <pre><code>İstemci (Client)                                     Sunucu (Server)
+   │                                                      │ [LISTEN]
+   │ ──────── 1. SYN (seq=100) ─────────────────────────► │ [SYN_RECEIVED]
+   │ ◄─────── 2. SYN + ACK (seq=300, ack=101) ─────────── │
+   │ ──────── 3. ACK (seq=101, ack=301) ────────────────► │
+   │ [ESTABLISHED] ◄══════ Veri Akışı Başlar ══════► [ESTABLISHED]</code></pre>
+
+            <h3>TCP 4-Yollu Kapanış (4-Way Teardown)</h3>
+            <p>TCP tam çift yönlü (Full-Duplex) olduğu için her iki taraf kendi gönderim yönünü ayrı <code>FIN</code> paketiyle kapatır:</p>
+            <pre><code>İstemci                                 Sunucu
+   │ ────────── 1. FIN ───────────────► │  (Gönderimim bitti)
+   │ ◄───────── 2. ACK ──────────────── │  (Anlaşıldı, kalan verimi bitiriyorum)
+   │ ◄───────── 3. FIN ──────────────── │  (Benim de bitti)
+   │ ────────── 4. ACK ───────────────► │  (Bağlantı kapandı)
+   │ [TIME_WAIT: 2×MSL bekler]          │  [CLOSED]</code></pre>
+        </section>
+
+        <section id="akis-tikaniklik">
+            <h2>2. Güvenilirlik, Akış ve Tıkanıklık Kontrolü</h2>
+            <ul>
+                <li><strong>Sıra Numarası (Sequence) &amp; Onay (ACK):</strong> Paketler sırasız gelse bile alıcı <code>seq</code> numarasına göre dizer; <code>ACK</code> gelmezse gönderici paketi <strong>yeniden iletir (Retransmission)</strong>.</li>
+                <li><strong>Akış Kontrolü (Flow Control — RWND):</strong> Alıcı, tampon belleğindeki (Buffer) boş alanı <code>Window Size</code> ile bildirir; hızlı sunucu yavaş istemciyi boğmaz.</li>
+                <li><strong>Tıkanıklık Kontrolü (Congestion Control — CWND):</strong> <em>Slow Start</em> ile küçük pencereden başlar; ağda paket kaybı algıladığında hızı düşürür (CUBIC, BBR).</li>
+                <li><strong>Head-of-Line (HoL) Blocking:</strong> Paket #2 kaybolursa, paket #3 ve #4 ulaşmış olsa bile #2 gelene kadar uygulamaya teslim edilmez.</li>
+            </ul>
+        </section>
+
+        <section id="tcp-vs-udp">
+            <h2>3. TCP vs. UDP Karşılaştırması</h2>
+            <p><strong>UDP (User Datagram Protocol)</strong>, bağlantısız (Connectionless), yalnızca 8 byte başlığa sahip, el sıkışmasız ve düşük gecikmeli bir taşıma protokolüdür.</p>
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>TCP</th><th>UDP</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Bağlantı Modeli</strong></td><td>Bağlantı tabanlı (3-Way Handshake)</td><td>Bağlantısız (Handshake yok)</td></tr>
+                    <tr><td><strong>Güvenilirlik</strong></td><td>Garantili (ACK + Retransmission)</td><td>Garanti yok (Best-Effort)</td></tr>
+                    <tr><td><strong>Sıralama</strong></td><td>Kesin sıralı teslimat</td><td>Sıralama garantisi yok</td></tr>
+                    <tr><td><strong>Başlık Boyutu</strong></td><td>20–60 byte</td><td>8 byte</td></tr>
+                    <tr><td><strong>Tipik Kullanım</strong></td><td>HTTP/1.1, HTTP/2, HTTPS, SSH, SMTP, DB</td><td>DNS, WebRTC (Ses/Video), Oyunlar, DHCP, <strong>QUIC (HTTP/3)</strong></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>4. Sık Yapılan Hatalar</h2>
+            <div class="note-box">
+                <p><strong>"UDP güvensizdir, web'de kullanılmaz" yanılgısı:</strong> Modern <strong>HTTP/3</strong>, TCP yerine <strong>UDP üzerinde çalışan QUIC</strong> protokolünü kullanır; güvenilirliği ve TLS şifrelemesini akış bazında (HoL Blocking olmadan) kendisi yönetir.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>Her istekte yeni TCP bağlantısı açmak:</strong> <code>Keep-Alive</code> / Connection Pooling kullanmamak fazladan el sıkışma gecikmesine ve <code>TIME_WAIT</code> port tükenmesine yol açar.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>5. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li>TCP 3-Way Handshake sırasında gönderilen 3 bayrak sırasıyla nelerdir?</li>
+                <li>Canlı görüntülü görüşmede (WebRTC) neden TCP yerine UDP tercih edilir?</li>
+                <li>TCP'deki Head-of-Line Blocking sorunu performansı nasıl etkiler?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="04-yonlendirme-bgp-nat-portlar-ve-firewall.html">&larr; Önceki: 04. Routing &amp; NAT</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="06-dns-sistemi-ve-kayit-turleri.html">Sonraki: 06. DNS Sistemi &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

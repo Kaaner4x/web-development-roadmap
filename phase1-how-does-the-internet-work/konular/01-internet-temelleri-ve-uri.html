@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01. İnternet Temelleri ve URI/URL/URN — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .demo-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .demo-controls input[type="text"] { flex: 1; min-width: 260px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .demo-btn { background-color: #2980b9; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+        .demo-btn:hover { background-color: #1f6391; }
+        .demo-output { background-color: #0f172a; color: #a7f3d0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; line-height: 1.55; padding: 14px; border-radius: 6px; white-space: pre-wrap; margin: 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 01 / 12
+        </div>
+        <hgroup>
+            <h1>01. İnternet Temelleri ve URI / URL / URN Anatomisi</h1>
+            <p>Ağların ağı, Paket Anahtarlama (Packet Switching), ISP Katmanları (Tier 1/2/3), Bant Genişliği vs. Gecikme ve URL Bileşenleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="internet-nedir">
+            <h2>1. İnternet Nedir? (Ağların Ağı)</h2>
+            <p>
+                <strong>İnternet</strong>, dünya genelindeki milyarlarca cihazı standart iletişim kuralları (<strong>TCP/IP protokol paketi</strong>)
+                üzerinden birbirine bağlayan merkeziyetsiz bir <strong>ağlar ağıdır (Network of Networks)</strong>.
+                İnternet tek bir dev sunucu değil; denizaltı fiber optik kabloları, veri merkezleri (Data Centers), yönlendiriciler (Routers),
+                internet değişim noktaları (<strong>IXP — Internet Exchange Point</strong>) ve İnternet Servis Sağlayıcılarının (<strong>ISP</strong>)
+                birbirine bağlandığı fiziksel ve mantıksal bir altyapıdır.
+            </p>
+
+            <h3>İnternet vs. World Wide Web (WWW)</h3>
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>İnternet</th><th>World Wide Web (WWW)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Tanım</strong></td><td>Cihazları birbirine bağlayan küresel donanım ve ağ altyapısı</td><td>İnternet üzerinde çalışan hipermetin belgeler (HTML) ve kaynaklar sistemi</td></tr>
+                    <tr><td><strong>Protokoller</strong></td><td>IP, TCP, UDP, BGP, ICMP</td><td>HTTP, HTTPS</td></tr>
+                    <tr><td><strong>Diğer Servisler</strong></td><td>E-posta (SMTP/IMAP), SSH, FTP, DNS, VoIP, Web</td><td>Yalnızca tarayıcılar ve HTTP istemcileriyle erişilen kaynaklar</td></tr>
+                    <tr><td><strong>Benzetme</strong></td><td>Otoyol ve demiryolu ağı</td><td>Bu yollarda çalışan ulaşım türlerinden yalnızca biri</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="paket-anahtarlama">
+            <h2>2. Paket Anahtarlama (Packet Switching) vs. Devre Anahtarlama</h2>
+            <p>
+                Eski telefon şebekeleri <strong>Devre Anahtarlama (Circuit Switching)</strong> kullanırdı: İki kişi konuşurken aralarında fiziksel bir hat ayrılır,
+                kimse konuşmasa bile o hat başka kimse tarafından kullanılamazdı. İnternet ise <strong>Paket Anahtarlama (Packet Switching)</strong> kullanır:
+            </p>
+            <ol>
+                <li>Gönderilecek veri (ör. bir görsel veya JSON yanıtı) küçük parçalara (<strong>Paket / Packet</strong>) bölünür.</li>
+                <li>Her pakete kaynak IP, hedef IP ve sıra numarası (Sequence Number) gibi başlık bilgileri (<strong>Header</strong>) eklenir.</li>
+                <li>Paketler ağdaki en uygun rotalardan bağımsız ilerler; bir hat koparsa yönlendiriciler alternatif yoldan devam eder.</li>
+                <li>Hedef cihaz gelen paketleri sıra numarasına göre yeniden birleştirir ve eksik varsa tekrar ister.</li>
+            </ol>
+
+            <pre><code>[İstemci: 1.5 MB Görsel]
+   │
+   ├─► Paket #1 ──► Router A ──► Router C ──┐
+   ├─► Paket #2 ──► Router B ──► Router D ──┼──► [Sunucu / Alıcı]
+   └─► Paket #3 ──► Router A ──► Router D ──┘    (#1, #2, #3 yeniden birleştirilir)</code></pre>
+
+            <div class="note-box">
+                <p><strong>Neden Paket Anahtarlama?</strong> Hat kapasitesi tüm kullanıcılar arasında dinamik paylaşılır (yüksek verimlilik) ve tek bir noktanın arızalanması tüm iletişimi kesmez (hata toleransı / Fault Tolerance).</p>
+            </div>
+        </section>
+
+        <section id="isp-katmanlari">
+            <h2>3. İnternet Omurgası ve ISP Katmanları (Tier 1, Tier 2, Tier 3)</h2>
+            <pre><code>[Tier 1 ISP: Küresel Omurga (Lumen, NTT, Arelion)] ◄── Peering (Ücretsiz) ──► [Diğer Tier 1 ISP]
+                │ Transit (Ücretli Geçiş)
+                ▼
+[Tier 2 ISP: Ulusal / Bölgesel Operatörler] ◄── IXP Üzerinden Peering ──► [Diğer Tier 2 ISP]
+                │
+                ▼
+[Tier 3 ISP: Yerel Son Kullanıcı Sağlayıcısı] ──► Ev / Ofis Kullanıcıları &amp; Sunucular</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Katman</th><th>Rolü</th><th>Erişim Yöntemi</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Tier 1 ISP</strong></td><td>Kıtalararası denizaltı fiber optik kabloların sahibi küresel omurga sağlayıcıları</td><td>Diğer Tier 1'lerle ücretsiz <strong>Peering</strong> yapar; kimseden transit satın almaz.</td></tr>
+                    <tr><td><strong>Tier 2 ISP</strong></td><td>Ulusal veya bölgesel ağlar (büyük telekom operatörleri)</td><td>Küresel erişim için Tier 1'den <strong>Transit</strong> alır, diğer Tier 2'lerle IXP'lerde Peering yapar.</td></tr>
+                    <tr><td><strong>Tier 3 ISP</strong></td><td>Ev ve iş yerlerine son kilometre (Last Mile) bağlantısı sağlayan yerel ISP'ler</td><td>İnternet erişimini üst katmanlardan (Tier 2 / Tier 1) satın alır.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Temel Performans Kavramları</h3>
+            <ul>
+                <li><strong>Bant Genişliği (Bandwidth):</strong> Birim zamanda aktarılabilecek maksimum veri miktarı (<code>100 Mbps</code>, <code>1 Gbps</code>). Otoyolun şerit sayısı gibidir.</li>
+                <li><strong>Gecikme (Latency / RTT — Round-Trip Time):</strong> Bir paketin hedefine gidip cevabın geri dönmesi için geçen süre (<code>ms</code>). Arabanın hızı gibidir.</li>
+                <li><strong>Verim (Throughput):</strong> Gerçek ağ koşullarında (yoğunluk, paket kaybı sonrası) elde edilen fiili aktarım hızı.</li>
+                <li><strong>Paket Kaybı (Packet Loss):</strong> Yolda düşen ve hedefe ulaşamayan paketlerin yüzdesi.</li>
+            </ul>
+        </section>
+
+        <section id="uri-url-urn">
+            <h2>4. URI, URL ve URN Anatomisi</h2>
+            <pre><code>┌─────────────────────────────────────────┐
+│    URI (Uniform Resource Identifier)    │
+│   ┌──────────────┐   ┌──────────────┐   │
+│   │     URL      │   │     URN      │   │
+│   │ (Konum +     │   │ (Sadece Ad,  │   │
+│   │  Protokol)   │   │  Konum Yok)  │   │
+│   └──────────────┘   └──────────────┘   │
+└─────────────────────────────────────────┘</code></pre>
+            <ul>
+                <li><strong>URI (Uniform Resource Identifier):</strong> Bir kaynağı tanımlayan üst şemsiye kavramdır. Her URL ve her URN bir URI'dir.</li>
+                <li><strong>URL (Uniform Resource Locator):</strong> Kaynağın <em>nerede</em> olduğunu ve <em>hangi protokolle</em> erişileceğini belirtir. Örn: <code>https://api.ornek.com:443/v1/urunler?kategori=kitap#yorumlar</code></li>
+                <li><strong>URN (Uniform Resource Name):</strong> Kaynağı konum belirtmeden kalıcı benzersiz adıyla tanımlar. Örn: <code>urn:isbn:978-0-13-468599-1</code></li>
+            </ul>
+
+            <h3>Bir URL'nin Tüm Bileşenleri</h3>
+            <pre><code>https://api.ornek.com:8443/v2/urunler/42?sirala=fiyat&amp;limit=10#yorumlar
+└─┬─┘   └─────┬─────┘ └─┬─┘└──────┬─────┘ └─────────┬─────────┘ └───┬───┘
+Şema       Host       Port       Yol         Sorgu Parametreleri  Parça
+(Scheme) (Alan Adı)           (Path)         (Query String)       (Fragment)</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Bileşen</th><th>Örnek</th><th>Açıklama</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Scheme (Protokol)</strong></td><td><code>https</code>, <code>http</code>, <code>ws</code>, <code>mailto</code></td><td>Kaynağa hangi protokolle erişileceğini belirler.</td></tr>
+                    <tr><td><strong>Host (Alan Adı / IP)</strong></td><td><code>api.ornek.com</code></td><td>Sunucunun alan adı veya IP adresi.</td></tr>
+                    <tr><td><strong>Port</strong></td><td><code>:8443</code></td><td>Belirtilmezse varsayılan kullanılır (<code>http</code> &rarr; 80, <code>https</code> &rarr; 443).</td></tr>
+                    <tr><td><strong>Path (Yol)</strong></td><td><code>/v2/urunler/42</code></td><td>Sunucudaki mantıksal kaynak yolu.</td></tr>
+                    <tr><td><strong>Query String</strong></td><td><code>?sirala=fiyat&amp;limit=10</code></td><td><code>?</code> ile başlar, <code>&amp;</code> ile ayrılan anahtar-değer parametreleri.</td></tr>
+                    <tr><td><strong>Fragment (Hash)</strong></td><td><code>#yorumlar</code></td><td><strong>Sunucuya gönderilmez!</strong> Yalnızca tarayıcı içinde sayfa içi konum/SPA rotası için kullanılır.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="demo-container">
+                <h3>Canlı Demo: Etkileşimli URL Ayrıştırıcı (<code>new URL()</code>)</h3>
+                <p>Bir URL yazıp bileşenlerini ve Percent-Encoding davranışını anında incele:</p>
+                <div class="demo-controls">
+                    <input type="text" id="urlInput" value="https://api.ornek.com:8443/v2/urunler?q=ağ temelleri&amp;sayfa=2#yorumlar" aria-label="Ayrıştırılacak URL">
+                    <button type="button" class="demo-btn" id="parseBtn">Ayrıştır</button>
+                </div>
+                <pre class="demo-output" id="urlOutput"></pre>
+            </div>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>5. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>1. Fragment (<code>#...</code>) bilgisini sunucuda okumaya çalışmak:</strong> Tarayıcı <code>#</code> ve sonrasını HTTP isteğine asla eklemez. Sunucuya veri göndermek için Query String veya Request Body kullanılmalıdır.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>2. URL içine ham kullanıcı girdisi eklemek:</strong> <code>encodeURIComponent()</code> kullanmadan query string birleştirmek <code>&amp;</code>, <code>#</code> veya Türkçe karakter içeren girdilerde URL'yi bozar.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>3. Bant genişliği ile gecikmeyi karıştırmak:</strong> <code>1 Gbps</code> bağlantınız olsa bile sunucu fiziksel olarak çok uzaktaysa (yüksek RTT) küçük API istekleri yavaş hissedilir.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>6. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li>Paket anahtarlama neden devre anahtarlamanın yerini almıştır?</li>
+                <li><code>https://shop.ornek.com/ara?q=kahve&amp;sayfa=2#sonuclar</code> URL'sinin hangi kısmı HTTP sunucusuna gönderilmez?</li>
+                <li>Bir Tier 2 ISP'nin Tier 1 ISP'den temel farkı nedir?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="../index.html">&larr; Ana Dizin</a>
+            <a href="02-osi-ve-tcp-ip-modelleri.html">Sonraki: 02. OSI ve TCP/IP Modelleri &rarr;</a>
+        </nav>
+    </main>
+
+    <script>
+        function parseUrlDemo() {
+            const raw = document.getElementById('urlInput').value.trim();
+            const out = document.getElementById('urlOutput');
+            try {
+                const u = new URL(raw);
+                const params = [];
+                u.searchParams.forEach((v, k) => params.push(`  • ${k} = "${v}"`));
+                out.textContent = [
+                    `Origin (Köken) : ${u.origin}`,
+                    `Protocol (Şema): ${u.protocol}`,
+                    `Hostname (Host): ${u.hostname}`,
+                    `Port           : ${u.port || '(varsayılan)'}`,
+                    `Pathname (Yol) : ${u.pathname}`,
+                    `Search (Query) : ${u.search || '(yok)'}`,
+                    `Hash (Fragment): ${u.hash || '(yok — sunucuya gönderilmez)'}`,
+                    `Encoded href   : ${u.href}`,
+                    params.length ? `Parametreler:\n${params.join('\n')}` : 'Parametreler   : (yok)'
+                ].join('\n');
+            } catch (err) {
+                out.textContent = `Geçersiz URL: ${err.message}\nİpucu: Protokolle (ör. https://) başlamalıdır.`;
+            }
+        }
+        document.getElementById('parseBtn').addEventListener('click', parseUrlDemo);
+        document.getElementById('urlInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') parseUrlDemo();
+        });
+        parseUrlDemo();
+    </script>
+</body>
+
+</html>

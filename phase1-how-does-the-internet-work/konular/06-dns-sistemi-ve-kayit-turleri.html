@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06. DNS Sistemi ve Kayıt Türleri — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 06 / 12
+        </div>
+        <hgroup>
+            <h1>06. DNS Sistemi ve Kayıt Türleri</h1>
+            <p>Özyinelemeli (Recursive) ve Yetkili (Authoritative) Çözümleme, Root/TLD Hiyerarşisi, Tüm DNS Kayıtları, TTL, DNSSEC, DoH &amp; DoT</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="dns-hiyerarsi">
+            <h2>1. DNS Nedir ve Çözümleme Adımları</h2>
+            <p>
+                <strong>DNS (Domain Name System)</strong>, insan dostu alan adlarını (<code>github.com</code>) yönlendiricilerin anladığı IP adreslerine
+                çeviren küresel, hiyerarşik ve dağıtık bir veritabanıdır. Varsayılan portu <strong>UDP/53</strong>'tür (büyük yanıtlar ve bölge transferi için TCP/53).
+            </p>
+            <p>Tarayıcıda bir alan adı istendiğinde önce <strong>Tarayıcı DNS Önbelleği</strong>, ardından <strong>İşletim Sistemi Önbelleği &amp; <code>hosts</code> dosyası</strong> kontrol edilir. Bulunamazsa istek <strong>Recursive Resolver</strong>'a (ISP DNS, <code>1.1.1.1</code> veya <code>8.8.8.8</code>) gider:</p>
+
+            <pre><code>[Tarayıcı] ──► (1) ornek.com A kaydı? ──► [Recursive Resolver (1.1.1.1)]
+                                                │
+           ┌────────────────────────────────────┼────────────────────────────────────┐
+           ▼ (2) Root NS (.)                    ▼ (3) TLD NS (.com)                  ▼ (4) Authoritative NS
+   ".com TLD sunucusuna sor"          "ns1.ornek.com'a sor"              "93.184.216.34 (TTL: 300s)"
+                                                │
+[Tarayıcı] ◄── (5) 93.184.216.34 ───────────────┘ (Önbelleğe alır ve döner)</code></pre>
+        </section>
+
+        <section id="kayit-turleri">
+            <h2>2. Temel DNS Kayıt Türleri (Resource Records)</h2>
+            <table>
+                <thead>
+                    <tr><th>Kayıt</th><th>Anlamı</th><th>Örnek Değer</th><th>Kullanım Amacı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>A</code></td><td>Address (IPv4)</td><td><code>ornek.com &rarr; 93.184.216.34</code></td><td>Alan adını IPv4 adresine bağlar.</td></tr>
+                    <tr><td><code>AAAA</code></td><td>Quad-A (IPv6)</td><td><code>ornek.com &rarr; 2606:2800:...</code></td><td>Alan adını IPv6 adresine bağlar.</td></tr>
+                    <tr><td><code>CNAME</code></td><td>Canonical Name</td><td><code>www.ornek.com &rarr; ornek.com</code></td><td>Bir alan adını başka alan adına takma ad (alias) yapar.</td></tr>
+                    <tr><td><code>MX</code></td><td>Mail Exchange</td><td><code>10 mail.google.com</code></td><td>E-posta sunucularını öncelik (küçük sayı = yüksek öncelik) sırasıyla tanımlar.</td></tr>
+                    <tr><td><code>TXT</code></td><td>Text Record</td><td><code>"v=spf1 include:_spf.google.com ~all"</code></td><td>Alan adı doğrulaması ve e-posta güvenliği (<strong>SPF, DKIM, DMARC</strong>).</td></tr>
+                    <tr><td><code>NS</code></td><td>Name Server</td><td><code>ns1.cloudflare.com</code></td><td>Alan adının yetkili DNS sunucularını belirtir.</td></tr>
+                    <tr><td><code>SOA</code></td><td>Start of Authority</td><td>Seri no, yenileme süreleri</td><td>Bölge (Zone) yönetim ve önbellek üstverilerini tutar.</td></tr>
+                    <tr><td><code>PTR</code></td><td>Pointer (Reverse DNS)</td><td><code>34.216.184.93.in-addr.arpa</code></td><td>IP adresinden alan adına ters çözümleme (spam kontrolü).</td></tr>
+                    <tr><td><code>SRV</code></td><td>Service Record</td><td><code>_sip._tcp.ornek.com</code></td><td>Belirli bir servisin hedef sunucusunu ve <strong>portunu</strong> belirtir.</td></tr>
+                    <tr><td><code>CAA</code></td><td>CA Authorization</td><td><code>0 issue "letsencrypt.org"</code></td><td>Hangi Sertifika Otoritelerinin TLS sertifikası kesebileceğini kısıtlar.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="ttl-guvenlik">
+            <h2>3. TTL Önbellekleme ve DNS Güvenliği (DNSSEC, DoH, DoT)</h2>
+            <div class="note-box">
+                <p><strong>TTL (Time To Live) &amp; Taşıma İpucu:</strong> Sunucu IP değişikliği yapmadan 24 saat önce DNS kayıtlarının TTL değerini <code>60</code>–<code>300</code> saniyeye düşürün. Böylece yeni IP dünya genelindeki önbelleklere dakikalar içinde yayılır.</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr><th>Teknoloji</th><th>Çözdüğü Sorun</th><th>Çalışma Şekli</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>DNSSEC</strong></td><td>Sahtecilik (DNS Spoofing / Cache Poisoning)</td><td>DNS yanıtlarını kriptografik olarak imzalar; bütünlüğü doğrular (ancak trafiği şifrelemez).</td></tr>
+                    <tr><td><strong>DoT (DNS over TLS)</strong></td><td>Gizlilik ve dinlenme</td><td>DNS sorgularını <strong>TCP Port 853</strong> üzerinden TLS ile şifreler.</td></tr>
+                    <tr><td><strong>DoH (DNS over HTTPS)</strong></td><td>Gizlilik ve filtreleme aşma</td><td>DNS sorgularını standart <strong>HTTPS (Port 443)</strong> içinde şifreli taşır.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>4. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>1. Kök alan adına (Apex, <code>ornek.com</code>) standart <code>CNAME</code> koymak:</strong> RFC gereği kök alanda <code>NS</code> ve <code>SOA</code> zorunlu olduğundan standart <code>CNAME</code> çakışır. Sağlayıcının <em>ALIAS / ANAME / CNAME Flattening</em> özelliğini veya <code>A</code>/<code>AAAA</code> kaydını kullanın.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>2. <code>NXDOMAIN</code> ile <code>SERVFAIL</code>'i karıştırmak:</strong> <code>NXDOMAIN</code> alan adının gerçekten bulunmadığını; <code>SERVFAIL</code> ise yetkili DNS sunucusunun yanıt veremediğini veya DNSSEC imzasının bozuk olduğunu gösterir.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>5. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li>Recursive Resolver ile Authoritative Nameserver arasındaki fark nedir?</li>
+                <li>SPF, DKIM ve DMARC kayıtları hangi DNS kayıt türüyle tanımlanır?</li>
+                <li>Sunucu IP değişikliğinden önce TTL değerini neden düşürmelisiniz?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="05-tasima-katmani-tcp-udp-ve-el-sikisma.html">&larr; Önceki: 05. TCP &amp; UDP</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="07-http-ve-https-1-1-2-3-quic.html">Sonraki: 07. HTTP &amp; HTTPS (1.1/2/3) &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

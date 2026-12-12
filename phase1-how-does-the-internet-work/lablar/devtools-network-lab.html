@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 02: DevTools Network Sekmesi Analizi — Phase 1</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Lab 02 / 05
+        </div>
+        <hgroup>
+            <h1>Lab 02: Chrome / Edge DevTools Network Sekmesi Analizi</h1>
+            <p>Waterfall Zamanlaması, HTTP/2 &amp; HTTP/3 (h2/h3), TLS Security Sekmesi, Önbellekleme (304 / Disk Cache) ve CRP İncelemesi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Hazırlık Ayarları</h2>
+            <ol>
+                <li>Chrome veya Edge'de yeni bir <strong>Gizli Pencere (Incognito)</strong> aç.</li>
+                <li><code>F12</code> ile DevTools &rarr; <strong>Network</strong> sekmesine geç.</li>
+                <li>İlk testte <strong>Disable cache</strong> kutusunu işaretle; tablo başlığına sağ tıklayıp <code>Protocol</code> sütununu aç.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>2. Görev A: Waterfall ve Timing Çubuklarını Okuma</h2>
+            <p><code>https://developer.mozilla.org</code> veya <code>https://github.com</code> sayfasını açıp ilk <code>Doc</code> isteğinin <strong>Timing</strong> sekmesine bak:</p>
+            <table>
+                <thead>
+                    <tr><th>Aşama</th><th>Anlamı</th><th>Yüksekse Ne İşaret Eder?</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Queueing / Stalled</strong></td><td>Tarayıcı isteği sıraya aldı</td><td>HTTP/1.1'de 6 paralel bağlantı limiti</td></tr>
+                    <tr><td><strong>DNS Lookup</strong></td><td>Alan adı &rarr; IP çözümleme süresi</td><td>Önbellekte olmayan DNS / yavaş resolver</td></tr>
+                    <tr><td><strong>Initial connection</strong></td><td>TCP 3-Way Handshake (~1 RTT)</td><td>Sunucunun coğrafi olarak uzak olması</td></tr>
+                    <tr><td><strong>SSL (TLS)</strong></td><td>TLS Handshake süresi</td><td>Eski TLS 1.2 veya OCSP gecikmesi</td></tr>
+                    <tr><td><strong>TTFB (Waiting)</strong></td><td>Sunucu işlem + ilk bayt bekleme</td><td>Yavaş DB sorgusu veya CDN Cache MISS</td></tr>
+                    <tr><td><strong>Content Download</strong></td><td>Gövde indirme süresi</td><td>Büyük dosya, Gzip/Brotli sıkıştırma eksikliği</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>3. Görev B: HTTP Başlıkları (Headers), Protokol (<code>h2</code> / <code>h3</code>) ve TLS Güvenliği</h2>
+            <ul>
+                <li>İlk <code>Doc</code> isteğine tıklayıp <strong>Headers</strong> sekmesinde <strong>Request Headers</strong> (<code>Host</code>, <code>Accept-Encoding</code>, <code>User-Agent</code>) ve <strong>Response Headers</strong> (<code>Content-Encoding</code>, <code>Cache-Control</code>, <code>ETag</code>, <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>) alanlarını incele.</li>
+                <li><code>Protocol</code> sütununda <code>h2</code> (HTTP/2) ve <code>https://www.cloudflare.com</code> üzerinde <code>h3</code> (HTTP/3 QUIC) isteklerini gör.</li>
+                <li>DevTools &rarr; <strong>Security</strong> sekmesinde TLS sürümü, Cipher Suite ve <strong>View certificate</strong> ile Leaf &rarr; Intermediate &rarr; Root CA zincirini incele.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Görev C: Önbellekleme (Caching) ve Slow 3G CRP Deneyi</h2>
+            <ol>
+                <li><strong>Disable cache</strong> işaretini kaldırıp normal yenileme (<code>F5</code>) yap: <code>(memory cache)</code>, <code>(disk cache)</code> ve <code>304 Not Modified</code> yanıtlarını gözlemle.</li>
+                <li><code>Ctrl + Shift + R</code> (Hard Reload) ile farkı karşılaştır.</li>
+                <li>Throttling'i <strong>Slow 3G</strong> yapıp alt çubuktaki mavi (<code>DOMContentLoaded</code>) ve kırmızı (<code>Load</code>) çizgi farkını incele.</li>
+            </ol>
+            <div class="warning-box">
+                <p>Deney bitince Network Throttling menüsünü tekrar <strong>No throttling</strong> yapmayı unutma!</p>
+            </div>
+        </section>
+
+        <nav class="page-nav" aria-label="Lab gezinmesi">
+            <a href="cli-ag-araclari.html">&larr; Önceki: Lab 01 CLI Araçları</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="wireshark-paket-analizi.html">Sonraki: Lab 03 Wireshark Analizi &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

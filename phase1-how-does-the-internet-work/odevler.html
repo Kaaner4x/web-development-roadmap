@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 1: İnternet Nasıl Çalışır? — Ödev Takip</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --sidebar-bg: #f8fafc;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #64748b;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --success: #16a34a;
+            --success-soft: #dcfce7;
+            --success-text: #166534;
+            --warn-bg: #fffbeb;
+            --warn-border: #f59e0b;
+            --info-bg: #f0f9ff;
+            --info-border: #0284c7;
+            --bonus-bg: #faf5ff;
+            --bonus-border: #9333ea;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+
+        .app { display: flex; flex-direction: column; min-height: 100vh; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 20px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .topbar-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .brand { font-weight: 700; font-size: 1rem; color: var(--text); letter-spacing: -0.01em; }
+        .progress-inline { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+        .progress-track { width: 120px; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
+
+        .topbar-right { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; }
+        .topbar-right a, .link-btn { color: var(--muted); text-decoration: none; background: none; border: none; padding: 0; font: inherit; cursor: pointer; }
+        .topbar-right a:hover, .link-btn:hover { color: var(--accent); }
+        .link-btn.danger:hover { color: #dc2626; }
+
+        .workspace { display: grid; grid-template-columns: 310px 1fr; flex: 1; min-height: 0; }
+
+        .sidebar {
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 53px);
+            position: sticky;
+            top: 53px;
+        }
+
+        .sidebar-controls { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-controls input[type="search"] { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; background: #fff; color: var(--text); }
+        .sidebar-controls input[type="search"]:focus { outline: 2px solid #bfdbfe; border-color: var(--accent); }
+
+        .filter-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #e2e8f0; padding: 3px; border-radius: 6px; }
+        .filter-tab { border: none; background: transparent; color: #475569; font-size: 0.8rem; font-weight: 600; padding: 5px 6px; border-radius: 4px; cursor: pointer; }
+        .filter-tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+        .sidebar-list { overflow-y: auto; padding: 10px 10px 24px; flex: 1; }
+        .mod-group { margin-bottom: 14px; }
+        .mod-label { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+        .task-item {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 8px 10px;
+            margin-top: 2px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.86rem;
+            line-height: 1.35;
+            transition: background 0.12s, border-color 0.12s;
+        }
+        .task-item:hover { background: #eef2f6; }
+        .task-item.active { background: var(--accent-soft); border-color: #bfdbfe; color: #1d4ed8; font-weight: 600; }
+
+        .task-dot {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            border-radius: 50%;
+            border: 1.5px solid #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            color: transparent;
+            background: #fff;
+        }
+        .task-item.done .task-dot { background: var(--success); border-color: var(--success); color: #fff; }
+        .task-item.done:not(.active) .task-item-text { color: var(--muted); }
+        .task-item-meta { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+        .sidebar-empty { padding: 20px 10px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+        .detail-pane { padding: 32px 40px 64px; max-width: 820px; width: 100%; margin: 0 auto; }
+        .detail-eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+        .pill { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #475569; }
+        .pill-project { background: #ccfbf1; color: #115e59; }
+        .pill-capstone { background: #f3e8ff; color: #6b21a8; }
+        .pill-done { background: var(--success-soft); color: var(--success-text); }
+
+        .detail-title { margin: 0 0 10px; font-size: 1.55rem; line-height: 1.3; color: var(--text); }
+        .file-path { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; background: var(--surface); border: 1px solid var(--border); color: #334155; padding: 3px 9px; border-radius: 6px; margin-bottom: 18px; }
+        .detail-desc { margin: 0 0 20px; font-size: 0.98rem; color: #334155; }
+        .section-block { margin-bottom: 24px; }
+        .section-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 10px; }
+
+        .spec-box { margin: 0; padding: 16px 18px; background: #0f172a; color: #e2e8f0; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; overflow-x: auto; white-space: pre; }
+        .guide-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .guide-chip { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); border: 1px solid #bfdbfe; color: #1d4ed8; text-decoration: none; }
+        .guide-chip:hover { background: #dbeafe; }
+
+        .checklist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+        .checklist li { border-bottom: 1px solid var(--border); }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; cursor: pointer; font-size: 0.94rem; transition: background 0.12s; }
+        .checklist label:hover { background: var(--surface); }
+        .checklist input[type="checkbox"] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--success); flex-shrink: 0; cursor: pointer; }
+        .checklist input[type="checkbox"]:checked + span { text-decoration: line-through; color: var(--muted); }
+
+        .notes-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+        .note-card { padding: 11px 14px; border-radius: 8px; font-size: 0.9rem; border-left: 3px solid transparent; }
+        .note-info { background: var(--info-bg); border-left-color: var(--info-border); }
+        .note-tip { background: var(--warn-bg); border-left-color: var(--warn-border); }
+        .note-bonus { background: var(--bonus-bg); border-left-color: var(--bonus-border); padding: 0; }
+        .note-bonus label { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; cursor: pointer; }
+        .note-bonus input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: #7c3aed; flex-shrink: 0; cursor: pointer; }
+        .note-bonus input[type="checkbox"]:checked + span { text-decoration: line-through; color: var(--muted); }
+
+        .detail-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .nav-btn { padding: 9px 15px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: var(--text); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+        .nav-btn:hover:not(:disabled) { background: var(--surface); border-color: #94a3b8; }
+        .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .nav-btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .rules-details { margin-top: 28px; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+        .rules-details summary { cursor: pointer; font-weight: 600; color: #475569; }
+        .rules-details ul { margin: 8px 0 0; padding-left: 18px; }
+
+        @media (max-width: 820px) {
+            .workspace { grid-template-columns: 1fr; }
+            .sidebar { position: static; height: auto; max-height: 42vh; border-right: none; border-bottom: 1px solid var(--border); }
+            .detail-pane { padding: 22px 18px 48px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="topbar-left">
+                <span class="brand">Phase 1 · İnternet Ödev Takip</span>
+                <div class="progress-inline">
+                    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span id="progressText">0 / 0 ödev · %0</span>
+                </div>
+            </div>
+            <nav class="topbar-right" aria-label="Üst bağlantılar">
+                <a href="index.html">Phase 1 Dizini</a>
+                <a href="ODEVLER.md">ODEVLER.md</a>
+                <button type="button" class="link-btn danger" id="resetBtn">Sıfırla</button>
+            </nav>
+        </header>
+
+        <div class="workspace">
+            <aside class="sidebar" aria-label="Ödev listesi">
+                <div class="sidebar-controls">
+                    <input type="search" id="searchInput" placeholder="Konu, komut veya araç ara..." aria-label="Ödevlerde ara">
+                    <div class="filter-tabs" role="tablist" aria-label="Durum filtresi">
+                        <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">Tümü</button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="todo">Kalan</button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="done">Biten</button>
+                    </div>
+                </div>
+                <div class="sidebar-list" id="sidebarList"></div>
+            </aside>
+
+            <main class="detail-pane" id="detailPane">
+                <noscript>
+                    <p>Bu sayfa için JavaScript gereklidir. Alternatif olarak <a href="ODEVLER.md">ODEVLER.md</a> dosyasını açabilirsin.</p>
+                </noscript>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'phase1_internet_odevler_progress_v1';
+        const ACTIVE_TASK_KEY = 'phase1_internet_odevler_active_v1';
+
+        const CURRICULUM = [
+            {
+                id: 'bolum-1',
+                shortTitle: 'Bölüm 1 · CLI Araçları',
+                title: 'Bölüm 1: CLI Ağ Araçları ve Temel Teşhis',
+                tasks: [
+                    {
+                        id: 'b1-1',
+                        type: 'step',
+                        shortTitle: '1.1 Yerel Ağ, ARP & Rota',
+                        title: 'Ödev 1.1 — Yerel Ağ, ARP ve Rota Haritalama (ipconfig, ping, tracert)',
+                        file: 'odev-cozumlerim/gorev-1-1-yerel-ag.md',
+                        guides: [
+                            ['01 İnternet & URI', 'konular/01-internet-temelleri-ve-uri.html'],
+                            ['03 IP & Subnetting', 'konular/03-ip-adresleme-subnetting-ve-cidr.html'],
+                            ['04 Routing & NAT', 'konular/04-yonlendirme-bgp-nat-portlar-ve-firewall.html'],
+                            ['Lab 01: CLI', 'lablar/cli-ag-araclari.html']
+                        ],
+                        desc: 'Windows PowerShell üzerinden yerel ağ yapılandırmanı, Default Gateway MAC eşleşmesini, Cloudflare (1.1.1.1) ortalama RTT gecikmeni ve yönlendirici sıçramalarını analiz et.',
+                        spec: `PowerShell Komutları:
+  ipconfig /all
+  arp -a
+  ping -n 4 1.1.1.1
+  tracert -d -h 15 1.1.1.1
+
+Not Alınacak Çıktılar:
+  • Özel IPv4 adresin & Subnet Mask (/CIDR karşılığı)
+  • Default Gateway IP ve MAC adresi
+  • 1.1.1.1 ortalama RTT (ms) ve paket kaybı oranı
+  • Toplam hop sayısı ve ilk 3 sıçrama`,
+                        criteria: [
+                            'ipconfig /all çıktısından IPv4, Subnet Mask (CIDR karşılığı) ve Default Gateway belirlendi.',
+                            'arp -a çıktısında Default Gateway MAC adresi bulundu.',
+                            'ping -n 4 1.1.1.1 ile paket kaybı (%0) ve ortalama RTT kaydedildi.',
+                            'tracert -d -h 15 1.1.1.1 ile ilk 3 sıçrama gözlemlendi.'
+                        ],
+                        info: 'tracert çıktısındaki ilk hop ev/ofis yönlendiricin, sonrakiler ISP omurgasıdır.',
+                        tip: 'tracert çıktısında * * * görürsen panikleme; o router ICMP yanıtını kapatmıştır.',
+                        bonus: 'Özel IP adresin ile curl.exe https://api.ipify.org sonucundaki genel IP adresini karşılaştırıp NAT etkisini 2 cümleyle açıkla.'
+                    },
+                    {
+                        id: 'b1-2',
+                        type: 'step',
+                        shortTitle: '1.2 DNS Kayıtları & TTL',
+                        title: 'Ödev 1.2 — DNS Kayıt Türleri ve TTL Gözlemi (Resolve-DnsName)',
+                        file: 'odev-cozumlerim/gorev-1-2-dns.md',
+                        guides: [
+                            ['06 DNS Sistemi', 'konular/06-dns-sistemi-ve-kayit-turleri.html'],
+                            ['Lab 01: CLI', 'lablar/cli-ag-araclari.html']
+                        ],
+                        desc: 'github.com ve gmail.com için A, NS, MX ve TXT kayıtlarını sorgula; 10 saniye arayla tekrarlayarak önbellekteki TTL düşüşünü canlı doğrula.',
+                        spec: `Resolve-DnsName -Name github.com -Type A
+Resolve-DnsName -Name github.com -Type NS
+Resolve-DnsName -Name gmail.com -Type MX
+Resolve-DnsName -Name github.com -Type TXT
+
+# 10 sn sonra tekrar çalıştırıp TTL farkını gözlemle:
+Resolve-DnsName -Name github.com -Type A -Server 1.1.1.1`,
+                        criteria: [
+                            'github.com için A ve NS kayıtları başarıyla sorgulandı.',
+                            'gmail.com için MX kayıtları ve öncelik (Preference) değerleri incelendi.',
+                            'github.com TXT kaydında SPF (v=spf1 ...) satırı tespit edildi.',
+                            '10 saniye arayla yapılan iki sorguda TTL değerinin azaldığı doğrulandı.'
+                        ],
+                        info: 'TTL süresi dolmadan DNS değişiklikleri dünya genelindeki önbelleklerden otomatik silinmez.',
+                        tip: 'Doğrudan belirli bir çözümleyiciye sormak için -Server 1.1.1.1 parametresini kullan.',
+                        bonus: 'Resolve-DnsName -Name cloudflare.com -Type AAAA ile IPv6 adresini sorgulayıp kısaltma kurallarını incele.'
+                    },
+                    {
+                        id: 'b1-3',
+                        type: 'step',
+                        shortTitle: '1.3 curl.exe HTTP & TLS',
+                        title: 'Ödev 1.3 — curl.exe ile TCP, TLS 1.3, HTTP ve Zamanlama Analizi',
+                        file: 'odev-cozumlerim/gorev-1-3-curl.md',
+                        guides: [
+                            ['07 HTTP & HTTPS', 'konular/07-http-ve-https-1-1-2-3-quic.html'],
+                            ['08 TLS & Sertifikalar', 'konular/08-tls-ssl-sertifikalar-ve-kriptografi-temelleri.html'],
+                            ['Lab 01: CLI', 'lablar/cli-ag-araclari.html']
+                        ],
+                        desc: 'curl.exe kullanarak HTTP->HTTPS 301 yönlendirmesini, TLS 1.3 el sıkışmasını, ALPN protokolünü ve DNS/TCP/TLS/TTFB sürelerini ölç.',
+                        spec: `curl.exe -IL http://github.com
+curl.exe -v https://example.com -o NUL
+curl.exe -o NUL -s -w "DNS: %{time_namelookup}s | TCP: %{time_connect}s | TLS: %{time_appconnect}s | TTFB: %{time_starttransfer}s | Toplam: %{time_total}s\\n" https://github.com
+Test-NetConnection -ComputerName github.com -Port 443`,
+                        criteria: [
+                            'http://github.com isteğinin 301 Moved Permanently ile https://github.com/ adresine yönlendiği görüldü.',
+                            'curl.exe -v çıktısında TLS sürümü (TLSv1.3), Cipher Suite ve ALPN (h2) tespit edildi.',
+                            'curl.exe -w çıktısında DNS, TCP, TLS ve TTFB süreleri kaydedildi.',
+                            'Test-NetConnection ile Port 443 için TcpTestSucceeded : True doğrulandı.'
+                        ],
+                        info: 'curl.exe -v çıktısında * bağlantı bilgisi, > giden istek, < gelen yanıttır.',
+                        tip: 'Windows PowerShell\'de curl yerine mutlaka curl.exe yaz (yoksa Invoke-WebRequest çalışır).',
+                        bonus: 'curl.exe -X POST https://httpbin.org/post -H "Content-Type: application/json" -d "{\\"test\\":true}" ile JSON POST yanıtını incele.'
+                    }
+                ]
+            },
+            {
+                id: 'bolum-2',
+                shortTitle: 'Bölüm 2 · Subnetting',
+                title: 'Bölüm 2: Subnetting ve CIDR Hesaplama',
+                tasks: [
+                    {
+                        id: 'b2-1',
+                        type: 'step',
+                        shortTitle: '2.1 Elle CIDR & Alt Ağ',
+                        title: 'Ödev 2.1 — Elle CIDR ve Alt Ağ Bölme Çalışması',
+                        file: 'odev-cozumlerim/gorev-2-1-subnetting.md',
+                        guides: [
+                            ['03 IP, Subnetting & CIDR', 'konular/03-ip-adresleme-subnetting-ve-cidr.html']
+                        ],
+                        desc: 'Hesap makinesi kullanmadan 3 temel IPv4/CIDR problemini çöz ve Modül 03\'teki canlı CIDR hesaplayıcı ile cevaplarını doğrula.',
+                        spec: `1) 10.10.20.0/25:
+   Subnet Mask, Network, Broadcast ve kullanılabilir host sayısını bul.
+
+2) 192.168.100.0/24:
+   Her biri en az 28 cihaz alabilecek 8 eşit alt ağa böl (yeni CIDR + ilk 2 alt ağ).
+
+3) Sınıflandır (Private / Public / CGNAT):
+   10.0.5.1 | 172.16.0.1 | 172.32.0.1 | 192.168.1.1 | 100.64.1.1 | 8.8.8.8`,
+                        criteria: [
+                            '10.10.20.0/25 için Mask (255.255.255.128), Broadcast (10.10.20.127) ve 126 host hesaplandı.',
+                            '192.168.100.0/24 ağı /27 (30 host) olarak bölünüp ilk 2 alt ağ aralığı yazıldı.',
+                            'Verilen 6 IP adresi Private / Public / CGNAT olarak doğru sınıflandırıldı.'
+                        ],
+                        info: 'Kullanılabilir host formülü: 2^(32 - N) - 2 (Network ve Broadcast düşülür).',
+                        tip: '172.16.0.0/12 yalnızca 172.31.255.255\'e kadar gider; 172.32.0.1 Public IP\'dir!',
+                        bonus: 'Web (/26), Uygulama (/26) ve Veritabanı (/28) katmanlarına ayrılmış mini bir bulut VPC ağ planı çiz.'
+                    }
+                ]
+            },
+            {
+                id: 'bolum-3',
+                shortTitle: 'Bölüm 3 · DevTools & CRP',
+                title: 'Bölüm 3: DevTools Network ve Tarayıcı CRP Analizi',
+                tasks: [
+                    {
+                        id: 'b3-1',
+                        type: 'project',
+                        shortTitle: '3.1 DevTools Waterfall Lab',
+                        title: 'Ödev 3.1 — Waterfall, h2/h3, TLS, 304 Cache ve Slow 3G CRP Analizi',
+                        file: 'odev-cozumlerim/gorev-3-1-devtools.md',
+                        guides: [
+                            ['07 HTTP & HTTPS', 'konular/07-http-ve-https-1-1-2-3-quic.html'],
+                            ['09 Tarayıcılar & CRP', 'konular/09-tarayicilar-ve-kritik-olusturma-yolu.html'],
+                            ['10 Önbellekleme & CORS', 'konular/10-durum-yonetimi-onbellekleme-ve-cors.html'],
+                            ['Lab 02: DevTools', 'lablar/devtools-network-lab.html']
+                        ],
+                        desc: 'Chrome/Edge Gizli Pencere\'de developer.mozilla.org ve cloudflare.com sitelerini DevTools Network ve Security sekmeleriyle analiz et.',
+                        spec: `Adımlar:
+  1. Network sekmesinde "Protocol" sütununu aç (h2 ve h3 gözlemi).
+  2. Ana belge isteğinde Timing çubuklarını (DNS, TCP, SSL, TTFB) oku.
+  3. Security sekmesinde TLS sürümü ve sertifika zincirini incele.
+  4. Disable cache kapat + F5 yap → disk/memory cache & 304 Not Modified gör.
+  5. Slow 3G throttling ile DOMContentLoaded vs Load farkını gözlemle.`,
+                        criteria: [
+                            'Protocol sütununda h2 (HTTP/2) ve h3 (HTTP/3 QUIC) istekleri gözlemlendi.',
+                            'Timing sekmesinden DNS, Initial connection, SSL ve TTFB süreleri okundu.',
+                            'Security sekmesinden Leaf -> Intermediate -> Root CA zinciri incelendi.',
+                            'Disable cache kapalıyken F5 ile (disk/memory cache) veya 304 Not Modified doğrulandı.',
+                            'Slow 3G ile DOMContentLoaded ve Load farkı ölçüldü (sonra No throttling\'e dönüldü).'
+                        ],
+                        info: 'Hard Reload (Ctrl+Shift+R) tarayıcı önbelleğini atlayarak tüm dosyaları 200 OK ile yeniden indirir.',
+                        tip: 'Lab bitince Network Throttling ayarını No throttling yapmayı unutma!',
+                        bonus: 'Küçük bir HTML dosyasında normal <script>, <script async> ve <script defer><\/script> davranışlarını Waterfall üzerinde karşılaştır.'
+                    }
+                ]
+            },
+            {
+                id: 'bolum-4',
+                shortTitle: 'Bölüm 4 · Wireshark',
+                title: 'Bölüm 4: Wireshark ile Canlı Paket Analizi',
+                tasks: [
+                    {
+                        id: 'b4-1',
+                        type: 'project',
+                        shortTitle: '4.1 Canlı Paket Yakalama',
+                        title: 'Ödev 4.1 — DNS, TCP 3-Way Handshake ve HTTP vs. TLS Paket İncelemesi',
+                        file: 'odev-cozumlerim/gorev-4-1-wireshark.md',
+                        guides: [
+                            ['02 OSI & TCP/IP', 'konular/02-osi-ve-tcp-ip-modelleri.html'],
+                            ['05 TCP & UDP', 'konular/05-tasima-katmani-tcp-udp-ve-el-sikisma.html'],
+                            ['08 TLS & Kriptografi', 'konular/08-tls-ssl-sertifikalar-ve-kriptografi-temelleri.html'],
+                            ['Lab 03: Wireshark', 'lablar/wireshark-paket-analizi.html']
+                        ],
+                        desc: 'Wireshark ile yalnızca kendi cihazından çıkan DNS, düz metin HTTP ve şifreli TLS 1.3 trafiğini yakalayıp OSI katmanlarını canlı gör.',
+                        spec: `Display Filtreleri & Test Komutları:
+  1) Filtre: dns              | Komut: nslookup example.com 1.1.1.1
+  2) Filtre: tcp.port == 80   | Komut: curl.exe http://example.com -o NUL
+     → SYN, SYN-ACK, ACK + Follow -> TCP Stream (düz metin HTML)
+  3) Filtre: tls.handshake    | Komut: curl.exe https://example.com -o NUL
+     → ClientHello SNI alanı + şifreli Application Data`,
+                        criteria: [
+                            'dns filtresiyle UDP Port 53 sorgu ve yanıt paketlerinde L1-L7 kapsülleme incelendi.',
+                            'tcp.port == 80 filtresiyle SYN -> SYN-ACK -> ACK 3-Way Handshake görüldü.',
+                            'Follow -> TCP Stream ile şifresiz HTTP HTML gövdesinin okunabildiği doğrulandı.',
+                            'tls.handshake filtresiyle SNI alanı ve devamındaki şifreli Application Data doğrulandı.'
+                        ],
+                        info: 'Wireshark orta paneli (Packet Details) OSI katmanlarını aşağıdan yukarıya (L1 -> L7) gösterir.',
+                        tip: 'Paket yakalamayı yalnızca kendi bilgisayarında ve kendi test komutlarınla uygula.',
+                        bonus: 'TCP 4-Way Teardown (FIN, ACK) paketlerini yakalayıp bağlantıyı hangi tarafın kapattığını tespit et.'
+                    }
+                ]
+            },
+            {
+                id: 'bolum-5',
+                shortTitle: 'Bölüm 5 · Teşhis, Sınav & Bitirme',
+                title: 'Bölüm 5: Hata Teşhisi, Sınav ve Bitirme Görevi',
+                tasks: [
+                    {
+                        id: 'b5-1',
+                        type: 'step',
+                        shortTitle: '5.1 Hata Teşhisi Runbook',
+                        title: 'Ödev 5.1 — 5 Gerçek Hayat Arıza Senaryosu Müdahale Notu',
+                        file: 'odev-cozumlerim/gorev-5-1-runbook.md',
+                        guides: [
+                            ['10 CORS & Caching', 'konular/10-durum-yonetimi-onbellekleme-ve-cors.html'],
+                            ['11 Proxy & LB', 'konular/11-domain-hosting-proxy-load-balancer-cdn.html'],
+                            ['Lab 04: Hata Teşhisi', 'lablar/hata-teshisi-senaryolari.html']
+                        ],
+                        desc: 'Lab 4\'teki 5 üretim arızası (CORS, 502 vs 504, DNS TTL, TLS sertifika hatası, Refused vs Timeout) için kök neden + teşhis komutu + çözüm özeti hazırla.',
+                        spec: `Runbook Şablonu (Her 5 Senaryo İçin):
+  1. Belirti
+  2. Kök Neden
+  3. İlk Teşhis Komutu / DevTools Kontrolü
+  4. Kalıcı Çözüm`,
+                        criteria: [
+                            'CORS hatasının neden curl\'de olmayıp tarayıcıda oluştuğu ve OPTIONS Preflight çözümü yazıldı.',
+                            '502 Bad Gateway ile 504 Gateway Timeout ayrımı özetlendi.',
+                            'DNS önbelleği (ipconfig /flushdns, hosts ve TTL) kontrol adımları belgelendi.',
+                            'TLS sertifika hatalarının 4 temel nedeni (tarih, SAN, fullchain, sistem saati) listelendi.',
+                            'Connection Refused (TCP RST) ile Timed Out (Firewall DROP) farkı netleştirildi.'
+                        ],
+                        info: 'Sistematik hata ayıklama her zaman katman sırasıyla yapılır: L3 (ping) -> L4 (port) -> L6 (TLS) -> L7 (HTTP).',
+                        tip: 'Reverse Proxy arkasında 502/504 ayırmak için proxy\'yi atlayıp doğrudan backend portunu test et.',
+                        bonus: 'Cache-Control: no-cache yerine no-store kullanılması gereken 3 hassas veri örneği ekle.'
+                    },
+                    {
+                        id: 'b5-2',
+                        type: 'step',
+                        shortTitle: '5.2 Sınav & Mülakat Provası',
+                        title: 'Ödev 5.2 — Phase 1 Değerlendirme Sınavı (15 Soru) ve Mülakat Provası',
+                        file: 'lablar/sinav-ve-mulakat-sorulari.html',
+                        guides: [
+                            ['Lab 05: Sınav & Mülakat', 'lablar/sinav-ve-mulakat-sorulari.html']
+                        ],
+                        desc: 'Lab 5 sayfasındaki etkileşimli 15 çoktan seçmeli testi çöz (hedef: en az 13/15) ve 8 açık uçlu mülakat sorusunu kendi cümlelerinle yanıtla.',
+                        spec: `Hedefler:
+  • Bölüm A (15 Çoktan Seçmeli): En az 13 / 15 doğru (%87+)
+  • Bölüm B (8 Mülakat Sorusu) : Cevap kutusunu açmadan önce kendi yanıtını oluştur`,
+                        criteria: [
+                            '15 çoktan seçmeli soru yardımsız çözüldü ve puanlandı.',
+                            'Yanlış yapılan her sorunun ilgili konu modülüne dönülüp nedeni anlaşıldı.',
+                            '8 açık uçlu mülakat sorusunun tamamı kendi cümlelerinle yanıtlandı.'
+                        ],
+                        info: 'Bu sorular Junior–Mid backend/frontend teknik mülakatlarında en sık sorulan ağ temelleridir.',
+                        tip: 'Ezber yapmak yerine her cevabı "hangi OSI katmanında gerçekleşiyor?" sorusuyla ilişkilendir.',
+                        bonus: '"Tarayıcıya https://ornek.com yazıp Enter\'a bastığında ne olur?" sorusunu 3 dakikada sesli anlat.'
+                    },
+                    {
+                        id: 'b5-cap',
+                        type: 'capstone',
+                        shortTitle: 'Bitirme · Paket Yolculuğu',
+                        title: 'Bitirme Görevi — Uçtan Uca Paket Yolculuğu Analiz Raporu',
+                        file: 'odev-cozumlerim/bitirme-raporu.md',
+                        guides: [
+                            ['Phase 1 Ana Dizin', 'index.html'],
+                            ['Lab 01: CLI', 'lablar/cli-ag-araclari.html'],
+                            ['Lab 02: DevTools', 'lablar/devtools-network-lab.html']
+                        ],
+                        desc: 'Seçtiğin gerçek bir web sitesine (ör. github.com veya developer.mozilla.org) yapılan tek bir ziyaretin uçtan uca yolculuğunu gerçek CLI ve DevTools ölçümlerinle belgeleyen kapsamlı bir analiz raporu hazırla.',
+                        spec: `Rapor Bölümleri (odev-cozumlerim/bitirme-raporu.md):
+  1. URL & DNS      : URL bileşenleri + Resolve-DnsName IP, NS ve TTL değerleri
+  2. Ağ & Taşıma    : tracert hop sayısı + curl.exe -w (DNS/TCP/TLS/TTFB) süreleri
+  3. Güvenlik/HTTP  : TLS sürümü, CA zinciri, h2/h3, HSTS, CSP, Cache-Control
+  4. Tarayıcı CRP   : DOMContentLoaded, Load süreleri ve 304/cache gözlemi
+  5. Özgün Diyagram : İstemci -> DNS -> NAT -> CDN/Proxy -> Origin ASCII diyagramı`,
+                        criteria: [
+                            'Seçilen gerçek site için tüm CLI (Resolve-DnsName, tracert, curl.exe -v/-w) ölçümleri eklendi.',
+                            'DevTools Network ve Security bulguları (protokol, TLS, güvenlik başlıkları, CRP) belgelendi.',
+                            'Uçtan uca süreci özetleyen özgün bir ASCII diyagramı çizildi.',
+                            'Rapor baştan sona tutarlı Türkçe teknik terminolojiyle gözden geçirildi.'
+                        ],
+                        info: 'Bu raporu tamamladığında Phase 2 (HTML5, CSS, JavaScript) aşamasına sağlam bir temel ile geçmeye hazırsın!',
+                        tip: 'Tüm komut çıktılarının önemli satırlarını özetleyip kendi yorumunu ekle; ham log yapıştırma.',
+                        bonus: 'Raporun sonuna "Bu sitede 504 Gateway Timeout veya CORS hatası alsaydım ilk 3 teşhis adımım" bölümünü ekle.'
+                    }
+                ]
+            }
+        ];
+
+        const ALL_TASKS = CURRICULUM.flatMap((mod) =>
+            mod.tasks.map((t) => ({ ...t, moduleId: mod.id, moduleTitle: mod.title }))
+        );
+
+        function loadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function saveJson(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch {
+                // localStorage devre dışıysa sessizce devam et
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function normalizeTr(str) {
+            return String(str)
+                .toLocaleLowerCase('tr-TR')
+                .replace(/\u0307/g, '')
+                .replace(/ı/g, 'i');
+        }
+
+        let state = loadJson(STORAGE_KEY, {});
+        let activeFilter = 'all';
+
+        function getCheckedCount(task) {
+            return task.criteria.reduce((acc, _, i) => acc + (state[`${task.id}-c${i}`] ? 1 : 0), 0);
+        }
+
+        function isTaskDone(task) {
+            return task.criteria.length > 0 && getCheckedCount(task) === task.criteria.length;
+        }
+
+        function getInitialTaskId() {
+            const saved = loadJson(ACTIVE_TASK_KEY, null);
+            if (saved && ALL_TASKS.some((t) => t.id === saved)) return saved;
+            const firstTodo = ALL_TASKS.find((t) => !isTaskDone(t));
+            return (firstTodo || ALL_TASKS[0]).id;
+        }
+
+        let activeTaskId = getInitialTaskId();
+
+        function selectTask(taskId) {
+            activeTaskId = taskId;
+            saveJson(ACTIVE_TASK_KEY, taskId);
+            renderSidebar();
+            renderDetail();
+            document.getElementById('detailPane').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function renderTopProgress() {
+            const totalTasks = ALL_TASKS.length;
+            const doneTasks = ALL_TASKS.filter(isTaskDone).length;
+            let totalCriteria = 0;
+            let doneCriteria = 0;
+
+            ALL_TASKS.forEach((task) => {
+                totalCriteria += task.criteria.length;
+                doneCriteria += getCheckedCount(task);
+            });
+
+            const pct = totalCriteria ? Math.round((doneCriteria / totalCriteria) * 100) : 0;
+            document.getElementById('progressFill').style.width = `${pct}%`;
+            document.getElementById('progressBar').setAttribute('aria-valuenow', String(pct));
+            document.getElementById('progressText').textContent = `${doneTasks} / ${totalTasks} ödev · %${pct}`;
+        }
+
+        function renderSidebar() {
+            const container = document.getElementById('sidebarList');
+            const query = normalizeTr(document.getElementById('searchInput').value.trim());
+            container.innerHTML = '';
+
+            let shownCount = 0;
+
+            CURRICULUM.forEach((mod) => {
+                const filteredTasks = mod.tasks.filter((task) => {
+                    const done = isTaskDone(task);
+                    if (activeFilter === 'todo' && done) return false;
+                    if (activeFilter === 'done' && !done) return false;
+                    if (!query) return true;
+                    const haystack = normalizeTr([
+                        mod.title,
+                        task.shortTitle,
+                        task.title,
+                        task.desc,
+                        task.spec,
+                        ...task.guides.map((g) => g[0])
+                    ].join(' '));
+                    return haystack.includes(query);
+                });
+
+                if (filteredTasks.length === 0) return;
+
+                const group = document.createElement('div');
+                group.className = 'mod-group';
+
+                const modDone = mod.tasks.filter(isTaskDone).length;
+                const label = document.createElement('div');
+                label.className = 'mod-label';
+                label.innerHTML = `<span>${escapeHtml(mod.shortTitle)}</span><span>${modDone}/${mod.tasks.length}</span>`;
+                group.appendChild(label);
+
+                filteredTasks.forEach((task) => {
+                    shownCount++;
+                    const done = isTaskDone(task);
+                    const checked = getCheckedCount(task);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'task-item' + (done ? ' done' : '') + (task.id === activeTaskId ? ' active' : '');
+                    btn.dataset.taskId = task.id;
+                    btn.innerHTML = `
+                        <span class="task-dot">${done ? '✓' : ''}</span>
+                        <span class="task-item-text">
+                            ${escapeHtml(task.shortTitle)}
+                            <span class="task-item-meta">${done ? 'Tamamlandı' : `${checked}/${task.criteria.length} kriter`}</span>
+                        </span>
+                    `;
+                    btn.addEventListener('click', () => selectTask(task.id));
+                    group.appendChild(btn);
+                });
+
+                container.appendChild(group);
+            });
+
+            if (shownCount === 0) {
+                container.innerHTML = '<div class="sidebar-empty">Eşleşen ödev bulunamadı.</div>';
+            }
+        }
+
+        function renderDetail() {
+            const pane = document.getElementById('detailPane');
+            const idx = ALL_TASKS.findIndex((t) => t.id === activeTaskId);
+            const task = ALL_TASKS[idx] || ALL_TASKS[0];
+
+            const checked = getCheckedCount(task);
+            const done = isTaskDone(task);
+            const typeClass = task.type === 'capstone' ? 'pill-capstone' : task.type === 'project' ? 'pill-project' : '';
+            const typeText = task.type === 'capstone' ? 'Bitirme Görevi' : task.type === 'project' ? 'Uygulamalı Lab' : 'Ödev';
+
+            const guidesHtml = task.guides
+                .map(([label, href]) => `<a class="guide-chip" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
+                .join('');
+
+            const criteriaHtml = task.criteria
+                .map((text, i) => {
+                    const cid = `${task.id}-c${i}`;
+                    const isChecked = state[cid] ? 'checked' : '';
+                    return `<li><label><input type="checkbox" data-cid="${cid}" ${isChecked}><span>${escapeHtml(text)}</span></label></li>`;
+                })
+                .join('');
+
+            const bonusId = `${task.id}-bonus`;
+            const bonusChecked = state[bonusId] ? 'checked' : '';
+
+            const prevTask = idx > 0 ? ALL_TASKS[idx - 1] : null;
+            const nextTask = idx < ALL_TASKS.length - 1 ? ALL_TASKS[idx + 1] : null;
+
+            pane.innerHTML = `
+                <div class="detail-eyebrow">
+                    <span>${escapeHtml(task.moduleTitle)}</span>
+                    <span class="pill ${typeClass}">${typeText}</span>
+                    <span class="pill ${done ? 'pill-done' : ''}">${done ? 'Tamamlandı ✓' : `${checked} / ${task.criteria.length} kriter`}</span>
+                </div>
+
+                <h1 class="detail-title">${escapeHtml(task.title)}</h1>
+                <div class="file-path">${escapeHtml(task.file)}</div>
+                <p class="detail-desc">${escapeHtml(task.desc)}</p>
+
+                <section class="section-block">
+                    <h2 class="section-title">Komutlar / Beklenen Format</h2>
+                    <pre class="spec-box">${escapeHtml(task.spec)}</pre>
+                </section>
+
+                <section class="section-block">
+                    <h2 class="section-title">Önce Okunacak Rehberler</h2>
+                    <div class="guide-list">${guidesHtml}</div>
+                </section>
+
+                <section class="section-block">
+                    <h2 class="section-title">Kabul Kriterleri</h2>
+                    <ul class="checklist">${criteriaHtml}</ul>
+                </section>
+
+                <div class="notes-grid">
+                    <div class="note-card note-info"><strong>Temel Kavram:</strong> ${escapeHtml(task.info)}</div>
+                    <div class="note-card note-tip"><strong>İpucu &amp; Sık Hata:</strong> ${escapeHtml(task.tip)}</div>
+                    <div class="note-card note-bonus">
+                        <label>
+                            <input type="checkbox" data-cid="${bonusId}" ${bonusChecked}>
+                            <span><strong>Bonus Görev:</strong> ${escapeHtml(task.bonus)}</span>
+                        </label>
+                    </div>
+                </div>
+
+                <nav class="detail-nav" aria-label="Ödevler arası gezinme">
+                    <button type="button" class="nav-btn" id="prevBtn" ${prevTask ? '' : 'disabled'}>&larr; Önceki Ödev</button>
+                    <button type="button" class="nav-btn primary" id="nextBtn" ${nextTask ? '' : 'disabled'}>Sonraki Ödev &rarr;</button>
+                </nav>
+
+                <details class="rules-details">
+                    <summary>Çalışma Kuralları &amp; İlerleme Kaydı</summary>
+                    <ul>
+                        <li>Komut çıktılarını ve kısa analizlerini <code>odev-cozumlerim/</code> klasöründe saklayabilirsin.</li>
+                        <li>PowerShell'de gerçek cURL için <code>curl.exe</code> kullan; paket yakalamayı yalnızca kendi cihazında uygula.</li>
+                        <li>İşaretlediğin tüm kabul kriterleri ve bonus görevler tarayıcında <code>localStorage</code> ile otomatik kaydedilir.</li>
+                    </ul>
+                </details>
+            `;
+
+            if (prevTask) {
+                document.getElementById('prevBtn').addEventListener('click', () => selectTask(prevTask.id));
+            }
+            if (nextTask) {
+                document.getElementById('nextBtn').addEventListener('click', () => selectTask(nextTask.id));
+            }
+        }
+
+        document.getElementById('detailPane').addEventListener('change', (e) => {
+            const input = e.target;
+            if (input.matches('input[type="checkbox"][data-cid]')) {
+                const cid = input.dataset.cid;
+                state[cid] = input.checked;
+                saveJson(STORAGE_KEY, state);
+                renderTopProgress();
+                renderSidebar();
+                renderDetail();
+                const restored = document.querySelector(`#detailPane input[data-cid="${cid}"]`);
+                if (restored) restored.focus();
+            }
+        });
+
+        document.getElementById('searchInput').addEventListener('input', renderSidebar);
+
+        document.querySelectorAll('.filter-tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                activeFilter = tab.dataset.filter;
+                document.querySelectorAll('.filter-tab').forEach((t) => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                renderSidebar();
+            });
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            if (confirm('Tüm Phase 1 ödev ilerlemeni sıfırlamak istediğine emin misin?')) {
+                state = {};
+                saveJson(STORAGE_KEY, state);
+                activeTaskId = ALL_TASKS[0].id;
+                saveJson(ACTIVE_TASK_KEY, activeTaskId);
+                renderTopProgress();
+                renderSidebar();
+                renderDetail();
+            }
+        });
+
+        renderTopProgress();
+        renderSidebar();
+        renderDetail();
+    </script>
+</body>
+
+</html>

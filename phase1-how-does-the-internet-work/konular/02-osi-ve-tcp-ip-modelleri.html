@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02. OSI ve TCP/IP Modelleri — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 02 / 12
+        </div>
+        <hgroup>
+            <h1>02. OSI ve TCP/IP Ağ Modelleri</h1>
+            <p>7 Katmanlı OSI Referans Modeli vs. 4 Katmanlı TCP/IP Modeli, PDU Birimleri, Encapsulation / Decapsulation ve Katmanlı Hata Ayıklama</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="neden-katmanli">
+            <h2>1. Neden Katmanlı Mimari?</h2>
+            <p>
+                Ağ iletişimi, fiber optik kablodaki ışık darbelerinden tarayıcıda görüntülenen JSON verisine kadar devasa bir karmaşıklık içerir.
+                Katmanlı mimari (<strong>Layered Architecture</strong>), bu karmaşıklığı <strong>sorumlulukların ayrılması (Separation of Concerns)</strong> ilkesiyle çözer:
+            </p>
+            <ul>
+                <li>Her katman yalnızca kendi görevini yapar ve bir üst katmana standart bir arayüz sunar.</li>
+                <li>Alt katmandaki teknoloji değiştiğinde (ör. Wi-Fi yerine Ethernet veya IPv4 yerine IPv6) üstteki HTTP uygulamasını değiştirmeniz gerekmez.</li>
+                <li>Arıza tespitinde (Troubleshooting) sorunun hangi katmanda olduğunu hızlıca izole etmenizi sağlar.</li>
+            </ul>
+        </section>
+
+        <section id="osi-vs-tcpip">
+            <h2>2. 7 Katmanlı OSI Modeli vs. 4 Katmanlı TCP/IP Modeli</h2>
+            <p><strong>OSI (Open Systems Interconnection)</strong> kavramsal ve öğretici referans modeldir; <strong>TCP/IP</strong> ise internetin fiilen çalıştığı pratik modeldir.</p>
+
+            <pre><code>+----------------------------------+------------------------------+-----------------------+
+|          OSI Modeli (7)          |      TCP/IP Modeli (4)       |     PDU (Veri Birimi) |
++----------------------------------+------------------------------+-----------------------+
+| 7. Uygulama (Application)        |                              |                       |
+| 6. Sunum (Presentation)          | 4. Uygulama (Application)    | Veri (Data / Message) |
+| 5. Oturum (Session)              |                              |                       |
++----------------------------------+------------------------------+-----------------------+
+| 4. Taşıma (Transport)            | 3. Taşıma (Transport)        | Segment (TCP) /       |
+|                                  |                              | Datagram (UDP)        |
++----------------------------------+------------------------------+-----------------------+
+| 3. Ağ (Network)                  | 2. İnternet (Internet)       | Paket (Packet)        |
++----------------------------------+------------------------------+-----------------------+
+| 2. Veri Bağı (Data Link)         | 1. Ağ Erişimi                | Çerçeve (Frame)       |
+| 1. Fiziksel (Physical)           |    (Network Access / Link)   | Bit (Bits: 0 ve 1)    |
++----------------------------------+------------------------------+-----------------------+</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Katman</th><th>Adı</th><th>Temel Görevi</th><th>Protokol / Donanım</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>L7</strong></td><td><strong>Uygulama (Application)</strong></td><td>Son kullanıcı uygulamalarına ağ servisi sağlar.</td><td>HTTP/HTTPS, DNS, SMTP, SSH, WebSocket, gRPC</td></tr>
+                    <tr><td><strong>L6</strong></td><td><strong>Sunum (Presentation)</strong></td><td>Veri formatı, sıkıştırma ve şifreleme.</td><td>TLS/SSL, JSON/UTF-8, Gzip/Brotli, JPEG</td></tr>
+                    <tr><td><strong>L5</strong></td><td><strong>Oturum (Session)</strong></td><td>İki uç arasındaki oturumu başlatır, yönetir ve sonlandırır.</td><td>RPC, NetBIOS, oturum kontrolü</td></tr>
+                    <tr><td><strong>L4</strong></td><td><strong>Taşıma (Transport)</strong></td><td>Port üzerinden süreçten sürece iletişim; güvenilirlik/hız dengesi.</td><td>TCP, UDP, QUIC</td></tr>
+                    <tr><td><strong>L3</strong></td><td><strong>Ağ (Network)</strong></td><td>Mantıksal adresleme (IP) ve ağlar arası yönlendirme (Routing).</td><td>IPv4, IPv6, ICMP (<code>ping</code>), BGP, Router</td></tr>
+                    <tr><td><strong>L2</strong></td><td><strong>Veri Bağı (Data Link)</strong></td><td>Aynı yerel ağda (LAN) fiziksel adresleme (MAC) ve hata kontrolü.</td><td>Ethernet, Wi-Fi (802.11), ARP, Switch</td></tr>
+                    <tr><td><strong>L1</strong></td><td><strong>Fiziksel (Physical)</strong></td><td>Ham bitlerin (<code>0</code>/<code>1</code>) elektrik, ışık veya radyo dalgası ile iletimi.</td><td>Fiber optik, Cat6 kablo, Radyo dalgası, Hub</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Hatırlama Kısayolu (Yukarıdan Aşağıya — L7 &rarr; L1):</strong> <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing <em>(Application, Presentation, Session, Transport, Network, Data Link, Physical)</em>.</p>
+            </div>
+        </section>
+
+        <section id="encapsulation">
+            <h2>3. Kapsülleme (Encapsulation) ve Kapsül Çözme (Decapsulation)</h2>
+            <p>
+                Veri göndericide üst katmandan aşağı inerken her katman kendi başlığını (<strong>Header</strong> — L2'de ayrıca <strong>Trailer</strong>) ekler (<strong>Encapsulation</strong>).
+                Alıcıda ise paket aşağıdan yukarı çıkarken her katman kendi başlığını okuyup soyar ve yükü (<strong>Payload</strong>) üst katmana iletir (<strong>Decapsulation</strong>).
+            </p>
+
+            <pre><code>[İSTEMCİ — Gönderim (Encapsulation)]              [SUNUCU — Alım (Decapsulation)]
+
+L7 Uygulama:  [ HTTP İsteği (Data) ]  ──────────────────────────────────► [ HTTP İsteği ]
+                      │                                                          ▲
+L4 Taşıma:    [ TCP Hdr | Data ]                 (Segment)                [ TCP Hdr | Data ]
+                      │                                                          ▲
+L3 Ağ:        [ IP Hdr | TCP Hdr | Data ]        (Packet)                 [ IP Hdr | TCP Hdr | Data ]
+                      │                                                          ▲
+L2 Veri Bağı: [ MAC Hdr | IP | TCP | Data | FCS ] (Frame)                 [ MAC Hdr | IP | TCP | Data | FCS ]
+                      │                                                          ▲
+L1 Fiziksel:  010011010110101010101011101010... ─────── Kablo / Wi-Fi ───► 0100110101101010...</code></pre>
+
+            <div class="warning-box">
+                <p><strong>Router'dan Geçerken Ne Olur?</strong> <strong>L2 MAC başlığı</strong> her sıçramada (hop) yeniden yazılır; <strong>L3 IP başlığı</strong> (NAT yoksa) kaynak-hedef boyunca sabit kalır. Router bir L3 cihazıdır; paketi L3'e kadar açıp rotayı belirler ve yeni bir L2 MAC başlığı ile tekrar kapsüller.</p>
+            </div>
+        </section>
+
+        <section id="katmanli-teshis">
+            <h2>4. Web Geliştirici Gözüyle Katmanlı Hata Ayıklama</h2>
+            <table>
+                <thead>
+                    <tr><th>Belirti</th><th>Muhtemel Katman</th><th>Kontrol Aracı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Wi-Fi bağlı değil / kablo kopuk</td><td><strong>L1 / L2</strong></td><td>Fiziksel bağlantı, <code>ipconfig</code></td></tr>
+                    <tr><td><code>ping 8.8.8.8</code> başarısız / <code>Host Unreachable</code></td><td><strong>L3</strong></td><td><code>ping</code>, <code>tracert</code>, routing table</td></tr>
+                    <tr><td><code>Connection Refused</code> / <code>Timed Out</code></td><td><strong>L4</strong></td><td><code>Test-NetConnection -Port 443</code>, Firewall, <code>netstat</code></td></tr>
+                    <tr><td><code>ERR_CERT_DATE_INVALID</code> / TLS hatası</td><td><strong>L6 (TLS)</strong></td><td><code>curl.exe -v</code>, DevTools Security</td></tr>
+                    <tr><td><code>HTTP 404</code>, <code>500</code>, CORS, <code>NXDOMAIN</code></td><td><strong>L7</strong></td><td>DevTools Network, <code>Resolve-DnsName</code>, sunucu logları</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>5. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>1. MAC adresinin internet boyunca taşındığını sanmak:</strong> MAC adresleri yalnızca yerel ağ segmenti (LAN) içinde geçerlidir; router sınırını geçmez.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>2. L4 ve L7 Load Balancer'ı karıştırmak:</strong> L4 yük dengeleyici yalnızca IP+Port'a bakar; URL yoluna (<code>/api</code> vs <code>/static</code>) veya HTTP başlıklarına göre yönlendirme için L7 gerekir.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>6. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li>TCP/IP modelinin 4 katmanı nelerdir ve OSI'deki karşılıkları nedir?</li>
+                <li>Encapsulation sırasında L4, L3 ve L2 katmanlarındaki PDU adları nelerdir?</li>
+                <li>Bir paket Router'dan geçtiğinde L2 (MAC) ve L3 (IP) başlıklarına ne olur?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="01-internet-temelleri-ve-uri.html">&larr; Önceki: 01. İnternet ve URI</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="03-ip-adresleme-subnetting-ve-cidr.html">Sonraki: 03. IP, Subnetting &amp; CIDR &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

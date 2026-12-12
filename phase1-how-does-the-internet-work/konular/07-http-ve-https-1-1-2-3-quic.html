@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07. HTTP ve HTTPS (1.1 → 2 → 3 QUIC) — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 07 / 12
+        </div>
+        <hgroup>
+            <h1>07. HTTP ve HTTPS (HTTP/1.1 &rarr; HTTP/2 &rarr; HTTP/3 QUIC)</h1>
+            <p>İstek/Yanıt Anatomisi, HTTP Metotları (Safe &amp; Idempotent), Durum Kodları (1xx–5xx) ve Protokol Evrimi</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="istek-yanit">
+            <h2>1. HTTP İstek (Request) ve Yanıt (Response) Anatomisi</h2>
+            <p><strong>HTTP</strong>, istek–yanıt (Request–Response) tabanlı ve durumsuz (Stateless) bir L7 protokolüdür. <strong>HTTPS</strong>, HTTP mesajlarının TLS şifreleme tüneli içinden taşınmasıdır.</p>
+            <pre><code># İSTEK (Request)                          # YANIT (Response)
+POST /api/v1/siparisler HTTP/1.1           HTTP/1.1 201 Created
+Host: api.ornek.com                        Content-Type: application/json; charset=utf-8
+Content-Type: application/json             Location: /api/v1/siparisler/901
+Authorization: Bearer eyJhbGci...          Cache-Control: no-store
+                                           
+{"urunId": 42, "adet": 2}                  {"siparisId": 901, "durum": "olusturuldu"}</code></pre>
+        </section>
+
+        <section id="metotlar">
+            <h2>2. HTTP Metotları (Verbs)</h2>
+            <table>
+                <thead>
+                    <tr><th>Metot</th><th>Görevi</th><th>Body</th><th>Güvenli (Safe)?</th><th>Eşgüçlü (Idempotent)?</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>GET</code></td><td>Kaynak okuma</td><td>Hayır</td><td>Evet</td><td>Evet</td></tr>
+                    <tr><td><code>HEAD</code></td><td>Yalnızca yanıt başlıklarını alma</td><td>Hayır</td><td>Evet</td><td>Evet</td></tr>
+                    <tr><td><code>POST</code></td><td>Yeni kaynak oluşturma / işlem tetikleme</td><td>Evet</td><td>Hayır</td><td><strong>Hayır</strong></td></tr>
+                    <tr><td><code>PUT</code></td><td>Kaynağın tamamını değiştirme / oluşturma</td><td>Evet</td><td>Hayır</td><td><strong>Evet</strong></td></tr>
+                    <tr><td><code>PATCH</code></td><td>Kaynağın belirli alanlarını güncelleme</td><td>Evet</td><td>Hayır</td><td>Genellikle Hayır</td></tr>
+                    <tr><td><code>DELETE</code></td><td>Kaynağı silme</td><td>Opsiyonel</td><td>Hayır</td><td><strong>Evet</strong></td></tr>
+                    <tr><td><code>OPTIONS</code></td><td>Desteklenen metotları / CORS iznini sorma</td><td>Hayır</td><td>Evet</td><td>Evet</td></tr>
+                </tbody>
+            </table>
+            <div class="note-box">
+                <p><strong>Idempotent (Eşgüçlü) Neden Önemli?</strong> Ağ hatasında <code>GET</code>, <code>PUT</code> ve <code>DELETE</code> güvenle tekrarlanabilir (Retry); <code>POST</code> (ör. ödeme alma) tekrarlanırsa mükerrer işlem oluşur — bunun için <code>Idempotency-Key</code> başlığı kullanılır.</p>
+            </div>
+        </section>
+
+        <section id="durum-kodlari">
+            <h2>3. HTTP Durum Kodları (1xx – 5xx)</h2>
+            <table>
+                <thead>
+                    <tr><th>Grup</th><th>Anlamı</th><th>En Kritik Kodlar</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>1xx</strong></td><td>Bilgi</td><td><code>100 Continue</code>, <code>101 Switching Protocols</code> (WebSocket geçişi)</td></tr>
+                    <tr><td><strong>2xx</strong></td><td>Başarı</td><td><code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code></td></tr>
+                    <tr><td><strong>3xx</strong></td><td>Yönlendirme</td><td><code>301 Moved Permanently</code>, <code>302 Found</code> / <code>307</code>, <code>304 Not Modified</code></td></tr>
+                    <tr><td><strong>4xx</strong></td><td>İstemci Hatası</td><td><code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>, <code>405</code>, <code>409</code>, <code>422</code>, <code>429 Too Many Requests</code></td></tr>
+                    <tr><td><strong>5xx</strong></td><td>Sunucu Hatası</td><td><code>500 Internal Server Error</code>, <code>502 Bad Gateway</code>, <code>503 Service Unavailable</code>, <code>504 Gateway Timeout</code></td></tr>
+                </tbody>
+            </table>
+            <div class="warning-box">
+                <p><strong><code>401</code> vs. <code>403</code> Ayrımı:</strong> <code>401 Unauthorized</code> = kimlik doğrulama eksik/geçersiz (<em>"Sen kimsin?"</em>). <code>403 Forbidden</code> = kimlik belli ama yetki yok (<em>"Giremezsin"</em>).</p>
+            </div>
+        </section>
+
+        <section id="http-evrimi">
+            <h2>4. HTTP'nin Evrimi: HTTP/1.1 &rarr; HTTP/2 &rarr; HTTP/3 (QUIC)</h2>
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>HTTP/1.1</th><th>HTTP/2</th><th>HTTP/3</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Taşıma Katmanı</strong></td><td>TCP</td><td>TCP</td><td><strong>QUIC (UDP üstünde)</strong></td></tr>
+                    <tr><td><strong>Veri Formatı</strong></td><td>Düz Metin (ASCII)</td><td>Binary Frames</td><td>Binary Frames</td></tr>
+                    <tr><td><strong>Çoklama (Multiplexing)</strong></td><td>Yok (6 paralel TCP bağlantısı)</td><td>Var (Tek TCP'de çoklu akış)</td><td>Var (Tamamen bağımsız akışlar)</td></tr>
+                    <tr><td><strong>Başlık Sıkıştırma</strong></td><td>Yok</td><td>HPACK</td><td>QPACK</td></tr>
+                    <tr><td><strong>HoL Blocking</strong></td><td>HTTP + TCP seviyesinde</td><td>Yalnızca TCP seviyesinde</td><td><strong>Yok!</strong></td></tr>
+                    <tr><td><strong>Bağlantı Göçü</strong></td><td>Yok (Wi-Fi &rarr; 4G kopar)</td><td>Yok</td><td><strong>Var (Connection ID ile kesintisiz)</strong></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>5. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>1. Veri silen/değiştiren işlemleri <code>GET</code> ile yapmak:</strong> Tarayıcı ön-getirme (prefetch) veya botlar tarafından yanlışlıkla tetiklenebilir; her zaman <code>POST</code>/<code>PUT</code>/<code>DELETE</code> kullanın.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>2. Hata durumunda <code>200 OK</code> dönmek:</strong> Önbellekler ve izleme araçları bunu başarı sanır; uygun <code>4xx</code>/<code>5xx</code> durum kodlarını kullanın.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>6. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li><code>PUT</code> ile <code>POST</code> arasındaki Idempotency farkı nedir?</li>
+                <li>HTTP/2'nin çözemediği ama HTTP/3 (QUIC)'ün çözdüğü temel darboğaz nedir?</li>
+                <li><code>502 Bad Gateway</code> ile <code>504 Gateway Timeout</code> arasındaki fark nedir?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="06-dns-sistemi-ve-kayit-turleri.html">&larr; Önceki: 06. DNS Sistemi</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="08-tls-ssl-sertifikalar-ve-kriptografi-temelleri.html">Sonraki: 08. TLS/SSL &amp; Kriptografi &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

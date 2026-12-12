@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09. Tarayıcılar ve Kritik Oluşturma Yolu (CRP) — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 09 / 12
+        </div>
+        <hgroup>
+            <h1>09. Tarayıcılar ve Kritik Oluşturma Yolu (CRP)</h1>
+            <p>HTML &rarr; DOM, CSS &rarr; CSSOM, Render Tree, Layout/Reflow, Paint, Compositing, Parser-Blocking JS (async/defer) ve Preload Scanner</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="crp-boruh">
+            <h2>1. Kritik Oluşturma Yolu (Critical Rendering Path)</h2>
+            <p>Sunucudan ilk HTML baytlarının gelmesinden ekranda piksellerin çizilmesine kadar geçen boru hattı:</p>
+            <pre><code>HTML Baytları ──► 1. DOM Ağacı    ──┐
+                                    ├──► 3. Render Tree ──► 4. Layout (Reflow) ──► 5. Paint ──► 6. Compositing (GPU)
+CSS Baytları  ──► 2. CSSOM Ağacı  ──┘</code></pre>
+            <ol>
+                <li><strong>DOM (Document Object Model):</strong> HTML baytları karakter &rarr; token &rarr; düğümlere dönüştürülür (artımlıdır / incremental).</li>
+                <li><strong>CSSOM (CSS Object Model):</strong> Stil kuralları kalıtım ve özgüllükle hesaplanır. <strong>CSS oluşturmayı engeller (Render-Blocking).</strong></li>
+                <li><strong>Render Tree:</strong> Yalnızca görünür düğümler birleştirilir. <code>display: none</code> ve <code>&lt;head&gt;</code> girmez; <code>visibility: hidden</code> yer kapladığı için girer.</li>
+                <li><strong>Layout (Reflow):</strong> Viewport boyutuna göre her elementin kesin piksel konumu ve boyutu hesaplanır.</li>
+                <li><strong>Paint (Rasterize):</strong> Metinler, renkler, kenarlıklar ve görseller katmanlara boyanır.</li>
+                <li><strong>Compositing:</strong> Katmanlar GPU üzerinde birleştirilerek ekrana verilir.</li>
+            </ol>
+        </section>
+
+        <section id="script-loading">
+            <h2>2. JavaScript'in Etkisi: <code>&lt;script&gt;</code>, <code>async</code> ve <code>defer</code></h2>
+            <pre><code>Normal &lt;script&gt;:
+HTML Parse █████░░░░░░░░░░░░░░░█████████
+                ├─JS İndir─┤─Çalıştır─┤
+
+&lt;script async&gt;:
+HTML Parse ██████████████░░░░░░█████████
+                ├─JS İndir─┤─Çalıştır─┤  (Sıra garantisi YOK)
+
+&lt;script defer&gt;:
+HTML Parse █████████████████████████████
+                ├─JS İndir─┤            ├─Çalıştır─┤ (DOM hazır olunca, SIRAYLA çalışır)</code></pre>
+
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th><code>&lt;script&gt;</code></th><th><code>&lt;script async&gt;</code></th><th><code>&lt;script defer&gt;</code></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>İndirme</strong></td><td>HTML'i durdurur</td><td>Paralel</td><td>Paralel</td></tr>
+                    <tr><td><strong>Çalıştırma</strong></td><td>İndirildiği an</td><td>İndirildiği an (HTML'i duraklatır)</td><td>HTML ayrıştırma bitince (<code>DOMContentLoaded</code> öncesi)</td></tr>
+                    <tr><td><strong>Sıra Garantisi</strong></td><td>Evet</td><td><strong>Hayır</strong></td><td><strong>Evet</strong></td></tr>
+                    <tr><td><strong>İdeal Kullanım</strong></td><td>Kaçınılmalı</td><td>Bağımsız analitik/reklam</td><td><strong>Uygulama JS'i (Önerilen)</strong></td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <p><strong>Preload Scanner &amp; ES Modules:</strong> Ana parser bir script yüzünden durakladığında tarayıcının <strong>Preload Scanner</strong>'ı HTML'in ilerisindeki CSS, görsel ve scriptleri arka planda önceden indirir. <code>&lt;script type="module"&gt;</code> varsayılan olarak <code>defer</code> gibi davranır.</p>
+            </div>
+        </section>
+
+        <section id="reflow-cwv">
+            <h2>3. Reflow vs. Compositing ve Core Web Vitals</h2>
+            <ul>
+                <li><strong>Reflow (Pahalı):</strong> <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code> değişiklikleri.</li>
+                <li><strong>Compositing (GPU — 60/120 FPS İdeal):</strong> <code>transform</code> ve <code>opacity</code> animasyonları.</li>
+                <li><strong>Temel Metrikler:</strong> <strong>TTFB</strong> (ilk bayt süresi), <strong>FCP</strong> (ilk içerik boyama), <strong>LCP</strong> (en büyük içerik &lt; 2.5 sn), <strong>CLS</strong> (düzen kayması &lt; 0.1).</li>
+            </ul>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>4. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>1. <code>&lt;head&gt;</code> içine <code>defer</code> olmadan büyük <code>&lt;script&gt;</code> koymak:</strong> Beyaz ekran süresini doğrudan uzatır.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>2. Görsellere <code>width</code>/<code>height</code> vermemek:</strong> Görsel indiğinde sayfa kayar ve yüksek CLS oluşur.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>5. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li><code>display: none</code> ile <code>visibility: hidden</code>'ın Render Tree açısından farkı nedir?</li>
+                <li><code>async</code> ile <code>defer</code> arasındaki iki temel fark nedir?</li>
+                <li>Neden <code>transform</code> animasyonları <code>left</code>/<code>top</code> animasyonlarından daha akıcıdır?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="08-tls-ssl-sertifikalar-ve-kriptografi-temelleri.html">&larr; Önceki: 08. TLS &amp; Kriptografi</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="10-durum-yonetimi-onbellekleme-ve-cors.html">Sonraki: 10. Cookie, Cache &amp; CORS &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

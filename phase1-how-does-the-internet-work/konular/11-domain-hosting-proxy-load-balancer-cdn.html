@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11. Domain, Hosting, Proxy, Load Balancer ve CDN — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 11 / 12
+        </div>
+        <hgroup>
+            <h1>11. Domain, Hosting, Proxy, Load Balancer ve CDN</h1>
+            <p>Domain Registrar &amp; Nameserver, Hosting Modelleri, Forward vs. Reverse Proxy (Nginx), Yük Dengeleme Algoritmaları, CDN &amp; Anycast</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="domain-hosting">
+            <h2>1. Domain Kaydı ve Hosting Modelleri</h2>
+            <p>Alan adını bir <strong>Domain Registrar</strong>'dan (Cloudflare, Namecheap vb.) kiralarsınız ve hangi <strong>Nameserver (NS)</strong> sunucularının yetkili olduğunu belirlersiniz. Uygulama ise şu barındırma modellerinden birinde çalışır:</p>
+            <table>
+                <thead>
+                    <tr><th>Model</th><th>Kontrol</th><th>Yönetim Yükü</th><th>Örnekler</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Shared Hosting</strong></td><td>Düşük</td><td>Çok düşük</td><td>cPanel paylaşımlı paketler</td></tr>
+                    <tr><td><strong>VPS / Cloud VM (IaaS)</strong></td><td>Tam (root/SSH)</td><td>Yüksek</td><td>AWS EC2, DigitalOcean, Hetzner</td></tr>
+                    <tr><td><strong>PaaS / Managed</strong></td><td>Orta (<code>git push</code>)</td><td>Düşük</td><td>Render, Railway, Fly.io</td></tr>
+                    <tr><td><strong>Statik / Edge / Serverless</strong></td><td>Uygulama odaklı</td><td>Çok düşük</td><td>Cloudflare Pages/Workers, Vercel, Netlify</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="proxy">
+            <h2>2. Forward Proxy vs. Reverse Proxy (Nginx / Caddy)</h2>
+            <pre><code>[FORWARD PROXY — İstemci tarafında]
+İstemciler ──► [Forward Proxy] ──► İnternet ──► Web Sunucusu (İstemci IP'si gizlenir)
+
+[REVERSE PROXY — Sunucu tarafında]
+İstemci ──► İnternet ──► [Reverse Proxy: Nginx] ──► Node.js (:3000) / Python (:8000)
+                         (TLS sonlandırma, sıkıştırma, yönlendirme, rate limiting)</code></pre>
+        </section>
+
+        <section id="load-balancer">
+            <h2>3. Yük Dengeleyici (Load Balancer) Algoritmaları</h2>
+            <table>
+                <thead>
+                    <tr><th>Algoritma</th><th>Mantığı</th><th>Ne Zaman Seçilir?</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Round Robin</strong></td><td>İstekleri sırayla 1 &rarr; 2 &rarr; 3 dağıtır</td><td>Sunucular eşdeğer güçteyse</td></tr>
+                    <tr><td><strong>Weighted Round Robin</strong></td><td>Güçlü sunucuya daha yüksek ağırlık verir</td><td>Donanımlar farklıysa</td></tr>
+                    <tr><td><strong>Least Connections</strong></td><td>En az aktif bağlantısı olan sunucuya yönlendirir</td><td>İstek süreleri değişken / WebSocket varsa</td></tr>
+                    <tr><td><strong>IP Hash</strong></td><td>Aynı istemci IP'sini hep aynı sunucuya gönderir</td><td>Sticky Session gerekiyorsa (tercihen Redis kullan)</td></tr>
+                </tbody>
+            </table>
+            <div class="note-box">
+                <p><strong>Health Check:</strong> Load Balancer periyodik olarak <code>/health</code> uç noktasına bakar; yanıt vermeyen sunucuyu havuzdan otomatik çıkarır.</p>
+            </div>
+        </section>
+
+        <section id="cdn-anycast">
+            <h2>4. CDN (Content Delivery Network), Edge ve Anycast</h2>
+            <p><strong>CDN</strong> (Cloudflare, CloudFront, Fastly), içeriği dünya genelindeki yüzlerce <strong>Edge PoP</strong> noktasında kullanıcıya en yakın konumda önbellekler. <strong>Anycast</strong> yönlendirmesinde tüm Edge sunucuları aynı IP'yi BGP ile duyurur ve kullanıcı otomatik olarak en yakın sağlıklı noktaya yönlenir.</p>
+            <pre><code>İstanbul Kullanıcısı ──(5 ms)──► [CDN Edge: İstanbul PoP] ──(Cache MISS ise)──► [Origin: Frankfurt]</code></pre>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>5. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>1. Kişisel sayfaları CDN'de <code>public</code> önbelleklemek:</strong> A kullanıcısının verisi B kullanıcısına dönebilir. Kişisel yanıtlarda <code>Cache-Control: private, no-store</code> kullanın.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>2. Oturumları sunucu RAM'inde tutmak:</strong> Load Balancer arkasına 2. sunucu eklendiğinde kullanıcılar oturumdan düşer; oturumları ortak <strong>Redis</strong>'te saklayın. Reverse Proxy'de gerçek istemci IP'si için <code>X-Forwarded-For</code> kullanın.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>6. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li>Forward Proxy ile Reverse Proxy arasındaki temel fark nedir?</li>
+                <li><code>Least Connections</code> algoritması ne zaman <code>Round Robin</code>'den daha iyidir?</li>
+                <li>CDN'lerde Anycast yönlendirmesi gecikmeyi nasıl azaltır?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="10-durum-yonetimi-onbellekleme-ve-cors.html">&larr; Önceki: 10. Cookie, Cache &amp; CORS</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="12-gercek-zamanli-iletisim-ve-ag-guvenligi.html">Sonraki: 12. Real-Time &amp; Güvenlik &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

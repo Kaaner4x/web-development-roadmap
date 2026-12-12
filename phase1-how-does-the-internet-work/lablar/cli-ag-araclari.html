@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 01: CLI Ağ Araçları (Windows PowerShell) — Phase 1</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Lab 01 / 05
+        </div>
+        <hgroup>
+            <h1>Lab 01: Windows PowerShell ve CLI Ağ Araçları</h1>
+            <p><code>ipconfig</code>, <code>arp</code>, <code>ping</code>, <code>tracert</code>, <code>nslookup</code>, <code>Resolve-DnsName</code>, <code>curl.exe</code>, <code>netstat</code> ve <code>Test-NetConnection</code></p>
+        </hgroup>
+    </header>
+
+    <main>
+        <div class="warning-box">
+            <p><strong>Windows PowerShell Notu:</strong> PowerShell'de <code>curl</code> yazmak <code>Invoke-WebRequest</code> takma adını çağırır. Gerçek cURL aracını çalıştırmak için her zaman <strong><code>curl.exe</code></strong> yazın!</p>
+        </div>
+
+        <section>
+            <h2>1. Yerel Ağ ve ARP Tablosu (<code>ipconfig</code>, <code>arp</code>)</h2>
+            <pre><code>ipconfig /all
+arp -a</code></pre>
+            <ul>
+                <li><strong>IPv4 Address &amp; Subnet Mask:</strong> Yerel özel IP adresin ve alt ağ masken.</li>
+                <li><strong>Default Gateway:</strong> Ev/ofis yönlendiricinin (Router) yerel IP'si.</li>
+                <li><strong><code>arp -a</code>:</strong> Aynı yerel ağdaki cihazların IP &harr; MAC eşleşmesi.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Erişilebilirlik, RTT ve Rota Haritalama (<code>ping</code>, <code>tracert</code>)</h2>
+            <pre><code>ping -n 4 1.1.1.1
+tracert -d -h 15 1.1.1.1</code></pre>
+            <div class="note-box">
+                <p><strong>Çıktı Okuma:</strong> <code>time=12ms</code> gidiş-dönüş gecikmesidir (RTT). <code>tracert</code> içindeki <code>* * *</code> satırı o router'ın ICMP yanıtını kapattığını gösterir; sonraki hop yanıt veriyorsa ağ açıktır.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. DNS Sorgulama (<code>nslookup</code> ve <code>Resolve-DnsName</code>)</h2>
+            <pre><code>nslookup -type=MX gmail.com 1.1.1.1
+Resolve-DnsName -Name github.com -Type A
+Resolve-DnsName -Name github.com -Type NS
+Resolve-DnsName -Name github.com -Type TXT</code></pre>
+            <p><code>Resolve-DnsName</code> komutunu 10 saniye arayla iki kez çalıştırarak <strong>TTL</strong> sayacının önbellekte azaldığını canlı gözlemleyebilirsin.</p>
+        </section>
+
+        <section>
+            <h2>4. HTTP, TLS ve Aşamalı Zamanlama (<code>curl.exe</code>)</h2>
+            <pre><code># Sadece başlıklar ve HTTP -> HTTPS yönlendirme takibi
+curl.exe -IL http://github.com
+
+# Ayrıntılı TCP + TLS 1.3 + HTTP el sıkışması (* bilgi, &gt; giden, &lt; gelen)
+curl.exe -v https://example.com -o NUL
+
+# DNS / TCP / TLS / TTFB zamanlama ölçümü
+curl.exe -o NUL -s -w "DNS: %{time_namelookup}s | TCP: %{time_connect}s | TLS: %{time_appconnect}s | TTFB: %{time_starttransfer}s | Toplam: %{time_total}s | HTTP: %{http_code}\n" https://github.com
+
+# JSON POST testi
+curl.exe -X POST https://httpbin.org/post -H "Content-Type: application/json" -d "{\"ad\":\"Emir\",\"phase\":1}"</code></pre>
+        </section>
+
+        <section>
+            <h2>5. Açık Portlar ve TCP Bağlantı Testi (<code>netstat</code>, <code>Test-NetConnection</code>)</h2>
+            <pre><code>netstat -ano | Select-String "LISTENING"
+Test-NetConnection -ComputerName github.com -Port 443</code></pre>
+            <p><code>TcpTestSucceeded : True</code> çıktısı, L3 + L4 (TCP 3-Way Handshake) bağlantısının Firewall engeli olmadan başarıyla tamamlandığını kanıtlar.</p>
+        </section>
+
+        <nav class="page-nav" aria-label="Lab gezinmesi">
+            <a href="../konular/12-gercek-zamanli-iletisim-ve-ag-guvenligi.html">&larr; Modül 12: Real-Time &amp; Güvenlik</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="devtools-network-lab.html">Sonraki: Lab 02 DevTools Network &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

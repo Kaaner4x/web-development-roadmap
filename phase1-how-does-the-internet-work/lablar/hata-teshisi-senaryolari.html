@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 04: Gerçek Hayat Hata Teşhisi Senaryoları — Phase 1</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; }
+        pre code { background-color: transparent; color: inherit; padding: 0; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Lab 04 / 05
+        </div>
+        <hgroup>
+            <h1>Lab 04: Gerçek Hayat Ağ &amp; Web Hata Teşhisi Senaryoları</h1>
+            <p>CORS vs. curl, 502 vs. 504, DNS Yayılımı &amp; TTL, TLS Sertifika Hataları ve Connection Refused vs. Timed Out</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section>
+            <h2>Senaryo 1: Tarayıcıda CORS Hatası, <code>curl.exe</code> İle Çalışıyor!</h2>
+            <p><strong>Kök Neden:</strong> CORS yalnızca web tarayıcıları tarafından uygulanan bir politikadır. <code>Authorization</code> başlığı veya <code>application/json</code> içeren isteklerde tarayıcı önce <code>OPTIONS</code> (Preflight) isteği atar.</p>
+            <div class="note-box">
+                <p><strong>Çözüm:</strong> Sunucu/Nginx tarafında <code>OPTIONS</code> metoduna auth istemeden <code>204 No Content</code> dön ve <code>Access-Control-Allow-Origin</code>, <code>Allow-Methods</code>, <code>Allow-Headers</code> ve <code>Vary: Origin</code> başlıklarını ekle.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Senaryo 2: <code>502 Bad Gateway</code> vs. <code>504 Gateway Timeout</code></h2>
+            <table>
+                <thead>
+                    <tr><th>Kod</th><th>Anlamı</th><th>En Sık Kök Nedenler</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>502 Bad Gateway</code></td><td>Proxy arkadaki uygulamaya bağlanamadı veya bozuk yanıt aldı</td><td>Uygulama çöktü (Crash/OOM), yanlış port, servis kapalı</td></tr>
+                    <tr><td><code>504 Gateway Timeout</code></td><td>Proxy isteği iletti ama belirlenen sürede yanıt gelmedi</td><td>Yavaş veritabanı sorgusu, deadlock, dış API zaman aşımı</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Senaryo 3: DNS Değişti Ama Hâlâ Eski Sunucu Açılıyor</h2>
+            <pre><code>Resolve-DnsName -Name ornek.com -Server 1.1.1.1
+Resolve-DnsName -Name ornek.com -Server 8.8.8.8
+ipconfig /flushdns</code></pre>
+            <p>Kontrol sırası: (1) <code>C:\Windows\System32\drivers\etc\hosts</code> dosyası, (2) Eski kaydın TTL süresi, (3) Windows DNS önbelleği (<code>ipconfig /flushdns</code>) ve tarayıcı DNS önbelleği (<code>chrome://net-internals/#dns</code>).</p>
+        </section>
+
+        <section>
+            <h2>Senaryo 4: SSL / TLS Sertifika Hataları</h2>
+            <pre><code>curl.exe -vI https://sitem.com</code></pre>
+            <ol>
+                <li><strong>Tarih dolmuş mu?</strong> (Let's Encrypt 90 gün — yenileme cron'u kontrol et).</li>
+                <li><strong>Alan adı (SAN) uyuşuyor mu?</strong> (<code>www.sitem.com</code> sertifikada eksik olabilir).</li>
+                <li><strong>Intermediate CA eksik mi?</strong> (<code>cert.pem</code> yerine <code>fullchain.pem</code> yüklenmeli).</li>
+                <li><strong>İstemci sistem saati yanlış mı?</strong></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Senaryo 5: <code>Connection Refused</code> vs. <code>Connection Timed Out</code></h2>
+            <pre><code>Test-NetConnection -ComputerName &lt;hedef&gt; -Port &lt;port&gt;
+  ├── Hemen "Connection Refused" (TCP RST): Ağ açık, makine ayakta ama portta dinleyen servis YOK.
+  └── 20–30 sn sonra "Timed Out": Paket yolda Firewall tarafından DROP ediliyor veya rota yok.</code></pre>
+        </section>
+
+        <nav class="page-nav" aria-label="Lab gezinmesi">
+            <a href="wireshark-paket-analizi.html">&larr; Önceki: Lab 03 Wireshark</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="sinav-ve-mulakat-sorulari.html">Sonraki: Lab 05 Sınav ve Mülakat &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

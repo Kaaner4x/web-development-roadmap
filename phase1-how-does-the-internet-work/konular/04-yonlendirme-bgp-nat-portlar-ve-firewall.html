@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04. Yönlendirme, BGP, NAT, Portlar ve Firewall — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 04 / 12
+        </div>
+        <hgroup>
+            <h1>04. Yönlendirme (Routing), BGP, NAT, Portlar ve Firewall</h1>
+            <p>Switch vs. Router, MAC &amp; ARP, Küresel Yönlendirme (BGP), NAT/PAT, Soket &amp; Port Aralıkları ve Firewall Türleri</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="switch-vs-router">
+            <h2>1. Switch vs. Router ve ARP (Address Resolution Protocol)</h2>
+            <table>
+                <thead>
+                    <tr><th>Özellik</th><th>Switch (Anahtar)</th><th>Router (Yönlendirici)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>OSI Katmanı</strong></td><td>Katman 2 (Data Link)</td><td>Katman 3 (Network)</td></tr>
+                    <tr><td><strong>Kullandığı Adres</strong></td><td>MAC Adresi (48-bit, ör. <code>A4:5E:60:C1:2B:90</code>)</td><td>IP Adresi (IPv4 / IPv6)</td></tr>
+                    <tr><td><strong>Kapsamı</strong></td><td>Aynı yerel ağ (LAN) içindeki cihazları bağlar</td><td>Farklı ağları (LAN &harr; WAN / İnternet) bağlar</td></tr>
+                    <tr><td><strong>Tablosu</strong></td><td>MAC Adres Tablosu (CAM Table)</td><td>Yönlendirme Tablosu (Routing Table)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>ARP Nasıl Çalışır?</h3>
+            <ol>
+                <li>Cihazınız yerel ağdaki <code>192.168.1.50</code> IP'sine paket göndermek ister ama MAC adresini bilmez.</li>
+                <li>Yerel ağa <strong>ARP Broadcast</strong> yayar: <em>"192.168.1.50 kim? MAC adresini bildir!"</em></li>
+                <li>Yalnızca o IP'ye sahip cihaz <strong>ARP Reply</strong> ile kendi MAC adresini döner ve sonuç ARP önbelleğine (<code>arp -a</code>) yazılır.</li>
+            </ol>
+            <div class="note-box">
+                <p>Hedef IP farklı bir alt ağdaysa (ör. <code>142.250.185.78</code>), cihaz hedef MAC olarak doğrudan <strong>Varsayılan Ağ Geçidinin (Default Gateway / Router)</strong> MAC adresini kullanır.</p>
+            </div>
+        </section>
+
+        <section id="bgp">
+            <h2>2. Yönlendirme ve BGP (Border Gateway Protocol)</h2>
+            <p>
+                İnternet, <strong>Otonom Sistemler (AS — Autonomous System)</strong> adı verilen binlerce büyük ağdan (ISP'ler, Cloudflare <code>AS13335</code>, Google <code>AS15169</code>) oluşur.
+                Farklı Otonom Sistemler arasındaki rotaları belirleyen protokol <strong>BGP</strong>'dir — yani internetin GPS sistemidir.
+            </p>
+            <ul>
+                <li>Her AS, sahip olduğu CIDR IP bloklarını komşu AS'lere duyurur.</li>
+                <li>BGP; <strong>AS-Path</strong> uzunluğu, peering anlaşmaları ve ağ politikalarına göre en iyi yolu seçer.</li>
+                <li>BGP rotalarının yanlışlıkla geri çekilmesi (withdrawal) tüm dünyanın o ağa ulaşımını kesebilir.</li>
+            </ul>
+        </section>
+
+        <section id="nat-pat">
+            <h2>3. NAT ve PAT (Port Address Translation)</h2>
+            <p>
+                Ev veya ofisteki tüm cihazlar özel (Private) IP'lere sahipken ISP size yalnızca tek bir genel (Public) IP verir.
+                Tüm cihazların aynı anda internete çıkmasını yönlendiricideki <strong>PAT (NAT Overload)</strong> çeviri tablosu sağlar:
+            </p>
+            <pre><code>[Laptop: 192.168.1.10:51234] ──┐                         ┌──► [Sunucu: 93.184.216.34:443]
+                               ├──► [Ev Router'ı / NAT] ─┤
+[Telefon: 192.168.1.11:51234] ─┘    Genel IP: 88.240.5.1 └──► [Sunucu: 93.184.216.34:443]
+
+NAT Tablosu:
+  192.168.1.10:51234  ◄──►  88.240.5.1:40001
+  192.168.1.11:51234  ◄──►  88.240.5.1:40002</code></pre>
+        </section>
+
+        <section id="portlar">
+            <h2>4. Portlar ve Soket (Socket) Kavramı</h2>
+            <p><strong>Soket (Socket)</strong> = <code>IP Adresi : Port Numarası</code> (16-bit: <code>0</code> – <code>65535</code>). Aralıklar: <strong>0–1023</strong> (Well-Known), <strong>1024–49151</strong> (Registered), <strong>49152–65535</strong> (Ephemeral/Geçici).</p>
+            <table>
+                <thead>
+                    <tr><th>Port</th><th>Protokol</th><th>Servis / Kullanım</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>22</code></td><td>TCP</td><td><strong>SSH</strong> (Güvenli sunucu yönetimi, Git SSH)</td></tr>
+                    <tr><td><code>53</code></td><td>UDP / TCP</td><td><strong>DNS</strong> (Alan adı çözümleme)</td></tr>
+                    <tr><td><code>80</code></td><td>TCP</td><td><strong>HTTP</strong> (Şifresiz web)</td></tr>
+                    <tr><td><code>443</code></td><td>TCP / UDP</td><td><strong>HTTPS</strong> (TLS) ve <strong>HTTP/3 (QUIC)</strong></td></tr>
+                    <tr><td><code>3000</code> / <code>5173</code> / <code>8080</code></td><td>TCP</td><td>Yerel geliştirme sunucuları (Node.js, Vite, Proxy)</td></tr>
+                    <tr><td><code>3306</code> / <code>5432</code> / <code>6379</code></td><td>TCP</td><td>MySQL / PostgreSQL / Redis</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="firewall">
+            <h2>5. Güvenlik Duvarı (Firewall) Türleri</h2>
+            <table>
+                <thead>
+                    <tr><th>Tür</th><th>Çalışma Mantığı</th><th>Örnekler</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Stateless (Durumsuz)</strong></td><td>Her paketi tek tek IP/Port kuralına göre kontrol eder; dönüş trafiği için de ayrı kural ister.</td><td>AWS NACL, yönlendirici ACL'leri</td></tr>
+                    <tr><td><strong>Stateful (Durumlu)</strong></td><td>Aktif bağlantı durum tablosunu tutar; izin verilen giden isteğin yanıtına otomatik izin verir.</td><td>AWS Security Group, Windows Firewall, <code>ufw</code></td></tr>
+                    <tr><td><strong>WAF (L7)</strong></td><td>HTTP/HTTPS içeriğini inceler; SQLi, XSS ve kötü niyetli botları engeller.</td><td>Cloudflare WAF, AWS WAF</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>6. Sık Yapılan Hatalar</h2>
+            <div class="danger-box">
+                <p><strong>1. Veritabanı portlarını (<code>5432</code>, <code>3306</code>, <code>6379</code>) <code>0.0.0.0/0</code> ile internete açmak:</strong> Veritabanları yalnızca özel alt ağ içinden veya kısıtlı IP'lerden erişilebilir olmalıdır.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>2. <code>Connection Refused</code> ile <code>Timed Out</code>'ı karıştırmak:</strong> Refused (TCP RST) hedef makineye ulaşıldığını ama portta dinleyen servis olmadığını; Timed Out ise paketin muhtemelen bir Firewall tarafından DROP edildiğini gösterir.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>7. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li>Aynı yerel ağda iki cihaz haberleşirken neden hem IP hem MAC adresine ihtiyaç vardır?</li>
+                <li>Evdeki 5 cihaz aynı anda <code>https://github.com</code>'a bağlandığında Router yanıt paketlerini doğru cihaza nasıl yönlendirir?</li>
+                <li>Stateful Firewall ile Stateless Firewall arasındaki temel fark nedir?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="03-ip-adresleme-subnetting-ve-cidr.html">&larr; Önceki: 03. IP &amp; Subnetting</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="05-tasima-katmani-tcp-udp-ve-el-sikisma.html">Sonraki: 05. TCP, UDP &amp; Handshake &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>

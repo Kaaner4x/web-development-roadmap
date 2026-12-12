@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12. Gerçek Zamanlı İletişim ve Ağ Güvenliği — Phase 1 Rehberi</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header { border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 10px; color: #64748b; }
+        .breadcrumb a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; margin-bottom: 6px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+        th { background-color: #f8fafc; font-weight: 600; }
+        code { background-color: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+        pre { background-color: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+        pre code { background-color: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+        .note-box { background-color: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .warning-box { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .danger-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .page-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .page-nav a { color: #2980b9; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+        .page-nav a:hover { background: #eff6ff; border-color: #3498db; }
+        @media (max-width: 680px) { table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="breadcrumb">
+            <a href="../index.html">&larr; Phase 1 Rehber Dizini</a> &middot; Modül 12 / 12
+        </div>
+        <hgroup>
+            <h1>12. Gerçek Zamanlı İletişim ve Ağ/Web Güvenliği</h1>
+            <p>Polling, Long Polling, SSE, WebSocket, gRPC Temelleri ve MITM, DDoS, DNS Spoofing, XSS, CSRF, SSRF Saldırıları</p>
+        </hgroup>
+    </header>
+
+    <main>
+        <section id="realtime">
+            <h2>1. Gerçek Zamanlı (Real-Time) İletişim Modelleri</h2>
+            <table>
+                <thead>
+                    <tr><th>Teknoloji</th><th>Yön</th><th>Protokol</th><th>İdeal Kullanım</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Short Polling</strong></td><td>İstemci &rarr; Sunucu</td><td>HTTP</td><td>Basit, düşük trafikli periyodik kontroller</td></tr>
+                    <tr><td><strong>Long Polling</strong></td><td>İstemci &rarr; Sunucu</td><td>HTTP</td><td>WebSocket desteklemeyen eski ortamlar</td></tr>
+                    <tr><td><strong>SSE (Server-Sent Events)</strong></td><td><strong>Tek Yönlü</strong> (Sunucu &rarr; İstemci)</td><td>HTTP (<code>text/event-stream</code>)</td><td>Canlı bildirimler, skor akışı, <strong>AI/LLM token akışı</strong></td></tr>
+                    <tr><td><strong>WebSocket (<code>wss://</code>)</strong></td><td><strong>Tam Çift Yönlü</strong> (Full-Duplex)</td><td>TCP (HTTP <code>101 Upgrade</code>)</td><td>Sohbet, çok oyunculu oyunlar, ortak düzenleme</td></tr>
+                    <tr><td><strong>gRPC</strong></td><td>Tek/Çift Yönlü Streaming</td><td>HTTP/2 + Protobuf (Binary)</td><td>Yüksek performanslı mikroservisler arası iç iletişim</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="guvenlik">
+            <h2>2. OWASP Ağ ve Web Güvenliği (Saldırılar ve Savunmalar)</h2>
+            <p>
+                <strong>OWASP (Open Worldwide Application Security Project)</strong>, web uygulamaları ve ağ katmanındaki en kritik güvenlik risklerini sınıflandırır.
+                Aşağıdaki tablo hem ağ seviyesi saldırıları hem de <strong>OWASP Top 10</strong> kapsamındaki en yaygın web zafiyetlerini (Injection, XSS, CSRF, SSRF) özetler:
+            </p>
+            <table>
+                <thead>
+                    <tr><th>Saldırı</th><th>Nasıl Çalışır?</th><th>Birincil Savunma</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>MITM</strong></td><td>Saldırgan araya girip trafiği dinler veya değiştirir</td><td><strong>HTTPS (TLS 1.3)</strong>, <strong>HSTS</strong></td></tr>
+                    <tr><td><strong>DDoS</strong></td><td>Botnet ile servisi trafikle boğma (SYN/UDP/HTTP Flood)</td><td><strong>CDN / Anycast</strong>, WAF, Rate Limiting, SYN Cookies</td></tr>
+                    <tr><td><strong>DNS Spoofing</strong></td><td>Sahte DNS yanıtıyla kullanıcıyı sahte siteye yönlendirme</td><td><strong>DNSSEC</strong>, <strong>DoH / DoT</strong>, HTTPS sertifika kontrolü</td></tr>
+                    <tr><td><strong>XSS</strong></td><td>Kullanıcı girdisi temizlenmeden HTML'ye basılır; zararlı JS çalışır</td><td>Output Encoding (<code>textContent</code>), <strong><code>HttpOnly</code></strong> çerez, <strong>CSP</strong></td></tr>
+                    <tr><td><strong>CSRF</strong></td><td>Kurbanın açık oturumuyla başka siteden gizli <code>POST</code> isteği atma</td><td><strong><code>SameSite=Lax/Strict</code></strong>, Anti-CSRF Token</td></tr>
+                    <tr><td><strong>SSRF</strong></td><td>Sunucuya iç ağ (<code>169.254.169.254</code>, <code>localhost</code>) isteği attırma</td><td>URL allowlist, DNS çözümlemesi sonrası private IP engelleme</td></tr>
+                    <tr><td><strong>SQL Injection</strong></td><td>Kullanıcı girdisini ham SQL string'ine ekleme</td><td><strong>Parameterized Queries / Prepared Statements</strong></td></tr>
+                </tbody>
+            </table>
+
+            <h3>Temel HTTP Güvenlik Başlıkları</h3>
+            <pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Content-Security-Policy: default-src 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin</code></pre>
+        </section>
+
+        <section id="sik-hatalar">
+            <h2>3. Sık Yapılan Hatalar</h2>
+            <div class="note-box">
+                <p><strong>1. Tek yönlü akış için gereksiz WebSocket kurmak:</strong> İki yönlü mesajlaşma gerekmiyorsa <strong>SSE</strong> standart HTTP üzerinde çalışır ve otomatik yeniden bağlanma ile gelir.</p>
+            </div>
+            <div class="danger-box">
+                <p><strong>2. Güvenlik doğrulamasını yalnızca Frontend'de yapmak:</strong> İstemci tarafındaki her kural <code>curl</code> ile aşılır; tüm yetkilendirme ve doğrulama mutlaka sunucuda yapılmalıdır.</p>
+            </div>
+        </section>
+
+        <section id="kontrol-sorulari">
+            <h2>4. Kısa Kontrol Soruları</h2>
+            <ol>
+                <li>SSE ile WebSocket arasındaki en temel mimari fark nedir?</li>
+                <li>XSS ile CSRF saldırılarını ve birincil savunmalarını karşılaştırın.</li>
+                <li>Bulut ortamında SSRF zafiyeti neden kritik veri sızıntısına yol açabilir?</li>
+            </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Modül gezinmesi">
+            <a href="11-domain-hosting-proxy-load-balancer-cdn.html">&larr; Önceki: 11. Proxy, LB &amp; CDN</a>
+            <a href="../index.html">Ana Dizin</a>
+            <a href="../lablar/cli-ag-araclari.html">Uygulamalı Lablar: Lab 01 CLI &rarr;</a>
+        </nav>
+    </main>
+</body>
+
+</html>
