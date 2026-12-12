@@ -7,7 +7,8 @@ Bu klasör, **HTML5 (WHATWG HTML Living Standard)** ile aktif olarak kullanılan
 1. Tarayıcınızda **[index.html](./index.html)** dosyasını açarak kategorilere ayrılmış ana dizine ulaşabilirsiniz.
 2. `index.html` içindeki arama kutusuyla istediğiniz etiketi adına göre anında filtreleyebilirsiniz.
 3. Herhangi bir `.html` dosyasını doğrudan tarayıcıda açarak harici bir sunucu veya kütüphane gerekmeden canlı örnekleri inceleyebilirsiniz.
-4. Diğer rehberlere geçmek için [../css/README.md](../css/README.md) ([CSS Dizini](../css/index.html)) veya [../javascript/README.md](../javascript/README.md) ([JavaScript Dizini](../javascript/index.html)) sayfalarını kullanabilirsiniz.
+4. Adım adım uygulamalı öğrenme için **[ODEVLER.md](./ODEVLER.md)** (veya tarayıcıda ilerlemeyi kaydeden **[odevler.html](./odevler.html)**) ödev listesini takip edebilirsiniz.
+5. Diğer rehberlere geçmek için [../css/README.md](../css/README.md) ([CSS Dizini](../css/index.html)) veya [../javascript/README.md](../javascript/README.md) ([JavaScript Dizini](../javascript/index.html)) sayfalarını kullanabilirsiniz.
 
 ## Her Rehberde Neler Var?
 
